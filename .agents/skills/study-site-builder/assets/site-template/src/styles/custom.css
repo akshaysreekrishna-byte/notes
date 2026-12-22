@@ -1,2 +1,5 @@
 :root { --sl-content-width: 46rem; }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
+details > summary > p { margin: 0 0 .35rem; }
+details > summary > p:first-child { display: inline-block; }
+details > summary { cursor: pointer; }
