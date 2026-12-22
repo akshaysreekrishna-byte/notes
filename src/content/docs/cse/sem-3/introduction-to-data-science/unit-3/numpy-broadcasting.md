@@ -1,35 +1,34 @@
 ---
 title: "Broadcasting Arrays"
-description: "How NumPy aligns and expands array shapes automatically during element-wise arithmetic without copying data."
+description: "How NumPy performs vectorized elementwise arithmetic across arrays and scalars of compatible shapes."
 ---
 
-NumPy broadcasting enables element-wise arithmetic between arrays of different shapes without creating duplicate copies in memory or writing slow Python loops. Rather than manually tiling arrays with functions covered in [Manipulating Array Shapes](../manipulating-array-shapes/), NumPy virtually stretches smaller arrays across matching axes in compiled C code.
+Python lists do not support direct elementwise arithmetic: adding two lists concatenates them, and multiplying a list by an integer repeats it, forcing programmers to write slow explicit loops. NumPy solves this with **vectorized operations** and **broadcasting**, applying binary arithmetic operators (`+`, `-`, `*`) element by element across arrays without Python-level loops.
 
-## The two broadcasting rules
+:::note[Definition]
+**Broadcasting** is NumPy's mechanism for performing elementwise arithmetic on arrays of different shapes by virtually stretching dimensions of size `1` (or missing leading dimensions) to match the larger shape without copying memory.
+:::
 
-Before running an element-wise operation, NumPy compares the `.shape` tuples of both arrays starting from the rightmost (trailing) dimension and moving left.
+## Shape compatibility rules
 
-- **Trailing-dimension alignment and padding:** If the arrays differ in rank (`ndim`), NumPy prepends `1`s to the left of the shorter shape until both tuples have the same length.
-- **Size-1 expansion and compatibility:** Two aligned dimensions are compatible when they are equal or when one of them is `1`, in which case the size-1 axis stretches virtually to match the other size.
+When combining two arrays, NumPy compares their `shape` tuples from the trailing (rightmost) dimension to the leading dimension. Two dimensions are compatible when they are equal or when one of them is `1`; if an array has fewer dimensions, NumPy pads its shape with leading `1`s. When neither condition holds, NumPy raises a `ValueError` instead of guessing, and you must adjust dimensions using [Manipulating Array Shapes, Stacking, and Partitioning](../manipulating-array-shapes/).
 
-For example, shapes `(3, 4)` and `(4,)` become `(3, 4)` and `(1, 4)`, which broadcast cleanly to `(3, 4)`. By contrast, `(3, 4)` and `(3,)` align as `(3, 4)` and `(1, 3)`, and NumPy raises a `ValueError` because `4` and `3` differ and neither is `1`.
+## Elementwise and scalar arithmetic
 
-## Scalar, 1D, and 2D examples
-
-A scalar treats its shape as `()` and expands across every axis, while a 1D row vector stretches across every row of a 2D matrix.
+With two $2 \times 2$ arrays `arr1` and `arr2`, binary operators act elementwise rather than performing matrix multiplication. Adding or multiplying a scalar broadcasts the scalar across every position in the array.
 
 ```python
 import numpy as np
 
-v = np.array([1, 2, 3])          # shape (3,)
-print(v + 10)                    # [11 12 13]
+arr1 = np.arange(1, 5).reshape(2, 2)  # [[1, 2], [3, 4]]
+arr2 = np.arange(5, 9).reshape(2, 2)  # [[5, 6], [7, 8]]
 
-M = np.array([[10, 20, 30],
-              [40, 50, 60]])     # shape (2, 3)
-print(M + v)                     # [[11 22 33], [41 52 63]]
-
-col = np.array([100, 200])       # shape (2,) -> incompatible with (2, 3)
-# M + col raises ValueError: operands could not be broadcast together with shapes (2,3) (2,)
+print(arr1 + arr2)  # [[6, 8], [10, 12]]
+print(arr1 * arr2)  # [[5, 12], [21, 32]]
+print(arr1 + 3)     # [[4, 5], [6, 7]]
+print(arr1 * 3)     # [[3, 6], [9, 12]]
 ```
 
-If you need to add `col` down the columns instead, insert a trailing size-1 axis so `(2, 1)` aligns with `(2, 3)`.
+:::caution[Common mistake]
+Writing `arr1 * arr2` computes elementwise (Hadamard) multiplication, not linear-algebra matrix multiplication; use `arr1 @ arr2` or `np.dot(arr1, arr2)` for matrix products.
+:::

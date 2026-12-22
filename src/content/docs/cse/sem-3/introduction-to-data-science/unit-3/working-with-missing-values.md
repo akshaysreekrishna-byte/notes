@@ -1,29 +1,29 @@
 ---
 title: "Working with Missing Values"
-description: "How pandas represents, detects, drops, and fills missing values in Series and DataFrames."
+description: "How to detect, drop, and fill missing values in pandas DataFrames."
 ---
 
-Real-world datasets frequently contain unrecorded measurements, sensor dropouts, or unmatched merges. Because arithmetic and modeling routines either propagate gaps or raise errors on them, handling missing values is essential before computing [pandas Series and DataFrames](../pandas-series-and-dataframes/) summary statistics or training models.
+Real-world datasets are rarely clean and often contain missing or faulty entries, represented as `NaN` (Not a Number) or `None` in [pandas Series and DataFrames](../pandas-series-and-dataframes/). Unhandled missing values can skew calculations or cause analysis routines to fail, so you must locate them and decide whether to remove incomplete records or replace the missing entries before computing general summary statistics.
 
-pandas represents missing data with three sentinel values depending on column type: `np.nan` (`NaN`, IEEE floating-point Not a Number) for numeric columns, Python's `None` in `object` columns (converted to `NaN` in float arrays), and `NaT` (Not a Time) for datetime columns. Standard equality fails because `np.nan == np.nan` evaluates to `False`, so `isna()` and `notna()` return boolean masks locating missing or valid entries.
+## Detecting, dropping, and filling nulls
 
-## Detecting, dropping, and filling missing values
+To inspect missing entries in a DataFrame `df`, use `pd.isnull(df).sum()` to count `True` (null) values per column and `df.info()` to check non-null row counts and memory usage. Once identified, you can remove every row containing a null with `df.dropna(inplace=True)`, or substitute a constant such as `0` with `df.fillna(0, inplace=True)`—or use a column's mean or median instead of zero. Passing `inplace=True` modifies `df` directly rather than returning a new object.
 
-Once detected, missing entries are removed with `dropna()` or imputed with `fillna()`, `ffill()`, `bfill()`, or `interpolate()`. In `dropna()`, `axis=0` drops rows and `axis=1` drops columns, `how="any"` removes an axis with at least one gap while `how="all"` requires every entry to be missing, and `thresh=k` keeps axes holding at least $k$ non-null entries. For imputation, `fillna()` inserts a constant or a column `mean()` or `median()`, `ffill()` and `bfill()` propagate adjacent values forward or backward, and `interpolate()` estimates gaps linearly between neighbors.
+In the 202-row `WHO_first9cols.csv` dataset, `Country`, `CountryID`, and `Continent` have zero nulls, while `Adult literacy rate (%)` is missing 71 entries and `Population (in thousands) total` is missing 13:
 
 ```python
-import numpy as np
 import pandas as pd
 
-df = pd.DataFrame({
-    "temp": [20.0, np.nan, 24.0, 31.0],
-    "day": pd.to_datetime(["2025-01-01", "2025-01-02", None, "2025-01-04"]),
-})
-print(df.isna().sum())                                  # temp: 1, day: 1
-print(df.dropna(axis=0, thresh=2).index.tolist())       # [0, 3]
-print(df["temp"].fillna(0.0).tolist())                  # [20.0, 0.0, 24.0, 31.0]
-print(df["temp"].fillna(df["temp"].median()).tolist())  # [20.0, 24.0, 24.0, 31.0]
-print(df["temp"].ffill().tolist())                      # [20.0, 20.0, 24.0, 31.0]
-print(df["temp"].bfill().tolist())                      # [20.0, 24.0, 24.0, 31.0]
-print(df["temp"].interpolate().tolist())                # [20.0, 22.0, 24.0, 31.0]
+df = pd.read_csv("WHO_first9cols.csv")
+print(pd.isnull(df).sum())
+
+df_dropped = df.copy()
+df_dropped.dropna(inplace=True)
+df_dropped.info()  # drops to 118 non-null entries (9.2+ KB)
+
+df_filled = df.copy()
+df_filled.fillna(0, inplace=True)
+df_filled.info()   # keeps all 202 non-null entries (14.3+ KB)
 ```
+
+Dropping discards 84 incomplete rows and leaves 118 records, whereas filling with `0` retains all 202 rows at the cost of inserting zeros where measurements were absent.

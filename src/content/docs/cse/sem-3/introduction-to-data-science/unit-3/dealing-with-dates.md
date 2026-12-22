@@ -1,80 +1,88 @@
 ---
 title: "Dealing with Dates in pandas"
-description: "How pandas parses, indexes, slices, resamples, shifts, and performs arithmetic on dates and time intervals."
+description: "Why calendar dates need specialized types and how pandas parses, generates, validates, and resamples time-series data."
 ---
 
-Raw datasets—such as server logs, sensor readings, or economic tables fetched using methods in [Reading and Querying Quandl Data](../reading-quandl-data/)—usually store dates as plain strings like `"15-03-2025"`. String sorting puts `"15-01-2025"` after `"02-12-2025"`, and string columns cannot compute elapsed days or group records by calendar month. pandas solves this by converting text into specialized date objects integrated with [pandas Series and DataFrames](../pandas-series-and-dataframes/).
+Plain text strings like `"10-01-2024"` and `"2-01-2024"` cannot represent dates reliably because alphabetical sorting places `"10"` before `"2"`, and string values cannot answer how many days separate two events. Time-series analysis requires numerical timestamps with built-in calendar rules for month lengths, leap years, and time zones. In [pandas Series and DataFrames](../pandas-series-and-dataframes/), date handling converts raw strings and numbers into `datetime64[ns]` values stored in a `Timestamp` or a `DatetimeIndex`, building on the typed arrays introduced in [NumPy Arrays and Data Types](../numpy-arrays-and-dtypes/).
 
 :::note[Definition]
-A **`Timestamp`** is pandas's scalar representation of a single instant in time, a **`DatetimeIndex`** is an ordered index of timestamps enabling calendar-aware selection, and a **`Timedelta`** is a duration representing the difference between two instants.
+A **`Timestamp`** is the pandas representation of a single point in time, a **`DatetimeIndex`** is an ordered array of timestamps used as a row index or generated sequence, and **`NaT`** (Not a Time) is the sentinel value marking a missing or unparseable date.
 :::
 
-## Parsing strings with pd.to_datetime
+## Why dates are tricky in computing
 
-The function `pd.to_datetime()` converts a string, list, or `Series` into `Timestamp` objects or a `datetime64` column. It recognizes ISO-8601 strings such as `"2025-03-15"` automatically, though real-world files often mix day-first and month-first orders. Passing an explicit `format` string—such as `format="%d-%m-%Y"`—eliminates ambiguity and speeds up parsing because pandas does not have to guess the pattern per row. Setting `errors="coerce"` converts unparseable strings into `NaT` (Not a Time), which behaves like `NaN` in [Working with Missing Values](../working-with-missing-values/).
+Calendar data breaks naive integer and text encodings for three historical and structural reasons that directly shaped modern libraries.
+
+- **The Y2K bug:** Legacy software stored years as two decimal digits to save memory, so the year 2000 appeared as `00` and sorted before `99` (1999), corrupting age, interest, and expiration calculations.
+- **The Year 2038 problem:** Systems that count seconds since `1970-01-01 00:00:00 UTC` using a signed 32-bit integer overflow at $2^{31} - 1 = 2{,}147{,}483{,}647$ seconds (`2038-01-19 03:14:07 UTC`), wrapping around to negative timestamps in 1901; pandas avoids this limit by using 64-bit integer nanosecond storage (`datetime64[ns]`).
+- **Time zones and regional formats:** Daylight saving transitions skip or repeat local clock hours, while numeric strings like `04/05/2020` mean April 5 in `MM/DD/YYYY` notation and May 4 in `DD/MM/YYYY` notation unless an explicit format or ISO 8601 (`YYYY-MM-DD`) is enforced.
+
+## Generating date sequences with `pd.date_range`
+
+Creating synthetic schedules or aligning sensor readings over regular intervals uses `pd.date_range()`, which accepts a start date, a `periods` count, and a `freq` offset code to build a `DatetimeIndex` without manual calendar loops. Passing `freq='D'` steps by one calendar day, while `'B'` steps by business days and `'W'` steps weekly.
 
 ```python
 import pandas as pd
 
-raw = pd.Series(["15-01-2025", "02-02-2025", "bad-date"])
-parsed = pd.to_datetime(raw, format="%d-%m-%Y", errors="coerce")
-print(parsed)
-# 0   2025-01-15
-# 1   2025-02-02
-# 2          NaT
-# dtype: datetime64[ns]
+dates = pd.date_range('01-01-2000', periods=45, freq='D')
+print(dates)
+# DatetimeIndex(['2000-01-01', '2000-01-02', ..., '2000-02-14'],
+#               dtype='datetime64[ns]', length=45, freq='D')
 ```
 
-## Generating sequences and using the .dt accessor
+The 45-day sequence runs from `2000-01-01` through `2000-02-14` because January has 31 days ($31 + 14 = 45$). Note that the lecture slides refer to "January 1, 2020" in prose while passing `'01-01-2000'` in code; the code determines the actual output year (`2000`).
 
-When building synthetic schedules or filling calendar gaps, `pd.date_range()` generates a regular `DatetimeIndex` from a `start` date plus either an `end` date or a `periods` count, spaced by a `freq` string. Common frequency aliases include `"D"` for calendar days, `"B"` for business days, `"W"` for weekly steps ending Sunday, and `"MS"` for month starts. Once a `Series` holds datetime values, its `.dt` accessor exposes vectorised calendar attributes without writing Python loops.
+| Object | Scope | Underlying role | Missing counterpart |
+|---|---|---|---|
+| `Timestamp` | Single scalar instant | Pandas equivalent of Python `datetime` | `NaT` |
+| `DatetimeIndex` | Sequence of instants | Index supporting slicing and resampling | `NaT` inside index |
+| `datetime64[ns]` Series | Column of instants | Vectorized column enabling `.dt` accessors | `NaT` inside Series |
 
-- **`.dt.year`, `.dt.month`, and `.dt.day`:** each property extracts the integer calendar component from every element in the `Series`.
-- **`.dt.dayofweek` and `.dt.day_name()`:** the first returns integers from `0` (Monday) to `6` (Sunday), while the second returns full weekday strings.
+## Parsing strings with `pd.to_datetime` and `NaT`
+
+External CSV files and financial feeds—such as those covered in [Reading and Querying Quandl Data](../reading-quandl-data/)—deliver dates as plain text strings that must be parsed before time-based filtering works. Calling `pd.to_datetime()` on a single string returns a `Timestamp`, whereas passing a list or Series returns a `DatetimeIndex` or a `datetime64[ns]` Series. Supplying a `format` string such as `'%Y%m%d'` tells pandas the exact four-digit year, two-digit month, and two-digit day layout, preventing day-month swaps and speeding up parsing.
+
+Real datasets often contain corrupted entries alongside valid timestamps, so `pd.to_datetime()` provides the `errors` parameter to control failure behavior step by step. Under the default setting (`errors='raise'`), a single unparseable string raises a `ValueError` and stops conversion; changing to `errors='coerce'` turns invalid strings into `NaT`, which behaves like `NaN` in [Working with Missing Values](../working-with-missing-values/).
 
 ```python
-dates = pd.Series(pd.date_range("2025-01-01", periods=3, freq="MS"))
-print(dates.dt.day_name().tolist())
-# ['Wednesday', 'Saturday', 'Saturday']
+import pandas as pd
+
+epoch = pd.to_datetime('1/1/1970')          # Timestamp('1970-01-01 00:00:00')
+parsed = pd.to_datetime(['20200101', '20200102'], format='%Y%m%d')
+# DatetimeIndex(['2020-01-01', '2020-01-02'], dtype='datetime64[ns]', freq=None)
+
+cleaned = pd.to_datetime(['20200101', 'not a date'], errors='coerce')
+# DatetimeIndex(['2020-01-01', 'NaT'], dtype='datetime64[ns]', freq=None)
 ```
 
-## Slicing, filtering, and Timedelta arithmetic
+## Extracting components and resampling time series
 
-Assigning a `DatetimeIndex` as a DataFrame's index turns calendar strings into slice labels. You can select an entire month with partial-string indexing such as `df.loc["2025-01"]`, or slice a closed interval with `df.loc["2025-01-01":"2025-01-03"]` once the index is sorted. When dates remain in a regular column rather than the index, boolean comparisons such as `df[df["date"] >= "2025-01-03"]` filter rows directly.
+Once a column holds `datetime64[ns]` values, the `.dt` accessor exposes vectorized calendar fields—including `.dt.year`, `.dt.month`, `.dt.day`, and `.dt.day_name()`—on every element at once without Python loops. When timestamps serve as a DataFrame's `DatetimeIndex`, the `.resample()` method acts as a time-aware version of [Grouping and Joining DataFrames](../grouping-and-joining-dataframes/), bucketing observations into fixed calendar windows such as weekly (`'W'`) or daily (`'D'`) bins before applying an aggregation like `.sum()` or `.mean()`.
 
-Subtracting two `Timestamp` values or datetime columns produces a `Timedelta`, which measures elapsed time in days, hours, and smaller units. Conversely, adding `pd.Timedelta(days=7)` shifts a column of dates forward by one week to compute due dates or lookback windows.
+### Worked example: cleaning and weekly resampling
+
+Suppose a store records daily sales from Friday, January 5 to Tuesday, January 9, 2024, with one corrupted date string in the raw log.
 
 ```python
-events = pd.DataFrame({
-    "start": pd.to_datetime(["2025-01-01", "2025-01-05"]),
-    "end": pd.to_datetime(["2025-01-04", "2025-01-12"]),
+import pandas as pd
+
+df = pd.DataFrame({
+    'date_str': ['2024-01-05', '2024-01-06', 'bad-date', '2024-01-08', '2024-01-09'],
+    'sales': [120, 150, 999, 200, 180]
 })
-events["duration"] = events["end"] - events["start"]
-events["followup"] = events["end"] + pd.Timedelta(days=7)
-print(events[["duration", "followup"]])
-#   duration   followup
-# 0   3 days 2025-01-11
-# 1   7 days 2025-01-19
+
+df['date'] = pd.to_datetime(df['date_str'], format='%Y-%m-%d', errors='coerce')
+df['weekday'] = df['date'].dt.day_name()
+valid = df.dropna(subset=['date']).set_index('date')
+weekly_sales = valid['sales'].resample('W').sum()
 ```
 
-## Resampling and shifting time series
+**Step 1.** Parsing with `errors='coerce'` turns `'bad-date'` into `NaT` instead of crashing, while `.dt.day_name()` labels the valid rows `'Friday'`, `'Saturday'`, `'Monday'`, and `'Tuesday'`.
 
-Time-series analysis frequently requires changing observation frequency or comparing consecutive periods. The `resample(rule)` method acts like a calendar-aware `groupby`: downsampling aggregates fine-grained rows into coarser buckets such as `resample("W").sum()`, whereas upsampling increases frequency and requires filling newly created gaps. The `shift(k)` method moves data values down by `k` rows (or up when `k` is negative) while keeping the `DatetimeIndex` fixed, allowing direct row-by-row comparisons against prior periods.
+**Step 2.** Dropping the `NaT` row removes the invalid `999` sales record and sets `date` as a `DatetimeIndex`.
 
-### Worked example: daily changes and weekly totals
-
-Consider six consecutive days of shop sales from Wednesday `2025-01-01` through Monday `2025-01-06`. We want the day-over-day change using `shift(1)` and weekly revenue totals using `resample("W")`.
-
-```python
-idx = pd.date_range("2025-01-01", periods=6, freq="D")
-sales = pd.Series([100, 120, 90, 150, 140, 200], index=idx, name="revenue")
-
-daily_change = sales - sales.shift(1)
-weekly_total = sales.resample("W").sum()
-```
-
-Because `shift(1)` pushes every reading down one day, `2025-01-01` has no prior value and produces `NaN`, while `2025-01-02` computes $120 - 100 = 20$ and `2025-01-03` computes $90 - 120 = -30$. Because pandas's default `"W"` rule ends each week on Sunday, the first five days (`2025-01-01` through `2025-01-05`) sum to $100 + 120 + 90 + 150 + 140 = 600$ under `2025-01-05`, and Monday `2025-01-06` begins the next weekly bucket ending `2025-01-12` with `200`.
+**Step 3.** Resampling with `'W'` (weeks ending on Sunday) groups `2024-01-05` and `2024-01-06` into the week ending `2024-01-07` ($120 + 150 = 270$), and groups `2024-01-08` and `2024-01-09` into the week ending `2024-01-14` ($200 + 180 = 380$).
 
 :::caution[Common mistake]
-Date-range slicing with `df.loc["2025-01-01":"2025-01-03"]` is **inclusive** of the end date, unlike Python list slicing, and raises a `KeyError` if the `DatetimeIndex` is unsorted—call `df.sort_index()` first. Also distinguish `series.shift(1)`, which moves values to the next timestamp and inserts `NaN` at the start, from `series.shift(1, freq="D")`, which shifts the index timestamps forward while keeping every value intact.
+Calling `pd.to_datetime()` without `errors='coerce'` on uncleaned data raises `ValueError` at the first malformed entry, and passing ambiguous strings like `'01-04-2024'` without an explicit `format` string risks swapping day and month silently.
 :::

@@ -4,7 +4,7 @@
   "semester": "sem-3",
   "subject": "introduction-to-data-science",
   "title": "Introduction to Data Science",
-  "conventions": "Code in Python 3 using standard NumPy (import numpy as np) and pandas (import pandas as pd) conventions. Show concrete array/DataFrame inputs and outputs. Use standard mathematical notation for matrices ($A, x, b$) and eigenvalues ($\\lambda, v$).",
+  "conventions": "Code in Python 3 using standard NumPy (import numpy as np) and pandas (import pandas as pd) conventions. Follow the attached faculty lecture notes (sources/introduction-to-data-science.md) and syllabus for UNIT-III, while noting and correcting any typos or deprecated APIs (e.g., np.mat, np.float/np.bool/np.int, df.mad) in modern NumPy/pandas. Use standard mathematical notation for matrices ($A, x, B$) and eigenvalues ($\\lambda$).",
   "units": [
     {
       "slug": "unit-3",
@@ -15,24 +15,25 @@
           "title": "NumPy Arrays and Data Types",
           "level": "major",
           "covers": [
-            "Understanding NumPy arrays (ndarray structure, homogeneous contiguous memory, attributes: ndim, shape, size, dtype, creation with array, arange, zeros, ones, linspace)",
-            "NumPy array numerical data types (int8-int64, uint8-uint64, float32, float64, complex64/128, bool_, dtype codes)",
-            "Changing the data type of NumPy arrays (astype, type promotion/casting rules, precision loss and truncation)"
+            "Difference between Python lists and NumPy arrays (data type consistency, performance, functionality, memory efficiency, operations)",
+            "Understanding NumPy arrays (homogeneous ndarray, array(), arange(start, stop, step), zeros(), ones(), full(), eye(), random(), attributes dtype, shape, 1D vectors, selecting matrix elements)",
+            "NumPy array numerical data types (bool, int8-int64, uint8-uint64, float16/32/64, complex64/128, conversion functions, TypeError on complex-to-int, real/imag attributes, dtype objects and itemsize, character codes i/u/f/d/b/D/S/U/V, dtype constructors and char/type attributes)",
+            "Changing the data type of NumPy arrays (astype() and converting to Python list with tolist())"
           ],
           "excludes": [
-            "Array shape manipulation (see manipulating-array-shapes)",
+            "Array shape manipulation, stacking, and splitting (see manipulating-array-shapes)",
             "Slicing and indexing (see numpy-slicing-and-indexing)",
             "Views and copies (see numpy-views-and-copies)"
           ]
         },
         {
           "slug": "manipulating-array-shapes",
-          "title": "Manipulating Array Shapes",
+          "title": "Manipulating Array Shapes, Stacking, and Partitioning",
           "level": "major",
           "covers": [
-            "Manipulating array shapes (reshape, resize, ravel, flatten, transpose / .T, swapaxes, newaxis / expand_dims, squeeze)",
-            "The stacking of NumPy arrays (vstack, hstack, dstack, column_stack, row_stack, concatenate, stack)",
-            "Partitioning NumPy arrays (split, hsplit, vsplit, dsplit, array_split)"
+            "Manipulating array shapes (reshape(), flatten() vs ravel() memory/reference difference, transpose(), in-place resize())",
+            "The stacking of NumPy arrays (hstack(), vstack(), dstack(), concatenate() with axis=0 and axis=1, column_stack(), row_stack())",
+            "Partitioning NumPy arrays (hsplit(), vsplit(), split() with axis=0 and axis=1, dsplit)"
           ],
           "excludes": [
             "Views vs copies internals (see numpy-views-and-copies)",
@@ -44,10 +45,10 @@
           "title": "NumPy Views and Copies",
           "level": "minor",
           "covers": [
-            "Creating NumPy views and copies (view() vs copy(), shallow vs deep copy, .base attribute, np.shares_memory, when slicing or reshaping returns a view vs copy, mutation side effects)"
+            "Creating NumPy views and copies (assignment/no copy vs copy() deep copy vs view() shallow copy, shared memory, object id() comparison, mutation side effects)"
           ],
           "excludes": [
-            "Slicing and indexing syntax (see numpy-slicing-and-indexing)",
+            "Slicing syntax (see numpy-slicing-and-indexing)",
             "Shape transformations (see manipulating-array-shapes)"
           ]
         },
@@ -56,11 +57,11 @@
           "title": "Slicing, Boolean, and Fancy Indexing",
           "level": "major",
           "covers": [
-            "Slicing NumPy arrays (1D and multi-dimensional slicing start:stop:step, negative indices, ellipsis ..., view behavior)",
-            "Boolean and fancy indexing (boolean masks, comparison expressions, &, |, ~ operators, integer array indexing, multi-dimensional fancy indexing, copy behavior)"
+            "Slicing NumPy arrays (start:stop:step slicing, positive and negative indexing from -1, slicing ranges like [3:6], [3:], [-3:], [2:7:2], view behavior)",
+            "Boolean and fancy indexing (boolean expressions in brackets like arr[arr>30], filtering elements, fancy indexing with arrays/lists of indices on 1D and 2D arrays)"
           ],
           "excludes": [
-            "Views vs copies mechanics (see numpy-views-and-copies)",
+            "Views vs copies internals (see numpy-views-and-copies)",
             "Broadcasting arrays (see numpy-broadcasting)"
           ]
         },
@@ -69,7 +70,7 @@
           "title": "Broadcasting Arrays",
           "level": "minor",
           "covers": [
-            "Broadcasting arrays (the two NumPy broadcasting rules, trailing-dimension alignment, size-1 dimension expansion, compatible vs incompatible shapes, scalar/1D/2D worked examples)"
+            "Broadcasting arrays (vectorized arithmetic vs Python list loops, elementwise matrix addition/multiplication, scalar addition/multiplication, broadcasting shape compatibility rules)"
           ],
           "excludes": [
             "Stacking and reshaping (see manipulating-array-shapes)"
@@ -80,9 +81,9 @@
           "title": "pandas Series and DataFrames",
           "level": "major",
           "covers": [
-            "Understanding pandas Series (1D labeled array, index alignment, creation from lists, dicts, and NumPy arrays, .index, .values, vectorized operations)",
-            "Creating pandas DataFrames (2D labeled table, creation from dicts of lists, lists of dicts, NumPy arrays, and Series, basic loc and iloc selection)",
-            "Describing pandas DataFrames (head, tail, info, describe, shape, columns, dtypes, summary statistics mean, median, std, value_counts)"
+            "Creating pandas DataFrames (tabular 2D labeled structure, empty DataFrame, dict of lists, list of dicts, list of tuples, head())",
+            "Understanding pandas Series (1D labeled structure, creation from Python dictionary, NumPy array, scalar value with index, selecting a column from read_csv(), shape, columns, dtypes, Series slicing)",
+            "Describing pandas DataFrames (statistical methods: describe, count, mad, median, min, max, mode, std, var, skew, kurt with concrete examples)"
           ],
           "excludes": [
             "Reading Quandl data (see reading-quandl-data)",
@@ -97,11 +98,11 @@
           "title": "Reading and Querying Quandl Data",
           "level": "minor",
           "covers": [
-            "Reading and querying the Quandl data (fetching financial and economic datasets with quandl.get / Nasdaq Data Link successor note, parameters like start_date, end_date, collapse, rows, querying returned DataFrames with .query() and boolean indexing, API key configuration)"
+            "Reading and querying Quandl data (syllabus topic: fetching financial/economic time-series with quandl.get / Nasdaq Data Link, parameters start_date, end_date, collapse, querying with .query() and boolean indexing)"
           ],
           "excludes": [
             "General DataFrame creation (see pandas-series-and-dataframes)",
-            "Time-series date resampling (see dealing-with-dates)"
+            "Date range and timestamp parsing (see dealing-with-dates)"
           ]
         },
         {
@@ -109,8 +110,8 @@
           "title": "Grouping and Joining DataFrames",
           "level": "major",
           "covers": [
-            "Grouping pandas DataFrames (groupby split-apply-combine workflow, single and multi-column grouping, agg, transform, filter)",
-            "Joining pandas DataFrames (pd.merge with inner, left, right, and outer joins, on/left_on/right_on, DataFrame.join on index, pd.concat along rows and columns)"
+            "Grouping pandas DataFrames (relational GROUP BY analogy, split-apply-combine strategy, groupby() with aggregate functions mean, min, max, count, sum, multi-column grouping, agg/transform/filter)",
+            "Joining pandas DataFrames (pd.merge with inner, left, right, outer joins, DataFrame.join on index, pd.concat)"
           ],
           "excludes": [
             "Pivot tables (see pandas-pivot-tables)",
@@ -122,7 +123,7 @@
           "title": "Working with Missing Values",
           "level": "minor",
           "covers": [
-            "Working with missing values (NaN, None, and NaT representations, detecting with isna/notna, dropping with dropna and axis/how/thresh, filling with fillna using constants, mean/median, ffill/bfill, and interpolate)"
+            "Working with missing values (checking missing values with pd.isnull(df).sum(), dropping with df.dropna(inplace=True), filling with df.fillna(0, inplace=True) or mean/median, inspecting with df.info())"
           ],
           "excludes": [
             "General DataFrame summary statistics (see pandas-series-and-dataframes)"
@@ -133,7 +134,7 @@
           "title": "Creating Pivot Tables in pandas",
           "level": "minor",
           "covers": [
-            "Creating pivot tables (pd.pivot_table vs DataFrame.pivot, parameters values, index, columns, aggfunc, fill_value, margins, handling duplicate index/column combinations)"
+            "Creating pivot tables (summary tables, pd.pivot_table with values, index, columns, aggfunc such as np.sum/mean/min/max, worked Weather/Food purchase example)"
           ],
           "excludes": [
             "General groupby aggregations (see grouping-and-joining-dataframes)"
@@ -144,7 +145,7 @@
           "title": "Dealing with Dates in pandas",
           "level": "major",
           "covers": [
-            "Dealing with dates (pd.to_datetime parsing and format strings, Timestamp, DatetimeIndex, pd.date_range with freq, .dt accessor properties, date-based slicing and filtering, resample, shift, Timedelta arithmetic)"
+            "Dealing with dates (Y2K/2038/time-zone challenges, pd.date_range with periods and freq, Timestamp and DatetimeIndex, pd.to_datetime() with format strings, handling invalid strings with errors='coerce' producing NaT, .dt accessor and resampling)"
           ],
           "excludes": [
             "Quandl API querying (see reading-quandl-data)"
@@ -155,7 +156,7 @@
           "title": "Fitting Polynomials with NumPy",
           "level": "minor",
           "covers": [
-            "Fitting to polynomials with NumPy (least-squares fitting with np.polyfit, evaluation with np.polyval, np.poly1d and modern numpy.polynomial.Polynomial, degree selection and overfitting)"
+            "Fitting to polynomials with NumPy (least-squares polynomial fitting with np.polyfit, evaluating with np.polyval, generating evaluation grids with np.linspace, degree selection)"
           ],
           "excludes": [
             "Solving exact linear systems (see matrix-operations-and-linear-systems)"
@@ -166,10 +167,10 @@
           "title": "Determinant, Rank, Inverse, and Linear Systems",
           "level": "major",
           "covers": [
-            "Determinant (np.linalg.det, geometric interpretation, singular vs invertible matrices)",
-            "Finding the rank of a matrix (np.linalg.matrix_rank, linear independence, full-rank vs rank-deficient matrices)",
-            "Matrix inverse using NumPy (np.linalg.inv, Moore-Penrose pseudoinverse np.linalg.pinv for singular or non-square matrices, verifying A @ A^{-1} = I)",
-            "Solving linear equations using NumPy (solving Ax = b with np.linalg.solve vs inv(A) @ b numerical stability and speed, overdetermined systems with np.linalg.lstsq)"
+            "Determinant (square matrix requirement, np.linalg.det, role in inverse and linear systems)",
+            "Finding the rank of a matrix (linearly independent rows/columns, np.linalg.matrix_rank, full-rank vs rank-deficient example)",
+            "Matrix inverse using NumPy (A A^{-1} = I, np.linalg.inv, modern np.array vs deprecated np.mat)",
+            "Solving linear equations using NumPy (Ax = B with np.linalg.solve and verifying with np.dot)"
           ],
           "excludes": [
             "SVD decomposition (see svd-and-eigenvalues)",
@@ -181,8 +182,8 @@
           "title": "SVD, Eigenvalues, and Eigenvectors",
           "level": "major",
           "covers": [
-            "Decomposing a matrix using SVD (A = U Sigma V^T via np.linalg.svd, singular values, full_matrices parameter, matrix reconstruction and low-rank approximation)",
-            "Eigenvectors and eigenvalues using NumPy (Av = lambda v via np.linalg.eig and np.linalg.eigh for symmetric/Hermitian matrices, verifying Av = lambda v)"
+            "Decomposing a matrix using SVD (matrix factorization methods: LU, QR, Cholesky, SVD; A = U Sigma V^T; scipy.linalg.svd and np.linalg.svd; singular values and vectors; applications in NLP and recommender systems)",
+            "Eigenvectors and eigenvalues using NumPy (Ax = lambda x, np.linalg.eig and np.linalg.eigvals, applications in SVD, spectral clustering, and PCA)"
           ],
           "excludes": [
             "Determinant, rank, inverse, and linear system solving (see matrix-operations-and-linear-systems)"
@@ -193,7 +194,7 @@
           "title": "Generating Random Numbers with NumPy",
           "level": "minor",
           "covers": [
-            "Generating random numbers (modern np.random.default_rng Generator API and legacy np.random functions, reproducibility with seed, integers/randint, random/rand, normal/randn, uniform, choice, shuffle/permutation)"
+            "Generating random numbers (applications in Monte Carlo simulation, cryptography, stochastic processes; pseudo-random numbers; discrete vs continuous; np.random.random((3,3)) and modern np.random.default_rng())"
           ],
           "excludes": [
             "Matrix linear algebra routines (see matrix-operations-and-linear-systems)"

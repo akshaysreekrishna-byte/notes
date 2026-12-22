@@ -5,7 +5,7 @@ title: "Introduction to Data Science"
 ## Unit 3: NumPy, pandas, and Linear Algebra
 
 - [NumPy Arrays and Data Types](unit-3/numpy-arrays-and-dtypes/)
-- [Manipulating Array Shapes](unit-3/manipulating-array-shapes/)
+- [Manipulating Array Shapes, Stacking, and Partitioning](unit-3/manipulating-array-shapes/)
 - [NumPy Views and Copies](unit-3/numpy-views-and-copies/)
 - [Slicing, Boolean, and Fancy Indexing](unit-3/numpy-slicing-and-indexing/)
 - [Broadcasting Arrays](unit-3/numpy-broadcasting/)

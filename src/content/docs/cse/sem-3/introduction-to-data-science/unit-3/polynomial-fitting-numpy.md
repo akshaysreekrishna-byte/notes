@@ -1,30 +1,35 @@
 ---
 title: "Fitting Polynomials with NumPy"
-description: "How to fit, evaluate, and select the degree of polynomials using NumPy's legacy and modern polynomial APIs."
+description: "Least-squares polynomial curve fitting, grid generation, and evaluation using np.polyfit, np.linspace, and np.polyval."
 ---
 
-Polynomial fitting approximates a nonlinear relationship between input $x$ and noisy target $y$ with a degree-$d$ polynomial $p(x)$ that minimizes the sum of squared residuals $\sum_i (y_i - p(x_i))^2$. Unlike solving exact linear equations in [Determinant, Rank, Inverse, and Linear Systems](../matrix-operations-and-linear-systems/), least-squares fitting handles overdetermined data with more observations than coefficients, allowing trend extraction and smooth prediction between measured points.
+When experimental measurements contain noise or outnumber the model parameters, no polynomial passes through every point exactly. Instead of solving an exact square system as in [Determinant, Rank, Inverse, and Linear Systems](../matrix-operations-and-linear-systems/), **least-squares polynomial fitting** chooses a degree-$d$ polynomial $p(x) = c_0 x^d + c_1 x^{d-1} + \dots + c_d$ that minimizes the sum of squared vertical errors between predicted and observed values. Common choices include linear ($d=1$), quadratic ($d=2$), cubic ($d=3$), and quartic ($d=4$) curves; selecting $d$ balances underfitting against overfitting to noise.
 
-## Fitting and evaluating in NumPy
+## Workflow with polyfit, linspace, and polyval
 
-NumPy provides two interfaces that order polynomial coefficients in opposite directions. The legacy `np.polyfit(x, y, deg)` function returns coefficients from the highest power down to the constant term, which you can evaluate with `np.polyval(coeffs, x_new)` or wrap into a callable `np.poly1d(coeffs)` object. For new code, NumPy recommends `numpy.polynomial.Polynomial.fit(x, y, deg)`, which scales the domain for better numerical stability and stores coefficients in ascending power order ($c_0 + c_1 x + c_2 x^2$) once `.convert()` is called.
+NumPy splits polynomial fitting and evaluation into three functions that operate on 1D arrays.
+
+- **`np.polyfit(x, y, deg)`:** Computes the least-squares coefficients for a polynomial of degree `deg`, returned in descending power order from $x^{\text{deg}}$ down to the constant term.
+- **`np.linspace(start, stop, num)`:** Generates `num` equally spaced values across the closed interval `[start, stop]`, creating a smooth grid between `x.min()` and `x.max()`.
+- **`np.polyval(coefs, x)`:** Evaluates the polynomial defined by `coefs` at every point in `x`, producing fitted values ready for prediction or plotting.
+
+## Worked example: fitting a cubic trend
+
+Consider noisy observations near $y = x^3 + 1$. Fitting with `deg=3` produces a cubic curve whose coefficients are approximately `[1.007, -0.038, 0.035, 1.013]`.
 
 ```python
 import numpy as np
-from numpy.polynomial import Polynomial
 
-x = np.array([0.0, 1.0, 2.0, 3.0])
-y = np.array([1.1, 2.9, 9.1, 18.9])
+x = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0])
+y = np.array([1.0, 2.1, 8.8, 28.2, 64.9, 126.2])
 
-coeffs = np.polyfit(x, y, 2)       # [ 2.   -0.04  1.06]
-y_hat = np.polyval(coeffs, 2.5)    # 13.46
-p = np.poly1d(coeffs)              # p(2.5) -> 13.46
-
-poly = Polynomial.fit(x, y, 2).convert()
-print(poly.coef)                   # [ 1.06 -0.04  2.  ]
-print(round(poly(2.5), 2))         # 13.46
+coefs = np.polyfit(x, y, 3)  # degree 3 = cubic (not 4 degrees)
+grid = np.linspace(x.min(), x.max(), num=6)
+fitted = np.polyval(coefs, grid)
 ```
 
-## Choosing the polynomial degree
+Evaluating `fitted` yields `[1.013, 2.018, 8.992, 27.979, 65.025, 126.172]`, smoothly recovering the cubic trend across the interval.
 
-Selecting the degree $d$ balances capturing the underlying trend against fitting measurement noise. A degree that is too low underfits curved data and leaves large residuals, whereas raising $d$ toward $n - 1$ for $n$ data points causes overfitting: the curve passes through every point, swings wildly between observations, and generalizes poorly to unseen inputs.
+:::caution[Common mistake]
+Lecture slides sometimes label `np.polyfit(x, y, 3)` as a "4 degrees" fit because it returns four coefficients. The argument `deg=3` specifies a **cubic** (degree 3) polynomial; a degree-4 (quartic) fit returns five coefficients.
+:::

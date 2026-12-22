@@ -1,86 +1,89 @@
 ---
 title: "pandas Series and DataFrames"
-description: "How pandas Series and DataFrames represent labeled 1D and 2D data, support creation and loc/iloc indexing, and produce summary statistics."
+description: "Creating, inspecting, and summarizing two-dimensional DataFrames and one-dimensional Series in pandas."
 ---
 
-While [NumPy Arrays and Data Types](../numpy-arrays-and-dtypes/) provide fast, homogeneous numerical storage indexed only by integer position, real tabular datasets mix data types across columns and attach meaningful labels to rows and observations. The `pandas` library builds on NumPy to provide labeled, alignment-aware containers: `Series` for one-dimensional data and `DataFrame` for two-dimensional tables.
+While NumPy arrays require every element to share a single data type, real-world tabular datasets mix text labels, integers, and floating-point measurements. The `pandas` library solves this by organizing structured data into labeled axes that support heterogeneous column types. Once a table is loaded into pandas, it serves as the foundation for [Reading and Querying Quandl Data](../reading-quandl-data/), [Grouping and Joining DataFrames](../grouping-and-joining-dataframes/), [Working with Missing Values](../working-with-missing-values/), [Creating Pivot Tables in pandas](../pandas-pivot-tables/), and [Dealing with Dates in pandas](../dealing-with-dates/).
 
 :::note[Definition]
-A **Series** is a one-dimensional labeled array that pairs a sequence of values with an `Index` of axis labels. A **DataFrame** is a two-dimensional, size-mutable table with labeled rows and labeled columns, where each column is a `Series` sharing the row index.
+A **DataFrame** is a two-dimensional, size-mutable tabular data structure with labeled rows and columns whose columns can hold different data types, whereas a **Series** is a one-dimensional labeled array holding data of a single column or sequence.
 :::
 
-## Understanding pandas Series
+## Creating pandas DataFrames
 
-A `Series` stores its underlying data array in `.values` and its label sequence in `.index`. You can construct a `Series` from a Python list, a NumPy array, or a Python dictionary. Lists and NumPy arrays receive a default integer index (`0` to `n - 1`) unless you pass an explicit `index`, whereas a dictionary uses its keys directly as the index labels.
+You construct a `DataFrame` with `pd.DataFrame()` depending on how raw records arrive in Python. Calling `pd.DataFrame()` with no arguments produces an empty table ready for incremental assignment, whereas passing a dictionary of equal-length lists maps each key to a column header and aligns rows by position. When records arrive row by row as a list of dictionaries or a list of tuples, pandas aligns keys or positional fields into columns using the `columns` parameter. After building a table, calling `df.head()` returns the first five rows (or `df.head(n)` for the first `n` rows) so you can verify column alignment without printing the entire dataset.
+
+```python
+import pandas as pd
+
+empty_df = pd.DataFrame()
+
+dict_of_lists = {
+    "Name": ["Vijay", "Sundar", "Satyam", "Indira"],
+    "Age": [23, 45, 46, 52],
+}
+df_cols = pd.DataFrame(dict_of_lists)
+
+list_of_dicts = [
+    {"Name": "Vijay", "Age": 23},
+    {"Name": "Sundar", "Age": 25},
+    {"Name": "Shankar", "Age": 26},
+]
+df_dicts = pd.DataFrame(list_of_dicts, columns=["Name", "Age"])
+
+list_of_tuples = [("Vijay", 23), ("Sundar", 45), ("Satyam", 46), ("Indira", 52)]
+df_tuples = pd.DataFrame(list_of_tuples, columns=["Name", "Age"])
+print(df_tuples.head(2))
+```
+
+Notice that in `df_tuples`, row index `2` holds `Satyam` and `46`—the values supplied in `list_of_tuples`—rather than `Shankar` from the preceding dictionary list.
+
+## Understanding pandas Series and inspecting tables
+
+Every column extracted from a `DataFrame` is a `Series`, pairing a sequence of values with an explicit index label. You can build a standalone `Series` from a Python dictionary (where keys become index labels), from a NumPy `ndarray`, or from a scalar value broadcast across a supplied `index` list. When reading a CSV file with `pd.read_csv()`, indexing a single column name returns a `pandas.core.series.Series` object that supports Python-style slicing.
 
 ```python
 import numpy as np
 import pandas as pd
 
-s_list = pd.Series([85, 90, 78], index=["Alice", "Bob", "Cara"])
-s_arr = pd.Series(np.array([10, 20, 30]))
-s_dict = pd.Series({"Bob": 5, "Alice": 3})
+s_dict = pd.Series({0: "Ajay", 1: "Jay", 2: "Vijay"})      # dtype: object
+s_arr = pd.Series(np.array([51, 65, 48, 59, 68]))        # dtype: int64
+s_scalar = pd.Series(10, index=[0, 1, 2, 3, 4, 5])       # repeats 10 six times
 
-print(s_list.index)   # Index(['Alice', 'Bob', 'Cara'], dtype='object')
-print(s_list.values)  # array([85, 90, 78])
-
-scaled = s_list * 1.1       # vectorized: Alice 93.5, Bob 99.0, Cara 85.8
-total = s_list + s_dict     # index-aligned: Alice 88.0, Bob 95.0, Cara NaN
+df = pd.read_csv("WHO_first9cols.csv")
+country_series = df["Country"]                           # Series of 202 names
+print(df.shape)                                          # (202, 9)
+print(df.columns)
+print(df.dtypes)
+print(country_series[-5:])
 ```
 
-Arithmetic on a `Series` is **vectorized**, meaning scalar operations like `s_list * 1.1` apply to every element without writing a Python loop. Binary operations between two `Series` perform **index alignment**: pandas matches elements by label rather than by position, even if the labels appear in a different order (`"Bob"` before `"Alice"` in `s_dict`). Because `"Cara"` exists in `s_list` but not in `s_dict`, pandas inserts `NaN` (not a number) for `"Cara"` and promotes the result to floating-point type; techniques for handling those missing entries are covered in [Working with Missing Values](../working-with-missing-values/).
-
-## Creating pandas DataFrames
-
-A `DataFrame` organizes observations as rows and variables as named columns. You can build a `DataFrame` from four common structures depending on how your raw data arrives:
-
-- **Dictionary of lists:** each key names a column and each equal-length list supplies that column's values.
-- **List of dictionaries:** each dictionary represents one row, with shared keys forming columns and absent keys becoming `NaN`.
-- **2D NumPy array:** supplies the rectangular values, which you pair with `columns` and optional `index` arguments.
-- **Dictionary of `Series`:** aligns each `Series` by its index labels to form columns, inserting `NaN` where a label is missing from one `Series`.
-
-```python
-df = pd.DataFrame({
-    "name": ["Alice", "Bob", "Cara", "Dan"],
-    "dept": ["CS", "EC", "CS", "CS"],
-    "score": [80, 90, 70, 80]
-}, index=["s1", "s2", "s3", "s4"])
-
-from_rows = pd.DataFrame([{"dept": "CS", "score": 80}, {"dept": "EC", "score": 90}])
-from_np = pd.DataFrame(np.array([[1, 2], [3, 4]]), columns=["A", "B"])
-from_series = pd.DataFrame({"mid": s_list, "bonus": s_dict})
-```
-
-To extract subsets of rows and columns, pandas separates label-based lookup (`.loc`) from position-based lookup (`.iloc`). Both accept `[rows, columns]`, a single label or integer, a slice, or a list of selectors.
-
-| Accessor | Lookup basis | Slice stop bound | Example on `df` |
-|---|---|---|---|
-| `.loc` | Explicit row and column labels | Inclusive of the stop label | `df.loc["s1":"s2", ["name", "score"]]` |
-| `.iloc` | Zero-based integer positions | Exclusive of the stop position | `df.iloc[0:2, [0, 2]]` |
+Inspecting `df.shape` confirms 202 rows and 9 columns, `df.columns` returns an `Index` of the 9 column names (`Country`, `CountryID`, `Continent`, and six development indicators), and `df.dtypes` reveals `object` for `Country`, `int64` for `CountryID` and `Continent`, and `float64` for the remaining six columns. Slicing `country_series[-5:]` returns the final five entries (indices 197 through 201: `Vietnam`, `West Bank and Gaza`, `Yemen`, `Zambia`, and `Zimbabwe`).
 
 ## Describing pandas DataFrames
 
-Before analyzing or transforming a table, you check its dimensions, column types, and summary distributions. Attributes inspect stored metadata directly without parentheses, while methods compute previews or summary statistics across columns.
+Once data is loaded, pandas provides built-in summary methods that skip missing (`NaN`) entries automatically and characterize center, spread, and distribution shape.
 
-- **`shape`, `columns`, and `dtypes`:** `df.shape` returns `(rows, columns)`, `df.columns` returns the column labels, and `df.dtypes` lists each column's storage type.
-- **`head(n)` and `tail(n)`:** return the first or last `n` rows (`5` by default) to verify column values visually.
-- **`info()` and `describe()`:** `df.info()` prints column names, non-null counts, data types, and memory usage, whereas `df.describe()` reports count, mean, standard deviation, minimum, quartiles, and maximum for numeric columns.
-- **`mean()`, `median()`, `std()`, and `value_counts()`:** compute the arithmetic average, outlier-resistant middle value, sample standard deviation (`ddof=1`), and frequency table of unique categorical values.
+- `describe()`: generates a summary table containing `count`, `mean`, `std`, `min`, `25%`, `50%`, `75%`, and `max` for numeric columns (sometimes misspelled `describes` in older notes).
+- `count()`: returns the number of non-`NaN` observations in each column or Series.
+- `median()`: returns the 50th percentile of values along each numeric column.
+- `min()` and `max()`: return the smallest and largest non-null values in each column.
+- `mode()`: returns the most frequently occurring value or values in each column.
+- `var()` and `std()`: compute the sample variance and its square root, the standard deviation.
+- `mad()`: previously computed mean absolute deviation around the mean, but was removed in pandas 2.0; compute `(s - s.mean()).abs().mean()` instead.
+- `skew()` and `kurt()`: measure distribution asymmetry (skewness) and tail heaviness or peakedness (kurtosis).
 
-### Worked example: summarizing student scores
+### Worked example: summarizing WHO indicators
 
-Applying these inspection tools to `df` gives concrete diagnostics before any modeling begins.
+Running summary methods on `WHO_first9cols.csv` highlights both data scale and missingness before cleaning. Calling `df.count()` reports `202` for `Country` and `CountryID`, `189` for `Population (in thousands) total`, and only `131` for `Adult literacy rate (%)`, showing that 71 literacy entries are missing. Calling `df.describe()` summarizes the eight numeric columns: for `CountryID`, `count` is `202` and `mean` is `101.5`; for `Adult literacy rate (%)`, `count` is `131`, `mean` is `78.871756`, `std` is `20.415760`, and the `50%` quartile (`median`) is `86.5`. Because `mean` (`78.87`) lies below `median` (`86.5`), adult literacy is left-skewed.
 
 ```python
-print(df.shape)                  # (4, 3)
-print(df["score"].mean())        # 80.0
-print(df["score"].median())      # 80.0
-print(round(df["score"].std(), 3))  # 8.165
-print(df["dept"].value_counts()) # CS -> 3, EC -> 1
+print(df.count())
+print(df.describe())
+print(df.median(numeric_only=True))
+print(df.std(numeric_only=True))
 ```
 
-Here, `df.shape` confirms 4 rows and 3 columns. The mean score is $(80 + 90 + 70 + 80) / 4 = 80.0$, the median of the sorted scores `[70, 80, 80, 90]` is $(80 + 80) / 2 = 80.0$, and the sample standard deviation uses $N - 1 = 3$ in the denominator: $\sqrt{(0^2 + 10^2 + (-10)^2 + 0^2)/3} = \sqrt{200/3} \approx 8.165$. Calling `value_counts()` on `dept` shows `CS` with count `3` and `EC` with count `1`. For specialized workflows built on `DataFrame` objects, see [Reading and Querying Quandl Data](../reading-quandl-data/), [Grouping and Joining DataFrames](../grouping-and-joining-dataframes/), [Creating Pivot Tables in pandas](../pandas-pivot-tables/), and [Dealing with Dates in pandas](../dealing-with-dates/).
-
 :::caution[Common mistake]
-Using `df.loc[0:2]` when a `DataFrame` has the default integer index `0, 1, 2, 3`. Because `.loc` slices **inclusively** on labels while `.iloc` slices **exclusively** on positions, `df.loc[0:2]` returns **3** rows (`0`, `1`, and `2`), whereas `df.iloc[0:2]` returns **2** rows (`0` and `1`). Similarly, remember that `Series.std()` defaults to sample standard deviation (`ddof=1`), unlike `np.std()` (`ddof=0`).
+Calling `df.median()` or `df.std()` without `numeric_only=True` on a mixed-type DataFrame raises a `TypeError` in pandas 2.0 and later because string columns like `Country` cannot be averaged, and calling `df.mad()` raises an `AttributeError` because `mad()` was removed in pandas 2.0.
 :::

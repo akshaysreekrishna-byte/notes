@@ -1,103 +1,96 @@
 ---
 title: "Grouping and Joining DataFrames"
-description: "How to summarize groups with groupby and combine tables using merge, join, and concat in pandas."
+description: "How pandas groups rows using split-apply-combine and combines DataFrames with merge, join, and concat."
 ---
 
-Real datasets rarely arrive in a single ready-to-analyze table. Transaction logs store individual records that must be summarized per category, while attributes such as department names or customer tiers live in separate lookup tables. In `pandas`, grouping collapses or enriches subsets of rows using shared category labels, and joining combines multiple [pandas Series and DataFrames](../pandas-series-and-dataframes/) along common keys or axes.
+Raw datasets stored in [pandas Series and DataFrames](../pandas-series-and-dataframes/) rarely arrive in the final layout needed for analysis. Analysts frequently need to summarize metrics by category, such as mean marks per department, or combine records stored across separate tables, such as student profiles and exam scores. Pandas addresses both tasks through grouping operations modeled on the relational `GROUP BY` clause and joining operations modeled on SQL table joins.
 
 :::note[Definition]
-The **split-apply-combine** pattern divides a DataFrame into groups based on one or more keys, applies a function independently to each group, and combines the results into a new Series or DataFrame.
+**Split-apply-combine** is a three-step aggregation strategy: split a dataset into subsets sharing a key, apply a function independently to each subset, and combine the per-group results into one output structure.
 :::
 
-## Grouping with groupby
+## Grouping with split-apply-combine
 
-Calling `df.groupby(key)` does not compute any numbers immediately; it returns a lazy `DataFrameGroupBy` object that records which row indices belong to each distinct key value. Passing a single column name such as `df.groupby("dept")` creates one group per unique value in `"dept"`. Passing a list of columns such as `df.groupby(["dept", "region"])` groups by every observed pair of values and produces a hierarchical `MultiIndex` in the combined output.
+Calling `df.groupby('col')` does not perform any arithmetic immediately. Instead, pandas builds a `GroupBy` object that maps each distinct value of the grouping key to its matching row indices. Applying an aggregation method then evaluates that function on each group separately and combines the results into a new Series or DataFrame indexed by the group keys.
 
-When you need a two-dimensional cross-tabulation with one grouping variable on the rows and another across the columns, see [Creating Pivot Tables in pandas](../pandas-pivot-tables/).
+```text
+Input rows         Split by Dept          Apply mean()        Combine
+Dept | Marks       CS:  [80, 90]   --->   CS:  85.0    --->   Dept | Marks
+CS   | 80          ECE: [70, 76]   --->   ECE: 73.0           CS   | 85.0
+ECE  | 70                                                     ECE  | 73.0
+CS   | 90
+ECE  | 76
+```
 
-### Applying agg, transform, and filter
+Once grouped, built-in aggregate methods such as `mean()`, `sum()`, `min()`, `max()`, and `count()` compute summary statistics across numeric columns. Passing a list of columns such as `df.groupby(['Dept', 'Year'])` creates one group per observed `(Dept, Year)` pair and returns a hierarchically indexed (`MultiIndex`) output; when you want a two-dimensional cross-tabulated grid instead of stacked row labels, see [Creating Pivot Tables in pandas](../pandas-pivot-tables/).
 
-Once the groups are defined, three methods cover almost all group-level operations, each returning a different output shape.
+Beyond single summary methods, `GroupBy` provides three general-purpose operations that differ in what they return:
 
-- **Aggregation (`agg`):** reduces each group to a single summary row using one function or a dictionary mapping columns to functions such as `{"amount": ["sum", "mean"]}`.
-- **Transformation (`transform`):** computes a group statistic and broadcasts that value back to every row in the original group, preserving the input DataFrame's index and row count.
-- **Filtration (`filter`):** evaluates a boolean predicate on each entire group and returns only the rows belonging to groups where the predicate is `True`.
+- **`agg()` (aggregation):** reduces each group to a single summary value per metric and accepts a list of functions or a column-to-function dictionary.
+- **`transform()` (transformation):** computes a group-level statistic and broadcasts it back to the original row index, returning an object of the exact same length as the input DataFrame.
+- **`filter()` (filtration):** tests a group-level Boolean predicate on each subset and returns only the original rows from groups where the condition evaluates to `True`.
+
+### Worked example: summarizing department scores
+
+Suppose a DataFrame holds four student records with `Dept`, `Year`, and `Marks`. Grouping by `Dept` yields five standard aggregates at once, `transform()` attaches each student's department average alongside their own score, and `filter()` keeps only departments whose average exceeds 75.
 
 ```python
 import pandas as pd
 
-sales = pd.DataFrame({
-    "dept": ["CS", "CS", "EE", "EE"],
-    "region": ["N", "S", "N", "N"],
-    "amount": [100, 140, 80, 120],
+df = pd.DataFrame({
+    'Dept': ['CS', 'ECE', 'CS', 'ECE'],
+    'Year': [2, 2, 3, 2],
+    'Marks': [80, 70, 90, 76],
 })
 
-summary = sales.groupby("dept")["amount"].agg(["sum", "mean"])
-# CS -> sum: 240, mean: 120.0 | EE -> sum: 200, mean: 100.0
+summary = df.groupby('Dept')['Marks'].agg(['count', 'min', 'max', 'mean', 'sum'])
+#       count  min  max  mean  sum
+# Dept
+# CS        2   80   90  85.0  170
+# ECE       2   70   76  73.0  146
 
-by_pair = sales.groupby(["dept", "region"])["amount"].sum()
-# (CS, N): 100 | (CS, S): 140 | (EE, N): 200
+df['Dept_Mean'] = df.groupby('Dept')['Marks'].transform('mean')
+# CS rows receive 85.0; ECE rows receive 73.0
 
-centered = sales["amount"] - sales.groupby("dept")["amount"].transform("mean")
-# Series: [-20.0, 20.0, -20.0, 20.0]
-
-high_dept = sales.groupby("dept").filter(lambda g: g["amount"].sum() > 210)
-# Keeps rows 0 and 1 (both CS rows, since 240 > 210)
+high_scoring = df.groupby('Dept').filter(lambda g: g['Marks'].mean() > 75)
+# Keeps only the two CS rows (mean 85.0 > 75)
 ```
 
-Notice why `transform` is essential for row-level normalization: `summary` has only two rows (`CS` and `EE`), whereas `transform("mean")` returns four values aligned to `sales.index`, allowing direct subtraction from `sales["amount"]`.
+## Joining and concatenating DataFrames
 
-## Joining tables with merge, join, and concat
+Tabular data is commonly split across related tables, such as a roster keyed by `ID` and a marks table keyed by `ID`. Pandas provides three complementary tools: `pd.merge()` performs database-style joins on shared columns, `DataFrame.join()` aligns two DataFrames by their row indices, and `pd.concat()` stacks DataFrames vertically along rows (`axis=0`) or horizontally along columns (`axis=1`). In `pd.merge(left, right, on='ID', how=...)`, the `how` argument determines which keys appear when rows do not match across both tables.
 
-Choosing the right combining function depends on whether tables share column keys, share row indices, or simply need stacking along an axis.
+| Join type (`how`) | Keys retained in output | Unmatched cells filled with |
+|---|---|---|
+| `inner` (default) | Only keys present in both tables | No unmatched rows kept |
+| `left` | All keys from the left table | `NaN` for missing right columns |
+| `right` | All keys from the right table | `NaN` for missing left columns |
+| `outer` | Union of keys from both tables | `NaN` for missing left or right columns |
 
-| Function | Matches on | Default behavior | Primary use case |
-|---|---|---|---|
-| `pd.merge` | Column values (or indices) | Inner join on common columns | Relational database-style joins on keys |
-| `DataFrame.join` | Row index labels | Left join on index | Attaching columns to an indexed table |
-| `pd.concat` | Axis alignment | Outer stack along `axis=0` | Appending rows or gluing column blocks |
+Unlike `pd.merge()`, which matches on named key columns (or `left_on` and `right_on` when column names differ), `left_df.join(right_df, how='left')` joins directly on the DataFrame index and defaults to a `left` join. By contrast, `pd.concat([df1, df2], axis=0)` stacks rows vertically by aligning column headers without matching key values across rows. Whenever outer joins or mismatched columns introduce `NaN` entries, handle them using the methods in [Working with Missing Values](../working-with-missing-values/).
 
-### Merge join types and key arguments
+### Worked example: merging and concatenating student tables
 
-The `pd.merge` function pairs rows from a left DataFrame and a right DataFrame wherever their key values match. The `how` parameter controls which unmatched rows survive into the result.
-
-- **Inner join (`how="inner"`):** keeps only rows whose key appears in both DataFrames, dropping all unmatched rows.
-- **Left join (`how="left"`):** retains every row from the left DataFrame and fills missing right-side fields with `NaN`.
-- **Right join (`how="right"`):** retains every row from the right DataFrame and fills missing left-side fields with `NaN`.
-- **Outer join (`how="outer"`):** retains all keys from both DataFrames and inserts `NaN` wherever a match does not exist on either side.
-
-When both tables share the same key column name, pass `on="emp_id"`. When the key columns have different names, pass `left_on` and `right_on`; pandas retains both key columns in the merged output so neither identifier is lost. Methods for cleaning the `NaN` entries introduced by left, right, and outer joins are covered in [Working with Missing Values](../working-with-missing-values/).
+Consider a `students` table with IDs `1, 2, 3` and a `scores` table with IDs `2, 3, 4`. An `inner` merge retains only the overlapping IDs `2` and `3`, a `left` merge preserves student `1` with `NaN` for `Score`, `join()` matches on `ID` once set as the index, and `pd.concat()` appends a new student row.
 
 ```python
-emp = pd.DataFrame({"emp_id": [1, 2, 3], "dept_id": ["D1", "D2", "D3"]})
-dept = pd.DataFrame({"id": ["D1", "D2", "D4"], "name": ["AI", "DB", "ML"]})
+students = pd.DataFrame({'ID': [1, 2, 3], 'Name': ['Asha', 'Bala', 'Chitra']})
+scores = pd.DataFrame({'ID': [2, 3, 4], 'Score': [88, 92, 79]})
 
-inner = pd.merge(emp, dept, left_on="dept_id", right_on="id", how="inner")
-# Rows for D1 and D2 only (emp_id 1 and 2)
+inner_df = pd.merge(students, scores, on='ID', how='inner')
+# Rows: (2, Bala, 88), (3, Chitra, 92)
 
-outer = pd.merge(emp, dept, left_on="dept_id", right_on="id", how="outer")
-# Keeps D1, D2, D3 (name=NaN), and D4 (emp_id=NaN)
-```
+left_df = pd.merge(students, scores, on='ID', how='left')
+# Rows: (1, Asha, NaN), (2, Bala, 88.0), (3, Chitra, 92.0)
 
-### Index joins and axis concatenation
+indexed_join = students.set_index('ID').join(scores.set_index('ID'), how='outer')
+# Index 1, 2, 3, 4 with NaN where Name or Score is absent
 
-When two DataFrames already use meaningful labels in their row indices, `left.join(right)` provides a concise shorthand that matches indices and defaults to `how="left"`. By contrast, `pd.concat` takes a list of DataFrames and glues them along an axis without relational key matching: `axis=0` stacks rows vertically and aligns column names, whereas `axis=1` places tables side by side and aligns row indices using outer alignment by default. Passing `ignore_index=True` during vertical concatenation creates a clean `0, 1, 2, ...` RangeIndex instead of keeping duplicate original indices.
-
-```python
-left = pd.DataFrame({"score": [85, 92]}, index=["A", "B"])
-right = pd.DataFrame({"grade": ["B", "A"]}, index=["A", "C"])
-extra = pd.DataFrame({"score": [78]}, index=["C"])
-
-joined = left.join(right)
-# Index A: score=85, grade="B" | Index B: score=92, grade=NaN
-
-stacked = pd.concat([left, extra], axis=0)
-# Index A: 85, B: 92, C: 78
-
-side_by_side = pd.concat([left, right], axis=1)
-# Index A: (85, "B"), B: (92, NaN), C: (NaN, "A")
+extra = pd.DataFrame({'ID': [4], 'Name': ['Deepa']})
+all_students = pd.concat([students, extra], axis=0, ignore_index=True)
+# Four rows (Asha, Bala, Chitra, Deepa) with index 0, 1, 2, 3
 ```
 
 :::caution[Common mistake]
-Two subtle errors cost marks in exams and cause silent bugs in pipelines. First, if a merge key appears $m$ times in the left table and $n$ times in the right table, `pd.merge` produces a Cartesian product of $m \times n$ rows for that key instead of raising an error. Second, vertically stacking tables with `pd.concat([a, b], axis=0)` without `ignore_index=True` leaves duplicate integer index labels (`0, 1, 0, 1`), which causes `.loc[0]` to return multiple rows.
+Two pitfalls frequently cost exam marks. First, `groupby()` excludes rows whose grouping key is `NaN` unless you pass `dropna=False`, so group counts may total less than `len(df)`. Second, `pd.merge()` defaults to `how='inner'` (dropping unmatched keys), whereas `DataFrame.join()` defaults to `how='left'` on the index; using `pd.concat(..., axis=1)` instead of `pd.merge()` aligns rows by index rather than by a shared key column.
 :::

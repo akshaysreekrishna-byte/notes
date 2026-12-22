@@ -1,99 +1,110 @@
 ---
 title: "Slicing, Boolean, and Fancy Indexing"
-description: "How to extract, filter, and reorder NumPy array elements using basic slicing, boolean masks, and integer array indexing."
+description: "Extracting subarrays and filtering elements in NumPy using start:stop:step slicing, boolean masks, and integer index arrays."
 ---
 
-Extracting subsets of an array without writing Python loops is central to numerical computing. Once data is stored in an `ndarray` (see [NumPy Arrays and Data Types](../numpy-arrays-and-dtypes/)), NumPy provides three indexing mechanisms: basic slicing for regular strided ranges, boolean indexing for value-based filtering, and fancy indexing for arbitrary integer positions. Choosing between them affects both the shape of the result and whether modifying the result alters the original array.
+Data analysis rarely operates on an entire dataset at once; instead, programs routinely extract time windows, filter out invalid sensor readings, or select specific rows from a matrix. Basic indexing selects a single value from a [NumPy Arrays and Data Types](../numpy-arrays-and-dtypes/) `ndarray`, whereas slicing, boolean indexing, and fancy indexing extract multiple elements at once in compiled C loops rather than slow Python `for` loops.
 
-## Basic slicing in 1D and multiple dimensions
+:::note[Definition]
+**Slicing** extracts a contiguous or evenly spaced subarray using `start:stop:step` bounds. **Boolean indexing** filters elements using a truth-value mask, and **fancy indexing** selects elements at explicit positions listed in an integer array or list.
+:::
 
-Basic slicing selects a regularly spaced subset along each axis using `start:stop:step` notation. The `start` index is inclusive, `stop` is exclusive, and `step` controls the stride between selected elements. Omitting `start` defaults to `0`, omitting `stop` defaults to the axis length, and omitting `step` defaults to `1`. Negative indices count backward from the end of an axis (`-1` is the last element), and a negative `step` traverses backward, so `arr[::-1]` reverses a 1D array.
+## Slicing NumPy arrays
 
-In multi-dimensional arrays, slices for different axes are separated by commas inside a single pair of brackets, as in `matrix[row_slice, col_slice]`. When an array has three or more dimensions and you only want to slice the leading or trailing axes, the ellipsis (`...`) expands automatically to as many full `:` slices as needed to cover the remaining axes. Because every slice has a constant step size, basic slicing returns a **view** into the original memory buffer rather than copying data; mutating a slice modifies the parent array, as detailed in [NumPy Views and Copies](../numpy-views-and-copies/).
+A NumPy slice follows the syntax `arr[start:stop:step]`, which extracts elements beginning at `start` (inclusive), advancing by `step`, and stopping before `stop` (exclusive). When any parameter is omitted, NumPy defaults `start` to `0`, `stop` to the axis length, and `step` to `1`. Indices work from both ends of an axis: positive indices count forward from `0`, while negative indices count backward from `-1` at the last element.
 
-```python
-import numpy as np
-
-a = np.array([10, 20, 30, 40, 50, 60])
-print(a[1:5:2])   # [20 40]
-print(a[-3:])     # [40 50 60]
-print(a[::-1])    # [60 50 40 30 20 10]
-
-grid = np.array([[1, 2, 3, 4],
-                 [5, 6, 7, 8],
-                 [9, 10, 11, 12]])
-sub = grid[:2, 1::2]
-print(sub)
-# [[2 4]
-#  [6 8]]
-
-sub[0, 0] = 99
-print(grid[0, 1])  # 99 (modified through the view)
-
-cube = np.arange(24).reshape(2, 3, 4)
-print(cube[..., 0])  # equivalent to cube[:, :, 0], shape (2, 3)
+```text
+Value:           [  0,   1,   2,   3,   4,   5,   6,   7,   8,   9 ]
+Positive index:     0    1    2    3    4    5    6    7    8    9
+Negative index:   -10   -9   -8   -7   -6   -5   -4   -3   -2   -1
 ```
 
-## Boolean indexing with masks
-
-Boolean indexing filters elements according to their values rather than their positions. Evaluating a comparison such as `scores >= 60` applies the test element-wise using [Broadcasting Arrays](../numpy-broadcasting/) rules and produces a boolean array called a **mask** with the same shape as the input. Passing that mask inside `scores[mask]` returns a flat 1D array containing every element where the mask is `True`, in row-major order.
-
-To combine multiple conditions, NumPy requires the element-wise bitwise operators `&` (and), `|` (or), and `~` (not). Each condition must be wrapped in parentheses because bitwise operators have higher operator precedence than comparison operators (`<`, `>`, `==`). Boolean indexing always returns a **copy** when reading data, so changing the returned 1D array leaves the original untouched, whereas assigning directly through `scores[mask] = 0` updates the matching entries in place.
+Because `stop` is exclusive, `arr[3:6]` collects indices `3`, `4`, and `5` while omitting index `6`. Omitting `stop` in `arr[3:]` runs from index `3` through the end of the array, and `arr[-3:]` starts three elements from the right (at index `-3`, value `7`) and runs to the end. Adding a stride in `arr[2:7:2]` starts at index `2`, jumps by `2`, and stops before `7`, yielding indices `2`, `4`, and `6`. Crucially, basic slicing returns a **view** of the original array rather than duplicating memory: assigning to a slice modifies the underlying array in place. For the full memory mechanics of views versus copies, see [NumPy Views and Copies](../numpy-views-and-copies/).
 
 ```python
 import numpy as np
 
-scores = np.array([[45, 82, 67],
-                   [91, 55, 74]])
-mask = (scores >= 60) & (scores < 90)
-print(mask)
-# [[False  True  True]
-#  [False False  True]]
+arr = np.arange(0, 10)  # [0 1 2 3 4 5 6 7 8 9]
+print(arr[3:6])         # [3 4 5]
+print(arr[3:])          # [3 4 5 6 7 8 9]
+print(arr[-3:])         # [7 8 9]
+print(arr[2:7:2])       # [2 4 6]
 
-print(scores[mask])  # [82 67 74]
+sub = arr[3:6]
+sub[0] = 99             # mutates arr[3] because sub is a view
+print(arr)              # [ 0  1  2 99  4  5  6  7  8  9]
+```
 
-scores[~(scores >= 60)] = 0
-print(scores)
-# [[ 0 82 67]
-#  [91  0 74]]
+## Boolean indexing
+
+Boolean indexing selects elements based on value rather than position, which solves the common task of filtering records that meet a threshold. Evaluating a relational expression such as `arr > 30` compares every element against `30` and produces a boolean array of the exact same shape containing `True` and `False`. Passing that boolean array inside `arr[...]` instructs NumPy to gather every entry aligned with `True` and return the matching values as a new 1D array.
+
+Compound conditions combine comparisons elementwise with `&` (logical AND) and `|` (logical OR), with each condition wrapped in parentheses so operator precedence does not bind the bitwise operator before the comparison. When comparing arrays of different shapes, NumPy relies on shape compatibility rules covered in [Broadcasting Arrays](../numpy-broadcasting/). Unlike slicing, boolean indexing always allocates and returns a new copy in memory because the surviving elements are rarely contiguous.
+
+```python
+import numpy as np
+
+arr = np.arange(21, 41, 2)  # [21 23 25 27 29 31 33 35 37 39]
+mask = arr > 30             # [False False False False False True True True True True]
+print(arr[mask])            # [31 33 35 37 39]
+print(arr[(arr > 25) & (arr < 35)])  # [27 29 31 33]
+```
+
+## Fancy indexing
+
+Fancy indexing passes a Python list or NumPy array of integer indices inside `[]` to pick elements in arbitrary order, including non-adjacent positions or repeated indices. On a 1D array, `arr[[4, 1, 4]]` returns a three-element array built from positions `4`, `1`, and `4` again. On a 2D matrix shaped with [Manipulating Array Shapes, Stacking, and Partitioning](../manipulating-array-shapes/) `reshape()`, passing a single list of integers selects whole rows along axis `0`, whereas passing two index lists `arr[rows, cols]` pairs corresponding coordinates to extract individual `(row, col)` entries. Like boolean indexing, fancy indexing always returns a copy rather than a view.
+
+```python
+import numpy as np
+
+vec = np.array([10, 20, 30, 40, 50])
+print(vec[[4, 1, 4]])  # [50 20 50]
+
+mat = np.arange(1, 21).reshape(5, 4)
+print(mat[[1, 2]])
+# [[ 5  6  7  8]
+#  [ 9 10 11 12]]
+
+print(mat[[2, 3]])
+# [[ 9 10 11 12]
+#  [13 14 15 16]]
+
+print(mat[[0, 2, 4], [1, 3, 0]])  # [ 2 12 17]
+```
+
+## Comparing selection methods and avoiding common errors
+
+Choosing among slicing, boolean indexing, and fancy indexing depends on whether you are selecting by regular position, by value condition, or by an irregular list of coordinates, and whether modifying the result should affect the original array.
+
+| Method | Selector inside `[]` | Result shape | Memory behavior |
+|---|---|---|---|
+| Slicing | `start:stop:step` bounds | Subarray of same dimensions | Returns a view sharing data |
+| Boolean indexing | Boolean mask array | Flattened 1D array of matches | Returns an independent copy |
+| Fancy indexing | List or array of integers | Matches index array shape | Returns an independent copy |
+
+### Worked scenario: filtering and inspecting exam scores
+
+Suppose four students take three lab quizzes, stored in a `4 x 3` NumPy array `scores`. You first extract the last two quizzes for students at row indices `1` and `2` by combining fancy row indexing with column slicing, and then collect all individual quiz scores of `80` or above using a boolean mask.
+
+```python
+import numpy as np
+
+scores = np.array([
+    [72, 88, 65],
+    [91, 54, 79],
+    [60, 84, 95],
+    [48, 70, 82],
+])
+
+selected = scores[[1, 2], 1:]   # rows 1 and 2, columns 1 onward
+print(selected)
+# [[54 79]
+#  [84 95]]
+
+high_scores = scores[scores >= 80]
+print(high_scores)               # [88 91 84 95 82]
 ```
 
 :::caution[Common mistake]
-Students frequently write `(scores >= 60) and (scores < 90)` or omit parentheses as in `scores >= 60 & scores < 90`. Python's `and`, `or`, and `not` expect a single truth value and raise `ValueError: The truth value of an array with more than one element is ambiguous`, while missing parentheses cause `60 & scores` to evaluate first and fail or give wrong results.
+Students frequently lose marks on three traps: treating `stop` as inclusive (`arr[3:6]` stops at index `5`, not `6`), confusing `mat[[1, 2]]` (rows `1` and `2`) with `mat[1, 2]` (the single scalar at row `1`, column `2`), and using Python's `and` or `or` instead of `&` or `|` inside boolean masks, which raises a `ValueError` because NumPy arrays cannot evaluate as a single truth value.
 :::
-
-## Fancy indexing with integer arrays
-
-Fancy indexing passes a list or integer `ndarray` as an index to select elements in an arbitrary order, skip non-uniform gaps, or repeat entries. In 1D, `a[[3, 0, 3]]` gathers the fourth element, the first element, and the fourth element again. Because arbitrary selections do not follow a constant memory stride, fancy indexing always returns a **copy** of the selected data.
-
-In multi-dimensional arrays, passing integer index arrays for multiple axes pairs corresponding elements rather than forming a rectangular subgrid. Given `row_idx = [0, 2]` and `col_idx = [1, 3]`, the expression `grid[row_idx, col_idx]` pairs `(0, 1)` and `(2, 3)` to return a 1D array of two elements. To extract the rectangular submatrix formed by all combinations of those rows and columns instead, use `np.ix_(row_idx, col_idx)` or combine a slice with one integer index array.
-
-```python
-import numpy as np
-
-vals = np.array([100, 200, 300, 400])
-picked = vals[[3, 0, 3]]
-print(picked)  # [400 100 400]
-
-mat = np.array([[11, 12, 13, 14],
-                [21, 22, 23, 24],
-                [31, 32, 33, 34]])
-rows = np.array([0, 2])
-cols = np.array([1, 3])
-print(mat[rows, cols])         # [12 34] (paired coordinates)
-print(mat[np.ix_(rows, cols)])
-# [[12 14]
-#  [32 34]]
-```
-
-## Comparing indexing modes
-
-Choosing the right indexing mode prevents shape mismatches and unexpected side effects during array updates.
-
-| Mode | Index expression | Result shape | Memory behavior |
-|---|---|---|---|
-| Basic slicing | `start:stop:step` or `...` | Preserves dimensionality (unless integer scalar index drops an axis) | View (shares memory) |
-| Boolean indexing | Boolean `ndarray` mask | 1D array of matching elements | Copy on read |
-| Fancy indexing | Integer lists or `ndarray`s | Matches the broadcast shape of the index arrays | Copy on read |
-
-A frequent exam pitfall is confusing `mat[[0, 2], [1, 3]]` with `mat[0:3:2, 1:4:2]`: the first uses fancy indexing and extracts only two elements `(0, 1)` and `(2, 3)` with shape `(2,)`, whereas the second uses basic slicing and extracts the `2x2` view containing all four intersections.

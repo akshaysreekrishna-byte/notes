@@ -1,99 +1,95 @@
 ---
 title: "Determinant, Rank, Inverse, and Linear Systems"
-description: "How to compute determinants, matrix rank, inverses, pseudoinverses, and linear system solutions in NumPy."
+description: "How to compute matrix determinants, rank, inverses, and exact linear system solutions in NumPy."
 ---
 
-Many data science tasks—from fitting linear models to transforming coordinate spaces—reduce to systems of linear equations written in matrix form as $Ax = b$. Before solving such a system or inverting the coefficient matrix $A$, you need to know whether a unique solution exists and how sensitive the calculation is to rounding errors. NumPy's `np.linalg` module provides standard routines to test invertibility, measure independent information in a matrix, compute exact or generalized inverses, and solve linear systems reliably.
+Many data science tasks—checking whether dataset features carry redundant information, reversing a linear transformation, or solving simultaneous equations—depend on four core operations built on 2D [NumPy Arrays and Data Types](../numpy-arrays-and-dtypes/). Together, the determinant, matrix rank, and matrix inverse tell you whether a linear system has a unique solution, while `np.linalg.solve` computes that solution directly. Matrix factorizations and eigen-analysis for rectangular or large systems are covered separately in [SVD, Eigenvalues, and Eigenvectors](../svd-and-eigenvalues/).
 
-## Determinant
+## Determinant of a square matrix
 
-For a square $n \times n$ matrix $A$, the **determinant** $\det(A)$ is a single scalar that measures the signed scaling factor of the linear transformation represented by $A$. Geometrically, in two dimensions $|\det(A)|$ is the area of the parallelogram spanned by the columns of $A$, and in three dimensions it is the volume of the parallelepiped they span; a negative sign indicates that the transformation reverses orientation.
+The **determinant** is a single scalar value defined exclusively for an $n \times n$ square matrix. Geometrically, it measures the factor by which the matrix scales area or volume; algebraically, it acts as a gatekeeper for invertibility and unique solutions. A square matrix $A$ has an inverse—and the system $Ax = B$ has a unique solution—if and only if $\det(A) \neq 0$. When $\det(A) = 0$, the matrix is called **singular**, meaning at least one row can be written as a combination of the others.
 
-:::note[Definition]
-A square matrix $A$ is **invertible** (or **non-singular**) if $\det(A) \neq 0$, meaning its transformation preserves dimension and can be undone. It is **singular** if $\det(A) = 0$, meaning the transformation collapses space onto a lower-dimensional line or plane and has no inverse.
-:::
-
-In NumPy, `np.linalg.det(A)` computes the determinant using LU factorization. Consider a $2 \times 2$ invertible matrix $A$ where $\det(A) = (4)(3) - (2)(1) = 10$, alongside a singular matrix $S$ whose second row is half of its first row.
+In NumPy, `np.linalg.det` computes the determinant using floating-point LU factorization rather than exact integer arithmetic, which can leave tiny rounding errors in the final digit. Passing a non-square array raises a `LinAlgError`.
 
 ```python
 import numpy as np
 
-A = np.array([[4, 2], [1, 3]], dtype=float)
-S = np.array([[2, 4], [1, 2]], dtype=float)
-
-print(np.linalg.det(A))  # 10.000000000000002
-print(np.linalg.det(S))  # 0.0
+mat = np.array([[2, 4], [5, 7]])
+det_val = np.linalg.det(mat)
+print(det_val)  # -5.999999999999998 (exact: 2*7 - 4*5 = -6)
 ```
 
-Notice that `np.linalg.det(A)` returns `10.000000000000002` rather than `10.0` because IEEE 754 floating-point arithmetic introduces tiny rounding errors during factorization. For the same reason, an almost-singular matrix can yield a determinant like `1e-16` instead of exact zero, so you should never test invertibility with `np.linalg.det(A) == 0`.
+For this $2 \times 2$ matrix, the exact value is $2(7) - 4(5) = -6$, and the nonzero result confirms that `mat` is invertible.
 
-## Rank of a matrix
+## Finding the rank of a matrix
 
-Unlike the determinant, which is defined only for square matrices, the **rank** applies to any $m \times n$ matrix $A$. The rank is the maximum number of linearly independent rows (which always equals the maximum number of linearly independent columns) and represents the true dimension of the space spanned by the columns of $A$.
+While the determinant applies only to square matrices, **rank** applies to any $m \times n$ matrix and captures how much independent information it contains. If a dataset has duplicate columns or columns that are exact multiples of others, the extra columns add no new information and reduce the rank.
 
-- **Full-rank matrix:** A matrix whose rank equals $\min(m, n)$, meaning every row (when $m \le n$) or every column (when $n \le m$) contributes independent information without redundancy.
-- **Rank-deficient matrix:** A matrix whose rank is strictly less than $\min(m, n)$, indicating that at least one row or column can be written as a linear combination of the others.
+:::note[Definition]
+The **rank** of a matrix is the maximum number of linearly independent rows (which always equals the maximum number of linearly independent columns). For an $m \times n$ matrix, the rank cannot exceed $\min(m, n)$.
+:::
 
-NumPy computes rank via `np.linalg.matrix_rank(A)`, which counts singular values above a small numerical tolerance; for the decomposition behind singular values, see [SVD, Eigenvalues, and Eigenvectors](../svd-and-eigenvalues/). Because `matrix_rank` inspects singular values rather than multiplying pivots, it detects near-dependence far more reliably than checking whether $\det(A)$ is close to zero.
+A matrix whose rank equals $\min(m, n)$ is **full rank**; a matrix with a smaller rank is **rank-deficient**. In NumPy, `np.linalg.matrix_rank` determines the rank by counting singular values that exceed a numerical tolerance.
 
 ```python
-R = np.array([[1, 0], [0, 1], [1, 1]], dtype=float)
+from numpy.linalg import matrix_rank
 
-print(np.linalg.matrix_rank(A))  # 2 (full rank: min(2, 2) = 2)
-print(np.linalg.matrix_rank(S))  # 1 (rank-deficient: row 1 = 2 * row 2)
-print(np.linalg.matrix_rank(R))  # 2 (full column rank: min(3, 2) = 2)
+deficient = np.array([[5, 3, 1], [5, 3, 1], [1, 0, 5]])
+full = np.array([[5, 3, 1], [5, 3, 0], [1, 0, 5]])
+
+print(matrix_rank(deficient))  # 2 (first two rows are identical)
+print(matrix_rank(full))       # 3 (all three rows are independent)
 ```
 
-## Matrix inverse and pseudoinverse
+Because `deficient` repeats its first row, only two rows are independent, so its rank drops from 3 to 2 and its determinant becomes zero.
 
-For a square invertible matrix $A$, the **matrix inverse** $A^{-1}$ satisfies $A A^{-1} = A^{-1} A = I$, where $I$ is the $n \times n$ identity matrix. In NumPy, `np.linalg.inv(A)` computes $A^{-1}$ for square full-rank matrices and raises `LinAlgError` if $A$ is singular or non-square.
+## Matrix inverse using NumPy
 
-When $A$ is singular or rectangular ($m \neq n$), no exact inverse exists, so you use `np.linalg.pinv(A)` to compute the **Moore-Penrose pseudoinverse** $A^+$. Computed using singular value decomposition, $A^+$ yields the minimum-norm least-squares mapping even when columns are dependent or rows outnumber columns.
+For a square, non-singular matrix $A$, its **inverse** $A^{-1}$ is the unique matrix that undoes the transformation of $A$, satisfying $A A^{-1} = A^{-1} A = I$, where $I$ is the identity matrix. Computing $A^{-1}$ requires $A$ to be square and full rank; if $\det(A) = 0$, `np.linalg.inv` raises a `LinAlgError`.
 
 ```python
-A_inv = np.linalg.inv(A)
-print(A_inv)
-# [[ 0.3 -0.2]
-#  [-0.1  0.4]]
-
-print(A @ A_inv)
-# [[ 1.00000000e+00  0.00000000e+00]
-#  [-2.77555756e-17  1.00000000e+00]]
-
-print(np.allclose(A @ A_inv, np.eye(2)))  # True
-
-S_pinv = np.linalg.pinv(S)
-print(S_pinv)
-# [[0.08 0.04]
-#  [0.16 0.08]]
+mat = np.array([[2, 4], [5, 7]])
+inverse = np.linalg.inv(mat)
+print(inverse)
+# [[-1.16666667  0.66666667]
+#  [ 0.83333333 -0.33333333]]
 ```
 
-To verify $A A^{-1} = I$ in code, multiply with the `@` operator and check with `np.allclose(A @ A_inv, np.eye(n))`. As the product above shows, off-diagonal entries such as `-2.77555756e-17` are zero up to floating-point precision, so `==` returns `False`.
+Older lecture notes often build matrices with `np.mat(...)`, which creates a deprecated `np.matrix` object and was removed in NumPy 2.0 (`AttributeError`). Always use standard 2D `np.array` objects instead, and note how multiplication syntax differs between the two types.
 
-## Solving linear systems
+| Feature | Modern `np.array` | Legacy `np.mat` (deprecated/removed) |
+|---|---|---|
+| Status in NumPy 2.x | Standard array type | `np.mat` removed in NumPy 2.0 |
+| `*` operator | Elementwise multiplication | Matrix multiplication |
+| `@` or `np.dot` | Matrix multiplication | Matrix multiplication |
 
-Suppose you want to solve the square linear system $Ax = b$, such as $4x_1 + 2x_2 = 10$ and $x_1 + 3x_2 = 5$, whose exact solution is $x = [2, 1]^T$. Although mathematically $x = A^{-1}b$, in numerical computing you should call `np.linalg.solve(A, b)` instead of computing `np.linalg.inv(A) @ b`.
+## Solving linear systems with NumPy
 
-| Method | Algorithm | Speed and memory | Numerical stability |
-|---|---|---|---|
-| `np.linalg.solve(A, b)` | Direct LU factorization with partial pivoting | Faster; solves for $b$ directly without forming $A^{-1}$ | Higher accuracy; lower rounding-error amplification |
-| `np.linalg.inv(A) @ b` | Full matrix inversion followed by matrix-vector multiply | Roughly three times more floating-point work | Lower accuracy; especially fragile on ill-conditioned matrices |
+A system of $n$ linear equations in $n$ unknowns is written in matrix form as $Ax = B$, where $A$ is the $n \times n$ coefficient matrix, $x$ is the column vector of unknowns, and $B$ is the right-hand side vector. Although you could theoretically compute $x = A^{-1}B$, `np.linalg.solve(A, B)` is both faster and numerically more accurate because it solves the system directly via LU factorization without forming $A^{-1}$.
 
-When a system is **overdetermined** ($m > n$, meaning more equations than unknowns), an exact solution usually does not exist because no single $x$ satisfies every row simultaneously. Calling `np.linalg.lstsq(A, b, rcond=None)` finds the least-squares vector $x$ that minimizes the squared residual norm $\|Ax - b\|_2^2$.
+### Worked example: solving a two-equation system
+
+Consider the linear system with two unknowns $x_1$ and $x_2$:
+
+$$x_1 + x_2 = 200$$
+
+$$3x_1 + 2x_2 = 450$$
+
+**Step 1.** Represent the coefficients as a 2D array `A` and the right-hand side as a 1D array `B`. Here $\det(A) = (1)(2) - (1)(3) = -1 \neq 0$, so a unique solution exists.
+
+**Step 2.** Call `np.linalg.solve(A, B)` to obtain the solution vector $x$, and verify that $Ax$ recovers $B$ using `np.dot(A, solution)`.
 
 ```python
-b = np.array([10.0, 5.0])
-x = np.linalg.solve(A, b)
-print(x)  # [2. 1.]
+A = np.array([[1, 1], [3, 2]])
+B = np.array([200, 450])
 
-b_over = np.array([1.0, 2.0, 4.0])
-x_ls, residuals, rank, s = np.linalg.lstsq(R, b_over, rcond=None)
-print(np.round(x_ls, 4))       # [1.3333 2.3333]
-print(np.round(residuals, 4))  # [0.3333]
+solution = np.linalg.solve(A, B)
+print(solution)             # [ 50. 150.]
+print(np.dot(A, solution))  # [200. 450.]
 ```
 
-Here, `R` and `b_over` encode $x_1 = 1$, $x_2 = 2$, and $x_1 + x_2 = 4$, which cannot all hold at once. `np.linalg.lstsq` compromises at $x = [4/3, 7/3]^T$ with summed squared residual $1/3$.
+The solution is $x_1 = 50$ and $x_2 = 150$. Because `A` is a modern 2D `np.array` and `solution` is 1D, `np.dot(A, solution)` returns a 1D array `[200. 450.]` matching `B` (whereas legacy `np.mat` returned a 2D `[[200. 450.]]`).
 
 :::caution[Common mistake]
-Do not solve $Ax = b$ using `np.linalg.inv(A) @ b`, and do not pass non-square or singular matrices to `np.linalg.solve` or `np.linalg.inv`. Use `np.linalg.solve` for square invertible systems, `np.linalg.lstsq` for overdetermined or rank-deficient systems, and `np.allclose` rather than `==` when verifying matrix identities.
+Students often lose marks by calling `np.linalg.inv(A)` on a singular or non-square matrix—which raises `LinAlgError`—or by using `np.mat` from older slides, which fails in NumPy 2.0 and changes `*` from elementwise to matrix multiplication. On `np.array`, always use `@` or `np.dot` for matrix multiplication, and check that floating-point outputs like `-5.999999999999998` are understood as $-6$ up to rounding error.
 :::
