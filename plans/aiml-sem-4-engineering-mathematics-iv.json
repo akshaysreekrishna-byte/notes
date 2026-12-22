@@ -1,0 +1,174 @@
+{
+  "branch": "aiml",
+  "branchTitle": "AIML",
+  "semester": "sem-4",
+  "subject": "engineering-mathematics-iv",
+  "title": "Engineering Mathematics – IV (Numerical Methods)",
+  "conventions": "Unit 1 uses dependent variable z = z(x, y) and independent variables x, y with standard partial derivative notation p = \\partial z / \\partial x, q = \\partial z / \\partial y, r = \\partial^2 z / \\partial x^2, s = \\partial^2 z / (\\partial x \\partial y), t = \\partial^2 z / \\partial y^2, differential operators D = \\partial / \\partial x and D' = \\partial / \\partial y, arbitrary constants a, b, c, and arbitrary functions f, \\phi, \\psi ('complimentary' in the syllabus means 'complementary', CF). Unit 2 uses dependent variable u = u(x, t) or u = u(x, y), subscript partial derivatives (u_x, u_{xx}, u_t, u_{tt}, u_{xy}, u_{yy}), positive constant c^2 for wave speed squared or thermal diffusivity (noting \\alpha = c^2 where used in heat diffusion), rod/string length L, separation constant \\lambda (or -p^2, 0, +p^2), and half-range Fourier sine/cosine series coefficients a_n, b_n.",
+  "units": [
+    {
+      "slug": "unit-1",
+      "title": "Unit 1: Partial Differential Equations",
+      "topics": [
+        {
+          "slug": "definition-and-formation-of-pdes",
+          "title": "Definition, Classification, and Formation of PDEs",
+          "level": "major",
+          "covers": [
+            "Definition of a Partial Differential Equation (PDE) and standard notation (p, q, r, s, t)",
+            "Order and degree of a PDE",
+            "Classification of first-order PDEs: linear, semi-linear, quasi-linear, and non-linear",
+            "Types of solutions: complete integral, general integral, and singular integral",
+            "Formation of first-order PDEs by eliminating arbitrary constants (with worked example)",
+            "Formation of first-order PDEs by eliminating arbitrary functions (with worked example)"
+          ],
+          "excludes": [
+            "Solving first-order linear PDEs by Lagrange's method (see first-order-linear-pdes-lagrange)",
+            "Solving second-order constant-coefficient linear PDEs (see homogeneous-linear-pdes and non-homogeneous-linear-pdes)"
+          ]
+        },
+        {
+          "slug": "first-order-linear-pdes-lagrange",
+          "title": "Solutions of First-Order Linear PDEs (Lagrange's Method)",
+          "level": "major",
+          "covers": [
+            "Standard form of Lagrange's first-order linear PDE (Pp + Qq = R) and auxiliary/subsidiary equations (dx/P = dy/Q = dz/R)",
+            "Method of Grouping to obtain two independent solutions u(x,y,z) = c1 and v(x,y,z) = c2",
+            "Method of Multipliers (l, m, n such that lP + mQ + nR = 0) including mixed grouping-and-multiplier cases",
+            "Writing the general solution as phi(u, v) = 0 or u = f(v)",
+            "Worked examples for both Method of Grouping and Method of Multipliers"
+          ],
+          "excludes": [
+            "Formation and classification of PDEs (see definition-and-formation-of-pdes)",
+            "Second-order homogeneous and non-homogeneous linear PDEs (see homogeneous-linear-pdes and non-homogeneous-linear-pdes)"
+          ]
+        },
+        {
+          "slug": "homogeneous-linear-pdes",
+          "title": "Homogeneous Linear PDEs of Second Order (CF and PI)",
+          "level": "major",
+          "covers": [
+            "Definition of homogeneous linear PDEs with constant coefficients F(D, D')z = phi(x, y)",
+            "Auxiliary equation F(m, 1) = 0 and rules for Complementary Function (distinct real roots, repeated real roots, complex conjugate roots)",
+            "Particular Integral evaluation for e^(ax+by), sin(ax+by) and cos(ax+by), polynomial x^r y^s, general phi(ax+by), and failure cases where F(a, b) = 0",
+            "Complete solution z = CF + PI with worked second-order examples"
+          ],
+          "excludes": [
+            "First-order PDEs and Lagrange's method (see definition-and-formation-of-pdes and first-order-linear-pdes-lagrange)",
+            "Non-homogeneous linear PDEs with mixed-order derivative terms (see non-homogeneous-linear-pdes)"
+          ]
+        },
+        {
+          "slug": "non-homogeneous-linear-pdes",
+          "title": "Non-Homogeneous Linear PDEs of Second Order (CF and PI)",
+          "level": "major",
+          "covers": [
+            "Definition of non-homogeneous linear PDEs with constant coefficients (terms of unequal derivative orders)",
+            "Complementary Function for reducible linear factors (D - m D' - c) and irreducible operators using trial solution z = A e^(hx+ky)",
+            "Particular Integral evaluation for e^(ax+by), sin(ax+by) and cos(ax+by), x^r y^s, and exponential shift rule e^(ax+by) V(x, y)",
+            "Complete solution z = CF + PI with worked second-order examples"
+          ],
+          "excludes": [
+            "Homogeneous linear PDEs where all derivative terms have the same order (see homogeneous-linear-pdes)",
+            "First-order PDEs (see definition-and-formation-of-pdes and first-order-linear-pdes-lagrange)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-2",
+      "title": "Unit 2: Applications of Partial Differential Equations",
+      "topics": [
+        {
+          "slug": "classification-of-second-order-pdes",
+          "title": "Classification of Second-Order Linear PDEs",
+          "level": "major",
+          "covers": [
+            "General form of a second-order linear PDE in two independent variables: A u_xx + B u_xy + C u_yy + D u_x + E u_y + F u = G (constant and variable coefficients)",
+            "Discriminant Delta = B^2 - 4AC and classification criteria: elliptic (B^2 - 4AC < 0), parabolic (B^2 - 4AC = 0), and hyperbolic (B^2 - 4AC > 0)",
+            "Physical archetypes (Laplace/Poisson equations, 1D heat/diffusion equation, 1D wave equation) and mixed-type variable-coefficient equations (such as Tricomi's equation)",
+            "Worked examples classifying constant-coefficient and variable-coefficient PDEs across regions of the xy-plane"
+          ],
+          "excludes": [
+            "Initial and boundary conditions (see initial-and-boundary-conditions)",
+            "Solving the wave, Laplace, and diffusion equations (see dalemberts-solution-wave-equation, separation-of-variables-cartesian, and one-dimensional-diffusion-equation)"
+          ]
+        },
+        {
+          "slug": "initial-and-boundary-conditions",
+          "title": "Initial and Boundary Conditions",
+          "level": "minor",
+          "covers": [
+            "Distinction between initial conditions (ICs at t = 0: initial displacement u(x,0), initial velocity u_t(x,0), or initial temperature) and boundary conditions (BCs on spatial boundaries)",
+            "Types of boundary conditions: Dirichlet (prescribed u), Neumann (prescribed normal derivative / flux u_n), and Robin / mixed condition (alpha u + beta u_n = gamma)",
+            "Homogeneous vs. non-homogeneous conditions and physical meaning (fixed vs. free string ends, fixed temperature vs. insulated rod ends)"
+          ],
+          "excludes": [
+            "Classification of second-order PDEs (see classification-of-second-order-pdes)",
+            "Physical modeling of heat diffusion and string vibration (see heat-diffusion-and-vibration-problems)"
+          ]
+        },
+        {
+          "slug": "heat-diffusion-and-vibration-problems",
+          "title": "Heat Diffusion and Vibration Problems",
+          "level": "minor",
+          "covers": [
+            "Physical formulation of 1D transverse vibrations of a taut elastic string leading to the wave equation u_tt = c^2 u_xx (c^2 = T/rho) and its assumptions",
+            "Physical formulation of 1D heat conduction / diffusion in a uniform bar leading to u_t = c^2 u_xx (thermal diffusivity c^2 = k/(rho s))",
+            "Steady-state (u_t = 0 giving u_xx = 0) vs. transient heat diffusion behavior"
+          ],
+          "excludes": [
+            "Initial and boundary condition types (see initial-and-boundary-conditions)",
+            "D'Alembert's solution (see dalemberts-solution-wave-equation)",
+            "Separation of variables solutions (see separation-of-variables-cartesian and one-dimensional-diffusion-equation)"
+          ]
+        },
+        {
+          "slug": "dalemberts-solution-wave-equation",
+          "title": "D'Alembert's Solution of the Wave Equation",
+          "level": "major",
+          "covers": [
+            "1D wave equation u_tt = c^2 u_xx on an infinite domain with initial displacement u(x,0) = f(x) and initial velocity u_t(x,0) = g(x)",
+            "Derivation via characteristic coordinates xi = x - ct and eta = x + ct reducing the PDE to u_{xi eta} = 0",
+            "D'Alembert's formula u(x,t) = (1/2)[f(x-ct) + f(x+ct)] + (1/(2c)) int_{x-ct}^{x+ct} g(s) ds",
+            "Physical interpretation of forward and backward traveling waves, domain of dependence [x-ct, x+ct], and worked examples with zero and non-zero initial velocity"
+          ],
+          "excludes": [
+            "Physical derivation of the vibrating string equation (see heat-diffusion-and-vibration-problems)",
+            "Finite-string wave equation solved by separation of variables (see separation-of-variables-cartesian)"
+          ]
+        },
+        {
+          "slug": "separation-of-variables-cartesian",
+          "title": "Separation of Variables in Cartesian Coordinates",
+          "level": "major",
+          "covers": [
+            "Product solution ansatz u(x,y) = X(x)Y(y) or u(x,t) = X(x)T(t) separating a linear homogeneous PDE into ODEs via separation constant lambda",
+            "Analyzing the three cases of the separation constant (lambda < 0, lambda = 0, lambda > 0) against homogeneous boundary conditions to discard trivial solutions",
+            "Solving the finite 1D wave equation u_tt = c^2 u_xx with fixed ends u(0,t) = u(L,t) = 0 and initial conditions via superposition and half-range Fourier series",
+            "Solving the 2D steady-state Laplace equation u_xx + u_yy = 0 on a rectangle in Cartesian coordinates with worked examples"
+          ],
+          "excludes": [
+            "One-dimensional transient diffusion equation by separation of variables (see one-dimensional-diffusion-equation)",
+            "Infinite-domain wave equation via characteristic coordinates (see dalemberts-solution-wave-equation)"
+          ]
+        },
+        {
+          "slug": "one-dimensional-diffusion-equation",
+          "title": "One-Dimensional Diffusion Equation by Separation of Variables",
+          "level": "major",
+          "covers": [
+            "Solving u_t = c^2 u_xx on 0 < x < L, t > 0 using u(x,t) = X(x)T(t) and identifying the exponential decay factor e^{-c^2 p^2 t}",
+            "Zero-temperature Dirichlet boundary conditions u(0,t) = u(L,t) = 0 yielding a half-range Fourier sine series solution",
+            "Insulated Neumann boundary conditions u_x(0,t) = u_x(L,t) = 0 yielding a half-range Fourier cosine series solution with constant term a_0/2",
+            "Non-zero boundary temperatures u(0,t) = T_1, u(L,t) = T_2 using steady-state plus transient decomposition u(x,t) = u_s(x) + v(x,t), with complete worked problems"
+          ],
+          "excludes": [
+            "Physical modeling of heat diffusion and diffusivity (see heat-diffusion-and-vibration-problems)",
+            "Wave equation and 2D Laplace equation by separation of variables (see separation-of-variables-cartesian)"
+          ]
+        }
+      ]
+    }
+  ]
+}
