@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Check topic pages against a plan. Run from the site root. Standard library only."""
+import json
+import os
+import posixpath
+import re
+import sys
+
+LIMITS = {"major": 600, "minor": 150}
+SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+def check_page(text, level, page_url, valid_urls):
+    problems = []
+    front = re.match(r"\A(?:<!--.*?-->\s*)?---\n(.*?)\n---\n", text, re.S)
+    if not front:
+        return ["missing frontmatter"], 0
+    for key in ("title", "description"):
+        if not re.search(rf"^{key}:\s*\S", front[1], re.M):
+            problems.append(f"frontmatter has no {key}")
+    body = text[front.end():]
+    body = re.sub(r"<!-- pyqs:start -->.*?<!-- pyqs:end -->", "", body, flags=re.S)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    for block in re.findall(r"```mermaid\n(.*?)```", body, re.S):
+        if re.search(r'[\[{|][^\]}|"\n]*[()][^\]}|"\n]*[\]}|]', block):
+            problems.append('flowchart label with brackets needs double quotes, like A["f(x)"]')
+
+    in_code, heading, prose = False, None, []
+    for line in body.split("\n"):
+        s = line.strip()
+        if s.startswith("```"):
+            if not in_code:
+                if s == "```":
+                    problems.append("code block without a language")
+                if heading:
+                    problems.append(f"'{heading}' is not followed by a paragraph")
+                    heading = None
+            in_code = not in_code
+            continue
+        if in_code or not s:
+            continue
+        if s.startswith("#"):
+            if s.startswith("# "):
+                problems.append("remove the '#' heading; the title is added automatically")
+            heading = s.lstrip("# ")
+            continue
+        if heading:
+            if re.match(r"([-*+] |\d+\. |\||:::|\$\$)", s):
+                problems.append(f"'{heading}' is not followed by a paragraph")
+            heading = None
+        prose.append(s)
+    if in_code:
+        problems.append("unclosed code block")
+
+    joined = "\n".join(prose)
+    words = len(re.findall(r"[A-Za-z0-9][\w'’-]*", re.sub(r"\]\([^)]*\)", "]", joined)))
+    if words < LIMITS[level]:
+        problems.append(f"{words} words, needs {LIMITS[level]}")
+    plain = re.sub(r"`[^`]*`", "", joined)
+    found = re.search(r"\betc\b|\band so on\b|\bit can be shown\b|\bcan be derived\b", plain, re.I)
+    if found:
+        problems.append(f"shortcut phrase '{found.group()}'")
+    if re.search(r"\\\\(ce|frac|int|sum|times)\b", plain):
+        problems.append("double backslash before a LaTeX command")
+    if "{{" in plain and re.search(r"\{\{[a-z ]+\}\}", plain, re.I):
+        problems.append("unfilled placeholder")
+    for target in re.findall(r"\]\(([^)\s]+)\)", plain):
+        if re.match(r"(https?:|mailto:|#|\./images/)", target):
+            continue
+        url = posixpath.normpath(posixpath.join(page_url, target.split("#")[0]))
+        if url not in valid_urls:
+            problems.append(f"broken link {target}")
+    return problems, words
+
+
+def main(plan_path, only=None):
+    plan = json.load(open(plan_path, encoding="utf-8"))
+    base = f"{plan['branch']}/{plan['semester']}/{plan['subject']}"
+    topics = [(u["slug"], t) for u in plan["units"] for t in u["topics"]]
+    urls = {f"/{base}/{u}/{t['slug']}" for u, t in topics}
+    seen, failed = set(), 0
+    for unit, t in topics:
+        slug, problems, words = t["slug"], [], 0
+        if not SLUG.match(slug) or not SLUG.match(unit):
+            problems.append("slugs must be lowercase letters, digits and hyphens")
+        if slug in seen:
+            problems.append("slug used twice in this subject")
+        seen.add(slug)
+        if slug in ("pyqs", "index", "images"):
+            problems.append(f"'{slug}' is a reserved slug")
+        if only and slug != only:
+            continue
+        path = os.path.join("src/content/docs", base, unit, slug + ".md")
+        if t.get("level") not in LIMITS:
+            problems.append("plan needs level major or minor")
+        elif not os.path.exists(path):
+            problems.append("not written yet")
+        else:
+            found, words = check_page(open(path, encoding="utf-8").read(), t["level"], f"/{base}/{unit}/{slug}", urls)
+            problems += found
+        failed += bool(problems)
+        print(f"{'FAIL' if problems else 'ok  '} {path} ({words} words)")
+        for p in problems:
+            print("       -", p)
+    if only and only not in seen:
+        print(f"FAIL {only} is not in the plan")
+        return 1
+    checked = 1 if only else len(topics)
+    print(f"{checked - failed} of {checked} pages pass")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    only = None
+    if len(args) == 3 and args[1] == "--only":
+        args, only = args[:1], args[2]
+    if len(args) != 1:
+        sys.exit("usage: check_topics.py plans/<file>.json [--only topic-slug]")
+    sys.exit(main(args[0], only))
