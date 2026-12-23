@@ -22,14 +22,20 @@ def date_order(g):
     return max(m["paper"]["date"] for m in g["members"])
 
 
+def badge(kind, text):
+    return f'<span class="pyq-badge {kind}">{text}</span>'
+
+
 def label(q, unit_titles=None, group=None):
     bits = []
     if q["marks"] is not None:
-        bits.append(f"*{q['marks']} marks*")
+        size = "long" if q["marks"] >= 8 else "medium" if q["marks"] >= 4 else "short"
+        unit = "mark" if q["marks"] == 1 else "marks"
+        bits.append(badge(size, f"{q['marks']} {unit}"))
     if unit_titles is not None:
         bits.append(unit_titles.get(q["unit"] or "", "No unit assigned"))
     if group and group["count"] > 1:
-        bits.append(f"Asked {group['count']} times: " + ", ".join(m["paper"]["title"] for m in group["members"]))
+        bits.append(badge("hot", f"Asked {group['count']} times") + " " + ", ".join(m["paper"]["title"] for m in group["members"]))
     else:
         bits.append(q["paper"]["title"])
     return f"**Q{q['number']}** · " + " · ".join(bits)

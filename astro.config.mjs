@@ -46,7 +46,10 @@ export default defineConfig({
     mermaid({ autoTheme: true }), // must come before starlight
     starlight({
       title: 'Study Notes',
-      customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+      customCss: [
+        '@fontsource-variable/figtree',
+        '@fontsource-variable/bricolage-grotesque',
+        'katex/dist/katex.min.css', './src/styles/custom.css'],
       sidebar: [...tree, ...page('All question papers', 'pyqs/index', 'pyqs')],
     }),
   ],

@@ -1,2 +1,42 @@
-:root { --sl-content-width: 46rem; }
+
+/* Exam booklet and highlighter: blue ink accent, yellow only for repeated questions. */
+:root {
+  --sl-content-width: 46rem;
+  --sl-font: 'Figtree Variable', sans-serif;
+  --heading-font: 'Bricolage Grotesque Variable', sans-serif;
+  --sl-color-accent-low: #1d2260;
+  --sl-color-accent: #5b64f0;
+  --sl-color-accent-high: #c9ccff;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e6e8ff;
+  --sl-color-accent: #3a43d6;
+  --sl-color-accent-high: #1d2375;
+}
+h1, h2, h3, .site-title { font-family: var(--heading-font); }
+.sl-markdown-content h2 { border-bottom: 3px solid var(--sl-color-accent); padding-bottom: .25rem; }
+
+.sl-markdown-content details {
+  border: 1px solid var(--sl-color-gray-5);
+  border-inline-start: 6px solid var(--sl-color-accent);
+  border-radius: .75rem;
+  padding: .85rem 1rem;
+}
+.sl-markdown-content details[open] { border-color: var(--sl-color-accent); }
+.sl-markdown-content details:has(> summary .hot) { border-inline-start-color: #f5c400; }
+.sl-markdown-content details > summary { cursor: pointer; }
+details > summary > p { margin: 0 0 .35rem; }
+details > summary > p:first-child { display: inline-block; }
+
+/* Badge colour shows answer length; text is dark on light fills in both themes. */
+.pyq-badge {
+  display: inline-block; padding: .05rem .6rem; border-radius: 99px;
+  font-size: .8rem; font-weight: 700; color: #14162b;
+}
+.pyq-badge.short { background: #b8ecd0; }
+.pyq-badge.medium { background: #bcdcff; }
+.pyq-badge.long { background: #dcc8ff; }
+.pyq-badge.hot { background: #ffe14d; border-radius: .2rem; }
+
+.starlight-aside { border-radius: .75rem; }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
