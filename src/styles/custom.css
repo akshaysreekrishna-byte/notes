@@ -1,4 +1,3 @@
-
 /* Exam booklet and highlighter: blue ink accent, yellow only for repeated questions. */
 :root {
   --sl-content-width: 46rem;
@@ -40,3 +39,40 @@ details > summary > p:first-child { display: inline-block; }
 
 .starlight-aside { border-radius: .75rem; }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+/* 3-tier surfaces: soft paper by day, charcoal at night (no pure white or black planes) */
+:root { --surface-base:#14161c; --surface-elevated:#1b1e26; --surface-accent:#242834; --border-subtle:#303543;
+  --sl-color-bg:var(--surface-base); --sl-color-bg-nav:var(--surface-elevated); --sl-color-bg-sidebar:var(--surface-elevated);
+  --sl-color-hairline:var(--border-subtle); --sl-color-hairline-shade:var(--border-subtle); --sl-color-text-accent:#a5b4fc; }
+:root[data-theme='light'] { --surface-base:#fcfcfd; --surface-elevated:#f8fafc; --surface-accent:#f1f5f9; --border-subtle:#e2e8f0; --sl-color-text-accent:#3a43d6; }
+.sl-markdown-content a { text-underline-offset:3px; }
+.sl-markdown-content:has(.katex) { line-height:1.8; }
+.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:hover {
+  background:var(--sl-color-accent-low); color:var(--sl-color-white); border-inline-start:3px solid var(--sl-color-accent); }
+.sidebar-content a.revised::after { content:' ✓'; color:#16935b; font-weight:800; }
+.sl-markdown-content .sl-heading-wrapper.level-h2 { margin-top:3rem; border-bottom:1px solid var(--border-subtle); }
+.sl-markdown-content h2 { border:0; letter-spacing:-.015em; }
+.sl-markdown-content h3 { color:var(--sl-color-text-accent); }
+:is(h1,h2,h3) code { background:none; padding:0; border:0; font-size:.92em; }
+.sl-markdown-content > ol > li::marker { content:counter(list-item,decimal-leading-zero) '  '; font-weight:700; color:var(--sl-color-text-accent); }
+.sl-markdown-content thead th { background:var(--surface-accent); }
+.sl-markdown-content :is(th,td) { padding:.6rem .9rem; vertical-align:top; }
+.sl-markdown-content tbody tr:nth-child(even) { background:var(--surface-elevated); }
+.sl-markdown-content tbody tr:hover { background:var(--sl-color-accent-low); }
+.sl-markdown-content table.short-col :is(td,th):first-child { white-space:nowrap; }
+.expressive-code pre[data-language]::before { content:attr(data-language); display:block; padding:.25rem 1rem 0; font:700 .72rem var(--sl-font); color:var(--sl-color-gray-2); }
+
+/* Diagrams follow the theme through CSS, so no re-render on toggle */
+pre.mermaid svg { max-height:420px; margin-inline:auto; cursor:zoom-in; }
+:is(pre.mermaid,.zoom) :is(.node rect,.node circle,.node polygon,.node path) { fill:var(--surface-accent)!important; stroke:var(--sl-color-accent)!important; }
+:is(pre.mermaid,.zoom) :is(.nodeLabel,.edgeLabel,text) { color:var(--sl-color-white)!important; fill:var(--sl-color-white)!important; }
+:is(pre.mermaid,.zoom) .edgeLabel { background:var(--surface-base)!important; }
+:is(pre.mermaid,.zoom) .flowchart-link { stroke:var(--sl-color-gray-2)!important; }
+.zoom { width:94vw; height:90vh; background:var(--surface-base); border:1px solid var(--border-subtle); border-radius:.75rem; overflow:auto; }
+.zoom svg { width:100%; height:auto; max-width:none!important; }
+/* Line-art rasters are inverted at night; add class="no-invert" to photos. SVG pairs: light:sl-hidden / dark:sl-hidden */
+:root[data-theme='dark'] .sl-markdown-content img:not(.no-invert,[src$='.svg']) { filter:invert(.9) hue-rotate(180deg); border-radius:.5rem; }
+
+.card { border:1px solid var(--border-subtle); border-inline-start:5px solid #0f9d8a; border-radius:.75rem; background:var(--surface-elevated); padding:1rem 1.25rem; }
+.card .katex-display { text-align:left; border-inline-start:2px solid var(--border-subtle); padding-inline-start:1rem; }
+.quick .sl-markdown-content > :is(p:not(:has(.katex-display)), ul:not(:has(strong)), ol:not(:has(strong)), .expressive-code, pre) { display:none; }

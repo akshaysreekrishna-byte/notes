@@ -1,0 +1,23 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { planFor } from '../lib/plans.js';
+const { id, entry } = Astro.locals.starlightRoute;
+const plan = planFor(id);
+const unit = plan?.units.find((u) => id.startsWith(`${plan.base}/${u.slug}/`));
+const topic = unit?.topics.some((t) => id.endsWith('/' + t.slug));
+const mins = Math.max(1, Math.round((entry.body ?? '').split(/\s+/).length / 200));
+---
+{plan && <nav aria-label="Breadcrumb" class="crumbs">Semester {plan.semester.replace('sem-', '')} › {plan.title}{unit && ` › ${unit.title}`}</nav>}
+<Default><slot /></Default>
+{topic && <div class="tools">
+  <span>{mins} min read</span>
+  <button type="button" data-revised aria-pressed="false">Mark topic revised</button>
+  <button type="button" data-quick aria-pressed="false">Quick revision</button>
+</div>}
+<script>import '../scripts/study.js';</script>
+<style>
+  .crumbs, .tools { font-size:var(--sl-text-sm); color:var(--sl-color-gray-2); }
+  .tools { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-top:.6rem; }
+  button { cursor:pointer; border:1px solid var(--border-subtle); border-radius:99px; padding:.25rem .8rem; background:var(--surface-accent); color:var(--sl-color-white); }
+  button[aria-pressed='true'] { border-color:var(--sl-color-accent); background:var(--sl-color-accent-low); }
+</style>

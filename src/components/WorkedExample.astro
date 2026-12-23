@@ -1,0 +1,8 @@
+---
+const { title = 'Worked example' } = Astro.props;
+---
+<section class="card">
+  <p><strong>{title}</strong></p>
+  <slot name="problem" />
+  <details><summary>Reveal step-by-step solution</summary><slot /></details>
+</section>

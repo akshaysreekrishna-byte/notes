@@ -9,13 +9,16 @@ import os
 import re
 import sys
 
-REQUEST = re.compile(r'<!-- IMAGE id="([a-z0-9-]+)" alt="([^"\]\[]+)" prompt="([^"]+)" -->')
+REQUEST = re.compile(r'(?:<!--|\{/\*)\s*IMAGE id="([a-z0-9-]+)" alt="([^"\]\[]+)" prompt="([^"]+)"\s*(?:-->|\*/\})')
 EXTS = ("png", "jpg", "jpeg", "webp")
 
 
 def main(command):
     pending = 0
-    notes = sorted(glob.glob("src/content/docs/**/*.md", recursive=True))
+    notes = sorted(
+        glob.glob("src/content/docs/**/*.md", recursive=True)
+        + glob.glob("src/content/docs/**/*.mdx", recursive=True)
+    )
     answers = sorted(glob.glob("pyqs/answers/*/*.md"))
     for path in notes + answers:
         with open(path, encoding="utf-8") as f:

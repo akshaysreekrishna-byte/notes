@@ -9,7 +9,26 @@ import sys
 import pyqlib
 
 DOCS = "src/content/docs"
-BLOCK = re.compile(r"\n*<!-- pyqs:start -->.*?<!-- pyqs:end -->\n*", re.S)
+BLOCK = re.compile(
+    r"\n*(?:<!-- pyqs:start -->.*?<!-- pyqs:end -->|\{/\*\s*pyqs:start\s*\*/\}.*?\{/\*\s*pyqs:end\s*\*/\})\n*",
+    re.S,
+)
+
+
+def find_topic_path(base, unit_slug, topic_slug):
+    for ext in ("mdx", "md"):
+        p = f"{DOCS}/{base}/{unit_slug}/{topic_slug}.{ext}"
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def mdx_escape(text):
+    """Escape bare '<' and '{' outside inline code and math so MDX parses PYQ text safely."""
+    parts = re.split(r"(\$\$.*?\$\$|\$[^$\n]*\$|`[^`\n]*`)", text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = parts[i].replace("{", r"\{").replace("<", "&lt;")
+    return "".join(parts)
 
 
 def write(path, title, lines):
@@ -87,20 +106,23 @@ def main():
             of_unit = [g for g in everything if g["unit"] == slug]
             overview += [f"## {unit['title']}", ""]
             for t in unit["topics"]:
-                path = f"{DOCS}/{base}/{slug}/{t['slug']}.md"
-                if not os.path.exists(path):
+                path = find_topic_path(base, slug, t["slug"])
+                if not path:
                     overview.append(f"- {t['title']} (coming soon)")
                     continue
                 overview.append(f"- [{t['title']}]({slug}/{t['slug']}/)")
                 text = BLOCK.sub("\n", open(path, encoding="utf-8").read()).rstrip() + "\n"
                 if of_unit:
+                    is_mdx = path.endswith(".mdx")
+                    start, end = ("{/* pyqs:start */}", "{/* pyqs:end */}") if is_mdx else ("<!-- pyqs:start -->", "<!-- pyqs:end -->")
                     listed = sorted(of_unit, key=lambda g: (-g["count"], -(g["marks"] or 0)))
-                    block = ["<!-- pyqs:start -->", "## Previous year questions from this unit", "",
+                    block = [start, "## Previous year questions from this unit", "",
                              "<details>", f"<summary>Show {len(listed)} question(s)</summary>", ""]
                     for g in listed:
                         q = g["canonical"]
-                        block += [label(q, None, g), "", q["text"].strip(), ""]
-                    block += ["</details>", "", "[Open the unit PYQ page with answers](../pyqs/)", "<!-- pyqs:end -->"]
+                        q_text = mdx_escape(q["text"].strip()) if is_mdx else q["text"].strip()
+                        block += [label(q, None, g), "", q_text, ""]
+                    block += ["</details>", "", "[Open the unit PYQ page with answers](../pyqs/)", end]
                     text += "\n" + "\n".join(block) + "\n"
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(text)

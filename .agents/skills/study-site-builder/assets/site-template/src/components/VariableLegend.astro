@@ -1,0 +1,8 @@
+---
+import katex from 'katex';
+const { items } = Astro.props; // [{ symbol: 'TeX', meaning, unit? }]
+---
+<table>
+  <thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr></thead>
+  <tbody>{items.map((v) => <tr><td set:html={katex.renderToString(v.symbol)} /><td>{v.meaning}</td><td>{v.unit ?? '–'}</td></tr>)}</tbody>
+</table>

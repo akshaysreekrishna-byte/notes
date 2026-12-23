@@ -10,9 +10,9 @@ LIMITS = {"major": 600, "minor": 150}
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
-def check_page(text, level, page_url, valid_urls):
+def check_page(text, level, page_url, valid_urls, is_mdx=False):
     problems = []
-    front = re.match(r"\A(?:<!--.*?-->\s*)?---\n(.*?)\n---\n", text, re.S)
+    front = re.match(r"\A(?:(?:<!--.*?-->|\{/\*.*?\*/\})\s*)?---\n(.*?)\n---\n", text, re.S)
     if not front:
         return ["missing frontmatter"], 0
     for key in ("title", "description"):
@@ -20,7 +20,13 @@ def check_page(text, level, page_url, valid_urls):
             problems.append(f"frontmatter has no {key}")
     body = text[front.end():]
     body = re.sub(r"<!-- pyqs:start -->.*?<!-- pyqs:end -->", "", body, flags=re.S)
+    body = re.sub(r"\{/\*\s*pyqs:start\s*\*/\}.*?\{/\*\s*pyqs:end\s*\*/\}", "", body, flags=re.S)
+    if is_mdx:
+        no_code = re.sub(r"```.*?```|`[^`\n]*`", "", body, flags=re.S)
+        if "<!--" in no_code:
+            problems.append("HTML comment <!-- ... --> is invalid in .mdx; use {/* ... */}")
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"\{/\*.*?\*/\}", "", body, flags=re.S)
     for block in re.findall(r"```mermaid\n(.*?)```", body, re.S):
         if re.search(r'[\[{|][^\]}|"\n]*[()][^\]}|"\n]*[\]}|]', block):
             problems.append('flowchart label with brackets needs double quotes, like A["f(x)"]')
@@ -39,13 +45,15 @@ def check_page(text, level, page_url, valid_urls):
             continue
         if in_code or not s:
             continue
+        if is_mdx and re.match(r"import\s+.+\s+from\s+['\"][^'\"]+['\"]\s*;?$", s):
+            continue
         if s.startswith("#"):
             if s.startswith("# "):
                 problems.append("remove the '#' heading; the title is added automatically")
             heading = s.lstrip("# ")
             continue
         if heading:
-            if re.match(r"([-*+] |\d+\. |\||:::|\$\$)", s):
+            if re.match(r"([-*+] |\d+\. |\||:::|\$\$|<[A-Z])", s):
                 problems.append(f"'{heading}' is not followed by a paragraph")
             heading = None
         prose.append(s)
@@ -53,14 +61,16 @@ def check_page(text, level, page_url, valid_urls):
         problems.append("unclosed code block")
 
     joined = "\n".join(prose)
-    words = len(re.findall(r"[A-Za-z0-9][\w'’-]*", re.sub(r"\]\([^)]*\)", "]", joined)))
+    word_text = re.sub(r"</?(?:WorkedExample|QuickCheck|VariableLegend|p|div|span)\b[^>]*>", " ", joined)
+    words = len(re.findall(r"[A-Za-z0-9][\w'’-]*", re.sub(r"\]\([^)]*\)", "]", word_text)))
     if words < LIMITS[level]:
         problems.append(f"{words} words, needs {LIMITS[level]}")
     plain = re.sub(r"`[^`]*`", "", joined)
     found = re.search(r"\betc\b|\band so on\b|\bit can be shown\b|\bcan be derived\b", plain, re.I)
     if found:
         problems.append(f"shortcut phrase '{found.group()}'")
-    if re.search(r"\\\\(ce|frac|int|sum|times)\b", plain):
+    tex_check = re.sub(r"<(?:VariableLegend|QuickCheck)\b[\s\S]*?/>", "", plain) if is_mdx else plain
+    if re.search(r"\\\\(ce|frac|int|sum|times)\b", tex_check):
         problems.append("double backslash before a LaTeX command")
     if "{{" in plain and re.search(r"\{\{[a-z ]+\}\}", plain, re.I):
         problems.append("unfilled placeholder")
@@ -90,13 +100,18 @@ def main(plan_path, only=None):
             problems.append(f"'{slug}' is a reserved slug")
         if only and slug != only:
             continue
-        path = os.path.join("src/content/docs", base, unit, slug + ".md")
+        md_path = os.path.join("src/content/docs", base, unit, slug + ".md")
+        mdx_path = os.path.join("src/content/docs", base, unit, slug + ".mdx")
+        has_md, has_mdx = os.path.exists(md_path), os.path.exists(mdx_path)
+        path = mdx_path if has_mdx else md_path
         if t.get("level") not in LIMITS:
             problems.append("plan needs level major or minor")
-        elif not os.path.exists(path):
+        elif has_md and has_mdx:
+            problems.append("both .md and .mdx exist for this slug; keep only one")
+        elif not (has_md or has_mdx):
             problems.append("not written yet")
         else:
-            found, words = check_page(open(path, encoding="utf-8").read(), t["level"], f"/{base}/{unit}/{slug}", urls)
+            found, words = check_page(open(path, encoding="utf-8").read(), t["level"], f"/{base}/{unit}/{slug}", urls, is_mdx=has_mdx)
             problems += found
         failed += bool(problems)
         print(f"{'FAIL' if problems else 'ok  '} {path} ({words} words)")

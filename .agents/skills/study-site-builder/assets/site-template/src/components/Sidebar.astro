@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+const route = Astro.locals.starlightRoute;
+const active = (e) => e.type === 'link' ? e.isCurrent : e.entries.some(active);
+// Show only the current subject: Unit → Topics
+const subject = route.sidebar.find((e) => e.type === 'group' && active(e));
+if (subject) route.sidebar = subject.entries;
+---
+<Default><slot /></Default>

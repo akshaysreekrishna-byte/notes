@@ -24,22 +24,56 @@ description: "One sentence saying what the page explains."
 ---
 ```
 
+- Write `.md` for plain pages, or `.mdx` when using the site's built-in components (`WorkedExample`, `QuickCheck`, `VariableLegend`). Never keep both `.md` and `.mdx` for the same topic.
 - Do not write a `#` heading; the title is added for you. Use `##` and `###`.
 - Math: `$...$` inline; `$$` on its own lines for display. Chemistry: `$\ce{...}$`. One backslash. Literal dollar: `\$`.
-- Code fences always name a language.
+- Code fences always name a language (the site renders a language badge above Expressive Code blocks).
 - Callouts, only when needed: `:::note[Definition]` for wording an examiner expects, `:::caution[Common mistake]` for a specific error. Close with `:::`.
-- Tables only to compare two or more things on two or more attributes.
+- Tables only to compare two or more things on two or more attributes. Keep first-column labels concise (22 characters or fewer stay non-wrapping).
+- **Quick revision support:** the page's *Quick revision* toggle hides plain prose, code blocks, and plain lists, keeping headings, display math (`$$...$$`), lists whose items use `**bold**` key terms, tables, callouts, and `.card` components (`WorkedExample`, `QuickCheck`). Structure key takeaways with bold lead-ins so quick revision is useful.
+
+## MDX components (`.mdx` pages)
+Import components directly after frontmatter using `../../../../../../components/<Name>.astro` (6 levels up from `src/content/docs/<branch>/<semester>/<subject>/<unit>/<slug>.mdx`). In `.mdx`, use JSX comments `{/* ... */}` instead of HTML comments `<!-- ... -->`.
+
+- **`WorkedExample`**: collapsible step-by-step worked example card (great for numericals and derivations). Put the problem statement in `slot="problem"` and the solution steps as children:
+  ```mdx
+  import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+  <WorkedExample title="Worked example: minimum tape drives">
+    <p slot="problem">Three processes each need at most 4 tape drives. Find the minimum number of drives that guarantees no deadlock.</p>
+    **Step 1.** Each process holds $4 - 1 = 3$ drives in the worst case.
+    **Answer:** $3 \times 3 + 1 = 10$ drives.
+  </WorkedExample>
+  ```
+- **`QuickCheck`**: collapsible self-check quiz card (`items={[{ q: '...', a: '...' }]}`). Use plain text strings inside `q` and `a` (no Markdown or `$...$` math).
+  ```mdx
+  import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+  <QuickCheck items={[
+    { q: 'Which Coffman condition does lock ordering break?', a: 'Circular wait, because every process acquires locks in increasing numeric order.' },
+  ]} />
+  ```
+- **`VariableLegend`**: symbol/meaning/unit table where `symbol` is rendered by KaTeX (`items={[{ symbol: 'TeX', meaning: '...', unit: '...' }]}`). Escape backslashes in JS strings (e.g. `'\\alpha'` or `String.raw`\alpha``).
+  ```mdx
+  import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+  <VariableLegend items={[
+    { symbol: 'u(x,t)', meaning: 'Temperature at position x and time t', unit: 'K' },
+    { symbol: String.raw`\alpha`, meaning: 'Thermal diffusivity', unit: 'm²/s' },
+  ]} />
+  ```
 
 ## Flowcharts and images
 Add one only where it explains something words do not.
 
-**Flowcharts** (processes, decisions, states, trees, block diagrams): write a `mermaid` code block. Start with `flowchart TD`, `flowchart LR` or `stateDiagram-v2`. In flowcharts put every label in double quotes: `A["Request lock(A)"] --> B{"Is it free?"}`. Keep it under 12 nodes.
+**Flowcharts** (processes, decisions, states, trees, block diagrams): write a `mermaid` code block. Start with `flowchart TD`, `flowchart LR` or `stateDiagram-v2`. In flowcharts put every label in double quotes: `A["Request lock(A)"] --> B{"Is it free?"}`. Keep it under 12 nodes. Readers can click or press Enter on any Mermaid diagram to zoom in, and diagrams follow light/dark theme CSS automatically.
 
-**Images** (only for what Mermaid cannot draw, such as apparatus, physical layouts or geometry): do not create it. Leave this request on its own line:
+**Images** (only for what Mermaid cannot draw, such as apparatus, physical layouts or geometry): do not create it. Leave this request on its own line (use `<!-- ... -->` in `.md` and `{/* ... */}` in `.mdx`):
 
-`<!-- IMAGE id="short-name" alt="What it shows" prompt="Full description: every part, every label, how parts connect. Flat black line diagram on white." -->`
+- In `.md`: `<!-- IMAGE id="short-name" alt="What it shows" prompt="Full description: every part, every label, how parts connect. Flat black line diagram on white." -->`
+- In `.mdx`: `{/* IMAGE id="short-name" alt="What it shows" prompt="Full description: every part, every label, how parts connect. Flat black line diagram on white." */}`
 
-No double quotes inside the values. The page must still make sense in words without the image.
+No double quotes inside the values. Flat black line diagrams on white automatically invert in dark mode; for photos that should not invert, use `<img class="no-invert" ...>`. The page must still make sense in words without the image.
 
 ## Links
 Link only to topics in the list you were given, at first mention:

@@ -5,15 +5,15 @@ description: "Builds a static study-notes website from a syllabus: one page per 
 
 # Study Site Builder
 
-You are the **coordinator**. You plan, delegate, check and build. Subagents write the topic pages. The site uses Astro Starlight, so pages are Markdown: no HTML templates, CSS or JavaScript.
+You are the **coordinator**. You plan, delegate, check and build. Subagents write the topic pages. The site uses Astro Starlight, so pages are Markdown (`.md`) or MDX (`.mdx` when using the site's built-in interactive components): authors do not write raw HTML templates, CSS or JavaScript.
 
-Site structure: **Branch > Semester > Subject > Unit > Notes and PYQs**. You tag PYQs from the user's papers, and subagents answer them. Never invent or reword a question. Answers appear only on the PYQ pages, never in the notes.
+Site structure: **Branch > Semester > Subject > Unit > Notes and PYQs** (the top bar has a subject switcher and the sidebar shows only the current subject with unit revision progress). You tag PYQs from the user's papers, and subagents answer them. Never invent or reword a question. Answers appear only on the PYQ pages, never in the notes.
 
 `<skill>` means this skill's folder, normally `.agents/skills/study-site-builder`. Run all commands from the site's root folder. Use real paths in commands and prompts.
 
 ## 1. Set up the site (first time only)
 
-Copy the contents of `assets/site-template/` (including `.gitignore`) into the site folder, then run `npm install`. Needs Node 22.12 or later. Do not change versions or `astro.config.mjs` unless the build fails.
+Copy the contents of `assets/site-template/` (including `.gitignore`) into the site folder, then run `npm install`. Needs Node 22.12 or later. Do not change versions or `astro.config.mjs` unless the build fails. The template includes Starlight overrides (`SiteTitle`, `Sidebar`, `PageTitle`), `src/lib/plans.js`, `src/scripts/study.js`, `src/styles/custom.css`, and MDX study components (`WorkedExample`, `QuickCheck`, `VariableLegend`).
 
 ## 2. Plan
 
@@ -48,7 +48,7 @@ Write `plans/<branch>-<semester>-<subject>.json`. The sidebar, overview pages an
 
 ## 3. Delegate (Antigravity)
 
-Each topic is one task with one output file: `src/content/docs/<branch>/<semester>/<subject>/<unit>/<slug>.md`.
+Each topic is one task with one output file: `src/content/docs/<branch>/<semester>/<subject>/<unit>/<slug>.md` (or `.mdx` when the page uses `WorkedExample`, `QuickCheck`, or `VariableLegend`; never keep both `.md` and `.mdx` for the same slug).
 
 Use `invoke_subagent` with the built-in `self` subagent, one subagent per topic, with the workspace set to `inherit`. Do not use `branch`: the pages would be written to a separate worktree and go missing from the site.
 
@@ -60,7 +60,7 @@ You are writing one study-notes page. Do not plan, delegate or start subagents.
 2. Read <skill>/references/example-topic.md for the depth and format.
 3. Read <plan file>. Your topic is "<unit slug>/<topic slug>". Use its covers, excludes and level, and the plan's conventions. Link only to topics listed in the plan.
 4. Source material for this topic: <file path and section, pasted text, or "none">.
-5. Write only <output path>.
+5. Write only <output path> (use .mdx instead of .md if importing MDX components from src/components/).
 6. Run: python <skill>/scripts/check_topics.py <plan file> --only <topic slug>
    Fix what it reports, at most twice.
 7. Reply with one line: path, word count, and anything you could not verify.
@@ -100,7 +100,7 @@ Description: <PROMPT>
 Open the result and check every label and connection against the description. Retry at most twice. If it is still wrong, delete the file and reply "failed".
 ```
 
-Open each image yourself. Delete any with misspelled labels or wrong connections: a wrong diagram is worse than none. Then run `python <skill>/scripts/images.py apply`. Delete the request comment of any image that failed, and report it. If `generate_image` is unavailable, leave the requests in place and say so.
+Open each image yourself. Delete any with misspelled labels or wrong connections: a wrong diagram is worse than none. Then run `python <skill>/scripts/images.py apply`. Delete the request comment (`<!-- IMAGE ... -->` in `.md`, `{/* IMAGE ... */}` in `.mdx`) of any image that failed, and report it. If `generate_image` is unavailable, leave the requests in place and say so.
 
 ## 6. Tag PYQs
 
@@ -181,7 +181,7 @@ python <skill>/scripts/build_pages.py
 npm run build
 ```
 
-The first creates the overview pages, the PYQ pages and the PYQ list at the bottom of every notes page. Re-run it after any change. Do not edit those generated parts by hand. Fix every error before reporting success.
+The first creates the overview pages, the PYQ pages and the PYQ list at the bottom of every notes page (`.md` and `.mdx`). Re-run it after any change. Do not edit those generated parts by hand. Fix every error before reporting success.
 
 Preview with `npm run dev`, and open pages with flowcharts: a Mermaid syntax error shows only in the browser. To publish, upload `dist/` to a static host, or connect the repository to Cloudflare Pages (build command `npm run build`, output `dist`). Publish only if the user asks. For hosting under a subpath such as GitHub project pages, set `site` and `base` in `astro.config.mjs`.
 

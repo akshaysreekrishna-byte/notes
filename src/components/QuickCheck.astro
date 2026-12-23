@@ -1,0 +1,7 @@
+---
+const { items } = Astro.props; // [{ q, a }]
+---
+<section class="card not-content">
+  <p><strong>Quick self-check</strong></p>
+  {items.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+</section>
