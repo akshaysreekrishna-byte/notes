@@ -1,0 +1,148 @@
+---
+title: "Dealing with Dates in pandas"
+description: "How pandas represents timestamps, generates date ranges, parses formatted or invalid date strings, extracts components, and resamples time-series data."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Raw datasets frequently store timestamps as plain text such as `"20200101"` or `"1/1/1970"`, which sort alphabetically rather than chronologically and block calendar arithmetic. Building on [pandas Series and DataFrames](../pandas-series-and-dataframes/), pandas provides native datetime types to parse, validate, index, and aggregate temporal records. While financial endpoints such as [Reading and Querying Quandl Data](../reading-quandl-data/) return pre-indexed series, local CSV logs and sensor tables require explicit date conversion before analysis.
+
+:::note[Definition]
+In pandas, a **`Timestamp`** represents a single point in time, a **`DatetimeIndex`** stores an immutable sequence of timestamps backed by NumPy `datetime64[ns]`, and **`NaT`** (*Not a Time*) marks a missing or unparseable datetime value.
+:::
+
+## Why date handling is challenging
+
+Calendar data behaves differently from ordinary numbers because months vary from 28 to 31 days, leap years add February 29, and local clocks shift for daylight saving time. Software systems also inherit historical storage limits and regional conventions that corrupt silent string comparisons.
+
+- **Y2K bug:** Legacy programs stored years as two digits, causing `"00"` to represent 1900 instead of 2000 and breaking age or interest calculations.
+- **Year 2038 problem:** Systems storing Unix time in a signed 32-bit integer overflow after `03:14:07 UTC` on 19 January 2038, wrapping back to December 1901; pandas avoids this by using 64-bit `datetime64[ns]`.
+- **Time-zone offsets:** Events recorded across regions cannot be ordered reliably without converting local wall-clock strings to a common reference such as UTC.
+- **Format ambiguity:** Strings like `"03-04-2024"` mean 4 March in US notation (`MM-DD-YYYY`) and 3 April in Indian or European notation (`DD-MM-YYYY`).
+
+## Core types and generating date ranges
+
+A single scalar date in pandas is a `Timestamp` (equivalent to Python's `datetime.datetime` with nanosecond precision), whereas a sequence of dates used as row labels forms a `DatetimeIndex`. Both rely on NumPy's 64-bit `datetime64[ns]` dtype so vectorized comparisons and date differences run in C speed.
+
+When you need a synthetic calendar spine—for instance, to align daily sensor readings or flag missed days—`pd.date_range()` generates evenly spaced timestamps from any two of `start`, `end`, `periods`, and `freq`.
+
+```python title="date_range_example.py"
+import pandas as pd
+
+dates = pd.date_range('01-01-2000', periods=45, freq='D')
+print(dates)
+```
+
+```text title="Output"
+DatetimeIndex(['2000-01-01', '2000-01-02', '2000-01-03', '2000-01-04',
+               ...
+               '2000-02-13', '2000-02-14'],
+              dtype='datetime64[ns]', length=45, freq='D')
+```
+
+Notice a minor discrepancy in the faculty lecture slides: the slide prose refers to "January 1, 2020", whereas the code snippet passes `'01-01-2000'` and produces dates starting in the year 2000 through `2000-02-14`. Changing `freq` controls the calendar step between consecutive entries.
+
+| Frequency code | Step meaning | Example sequence from `2024-01-01` |
+|---|---|---|
+| `'D'` | Calendar day | `2024-01-01`, `2024-01-02`, `2024-01-03` |
+| `'B'` | Business day (Mon–Fri) | `2024-01-01`, `2024-01-02`, skips weekend |
+| `'W'` | Weekly (Sundays by default) | `2024-01-07`, `2024-01-14`, `2024-01-21` |
+| `'ME'` (`'M'` pre-2.2) | Calendar month end | `2024-01-31`, `2024-02-29`, `2024-03-31` |
+| `'h'` (`'H'` pre-2.2) | Hourly step | `2024-01-01 00:00`, `01:00`, `02:00` |
+
+## Parsing strings with pd.to_datetime()
+
+Existing columns or lists of date strings are converted using `pd.to_datetime()`. A single string returns a `Timestamp`, whereas a list or Series returns a `DatetimeIndex` or a `datetime64[ns]` Series.
+
+Supplying an explicit `format` string using `strftime` directives prevents month-day swaps and skips expensive per-element format guessing on large files.
+
+| Format directive | Meaning | Example |
+|---|---|---|
+| `%Y` / `%y` | Four-digit / two-digit year | `2020` / `20` |
+| `%m` | Zero-padded month (`01`–`12`) | `01` |
+| `%d` | Zero-padded day of month (`01`–`31`) | `02` |
+| `%H` | Hour in 24-hour clock (`00`–`23`) | `14` |
+| `%M` / `%S` | Minute / second (`00`–`59`) | `05` / `30` |
+
+```python title="parse_dates.py"
+import pandas as pd
+
+epoch = pd.to_datetime('1/1/1970')
+custom = pd.to_datetime(['20200101', '20200102'], format='%Y%m%d')
+print(repr(epoch))
+print(custom)
+```
+
+```text title="Output"
+Timestamp('1970-01-01 00:00:00')
+DatetimeIndex(['2020-01-01', '2020-01-02'], dtype='datetime64[ns]', freq=None)
+```
+
+### Handling invalid date strings
+
+Real-world logs often contain malformed entries such as `"not a date"` or `"N/A"`. By default, `pd.to_datetime()` uses `errors='raise'` and aborts the entire conversion with a `ValueError`, whereas `errors='coerce'` turns invalid entries into `NaT` so the rest of the column parses cleanly and can later be cleaned using techniques from [Working with Missing Values](../working-with-missing-values/).
+
+```mermaid
+flowchart LR
+  A["Input date string"] --> B(["Valid date format?"])
+  B -- "Yes" --> C["Timestamp or DatetimeIndex"]
+  B -- "No, errors='raise'" --> D["Raises ValueError"]
+  B -- "No, errors='coerce'" --> E["Converts entry to NaT"]
+```
+
+In pandas 2.2+, the third legacy option `errors='ignore'` (which returned the unparsed input unchanged) is deprecated; prefer `'raise'` during strict validation and `'coerce'` during data cleaning.
+
+```python title="coerce_invalid_dates.py"
+import pandas as pd
+
+# Default errors='raise' fails on the second element:
+# pd.to_datetime(['20200101', 'not a date']) -> ValueError
+
+clean = pd.to_datetime(['20200101', 'not a date'], errors='coerce')
+print(clean)
+```
+
+```text title="Output"
+DatetimeIndex(['2020-01-01', 'NaT'], dtype='datetime64[ns]', freq=None)
+```
+
+## Extracting components and resampling
+
+Once a column has `datetime64[ns]` dtype, a pandas `Series` exposes calendar fields through the **`.dt` accessor**, while a `DatetimeIndex` exposes the same attributes directly (`idx.year`, `idx.month`). Setting a `DatetimeIndex` as the row index also unlocks **`resample()`**, which acts like time-bucketed [Grouping and Joining DataFrames](../grouping-and-joining-dataframes/) to downsample daily logs into weekly or monthly summaries.
+
+```python title="dt_and_resample.py"
+import pandas as pd
+
+df = pd.DataFrame({
+    'date': pd.to_datetime(['2024-01-01', '2024-01-03', '2024-01-08']),
+    'sales': [120, 180, 210],
+})
+
+df['year'] = df['date'].dt.year
+df['weekday'] = df['date'].dt.day_name()
+weekly = df.set_index('date')['sales'].resample('W').sum()
+print(weekly)
+```
+
+<WorkedExample title="Worked example: cleaning and resampling sensor temperatures">
+  <p slot="problem">A weather logger records four strings <code>['2024-01-01', '2024-01-02', 'sensor_err', '2024-01-08']</code> with temperatures <code>[22.0, 24.0, 99.9, 20.0]</code>. Parse the dates safely, discard invalid timestamps, extract the weekday name, and compute the weekly mean temperature ending each Sunday (<code>freq='W'</code>).</p>
+
+  **Step 1.** Convert the strings with `errors='coerce'` so `'sensor_err'` becomes `NaT` instead of raising `ValueError`.
+
+  **Step 2.** Drop rows where the parsed date is `NaT` using `dropna(subset=['date'])`, leaving January 1 (Monday, 22.0), January 2 (Tuesday, 24.0), and January 8 (Monday, 20.0).
+
+  **Step 3.** Set `date` as the index and call `.resample('W').mean()`. Both January 1 and January 2 fall into the week ending Sunday `2024-01-07`, giving a mean of $(22.0 + 24.0) / 2 = 23.0$.
+
+  **Answer:** Week `2024-01-07` has mean `23.0`, and week `2024-01-14` (containing `2024-01-08`) has mean `20.0`.
+</WorkedExample>
+
+:::caution[Common mistake]
+Calling `.dt` directly on a `DatetimeIndex` raises `AttributeError: 'DatetimeIndex' object has no attribute 'dt'`. Use `.dt.month` on a `Series` column, and `.month` directly on a `DatetimeIndex`. Similarly, `resample()` requires a datetime-like index (or `on='col'`), and `NaT` must be checked with `pd.isna()`, not `== 'NaT'`.
+:::
+
+<QuickCheck items={[
+  { q: 'What return types do pd.to_datetime("1/1/1970") and pd.date_range("01-01-2000", periods=45, freq="D") produce?', a: 'A single string returns a Timestamp, whereas pd.date_range() returns a DatetimeIndex of 45 datetime64[ns] values.' },
+  { q: 'How does errors="coerce" differ from the default behavior in pd.to_datetime()?', a: 'Default errors="raise" throws a ValueError on any invalid string, whereas errors="coerce" replaces unparseable entries with NaT.' },
+  { q: 'Why pass format="%Y%m%d" to pd.to_datetime() when parsing compact dates like "20200101"?', a: 'It removes ambiguity between month-first and day-first ordering and avoids slower automatic format inference.' }
+]} />

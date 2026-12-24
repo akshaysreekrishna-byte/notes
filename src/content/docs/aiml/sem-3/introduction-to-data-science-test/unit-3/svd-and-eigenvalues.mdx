@@ -1,0 +1,155 @@
+---
+title: "SVD, Eigenvalues, and Eigenvectors"
+description: "How Singular Value Decomposition (SVD) factors rectangular matrices and how eigenvalues and eigenvectors capture scaling directions in NumPy."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Raw feature tables often contain redundant columns or near-zero directions that make operations in [Determinant, Rank, Inverse, and Linear Systems](../matrix-operations-and-linear-systems/) unstable or undefined for rectangular data. Matrix factorization and spectral analysis split a matrix into orthogonal and diagonal parts that expose its dominant directions and rank.
+
+## Matrix decomposition methods
+
+Matrix factorization rewrites a matrix as a product of structured factors so solving systems, compressing data, or extracting latent patterns becomes faster and numerically stable. Different methods trade generality for speed depending on matrix shape and symmetry.
+
+| Method | Matrix requirement | Factor structure | Primary use |
+|---|---|---|---|
+| LU | Square (invertible) | Lower ($L$) and upper ($U$) triangular | Repeated system solving |
+| QR | Any $m \times n$ | Orthogonal ($Q$), upper-triangular ($R$) | Least squares and eigenvalues |
+| Cholesky | Symmetric positive definite | $L L^T$ with lower-triangular $L$ | Fast simulation and optimization |
+| SVD | Any $m \times n$ | Orthogonal $U, V^T$ and diagonal $\Sigma$ | Compression, rank, and PCA |
+
+## Singular Value Decomposition (SVD)
+
+Unlike eigendecomposition, SVD works on any $m \times n$ matrix, including tall feature tables and rank-deficient matrices. Multiplying a vector by $A$ happens in three geometric stages: rotation or reflection via $V^T$, axis-aligned scaling via $\Sigma$, and a second rotation or reflection via $U$.
+
+:::note[Definition]
+For any $m \times n$ matrix $A$, its **Singular Value Decomposition** is:
+$$A = U \Sigma V^T$$
+where $U$ ($m \times m$) and $V^T$ ($n \times n$) are orthogonal matrices of left and right singular vectors, and $\Sigma$ ($m \times n$) holds non-negative **singular values** $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ on its diagonal.
+:::
+
+```mermaid
+flowchart LR
+  X["Input vector x"] --> VT["Rotate or reflect via Vᵀ"]
+  VT --> S["Scale axes by Σ"]
+  S --> U["Rotate or reflect via U"]
+  U --> Y["Output Ax"]
+```
+
+The factors in $A = U \Sigma V^T$ have distinct shapes and roles.
+
+<VariableLegend items={[
+  { symbol: 'A', meaning: 'Input matrix (m by n)' },
+  { symbol: 'U', meaning: 'Orthogonal left singular vectors (m by m)' },
+  { symbol: String.raw`\Sigma`, meaning: 'Diagonal matrix of singular values (m by n)' },
+  { symbol: 'V^T', meaning: 'Transposed right singular vectors (n by n)' },
+  { symbol: String.raw`\sigma_i`, meaning: 'Non-negative i-th singular value' },
+]} />
+
+Because singular values are sorted in descending order, keeping the top $k$ values gives the best rank-$k$ approximation of $A$. In **NLP**, SVD powers topic modeling on document-term matrices; in **recommender systems**, it extracts latent user and item factors, while **signal processing** and **computer vision** use it for denoising and compression.
+
+### Computing SVD in Python
+
+Both `scipy.linalg.svd` (used in the lecture notes) and `numpy.linalg.svd` return `Sigma` as a 1D array of descending singular values rather than a full 2D matrix, saving memory for large inputs.
+
+```python title="svd_example.py"
+import numpy as np
+# Equivalent SciPy import from lecture notes: from scipy.linalg import svd
+
+mat = np.array([
+    [5, 3, 1],
+    [5, 3, 0],
+    [1, 0, 5],
+])
+
+U, Sigma, V_transpose = np.linalg.svd(mat)
+print("Singular values:", Sigma)
+```
+
+```text title="Output"
+Singular values: [8.42757145 4.89599358 0.07270729]
+```
+
+The third singular value (`0.0727`) is tiny compared to `8.4276` and `4.8960` because the first two rows `[5, 3, 1]` and `[5, 3, 0]` are nearly identical, placing almost all variance in two directions.
+
+## Eigenvalues and eigenvectors
+
+While SVD describes rectangular maps with two bases ($U$ and $V$), eigenvalues and eigenvectors describe how a **square** matrix $A$ scales its invariant directions. Most vectors rotate when multiplied by $A$, whereas an eigenvector stays on the same line and changes only in length.
+
+:::note[Definition]
+A nonzero vector $x$ is an **eigenvector** of a square $n \times n$ matrix $A$ with scalar **eigenvalue** $\lambda$ if:
+$$A x = \lambda x$$
+Rearranging gives $(A - \lambda I)x = 0$, which has nonzero solutions only when:
+$$\det(A - \lambda I) = 0$$
+:::
+
+Eigenvalues and eigenvectors power three core workflows: **PCA** uses covariance eigenvectors as orthogonal axes of maximum variance, **spectral clustering** partitions graphs via Laplacian eigenvectors, and **SVD** relies on the relation that $\sigma_i^2$ equals the eigenvalues of $A^T A$ and $A A^T$, with $V$ and $U$ holding their eigenvectors.
+
+### Computing eigenvalues and eigenvectors in NumPy
+
+Call `np.linalg.eig(A)` for `(eigenvalues, eigenvectors)` or `np.linalg.eigvals(A)` for eigenvalues alone. Legacy notes use `np.mat([[2, 4], [5, 7]])`, which was removed in NumPy 2.0, so modern code uses `np.array(...)`.
+
+```python title="eig_example.py"
+import numpy as np
+
+mat = np.array([[2, 4], [5, 7]])
+eigenvalues, eigenvectors = np.linalg.eig(mat)
+
+print("Eigenvalues:", eigenvalues)
+print("Eigenvectors (columns):\n", eigenvectors)
+print("Eigenvalues only:", np.linalg.eigvals(mat))
+```
+
+```text title="Output"
+Eigenvalues: [-0.62347538+0.j  9.62347538+0.j]
+Eigenvectors (columns):
+ [[-0.83619408+0.j -0.46462222+0.j]
+ [ 0.54843365+0.j -0.885509  +0.j]]
+Eigenvalues only: [-0.62347538+0.j  9.62347538+0.j]
+```
+
+NumPy 2.x may print `+0.j` on real eigenvalues when returning a complex-capable dtype. Each eigenvector is stored as a normalized **column**, so `eigenvectors[:, 0]` pairs with `-0.62347538`.
+
+<WorkedExample title="Worked example: eigenvalues and eigenvectors by hand">
+  <p slot="problem">Find the eigenvalues and eigenvectors of $A = \begin{bmatrix} 4 & 2 \\ 1 & 3 \end{bmatrix}$ and their unit-length NumPy form.</p>
+
+  **Step 1. Solve $\det(A - \lambda I) = 0$.**
+
+  $$\det \begin{bmatrix} 4 - \lambda & 2 \\ 1 & 3 - \lambda \end{bmatrix} = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0$$
+
+  This gives eigenvalues $\lambda_1 = 5$ and $\lambda_2 = 2$.
+
+  **Step 2. Solve $(A - 5I)x = 0$ for $\lambda_1 = 5$.**
+
+  $$\begin{bmatrix} -1 & 2 \\ 1 & -2 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \implies x_1 = 2x_2$$
+
+  Taking $x_2 = 1$ gives $x^{(1)} = [2, 1]^T$, or unit vector $[0.8944, 0.4472]^T$.
+
+  **Step 3. Solve $(A - 2I)x = 0$ for $\lambda_2 = 2$.**
+
+  $$\begin{bmatrix} 2 & 2 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \implies x_1 = -x_2$$
+
+  Taking $x_2 = 1$ gives $x^{(2)} = [-1, 1]^T$, or unit vector $[-0.7071, 0.7071]^T$.
+</WorkedExample>
+
+## Common mistakes and exam checks
+
+Lost marks on SVD and eigenvalue questions usually stem from mixing up row/column storage or NumPy return shapes.
+
+:::caution[Common mistake]
+Reading eigenvectors from rows instead of columns in `eigenvalues, eigenvectors = np.linalg.eig(A)`. The vector paired with `eigenvalues[i]` is always the column `eigenvectors[:, i]`, never `eigenvectors[i, :]`.
+:::
+
+Check these three rules when verifying hand calculations or code:
+
+- **SVD reconstruction shape:** Because `np.linalg.svd(A)` returns 1D `Sigma` and already-transposed `V_transpose`, reconstruct a square matrix via `U @ np.diag(Sigma) @ V_transpose`.
+- **Non-symmetric matrices:** General square matrices can have complex eigenvalues, whereas real symmetric matrices ($A = A^T$) always yield real eigenvalues and orthogonal eigenvectors.
+- **Deprecated wrapper:** Replace `np.mat(...)` with `np.array(...)` because `np.mat` was removed in NumPy 2.0.
+
+<QuickCheck items={[
+  { q: 'Why can SVD factor a 3 by 5 matrix when np.linalg.eig cannot?', a: 'Eigendecomposition requires a square matrix, whereas SVD maps between separate row and column spaces using orthogonal matrices U and V^T.' },
+  { q: 'How do you index the eigenvector for eigenvalues[1] in np.linalg.eig(A)?', a: 'Use column eigenvectors[:, 1], because NumPy stores eigenvectors column-wise.' },
+  { q: 'How do singular values of A relate to eigenvalues of A^T A?', a: 'Singular values sigma_i are the non-negative square roots of the eigenvalues of A^T A.' },
+]} />
