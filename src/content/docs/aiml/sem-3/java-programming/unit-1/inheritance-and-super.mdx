@@ -1,0 +1,209 @@
+---
+title: "Inheritance and the super Keyword"
+description: "How Java classes reuse and extend behavior through inheritance, member visibility, constructor chaining, super, and final."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+When several classes share common fields and behavior, duplicating that code in every class makes bug fixes slow and error-prone. **Inheritance** lets a new class (the **subclass**) acquire members from an existing class (the **superclass**) using the `extends` keyword. This models an **IS-A relationship**, such as a `Manager` *is an* `Employee`, allowing shared logic to live in one place while subclasses add specialized members.
+
+:::note[Definition]
+**Inheritance** is the mechanism by which a subclass acquires the non-private fields and methods of a superclass via `extends`, establishing an IS-A hierarchy for code reuse and specialization.
+:::
+
+## Types of inheritance
+
+Java supports three class inheritance topologies directly and intentionally forbids a fourth to keep method and state resolution unambiguous.
+
+```mermaid
+flowchart TD
+    A1["A"] --> B1["B (Single)"]
+    A2["A"] --> B2["B"]
+    B2 --> C2["C (Multilevel)"]
+    A3["A"] --> B3["B (Hierarchical)"]
+    A3 --> C3["C (Hierarchical)"]
+```
+
+- **Single inheritance:** one subclass extends one superclass directly, such as `class Car extends Vehicle`.
+- **Multilevel inheritance:** a class extends another subclass, forming a chain such as `ElectricCar extends Car` where `Car extends Vehicle`.
+- **Hierarchical inheritance:** two or more subclasses share the same superclass, such as `Car extends Vehicle` and `Bike extends Vehicle`.
+- **Multiple class inheritance (disallowed):** Java rejects `class C extends A, B` to avoid the **diamond problem**, where two parent classes inherit from a common ancestor and define conflicting implementations or duplicate fields.
+
+When a class genuinely needs multiple independent contracts, it implements multiple [interfaces in Java](../../unit-2/interfaces-in-java/) instead of extending multiple classes.
+
+## Member access rules across subclasses
+
+A subclass does not blindly gain direct access to every member of its superclass. As introduced in [access control](../classes-objects-constructors-and-methods/), Java's four visibility levels determine which members a subclass can name directly based on package membership.
+
+| Modifier | Same class | Subclass (same package) | Subclass (other package) | Non-subclass (other package) |
+|---|---|---|---|---|
+| `private` | Yes | No | No | No |
+| Default (package) | Yes | Yes | No | No |
+| `protected` | Yes | Yes | Yes | No |
+| `public` | Yes | Yes | Yes | Yes |
+
+A `private` field is not accessible by name inside a subclass, so the subclass must read or update it through `public` or `protected` methods in the superclass. Constructors are never inherited, regardless of their access modifier, though a subclass invokes them during object creation.
+
+## Constructor execution order and super
+
+Creating a subclass object also initializes the superclass part inside it, so constructors always execute in **superclass-to-subclass order** starting from `java.lang.Object`.
+
+1. **Compiler insertion of `super()`:** if a subclass constructor does not begin with `super(...)` or `this(...)`, the compiler inserts a no-argument `super()` call as its first statement.
+2. **Upward call, downward body:** constructor calls travel up the hierarchy to `Object`, then constructor bodies finish from `Object` down to the concrete subclass.
+3. **Parameterized superclass constructors:** when a superclass defines only parameterized constructors, the compiler removes its default no-argument constructor, so the subclass must call `super(args)` explicitly on the first line.
+
+Beyond chaining constructors, `super` resolves name hiding and method specialization inside a subclass. Writing `super.field` accesses a superclass field hidden by a same-named subclass field, and `super.method()` calls the superclass version of an overridden method (covered further in [polymorphism and abstract classes](../polymorphism-and-abstract-classes/)).
+
+```java title="Manager.java"
+class Employee {
+    private String name;
+    protected String role = "Staff";
+
+    Employee(String name) {
+        this.name = name;
+        System.out.println("Employee constructor: " + name);
+    }
+
+    String summary() {
+        return name + " (" + role + ")";
+    }
+}
+
+class Manager extends Employee {
+    String role = "Manager"; // hides Employee.role
+    private int teamSize;
+
+    Manager(String name, int teamSize) {
+        super(name); // must be line 1
+        this.teamSize = teamSize;
+        System.out.println("Manager constructor: team=" + teamSize);
+    }
+
+    @Override
+    String summary() {
+        return super.summary() + ", team=" + teamSize;
+    }
+
+    void printDetails() {
+        System.out.println("Super summary: " + super.summary());
+        System.out.println("Sub summary: " + summary());
+        System.out.println("Sub role: " + role + ", Super role: " + super.role);
+    }
+
+    public static void main(String[] args) {
+        Manager mgr = new Manager("Asha", 6);
+        mgr.printDetails();
+    }
+}
+```
+
+```text title="Output"
+Employee constructor: Asha
+Manager constructor: team=6
+Super summary: Asha (Staff)
+Sub summary: Asha (Staff), team=6
+Sub role: Manager, Super role: Staff
+```
+
+<WorkedExample title="Worked example: tracing a three-level constructor chain">
+  <p slot="problem">Trace the output of <code>new Laptop(16)</code> when <code>Device</code> has a no-arg constructor printing <code>Device:5V</code>, <code>Computer extends Device</code> has <code>Computer(int ram)</code> printing <code>Computer:16GB</code>, and <code>Laptop extends Computer</code> calls <code>super(ram)</code> before printing <code>Laptop:ready</code>.</p>
+
+  **Step 1.** `new Laptop(16)` invokes `Laptop(int ram)` with `ram = 16`, whose first line is `super(16)`.
+
+  **Step 2.** `Computer(16)` begins without an explicit `super(...)`, so the compiler inserts `super()`, invoking `Device()`.
+
+  **Step 3.** `Device()` implicitly calls `Object()`, completes `Object()`, and prints `Device:5V`.
+
+  **Step 4.** Control returns to `Computer(16)`, printing `Computer:16GB`, and finally returns to `Laptop(16)`, printing `Laptop:ready`.
+
+  **Answer:** The program prints `Device:5V`, then `Computer:16GB`, then `Laptop:ready`.
+</WorkedExample>
+
+## Preventing overriding and inheritance with final
+
+Extending the constant behavior seen in [final variables](../static-final-nested-and-strings/), Java uses `final` on methods and classes to lock down an inheritance hierarchy.
+
+- **Final methods:** declaring `final void verifyToken()` allows subclasses to inherit and invoke `verifyToken()`, while causing a compile-time error if any subclass tries to override it.
+- **Final classes:** declaring `final class String` forbids any class from extending `String`, guaranteeing that its immutability and security invariants cannot be altered by a subclass.
+
+:::caution[Common mistake]
+Placing any statement (even `System.out.println(...)`) before `super(...)` causes a compile-time error, because the superclass state must be initialized before subclass code runs. Also, defining a parameterized constructor in a superclass suppresses its default no-arg constructor, breaking subclasses that rely on an implicit `super()`.
+:::
+
+<QuickCheck items={[
+  { q: 'Why does Java disallow multiple class inheritance with extends?', a: 'To avoid the diamond problem, where inheriting fields or concrete method bodies from two parent classes creates ambiguity.' },
+  { q: 'Which superclass members are accessible to a subclass in a different package?', a: 'Only public and protected members; private and package-private (default) members are not accessible by name.' },
+  { q: 'What happens if a subclass constructor omits super(...) when the superclass only defines a parameterized constructor?', a: 'Compilation fails because the compiler inserts a no-argument super() call that does not match any superclass constructor.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 15 question(s)</summary>
+
+**Q2(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Explain with an example different types of Inheritance mechanisms.
+
+**Q2(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What are the four principles of Object Oriented Programming. Explain each of them with an example.
+
+**Q2(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Write a Java Program to print factorial of n using Method Recursion. The value of number, n is provided within the program itself.
+
+**Q2(a)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+How do you prevent a method from being overridden? How do you prevent a class from being inherited?
+
+**Q2(b)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Show how to initialize a one-dimensional array of integers to the value 1 through 5.
+
+**Q3(a)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+How Java implements run-time polymorphism?
+
+**Q3(b)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+What is the use of inner classes and briefly explain with a code snippet?
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+List any four benefits of Object-Oriented Development.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Why Static block? When does the static block gets initialized?
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+How to implement inheritance in a child class. Write down the complete code with an example.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Address is a POJO class representing the mailing address containing houseNo, streetName and city as fields. Employee class is also a POJO class which contains fields, name, id, designation and address, where address is the reference object of Address. Write down the Employee and Address classes.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What is the ternary operator. Write down a code snippet with an example.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Does a short-circuit operator always evaluate both of its operands?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+When must an instance variable or method be accessed through an object reference using the dot operator? When can a variable or method be used directly?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+In class hierarchy, in what order are the constructors executed?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

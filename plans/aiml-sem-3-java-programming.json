@@ -1,0 +1,418 @@
+{
+  "branch": "aiml",
+  "branchTitle": "AIML",
+  "semester": "sem-3",
+  "subject": "java-programming",
+  "title": "Java Programming",
+  "conventions": "Code in Java (JDK 17+ / standard Java SE; use javax.servlet.* for Servlets as specified in the PC303CS syllabus). Follow the PC303CS OOP using JAVA (w.e.f. 2025-26) syllabus across Units I-V. Use CamelCase for class/interface names, camelCase for methods/variables, and full runnable class snippets with main() where appropriate.",
+  "units": [
+    {
+      "slug": "unit-1",
+      "title": "Unit 1: OOP Principles, Java Fundamentals, Inheritance, and Polymorphism",
+      "topics": [
+        {
+          "slug": "oop-principles-and-benefits",
+          "title": "OOP Principles and Benefits",
+          "level": "major",
+          "covers": [
+            "Four core principles of Object-Oriented Programming (encapsulation, abstraction, inheritance, polymorphism) with concrete Java examples",
+            "Benefits of Object-Oriented Development (modularity, reusability, maintainability, extensibility, data security)",
+            "Contrast between procedural programming and object-oriented programming"
+          ],
+          "excludes": [
+            "Java syntax for inheritance and super (see inheritance-and-super)",
+            "Dynamic method dispatch and abstract classes (see polymorphism-and-abstract-classes)"
+          ]
+        },
+        {
+          "slug": "java-buzzwords-bytecode-and-program-structure",
+          "title": "Java Buzzwords, Bytecode, and Program Structure",
+          "level": "major",
+          "covers": [
+            "Java buzzwords (simple, object-oriented, platform-independent, secured, robust, architecture-neutral, portable, interpreted, high performance, multithreaded, distributed, dynamic)",
+            "Bytecode compilation model (javac, .class files, JVM, JRE, JDK, Write Once Run Anywhere)",
+            "Simple Java application program structure (class, public static void main(String[] args)) vs Applet program structure",
+            "Using command-line arguments (String[] args)"
+          ],
+          "excludes": [
+            "Full Applet life cycle and Graphics painting (see ../../unit-4/applets-basics-and-lifecycle)",
+            "Data types, operators, and control statements (see data-types-variables-operators-and-control)"
+          ]
+        },
+        {
+          "slug": "data-types-variables-operators-and-control",
+          "title": "Data Types, Variables, Operators, Casting, and Control Statements",
+          "level": "major",
+          "covers": [
+            "Primitive data types (byte, short, int, long, float, double, char, boolean) and variable scope/lifetime",
+            "Type conversion and casting (automatic widening vs explicit narrowing casting, type promotion in expressions)",
+            "Operators and expressions (arithmetic, relational, logical, short-circuit && and || evaluation, bitwise, assignment, ternary ?: operator, precedence)",
+            "Control statements (if-else, switch, while, do-while, for, for-each, break, continue, return)",
+            "One-dimensional and multidimensional arrays (declaration, initialization, length, traversal)"
+          ],
+          "excludes": [
+            "String class and immutability (see static-final-nested-and-strings)",
+            "Wrapper classes for collections (see ../../unit-3/utility-classes-and-scanner)"
+          ]
+        },
+        {
+          "slug": "classes-objects-constructors-and-methods",
+          "title": "Classes, Objects, Constructors, Methods, and Memory",
+          "level": "major",
+          "covers": [
+            "Concepts of classes and objects, dot operator access via object reference vs direct member access inside a class",
+            "Constructors (default, parameterized, copy-style) and constructor overloading",
+            "Methods (parameters, return values, pass-by-value semantics), method overloading, and method recursion (e.g., factorial)",
+            "The this keyword (resolving shadowing, constructor chaining with this())",
+            "Introducing access control (private, default, protected, public) and POJO classes / composition (e.g., Employee has an Address)",
+            "Garbage collection (heap object lifecycle, unreachable objects, System.gc() and finalize() deprecation note)"
+          ],
+          "excludes": [
+            "static, final, and inner classes (see static-final-nested-and-strings)",
+            "Subclass access rules and super (see inheritance-and-super)"
+          ]
+        },
+        {
+          "slug": "static-final-nested-and-strings",
+          "title": "Static, Final, Nested Classes, and String Class",
+          "level": "major",
+          "covers": [
+            "static variables, static methods, and static initialization blocks (when static blocks execute during class loading)",
+            "final variables (constants), final parameters, and overview of final methods/classes",
+            "Nested and inner classes (static nested classes, non-static member inner classes, local inner classes, anonymous inner classes)",
+            "Exploring the String class (immutability, String Constant Pool, length(), charAt(), substring(), equals() vs ==, compareTo(), indexOf(), trim(), replace(), split())"
+          ],
+          "excludes": [
+            "Preventing overriding and inheritance in class hierarchies (see inheritance-and-super)",
+            "StringTokenizer (see ../../unit-3/utility-classes-and-scanner)"
+          ]
+        },
+        {
+          "slug": "inheritance-and-super",
+          "title": "Inheritance and the super Keyword",
+          "level": "major",
+          "covers": [
+            "Inheritance concept (extends keyword, IS-A relationship, code reuse)",
+            "Types of inheritance (single, multilevel, hierarchical, and why Java disallows multiple class inheritance while supporting it via interfaces)",
+            "Member access rules across superclass and subclass (private, default, protected, public)",
+            "Constructor execution order in a class hierarchy (superclass-to-subclass)",
+            "Use of super (calling superclass constructors with super(...) and accessing hidden fields/overridden methods) and final (preventing method overriding and preventing class inheritance)"
+          ],
+          "excludes": [
+            "Dynamic method dispatch and abstract classes (see polymorphism-and-abstract-classes)",
+            "Interface definitions and implementation (see ../../unit-2/interfaces-in-java)"
+          ]
+        },
+        {
+          "slug": "polymorphism-and-abstract-classes",
+          "title": "Polymorphism, Method Overriding, and Abstract Classes",
+          "level": "major",
+          "covers": [
+            "Compile-time polymorphism (overloading) vs run-time polymorphism (method overriding and dynamic binding / dynamic method dispatch)",
+            "Method overriding rules (signature, return type covariance, access modifiers, static/final/private cannot be overridden, @Override)",
+            "Abstract classes and abstract methods (syntax, partial abstraction, constructors in abstract classes, concrete subclass implementation like Vehicle/Car/Bike)",
+            "Object class methods (toString, equals, hashCode) overview"
+          ],
+          "excludes": [
+            "Interfaces and abstract class vs interface comparison (see ../../unit-2/interfaces-in-java)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-2",
+      "title": "Unit 2: Interfaces, Packages, Exception Handling, and Multithreading",
+      "topics": [
+        {
+          "slug": "interfaces-in-java",
+          "title": "Interfaces in Java",
+          "level": "major",
+          "covers": [
+            "Defining an interface (public static final constants, abstract methods, default and static methods)",
+            "Implementing interfaces with implements (single and multiple interfaces, resolving method conflicts)",
+            "Extending interfaces (interface inheritance hierarchies)",
+            "Comparison between abstract classes and interfaces and when to choose each"
+          ],
+          "excludes": [
+            "Abstract classes and dynamic binding details (see ../../unit-1/polymorphism-and-abstract-classes)"
+          ]
+        },
+        {
+          "slug": "packages-in-java",
+          "title": "Packages: Creating, Accessing, and Importing",
+          "level": "minor",
+          "covers": [
+            "Defining and creating a package (package declaration, matching directory hierarchy, compiling with javac -d)",
+            "Accessing packages and CLASSPATH resolution",
+            "Importing packages (import pkg.Class, import pkg.*, static imports, handling name collisions)"
+          ],
+          "excludes": [
+            "General access modifiers (see ../../unit-1/classes-objects-constructors-and-methods)"
+          ]
+        },
+        {
+          "slug": "exception-handling-fundamentals",
+          "title": "Exception Handling Fundamentals",
+          "level": "major",
+          "covers": [
+            "Benefits of exception handling (separating error handling from normal logic, propagating errors, graceful recovery)",
+            "Exception hierarchy (Throwable, Error, Exception, RuntimeException)",
+            "Classification: checked exceptions vs unchecked exceptions with examples and differences",
+            "Built-in exceptions (ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException, NumberFormatException, IllegalArgumentException, IOException, ClassNotFoundException)",
+            "Usage of try, multiple catch blocks, finally, throw, and throws (including try-with-resources note)"
+          ],
+          "excludes": [
+            "Rethrowing exceptions and custom exception subclasses (see rethrowing-and-custom-exceptions)"
+          ]
+        },
+        {
+          "slug": "rethrowing-and-custom-exceptions",
+          "title": "Rethrowing Exceptions and Custom Exception Subclasses",
+          "level": "minor",
+          "covers": [
+            "Rethrowing exceptions from a catch block and exception chaining (initCause / constructor cause)",
+            "Creating custom exception subclasses (extending Exception for checked or RuntimeException for unchecked, e.g., InsufficientFundsException)"
+          ],
+          "excludes": [
+            "try-catch-finally basics and built-in exceptions (see exception-handling-fundamentals)"
+          ]
+        },
+        {
+          "slug": "multithreading-and-thread-lifecycle",
+          "title": "Java Thread Model and Creating Threads",
+          "level": "major",
+          "covers": [
+            "Java Thread Model and thread life cycle states (New, Runnable, Running, Blocked/Waiting/Timed Waiting, Terminated)",
+            "The Main Thread (Thread.currentThread(), name, priority)",
+            "Creating a thread by extending Thread vs implementing Runnable",
+            "Creating multiple threads, using isAlive() and join(), and thread priorities (MIN_PRIORITY, NORM_PRIORITY, MAX_PRIORITY, setPriority, getPriority)"
+          ],
+          "excludes": [
+            "Synchronization, inter-thread communication, and deadlock (see synchronization-communication-and-deadlock)"
+          ]
+        },
+        {
+          "slug": "synchronization-communication-and-deadlock",
+          "title": "Synchronization, Inter-Thread Communication, and Deadlock",
+          "level": "major",
+          "covers": [
+            "Concurrency problems (race conditions, inconsistent shared state, visibility issues) and how synchronization addresses them",
+            "Synchronized methods and synchronized blocks (intrinsic monitor locks)",
+            "Inter-thread communication using wait(), notify(), and notifyAll() (producer-consumer / ATM scenario)",
+            "Deadlock (circular lock dependency between threads, example, and prevention via lock ordering)"
+          ],
+          "excludes": [
+            "Thread creation, join, and priorities (see multithreading-and-thread-lifecycle)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-3",
+      "title": "Unit 3: Collections Framework, Utility Classes, and Java I/O",
+      "topics": [
+        {
+          "slug": "collection-framework-and-lists",
+          "title": "Collection Framework Hierarchy and List Implementations",
+          "level": "major",
+          "covers": [
+            "Overview of the Java Collection Framework and core interfaces (Iterable, Collection, List, Set, Queue, Deque)",
+            "Accessing collections via Iterator and ListIterator (differences in direction, modification, and index access)",
+            "ArrayList and LinkedList (internal backing structure, random access vs insertion/deletion complexity, salient characteristics)",
+            "Sorting collections with Comparable (natural ordering via compareTo) and Comparator (custom ordering via compare)"
+          ],
+          "excludes": [
+            "HashSet, TreeSet, Map, and legacy classes (see sets-maps-and-legacy-classes)"
+          ]
+        },
+        {
+          "slug": "sets-maps-and-legacy-classes",
+          "title": "Sets, Maps, and Legacy Collection Classes",
+          "level": "major",
+          "covers": [
+            "Set implementations: HashSet (hashing, unordered, O(1) average) and TreeSet (Red-Black tree, sorted order)",
+            "Working with Map (HashMap, TreeMap, LinkedHashMap) and the Map.Entry interface (getKey(), getValue(), setValue(), entrySet())",
+            "Legacy classes and interfaces: Vector, Hashtable, Stack, Dictionary, and Enumeration interface",
+            "Key differences between ArrayList and Vector (synchronization, growth policy, iterators)"
+          ],
+          "excludes": [
+            "List implementations and Iterator vs ListIterator (see collection-framework-and-lists)"
+          ]
+        },
+        {
+          "slug": "utility-classes-and-scanner",
+          "title": "Utility Classes: StringTokenizer, BitSet, Dates, Wrappers, and Scanner",
+          "level": "major",
+          "covers": [
+            "Type wrapper classes (Integer, Double, Boolean, Character), autoboxing/unboxing, and why wrappers are needed",
+            "StringTokenizer (constructors, delimiters, hasMoreTokens(), nextToken(), countTokens()) vs String.split()",
+            "BitSet (compact bit-level flags, set/get/and/or/xor, memory efficiency vs boolean[])",
+            "Date, Calendar, and GregorianCalendar (creating, reading fields, manipulating calendar dates)",
+            "Scanner class (reading primitive types, lines, and tokens from System.in and strings)"
+          ],
+          "excludes": [
+            "String class core methods (see ../../unit-1/static-final-nested-and-strings)"
+          ]
+        },
+        {
+          "slug": "java-io-streams-and-file",
+          "title": "Java I/O: File, Byte Streams, and Character Streams",
+          "level": "major",
+          "covers": [
+            "Exploring java.io package, File class and standard file properties/methods (exists, getName, getAbsolutePath, length, canRead, canWrite, isFile, isDirectory, listFiles)",
+            "Java I/O stream classes and interfaces (InputStream, OutputStream, Reader, Writer, AutoCloseable, Closeable)",
+            "Byte streams (FileInputStream, FileOutputStream, BufferedInputStream, BufferedOutputStream, DataInputStream, DataOutputStream for primitives)",
+            "Character streams (FileReader, FileWriter, BufferedReader, BufferedWriter, PrintWriter for formatted text)",
+            "Differences between InputStream and Reader, and between BufferedReader and FileReader (buffering, readLine(), performance)"
+          ],
+          "excludes": [
+            "Object serialization and Externalizable (see serialization-and-externalization)"
+          ]
+        },
+        {
+          "slug": "serialization-and-externalization",
+          "title": "Serialization and Externalization",
+          "level": "major",
+          "covers": [
+            "Object serialization with Serializable, ObjectOutputStream (writeObject), and ObjectInputStream (readObject)",
+            "Object Graph in serialization (serializing nested reference objects like Student -> Address)",
+            "Preventing fields from being serialized using the transient keyword (and static fields), plus serialVersionUID",
+            "Custom serialization by overriding private writeObject() and readObject()",
+            "Externalizable interface (writeExternal() and readExternal() methods) and comparison with Serializable"
+          ],
+          "excludes": [
+            "Byte and character file streams (see java-io-streams-and-file)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-4",
+      "title": "Unit 4: AWT GUI, Event Handling, Applets, and JDBC",
+      "topics": [
+        {
+          "slug": "awt-hierarchy-layouts-and-mvc",
+          "title": "AWT Hierarchy, Layout Managers, Menus, and MVC",
+          "level": "major",
+          "covers": [
+            "The AWT class hierarchy (Object -> Component -> Container -> Panel/Window -> Frame/Dialog; peers and heavyweight components)",
+            "Why layout managers are important in GUI development and core layout managers (FlowLayout, BorderLayout, GridLayout, CardLayout, GridBagLayout, plus Swing BoxLayout)",
+            "Menus in GUI applications (MenuBar, Menu, MenuItem / JMenuBar, JMenu, JMenuItem)",
+            "MVC (Model-View-Controller) architecture in Java GUI development (separation of state, presentation, and event logic)"
+          ],
+          "excludes": [
+            "Swing components like JLabel, JTextField, JTabbedPane, JList (see ../../unit-5/swing-overview-and-basic-controls and ../../unit-5/swing-containers-lists-and-combos)",
+            "Event handling listeners and adapters (see delegation-event-model-and-adapters)"
+          ]
+        },
+        {
+          "slug": "applets-basics-and-lifecycle",
+          "title": "Applet Basics, Architecture, and Skeleton",
+          "level": "minor",
+          "covers": [
+            "Applet basics, execution inside a browser/appletviewer, and security restrictions",
+            "Applet life cycle and skeleton methods (init(), start(), paint(Graphics g), stop(), destroy())",
+            "Simple Applet program displaying text/shapes and HTML <applet> tag attributes (note on modern deprecation)"
+          ],
+          "excludes": [
+            "Java application main() structure (see ../../unit-1/java-buzzwords-bytecode-and-program-structure)",
+            "Delegation event handling (see delegation-event-model-and-adapters)"
+          ]
+        },
+        {
+          "slug": "delegation-event-model-and-adapters",
+          "title": "Delegation Event Model, Listeners, and Adapter Classes",
+          "level": "major",
+          "covers": [
+            "Delegation Event Model (Event Source, Event Object, Event Listener, registration and notification flow)",
+            "Event classes (ActionEvent, MouseEvent, KeyEvent, ItemEvent, WindowEvent, FocusEvent)",
+            "Event Listener interfaces (ActionListener, MouseListener, MouseMotionListener, KeyListener, ItemListener, WindowListener)",
+            "Handling mouse and keyboard events with complete examples",
+            "Adapter classes (MouseAdapter, MouseMotionAdapter, KeyAdapter, WindowAdapter) and why they simplify multi-method listener interfaces"
+          ],
+          "excludes": [
+            "Swing-specific event handling nuances and Swing components (see ../../unit-5/swing-overview-and-basic-controls)"
+          ]
+        },
+        {
+          "slug": "jdbc-architecture-and-crud",
+          "title": "JDBC Architecture, Drivers, and CRUD Operations",
+          "level": "major",
+          "covers": [
+            "Introduction to JDBC (java.sql package) and JDBC Architecture (2-tier and 3-tier models, DriverManager, Connection, Statement, ResultSet)",
+            "JDBC Drivers (Type 1 JDBC-ODBC Bridge, Type 2 Native-API, Type 3 Network Protocol, Type 4 Thin/Pure Java Driver)",
+            "Step-by-step CRUD operations (Create, Read, Update, Delete) using Connection, Statement, PreparedStatement, executeQuery(), executeUpdate(), and ResultSet",
+            "Connecting to non-conventional databases (NoSQL / document / key-value stores such as MongoDB via Java drivers or JDBC wrappers)"
+          ],
+          "excludes": [
+            "Servlets and HTTP request handling (see ../../unit-5/servlet-lifecycle-and-tomcat)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-5",
+      "title": "Unit 5: Swing Components and Java Servlets",
+      "topics": [
+        {
+          "slug": "swing-overview-and-basic-controls",
+          "title": "Exploring Swing: Labels, Text Fields, and Buttons",
+          "level": "major",
+          "covers": [
+            "Swing foundations (lightweight components, pluggable look-and-feel, Swing's modified MVC delegate model, Swing event handling with ActionListener/ItemListener)",
+            "JLabel and ImageIcon (text, icons, alignment)",
+            "JTextField (single-line input, getText(), setText(), ActionEvent)",
+            "Swing buttons: JButton, JToggleButton, JCheckBox, and JRadioButton with ButtonGroup",
+            "Differences between a checkbox (JCheckBox) and a radio button (JRadioButton)"
+          ],
+          "excludes": [
+            "Layout managers overview (see ../../unit-4/awt-hierarchy-layouts-and-mvc)",
+            "Swing container/list components (see swing-containers-lists-and-combos)"
+          ]
+        },
+        {
+          "slug": "swing-containers-lists-and-combos",
+          "title": "Swing Containers, Lists, and Combo Boxes",
+          "level": "major",
+          "covers": [
+            "JTabbedPane (organizing panels into tabs, addTab(), tab placement)",
+            "JScrollPane (wrapping scrollable components like JTextArea or JList, scroll policies)",
+            "JList (displaying selectable item lists, DefaultListModel, ListSelectionModel, ListSelectionListener)",
+            "JComboBox (dropdown selection, editable vs non-editable, addItem(), getSelectedItem(), ActionListener/ItemListener)"
+          ],
+          "excludes": [
+            "Basic Swing controls and button types (see swing-overview-and-basic-controls)"
+          ]
+        },
+        {
+          "slug": "servlet-lifecycle-and-tomcat",
+          "title": "Servlet Architecture, Life Cycle, and Tomcat",
+          "level": "major",
+          "covers": [
+            "Servlet overview (server-side Java components, comparison with CGI)",
+            "Servlet life cycle (loading, instantiation, init(), service(), destroy())",
+            "Servlet API and javax.servlet package (Servlet, GenericServlet, ServletRequest, ServletResponse, ServletConfig, ServletContext)",
+            "Using Apache Tomcat (directory layout, WEB-INF/web.xml deployment descriptor, @WebServlet annotation) and a simple servlet",
+            "Reading servlet initialization parameters (getInitParameter) and request parameters (getParameter)"
+          ],
+          "excludes": [
+            "HttpServlet, doGet, doPost, and HTTP response headers (see http-servlets-requests-and-responses)"
+          ]
+        },
+        {
+          "slug": "http-servlets-requests-and-responses",
+          "title": "HTTP Servlets: Handling Requests and Responses",
+          "level": "minor",
+          "covers": [
+            "javax.servlet.http package (HttpServlet, HttpServletRequest, HttpServletResponse, HttpSession, Cookie)",
+            "Handling HTTP GET and POST requests with doGet() and doPost()",
+            "Reading request headers/parameters and generating HTTP responses (setContentType(), getWriter(), sendRedirect())"
+          ],
+          "excludes": [
+            "GenericServlet life cycle and Tomcat deployment setup (see servlet-lifecycle-and-tomcat)"
+          ]
+        }
+      ]
+    }
+  ]
+}

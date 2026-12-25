@@ -1,0 +1,182 @@
+---
+title: "Interfaces in Java"
+description: "Defining and implementing Java interfaces, resolving multiple-inheritance conflicts, extending interfaces, and choosing between interfaces and abstract classes."
+---
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Java forbids a class from extending more than one superclass (see [inheritance and super](../../unit-1/inheritance-and-super/)) because inheriting two independent sets of fields and method bodies creates ambiguity. An interface solves this limitation by separating *what* a class can do from *what* it inherits. Classes across completely different inheritance trees can promise the same behavior by adopting the same interface contract.
+
+:::note[Definition]
+An **interface** is a reference type declared with the `interface` keyword that defines a behavioral contract of constants and methods which implementing classes agree to fulfill.
+:::
+
+## Defining an interface
+
+An interface declaration replaces the `class` keyword with `interface` and omits constructors and mutable instance state, so you cannot instantiate an interface directly with `new`. Since Java 8, an interface body can declare four distinct kinds of members.
+
+- **Constants:** every variable declared inside an interface is implicitly `public`, `static`, and `final`, so it must be initialized immediately and cannot be reassigned.
+- **Abstract methods:** any method declared without a body is implicitly `public` and `abstract`, requiring every concrete implementing class to provide an implementation.
+- **Default methods:** marked with `default`, these carry a method body that implementing classes inherit automatically, allowing interfaces to evolve without breaking existing code.
+- **Static methods:** marked with `static`, these utility methods belong strictly to the interface itself and are called through the interface name rather than an implementing object.
+
+```java title="Discountable.java"
+public interface Discountable {
+    double MAX_RATE = 0.30; // implicitly public static final
+
+    double applyDiscount(double amount); // implicitly public abstract
+
+    default double loyaltyBonus() {
+        return 0.05;
+    }
+
+    static double capRate(double rate) {
+        return Math.min(rate, MAX_RATE);
+    }
+}
+```
+
+Note that Java 9 also added `private` helper methods inside interfaces so multiple `default` methods can share internal logic without exposing it to callers.
+
+## Implementing interfaces and resolving conflicts
+
+A class adopts an interface using the `implements` keyword and can list multiple interfaces separated by commas. Even if the class extends one superclass, it may still implement several interfaces at once, enabling multiple inheritance of type without duplicating instance state.
+
+When a class implements an interface, it must implement every abstract method with explicit `public` visibility or else declare the class itself as `abstract`. If two implemented interfaces define methods with identical signatures, Java resolves the clash using three deterministic rules.
+
+1. **Compatible abstract methods:** if both interfaces declare the same abstract method signature and return type, a single `public` implementation in the class satisfies both contracts; incompatible return types trigger a compile-time error.
+2. **Conflicting default methods:** if two interfaces supply `default` methods with the exact same signature, the compiler rejects the class until you override that method explicitly and either write new logic or choose a parent version via `InterfaceName.super.methodName()`.
+3. **Class-wins rule:** if a superclass provides a concrete method matching an interface `default` method, the superclass method always wins automatically.
+
+The following program combines two pricing contracts that share a conflicting `default` method `bonusRate()` and calculates a final invoice total.
+
+```java title="CheckoutDemo.java"
+interface MemberDiscount {
+    double applyDiscount(double amount);
+
+    default double bonusRate() {
+        return 0.05;
+    }
+}
+
+interface FestivalOffer {
+    default double bonusRate() {
+        return 0.10;
+    }
+}
+
+class OnlineOrder implements MemberDiscount, FestivalOffer {
+    @Override
+    public double applyDiscount(double amount) {
+        double rate = bonusRate();
+        return amount * (1.0 - rate);
+    }
+
+    @Override
+    public double bonusRate() {
+        // Resolve conflict by combining or selecting an explicit super version
+        return Math.max(MemberDiscount.super.bonusRate(), FestivalOffer.super.bonusRate());
+    }
+}
+
+public class CheckoutDemo {
+    public static void main(String[] args) {
+        OnlineOrder order = new OnlineOrder();
+        double payable = order.applyDiscount(2000.0);
+        System.out.printf("Applied rate: %.0f%%%n", order.bonusRate() * 100);
+        System.out.printf("Final payable: %.2f%n", payable);
+    }
+}
+```
+
+```text title="Output"
+Applied rate: 10%
+Final payable: 1800.00
+```
+
+## Extending interfaces
+
+Just as classes inherit from classes with `extends`, an interface can inherit from one or more parent interfaces using `extends`. An interface never uses `implements` because an interface cannot provide concrete state or guarantee a full implementation.
+
+```mermaid
+flowchart TD
+    R["Readable (read)"] -->|extended by| RW["ReadWriteChannel (flush)"]
+    W["Writable (write)"] -->|extended by| RW
+    RW -->|implemented by| FC["FileChannel"]
+```
+
+A sub-interface inherits all constants, abstract methods, and `default` methods from its parent interfaces, though interface `static` methods are never inherited by sub-interfaces or implementing classes. Any concrete class implementing `ReadWriteChannel` must implement `read()`, `write()`, and `flush()`, while `FileChannel` can still be referenced through `Readable`, `Writable`, or `ReadWriteChannel` variables.
+
+## Abstract classes vs. interfaces
+
+For the internal rules of abstract classes and dynamic binding, refer to [polymorphism and abstract classes](../../unit-1/polymorphism-and-abstract-classes/). While both types support abstraction and runtime polymorphism, they serve different structural roles in a design.
+
+| Feature | Abstract class | Interface |
+|---|---|---|
+| Multiple inheritance | Single superclass via `extends` | Multiple interfaces via `implements` |
+| Fields | Mutable or final, any visibility | Implicitly `public static final` constants |
+| Constructors | Allowed; invoked through `super()` | Not allowed |
+| Methods | Abstract and concrete methods | Abstract, `default`, `static`, `private` |
+| Member visibility | `private`, default, `protected`, `public` | Implicitly `public` (except `private` helpers) |
+
+Choose an **abstract class** when closely related classes share common state, constructor initialization, or protected helper code in a clear *IS-A* hierarchy. Choose an **interface** when unrelated classes share a *CAN-DO* capability—such as sorting or serialization—or when a class must combine multiple independent contracts.
+
+:::caution[Common mistake]
+Writing `void applyDiscount(double amount)` without `public` inside an implementing class fails compilation with `"attempting to assign weaker access privileges"`, because interface methods are implicitly `public` while omitted class modifiers default to package-private.
+:::
+
+<QuickCheck items={[
+  { q: 'What modifiers are applied implicitly to every field declared inside a Java interface?', a: 'Every interface field is implicitly public, static, and final, so it behaves as a shared constant and must be initialized at declaration.' },
+  { q: 'How does a class resolve a conflict when two implemented interfaces define the same default method?', a: 'The class must override the method and either provide new logic or select one parent implementation using InterfaceName.super.methodName().' },
+  { q: 'Why cannot an interface define a constructor or mutable instance fields?', a: 'An interface represents a stateless behavioral contract rather than an instantiable object template, so constructors and instance state belong only in classes.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 10 question(s)</summary>
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Discuss about exception handling in detail. With code
+
+**Q2(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the difference between abstract class and interface? Write a program to create an abstract class Vehicle with abstract method startEngine() and implement it in Car and Bike sub classes.
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Assume an ATM withdrawal scenario, create two threads one that performing withdraw operation continuously and another monitoring low balance on a given account number. Use synchronized block or method on shared balance and throw InsufficientFundsException when balance is less than the withdrawal amount.
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Write a program that attempts to convert a string array of mixed values into integers. Use exception handling to skip non-numeric values and continue processing.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Describe the Checked and Unchecked Exceptions by providing an example for each of them. Mention any 2 differences.
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What do you understand about Concurrency problems. How can such problems be addressed.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the use of the 'throws' keyword?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+How many ways can a thread be created. Write down the examples using code snippets.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+What are the advantages of exception handling mechanism?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Name a few java built in exception.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

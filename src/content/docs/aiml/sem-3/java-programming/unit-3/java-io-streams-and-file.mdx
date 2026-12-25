@@ -1,0 +1,272 @@
+---
+title: "Java I/O: File, Byte Streams, and Character Streams"
+description: "How java.io inspects paths with File and transfers binary or text data through byte streams, character streams, and AutoCloseable wrappers."
+---
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Programs read inputs and write results to disks, terminals, and networks through the `java.io` package. Rather than writing separate code for every storage device, Java models data movement through uniform **streams** while using the `File` class to inspect pathnames and directories.
+
+:::note[Definition]
+A **stream** in `java.io` is an ordered sequence of data bytes or characters flowing from a source into a program (input stream) or from a program to a destination (output stream).
+:::
+
+```mermaid
+flowchart LR
+    Start["Need I/O?"] --> Choice(["Binary or text?"])
+    Choice -- "Binary (bytes)" --> ByteBase["InputStream / OutputStream"]
+    Choice -- "Text (chars)" --> CharBase["Reader / Writer"]
+    ByteBase --> ByteBuf["BufferedInputStream / BufferedOutputStream"]
+    ByteBase --> DataStr["DataInputStream / DataOutputStream"]
+    CharBase --> CharBuf["BufferedReader / BufferedWriter"]
+    CharBase --> PrintW["PrintWriter"]
+```
+
+## The File class and file metadata
+
+Creating a `File` object represents an abstract pathname on disk without opening or creating the file itself. You use `File` to check permissions, inspect sizes, or list directory entries before opening a stream, whereas saving whole objects belongs to [Serialization and Externalization](../serialization-and-externalization/).
+
+| Method | Return type | Purpose |
+|---|---|---|
+| `exists()` | `boolean` | Checks whether the file or directory exists on disk |
+| `getName()` | `String` | Returns the file or directory name without parent folders |
+| `getAbsolutePath()` | `String` | Returns the complete path starting from the filesystem root |
+| `length()` | `long` | Returns the file size in bytes (`0` if missing) |
+| `canRead()` | `boolean` | Reports whether the program has permission to read |
+| `canWrite()` | `boolean` | Reports whether the program has permission to modify |
+| `isFile()` | `boolean` | Returns `true` if the path points to a normal file |
+| `isDirectory()` | `boolean` | Returns `true` if the path points to a folder |
+| `listFiles()` | `File[]` | Returns an array of entries inside a directory (`null` if not a directory) |
+
+The program below inspects a directory and prints metadata for each entry inside it.
+
+```java title="FileInfoDemo.java"
+import java.io.File;
+
+public class FileInfoDemo {
+    public static void main(String[] args) {
+        File folder = new File("notes");
+        System.out.println("Exists: " + folder.exists());
+        System.out.println("Path: " + folder.getAbsolutePath());
+
+        if (folder.isDirectory()) {
+            File[] entries = folder.listFiles();
+            if (entries != null) {
+                for (File item : entries) {
+                    System.out.println(item.getName() + " | file=" + item.isFile()
+                            + " | bytes=" + item.length()
+                            + " | rw=" + item.canRead() + "/" + item.canWrite());
+                }
+            }
+        }
+    }
+}
+```
+
+```text title="Output"
+Exists: true
+Path: /workspace/notes
+syllabus.txt | file=true | bytes=420 | rw=true/true
+unit3 | file=false | bytes=0 | rw=true/true
+```
+
+## Stream hierarchy and resource closing
+
+Every `java.io` stream inherits from one of four abstract base classes and implements cleanup contracts so operating-system file descriptors are not leaked. When a stream is declared inside a `try-with-resources` block (covered in [Exception Handling Fundamentals](../../unit-2/exception-handling-fundamentals/)), Java calls `close()` automatically when the block exits.
+
+- **AutoCloseable (`java.lang`):** defines `close() throws Exception` and makes any implementing resource eligible for `try-with-resources`.
+- **Closeable (`java.io`):** extends `AutoCloseable` with `close() throws IOException`, signaling a stream or channel that can fail during release.
+- **InputStream and OutputStream:** serve as abstract superclasses for reading and writing 8-bit raw bytes (`0` to `255`).
+- **Reader and Writer:** serve as abstract superclasses for reading and writing 16-bit Unicode characters (`0` to `65535`).
+
+## Byte streams for binary data
+
+Byte streams handle images, audio, compiled `.class` files, and primitive binary records without altering any bit patterns. You typically layer wrapper streams around a file stream using the decorator pattern so buffering or primitive encoding happens in memory.
+
+- **FileInputStream and FileOutputStream:** read or write raw bytes directly from or to a file, invoking the operating system on unbuffered calls.
+- **BufferedInputStream and BufferedOutputStream:** wrap another byte stream with an in-memory buffer (8 KB by default) to batch system calls and boost throughput.
+- **DataInputStream and DataOutputStream:** layer over byte streams to read and write primitive types and UTF strings via paired methods such as `writeInt()`, `writeDouble()`, `writeUTF()`, and their `read*` counterparts in big-endian binary order.
+
+```java title="BinaryRecordDemo.java"
+import java.io.*;
+
+public class BinaryRecordDemo {
+    public static void main(String[] args) throws IOException {
+        try (DataOutputStream out = new DataOutputStream(
+                new BufferedOutputStream(new FileOutputStream("student.dat")))) {
+            out.writeInt(101);
+            out.writeDouble(8.75);
+            out.writeUTF("Asha");
+        }
+
+        try (DataInputStream in = new DataInputStream(
+                new BufferedInputStream(new FileInputStream("student.dat")))) {
+            int roll = in.readInt();
+            double gpa = in.readDouble();
+            String name = in.readUTF();
+            System.out.println(roll + " " + name + " " + gpa);
+        }
+    }
+}
+```
+
+```text title="Output"
+101 Asha 8.75
+```
+
+Note that `DataInputStream` must read fields in the exact type sequence that `DataOutputStream` wrote them, because binary files contain no field labels.
+
+## Character streams for text
+
+Character streams translate between 16-bit Unicode `char` values inside the JVM and encoded bytes on disk using a character encoding such as UTF-8. Using character streams instead of byte streams prevents multi-byte characters like `₹` or accented letters from splitting across reads.
+
+- **FileReader and FileWriter:** connect directly to text files and perform character encoding/decoding for individual characters or character arrays.
+- **BufferedReader and BufferedWriter:** buffer character arrays in memory (8192 characters by default) and add `readLine()` on input and `newLine()` on output.
+- **PrintWriter:** wraps a `Writer` or `File` to provide `print()`, `println()`, and `printf()`, reporting errors through `checkError()` rather than throwing `IOException`.
+
+```java title="TextLogDemo.java"
+import java.io.*;
+
+public class TextLogDemo {
+    public static void main(String[] args) throws IOException {
+        try (PrintWriter writer = new PrintWriter(
+                new BufferedWriter(new FileWriter("log.txt")))) {
+            writer.printf("Roll: %d, Score: %.1f%n", 101, 92.5);
+            writer.println("Status: Pass");
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader("log.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        }
+    }
+}
+```
+
+```text title="Output"
+Roll: 101, Score: 92.5
+Status: Pass
+```
+
+## Key comparisons and common pitfalls
+
+Examiners frequently test why Java provides separate hierarchies for bytes and characters, and why wrapping `FileReader` inside `BufferedReader` matters in practice.
+
+| Feature | `InputStream` | `Reader` |
+|---|---|---|
+| Data unit | 8-bit raw byte (`0` to `255`) | 16-bit Unicode character (`0` to `65535`) |
+| Typical target | Images, audio, binary records | Plain text, CSV, configuration files |
+| Encoding awareness | None; transfers raw bytes unchanged | Converts bytes via a character encoding |
+| End-of-stream marker | `read()` returns `-1` | `read()` returns `-1` (`readLine()` returns `null`) |
+
+Comparing `BufferedReader` with `FileReader` highlights the role of buffering and line-oriented convenience methods.
+
+| Feature | `FileReader` | `BufferedReader` |
+|---|---|---|
+| Role | Source stream reading from a file | Wrapper adding an in-memory buffer to any `Reader` |
+| Line reading | Reads `int` or `char[]` only | Provides `readLine()` returning a whole `String` |
+| Performance | More frequent underlying decoding calls on small reads | Refills an 8192-char buffer in bulk, reducing I/O overhead |
+
+:::caution[Common mistake]
+Casting the `int` returned by `read()` to `byte` or `char` before testing `!= -1`. Because `(char) -1` becomes `\uFFFF`, `ch != -1` stays `true` forever, and casting to `byte` turns a valid `0xFF` byte into `-1` and stops reading early. Always store `read()` in an `int` first.
+:::
+
+<QuickCheck items={[
+  { q: 'Why does creating new File("report.txt") not create a file on disk?', a: 'File only represents a pathname and lets you inspect metadata; a file is created only by calling createNewFile() or opening an output stream.' },
+  { q: 'Which byte streams read and write primitive values such as int and double?', a: 'DataInputStream and DataOutputStream, usually layered over BufferedInputStream or BufferedOutputStream.' },
+  { q: 'What happens if you read a file created by DataOutputStream using BufferedReader?', a: 'The output appears garbled because DataOutputStream writes raw binary bytes rather than human-readable character encodings.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 20 question(s)</summary>
+
+**Q4(b)** · <span class="pyq-badge medium">6 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Dec 2024 / Jan 2025, Main (CSE), Dec 2024 / Jan 2025, Main (CSE)
+
+Write down the interface hierarchy of the Collection interface using a neat sketch. Write down all of the concrete class implementations available in the hierarchy with their salient characteristics.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Develop a program using PrintWriter to write employee records with employee_id, employee_name and salary into a text file.
+
+**Q4(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is a BitSet? Explain with an appropriate example where using BitSet is more efficient than using a boolean array.
+
+**Q4(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Differentiate between StringTokenizer and split() method. When would you prefer one over the other? Write a program to read a sentence from the user and split it in to words.
+
+**Q6(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the difference between BufferedReader and FileReader? Write a program that uses BufferedReader to count the number of lines in a file.
+
+**Q6(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Write a program to implement custom serialization by overriding writeObject() and readObject() methods.
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Using the PrintWriter Class, develop a program to save the contents provided within the program itself.
+
+**Q4(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Using StringTokenizer class, display all the tokens by splitting them into protocol, host-name, port , path and searchword of the given address.
+For example: String, address = "http://www.gallant.com:8080/Find?noble";
+Format is: protocol: // hostname [ : port ] / path [ ? searchwords ]
+
+**Q6(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Develop a program to serialize the Student Object state. Address is a POJO Class with the fields: HNo, streetName, city, pin. A Student is also a POJO Class with the fields: name, RNo, specialization, address where address is the reference object of Address. Assume the applicable data types.
+
+**Q6(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What is an Object Graph that is applicable to serialization. How is it achieved that the given object variables NOT get serialized from the plain object.
+
+**Q6(a)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Write a program that demonstrates Data Output Stream and Data Input Stream which writes and then reads back various types of data to and from a file.
+
+**Q6(b)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Explain about comparator and comparable and also mention the snippet to sort accounts by last name using comparator.
+
+**Q7(b)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Explain about serialization and externalization and mention the methods used in both
+
+**Q8(b)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Write a program, to specify the name of the source file and the destination file and copy the contents of file from source to destination.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is an Iterator? How is it different from ListIterator?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the difference between InputStream and Reader?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What is the important difference between the List implementations, ArrayList and Vector.
+
+**Q1** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Write a short notes on Map.Entry interface and what are the methods that give you access to a map entry.
+
+**Q2** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Mention the reason why type wrappers are needed.
+
+**Q5** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+File defines many methods that obtain the standard properties of a File object, list the various File properties.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

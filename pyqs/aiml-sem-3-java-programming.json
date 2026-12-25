@@ -1,0 +1,602 @@
+{
+  "papers": [
+    {
+      "id": "2025-dec-main",
+      "title": "Dec 2025 / Jan 2026, Main (AI&ML)",
+      "date": "2025-12",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "short-note",
+          "same_as": null,
+          "text": "List any four benefits of Object-Oriented Development."
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "explain",
+          "same_as": null,
+          "text": "What is the use of the 'throws' keyword?"
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "compare",
+          "same_as": null,
+          "text": "What is an Iterator? How is it different from ListIterator?"
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is the delegation event model?"
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "compare",
+          "same_as": null,
+          "text": "What is the difference between InputStream and Reader?"
+        },
+        {
+          "id": "1-f",
+          "number": "1(f)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "Why Static block? When does the static block gets initialized?"
+        },
+        {
+          "id": "2-a",
+          "number": "2(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain with an example different types of Inheritance mechanisms."
+        },
+        {
+          "id": "2-b",
+          "number": "2(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "compare",
+          "same_as": null,
+          "text": "What is the difference between abstract class and interface? Write a program to create an abstract class Vehicle with abstract method startEngine() and implement it in Car and Bike sub classes."
+        },
+        {
+          "id": "3-a",
+          "number": "3(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Develop a program using PrintWriter to write employee records with employee_id, employee_name and salary into a text file."
+        },
+        {
+          "id": "3-b",
+          "number": "3(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "code",
+          "same_as": null,
+          "text": "Assume an ATM withdrawal scenario, create two threads one that performing withdraw operation continuously and another monitoring low balance on a given account number. Use synchronized block or method on shared balance and throw InsufficientFundsException when balance is less than the withdrawal amount."
+        },
+        {
+          "id": "4-a",
+          "number": "4(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "What is a BitSet? Explain with an appropriate example where using BitSet is more efficient than using a boolean array."
+        },
+        {
+          "id": "4-b",
+          "number": "4(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "compare",
+          "same_as": null,
+          "text": "Differentiate between StringTokenizer and split() method. When would you prefer one over the other? Write a program to read a sentence from the user and split it in to words."
+        },
+        {
+          "id": "5-a",
+          "number": "5(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-4",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain event delegation model with an example."
+        },
+        {
+          "id": "5-b",
+          "number": "5(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-4",
+          "type": "code",
+          "same_as": null,
+          "text": "Write a program to create a menu bar with File -> New, Open, Exit and show message on selecting each item."
+        },
+        {
+          "id": "6-a",
+          "number": "6(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "compare",
+          "same_as": null,
+          "text": "What is the difference between BufferedReader and FileReader? Write a program that uses BufferedReader to count the number of lines in a file."
+        },
+        {
+          "id": "6-b",
+          "number": "6(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Write a program to implement custom serialization by overriding writeObject() and readObject() methods."
+        },
+        {
+          "id": "7-a",
+          "number": "7(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-4",
+          "type": "code",
+          "same_as": null,
+          "text": "Create a GUI calculator using GridLayout that performs basic arithmetic operations on numbers 0-5 such as add, multiply and divide. Use event listeners for button clicks and display the result in a text field."
+        },
+        {
+          "id": "7-b",
+          "number": "7(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "code",
+          "same_as": null,
+          "text": "Write a program that attempts to convert a string array of mixed values into integers. Use exception handling to skip non-numeric values and continue processing."
+        }
+      ]
+    },
+    {
+      "id": "2024-dec-main",
+      "title": "Dec 2024 / Jan 2025, Main (CSE)",
+      "date": "2024-12",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "code",
+          "same_as": null,
+          "text": "How to implement inheritance in a child class. Write down the complete code with an example."
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "code",
+          "same_as": null,
+          "text": "How many ways can a thread be created. Write down the examples using code snippets."
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "compare",
+          "same_as": null,
+          "text": "What is the important difference between the List implementations, ArrayList and Vector."
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-5",
+          "type": "explain",
+          "same_as": null,
+          "text": "What do you understand about the MVC pattern applicable to java swing GUI models"
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "code",
+          "same_as": null,
+          "text": "Address is a POJO class representing the mailing address containing houseNo, streetName and city as fields. Employee class is also a POJO class which contains fields, name, id, designation and address, where address is the reference object of Address. Write down the Employee and Address classes."
+        },
+        {
+          "id": "1-f",
+          "number": "1(f)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "What is the ternary operator. Write down a code snippet with an example."
+        },
+        {
+          "id": "2-a",
+          "number": "2(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "What are the four principles of Object Oriented Programming. Explain each of them with an example."
+        },
+        {
+          "id": "2-b",
+          "number": "2(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-1",
+          "type": "code",
+          "same_as": null,
+          "text": "Write a Java Program to print factorial of n using Method Recursion. The value of number, n is provided within the program itself."
+        },
+        {
+          "id": "3-a",
+          "number": "3(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "compare",
+          "same_as": null,
+          "text": "Describe the Checked and Unchecked Exceptions by providing an example for each of them. Mention any 2 differences."
+        },
+        {
+          "id": "3-b",
+          "number": "3(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Using the PrintWriter Class, develop a program to save the contents provided within the program itself."
+        },
+        {
+          "id": "4-a",
+          "number": "4(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Using StringTokenizer class, display all the tokens by splitting them into protocol, host-name, port , path and searchword of the given address.\nFor example: String, address = \"http://www.gallant.com:8080/Find?noble\";\nFormat is: protocol: // hostname [ : port ] / path [ ? searchwords ]"
+        },
+        {
+          "id": "4-b",
+          "number": "4(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "diagram",
+          "same_as": null,
+          "text": "Write down the interface hierarchy of the Collection interface using a neat sketch. Write down all of the concrete class implementations available in the hierarchy with their salient characteristics."
+        },
+        {
+          "id": "5-a",
+          "number": "5(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-4",
+          "type": "explain",
+          "same_as": null,
+          "text": "Why are the Layout managers important in GUI development. Describe all of the Layout managers used in swing development."
+        },
+        {
+          "id": "5-b",
+          "number": "5(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-5",
+          "type": "code",
+          "same_as": null,
+          "text": "Using java swing GUI, develop a program to form a pattern of series of 5 terms where each term is separated by a comma( ',') from the provided seed and the step/increment values. The 1st term is seed value and any of the next term is the sum of step value and the previous term. The GUI will have a total of 4 components: 2 Text Fields, a Button and a Label which should appear in the same order. The first TextField is meant for entering the seed and the second Text field is for step value. When the button is clicked, the series of the pattern should be displayed in the label. [For Example, seed is 8 and the step is 4, the pattern would look like as: 8, 12, 16, 20, 24]"
+        },
+        {
+          "id": "6-a",
+          "number": "6(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Develop a program to serialize the Student Object state. Address is a POJO Class with the fields: HNo, streetName, city, pin. A Student is also a POJO Class with the fields: name, RNo, specialization, address where address is the reference object of Address. Assume the applicable data types."
+        },
+        {
+          "id": "6-b",
+          "number": "6(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "What is an Object Graph that is applicable to serialization. How is it achieved that the given object variables NOT get serialized from the plain object."
+        },
+        {
+          "id": "7-a",
+          "number": "7(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-3",
+          "type": "diagram",
+          "same_as": "2024-dec-main:4-b",
+          "text": "Write down the interface hierarchy of the Collection interface using a neat sketch. Write down all of the concrete class implementations available in the hierarchy with their salient characteristics."
+        },
+        {
+          "id": "7-b",
+          "number": "7(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "explain",
+          "same_as": null,
+          "text": "What do you understand about Concurrency problems. How can such problems be addressed."
+        }
+      ]
+    },
+    {
+      "id": "2025-nov-mid2",
+      "title": "Nov 2025, Class Test-II (CSE)",
+      "date": "2025-11",
+      "questions": [
+        {
+          "id": "1",
+          "number": "1",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Write a short notes on Map.Entry interface and what are the methods that give you access to a map entry."
+        },
+        {
+          "id": "2",
+          "number": "2",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "Mention the reason why type wrappers are needed."
+        },
+        {
+          "id": "3",
+          "number": "3",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "explain",
+          "same_as": null,
+          "text": "What do adapter classes do?"
+        },
+        {
+          "id": "4",
+          "number": "4",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-5",
+          "type": "compare",
+          "same_as": null,
+          "text": "What is the difference between a checkbox and a radio button?"
+        },
+        {
+          "id": "5",
+          "number": "5",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "File defines many methods that obtain the standard properties of a File object, list the various File properties."
+        },
+        {
+          "id": "6-a",
+          "number": "6(a)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Write a program that demonstrates Data Output Stream and Data Input Stream which writes and then reads back various types of data to and from a file."
+        },
+        {
+          "id": "6-b",
+          "number": "6(b)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain about comparator and comparable and also mention the snippet to sort accounts by last name using comparator."
+        },
+        {
+          "id": "7-a",
+          "number": "7(a)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-5",
+          "type": "explain",
+          "same_as": null,
+          "text": "What is MVC architecture? How does Java swing make use of it?"
+        },
+        {
+          "id": "7-b",
+          "number": "7(b)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-3",
+          "type": "compare",
+          "same_as": null,
+          "text": "Explain about serialization and externalization and mention the methods used in both"
+        },
+        {
+          "id": "8-a",
+          "number": "8(a)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-5",
+          "type": "explain",
+          "same_as": null,
+          "text": "What type of event handling mechanism is used by Swing, explain in detail."
+        },
+        {
+          "id": "8-b",
+          "number": "8(b)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-3",
+          "type": "code",
+          "same_as": null,
+          "text": "Write a program, to specify the name of the source file and the destination file and copy the contents of file from source to destination."
+        }
+      ]
+    },
+    {
+      "id": "2025-sep-mid1",
+      "title": "Sep 2025, Class Test-I (CSE)",
+      "date": "2025-09",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "Does a short-circuit operator always evaluate both of its operands?"
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "When must an instance variable or method be accessed through an object reference using the dot operator? When can a variable or method be used directly?"
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "In class hierarchy, in what order are the constructors executed?"
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "short-note",
+          "same_as": null,
+          "text": "What are the advantages of exception handling mechanism?"
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": "Part A",
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Name a few java built in exception."
+        },
+        {
+          "id": "2-a",
+          "number": "2(a)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "How do you prevent a method from being overridden? How do you prevent a class from being inherited?"
+        },
+        {
+          "id": "2-b",
+          "number": "2(b)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-1",
+          "type": "code",
+          "same_as": null,
+          "text": "Show how to initialize a one-dimensional array of integers to the value 1 through 5."
+        },
+        {
+          "id": "3-a",
+          "number": "3(a)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "How Java implements run-time polymorphism?"
+        },
+        {
+          "id": "3-b",
+          "number": "3(b)",
+          "section": "Part B",
+          "marks": 5,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "What is the use of inner classes and briefly explain with a code snippet?"
+        },
+        {
+          "id": "4",
+          "number": "4",
+          "section": "Part B",
+          "marks": 10,
+          "unit": "unit-2",
+          "type": "explain",
+          "same_as": null,
+          "text": "Discuss about exception handling in detail. With code"
+        }
+      ]
+    }
+  ]
+}

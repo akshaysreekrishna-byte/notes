@@ -1,0 +1,195 @@
+---
+title: "Exception Handling Fundamentals"
+description: "Why Java uses exceptions, the Throwable hierarchy, checked and unchecked classification, built-in exceptions, and try-catch-finally, throw, and throws."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Programs regularly encounter unexpected conditions at run time, such as dividing by zero, reading past the end of an array, or opening a missing file. Without a structured mechanism, the Java Virtual Machine (JVM) halts the program immediately and prints a stack trace. Exception handling lets a program detect these failures cleanly and recover without crashing.
+
+:::note[Definition]
+An **exception** is an object created at run time to represent an abnormal event that disrupts the normal flow of instructions in a program.
+:::
+
+## Why exception handling matters
+
+In older procedural code, functions returned special sentinel values such as `-1` or `null` to signal failure. Checking those return codes after every call clutters business logic and makes it easy for a caller to ignore an error silently. Java's exception mechanism solves this problem in three ways.
+
+- **Separating error handling from normal logic:** Placing the main workflow inside a `try` block and recovery steps inside `catch` blocks keeps normal execution paths clean and readable.
+- **Propagating errors up the call stack:** A helper method that detects a problem can pass the exception upward automatically until a caller with enough context handles it.
+- **Graceful recovery:** Programs can log diagnostics, warn the user, release open resources, or retry with safe defaults instead of terminating abruptly.
+
+## The Java exception hierarchy
+
+Every exception and error object in Java inherits from `java.lang.Throwable`. Only subclasses of `Throwable` can be thrown by the JVM or by user code via the `throw` keyword, and only `Throwable` types can appear in a `catch` parameter.
+
+```mermaid
+flowchart TD
+    T["java.lang.Throwable"] --> ER["java.lang.Error (JVM failures)"]
+    T --> EX["java.lang.Exception (Recoverable conditions)"]
+    ER --> OOM["OutOfMemoryError / StackOverflowError"]
+    EX --> CHK["Checked Exceptions (IOException, ClassNotFoundException)"]
+    EX --> RE["java.lang.RuntimeException (Unchecked)"]
+    RE --> UNK["ArithmeticException, NullPointerException"]
+```
+
+- **Throwable:** The root superclass of all errors and exceptions, providing `getMessage()` and `printStackTrace()` to inspect failures.
+- **Error:** Serious system-level problems caused by the environment or JVM, such as `OutOfMemoryError` or `StackOverflowError`, which applications normally cannot recover from.
+- **Exception:** Conditions that a well-written application can reasonably anticipate, catch, and handle.
+- **RuntimeException:** A direct subclass of `Exception` representing programming bugs such as null dereferences or invalid array indices, checked only at run time.
+
+When an application needs domain-specific error types or needs to re-emit a caught failure, developers create custom subclasses or rethrow exceptions, covered in [rethrowing and custom exceptions](../rethrowing-and-custom-exceptions/).
+
+## Checked vs. unchecked exceptions
+
+Java divides exceptions into checked and unchecked categories based on whether the compiler (`javac`) enforces handling before the program can compile. `Error` and `RuntimeException` (along with all their subclasses) are unchecked, while every other subclass of `Exception` is checked.
+
+| Feature | Checked exception | Unchecked exception |
+|---|---|---|
+| Base class | `Exception` (excluding `RuntimeException`) | `RuntimeException` or `Error` |
+| Compile-time rule | Must be caught or declared with `throws` | No compile-time `try` or `throws` required |
+| Typical cause | External failures (files, network, missing class) | Logic bugs (null reference, bad index, zero divisor) |
+| Examples | `IOException`, `ClassNotFoundException` | `ArithmeticException`, `NullPointerException` |
+
+## Built-in exceptions in Java
+
+The `java.lang` and `java.io` packages provide standard exception classes for common failure conditions. Memorizing their category and exact trigger helps avoid both runtime surprises and exam mistakes.
+
+| Exception class | Category | Triggering condition |
+|---|---|---|
+| `ArithmeticException` | Unchecked | Illegal arithmetic operation, such as integer division by zero |
+| `NullPointerException` | Unchecked | Calling a method or accessing a field on a `null` reference |
+| `ArrayIndexOutOfBoundsException` | Unchecked | Indexing an array with a negative index or an index `>= length` |
+| `NumberFormatException` | Unchecked | Parsing a non-numeric string with `Integer.parseInt()` |
+| `IllegalArgumentException` | Unchecked | Passing an invalid or out-of-range argument to a method |
+| `IOException` | Checked | Input/output failure, such as a missing file or broken stream |
+| `ClassNotFoundException` | Checked | Dynamic class loading via `Class.forName()` fails to find the class |
+
+## Using try, catch, finally, throw, and throws
+
+Java coordinates exception handling through five keywords. When an exception occurs inside a `try` block, the JVM constructs an exception object and exits the block immediately. It then inspects the `catch` clauses in order, enters the first matching handler, and executes the `finally` block afterward regardless of whether an exception was thrown or caught.
+
+Use `throw` inside a method body to raise an exception object explicitly, and `throws` in a method signature to declare checked exceptions the method passes to its caller. For `AutoCloseable` resources (see [Java I/O streams](../../unit-3/java-io-streams-and-file/)), `try-with-resources` (`try (FileReader fr = new FileReader("in.txt"))`) closes the resource automatically on exit instead of requiring `finally`.
+
+```java title="ExceptionKeywordsDemo.java"
+import java.io.IOException;
+
+public class ExceptionKeywordsDemo {
+    static int dividePositive(int a, int b) throws IOException {
+        if (b < 0) {
+            throw new IllegalArgumentException("Divisor cannot be negative: " + b);
+        }
+        if (a == 999) {
+            throw new IOException("Simulated I/O log failure");
+        }
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        try {
+            int result = dividePositive(20, 0);
+            System.out.println("Result = " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Caught arithmetic error: " + e.getMessage());
+        } catch (IllegalArgumentException | IOException e) {
+            System.out.println("Caught validation or I/O error: " + e.getMessage());
+        } finally {
+            System.out.println("Cleanup in finally block always runs.");
+        }
+    }
+}
+```
+
+```text title="Output"
+Caught arithmetic error: / by zero
+Cleanup in finally block always runs.
+```
+
+## Tracing execution and common pitfalls
+
+Tracing how control jumps between `try`, multiple `catch` clauses, and `finally` prevents subtle bugs when writing handlers for exams or production code.
+
+<WorkedExample title="Worked example: tracing multiple catch blocks and finally">
+  <p slot="problem">Trace <code>dividePositive(20, -4)</code> in <code>ExceptionKeywordsDemo</code> above and state the exact output.</p>
+
+  **Step 1.** `try` calls `dividePositive(20, -4)`. Since `-4 < 0`, `throw` creates an `IllegalArgumentException` and exits the method before division runs.
+
+  **Step 2.** The first handler, `catch (ArithmeticException e)`, does not match.
+
+  **Step 3.** The multi-catch `catch (IllegalArgumentException | IOException e)` matches and prints `Caught validation or I/O error: Divisor cannot be negative: -4`.
+
+  **Step 4.** Control enters `finally` and prints `Cleanup in finally block always runs.`
+
+  **Answer:** Two lines print: the second `catch` message followed by the `finally` message.
+</WorkedExample>
+
+:::caution[Common mistake]
+Writing `catch (Exception e)` before a narrower handler such as `catch (ArithmeticException e)` causes a compile-time error (`exception ArithmeticException has already been caught`). Always order `catch` blocks from most specific subclass to most general superclass, and remember that `finally` executes even if `try` or `catch` contains a `return` statement (unless `System.exit(0)` terminates the JVM).
+:::
+
+<QuickCheck items={[
+  {
+    q: 'Why does javac reject a method that calls Class.forName() without try-catch or throws?',
+    a: 'ClassNotFoundException is a checked exception (a direct subclass of Exception, not RuntimeException), so the compiler requires the method to handle or declare it.'
+  },
+  {
+    q: 'What is the difference between throw and throws?',
+    a: 'throw appears inside a method body to raise a single exception instance explicitly, whereas throws appears in a method signature to declare exception types that the method may propagate to its caller.'
+  },
+  {
+    q: 'Can a try block be written without a catch block?',
+    a: 'Yes, a try block is valid with only a finally block (try-finally) or as a try-with-resources statement, though any checked exceptions inside must still be declared with throws.'
+  }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 10 question(s)</summary>
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Discuss about exception handling in detail. With code
+
+**Q2(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the difference between abstract class and interface? Write a program to create an abstract class Vehicle with abstract method startEngine() and implement it in Car and Bike sub classes.
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Assume an ATM withdrawal scenario, create two threads one that performing withdraw operation continuously and another monitoring low balance on a given account number. Use synchronized block or method on shared balance and throw InsufficientFundsException when balance is less than the withdrawal amount.
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Write a program that attempts to convert a string array of mixed values into integers. Use exception handling to skip non-numeric values and continue processing.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Describe the Checked and Unchecked Exceptions by providing an example for each of them. Mention any 2 differences.
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What do you understand about Concurrency problems. How can such problems be addressed.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the use of the 'throws' keyword?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+How many ways can a thread be created. Write down the examples using code snippets.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+What are the advantages of exception handling mechanism?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Name a few java built in exception.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}
