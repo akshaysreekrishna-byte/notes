@@ -1,0 +1,38 @@
+name: Study Site CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate topic pages & PYQ answers
+        run: |
+          for plan in plans/*.json; do
+            echo "Checking $plan..."
+            python3 .agents/skills/study-site-builder/scripts/check_topics.py "$plan"
+            python3 .agents/skills/study-site-builder/scripts/check_answers.py "$plan"
+          done
+
+      - name: Rebuild generated pages and check Astro build
+        run: |
+          python3 .agents/skills/study-site-builder/scripts/build_pages.py
+          npm run build

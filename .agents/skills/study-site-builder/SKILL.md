@@ -39,6 +39,7 @@ Write `plans/<branch>-<semester>-<subject>.json`. The sidebar, overview pages an
 ```
 
 - Every syllabus item appears in exactly one topic's `covers`. This stops gaps and repeats between subagents that cannot see each other's work.
+- **Cross-branch sharing:** If two or more branches (e.g., CSE, IT, AIML) share the **exact same syllabus** for a subject, keep one canonical plan + notes folder and list the additional branches in `"sharedBranches": [{"branch": "cse", "branchTitle": "Computer Science"}]` (plus optional `"regulation": "CBCS"`). If the syllabus differs between branches, create a separate `plans/<branch>-<semester>-<subject>.json` and content folder.
 - One topic is one page a student would search for. Split anything needing more than about 1200 words.
 - `level` is `major` (600 to 900 words) or `minor` (150 to 300).
 - Slugs use lowercase letters, digits and hyphens, and are unique within the subject. Do not use `pyqs`, `index` or `images`.
@@ -158,7 +159,7 @@ You are writing model answers to previous year questions. Do not plan, delegate 
 
 Start ONE batch, read its answers yourself, and fix the instructions if needed. Then run the rest 3 batches at a time, waiting for each group to finish. Continue one at a time if you hit a rate or quota limit. If `invoke_subagent` is not available, tell the user and write the answers yourself, one batch at a time.
 
-Then run `python <skill>/scripts/check_answers.py plans/<file>.json`. Send each failing answer to a new subagent with the same prompt plus the exact problem lines. After two failed retries, leave it and report it. The script cannot judge correctness: read at least one answer of each mark size and check it against the notes. Then run step 5 (images) again.
+Then run `python <skill>/scripts/check_answers.py plans/<file>.json`. Send each failing answer to a new subagent with the same prompt plus the exact problem lines. After two failed retries, leave it and report it. The script cannot judge correctness: read at least one answer of each mark size and check it against the notes, and run a dedicated math/code verification check on `derive`, `numerical`, and `code` answers. Then run step 5 (images) again.
 
 ### How the PYQ pages are arranged
 

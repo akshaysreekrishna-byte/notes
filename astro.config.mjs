@@ -15,8 +15,11 @@ const tree = [];
 for (const file of fs.readdirSync('plans').filter((f) => f.endsWith('.json')).sort()) {
   const p = JSON.parse(fs.readFileSync(`plans/${file}`, 'utf8'));
   const base = `${p.branch}/${p.semester}/${p.subject}`;
+  const branches = [p.branchTitle, ...(p.sharedBranches || []).map((b) => b.branchTitle || b.branch)].filter(Boolean);
+  const branchLabel = [...new Set(branches)].join(' / ');
+  const regLabel = p.regulation ? ` · ${p.regulation}` : '';
   tree.push({
-    label: `${p.title} (${p.branchTitle}, ${p.semester})`,
+    label: `${p.title} (${branchLabel}, ${p.semester}${regLabel})`,
     items: [
       ...page('Overview', `${base}/index`, base),
       ...p.units.map((u) => ({

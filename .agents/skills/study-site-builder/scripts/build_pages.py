@@ -99,8 +99,20 @@ def main():
         group_map = pyqlib.groups(papers, problems)
         everything = pyqlib.unique(group_map)
         base = f"{plan['branch']}/{plan['semester']}/{plan['subject']}"
+        branches = [plan.get("branchTitle", plan["branch"])] + [
+            b.get("branchTitle") or b.get("branch", "")
+            for b in plan.get("sharedBranches", [])
+            if isinstance(b, dict)
+        ]
+        branch_label = " / ".join(dict.fromkeys(b for b in branches if b))
+        reg_label = f" · {plan['regulation']}" if plan.get("regulation") else ""
         unit_titles = {u["slug"]: u["title"] for u in plan["units"]}
         overview = []
+        if plan.get("sharedBranches") or plan.get("regulation"):
+            meta_bits = [f"**Branches:** {branch_label}"]
+            if plan.get("regulation"):
+                meta_bits.append(f"**Regulation:** {plan['regulation']}")
+            overview += [" · ".join(meta_bits), ""]
         for unit in plan["units"]:
             slug = unit["slug"]
             of_unit = [g for g in everything if g["unit"] == slug]
@@ -139,6 +151,8 @@ def main():
             lines = []
             for paper in sorted(papers, key=lambda p: p["date"], reverse=True):
                 lines += [f"## {paper['title']}", ""]
+                if paper.get("paperPdf"):
+                    lines += [f"[Download original question paper (PDF)]({paper['paperPdf']})", ""]
                 section = None
                 for q in paper["questions"]:
                     if q["section"] and q["section"] != section:
@@ -147,11 +161,11 @@ def main():
                     lines += dropdown(q, group_map[pyqlib.ref(q)], name, os.path.dirname(page), unit_titles)
             write(page, f"Question papers: {plan['title']}", lines)
             overview.append("[All question papers](pyqs/)")
-            index += [f"## {plan['title']} ({plan['branchTitle']}, {plan['semester']})", ""]
+            index += [f"## {plan['title']} ({branch_label}, {plan['semester']}{reg_label})", ""]
             index += [f"- {p['title']}" for p in sorted(papers, key=lambda p: p["date"], reverse=True)]
             index += ["", f"[Open the papers](../{base}/pyqs/)", ""]
         write(f"{DOCS}/{base}/index.md", plan["title"], overview)
-        home.append(f"- [{plan['title']}]({base}/) ({plan['branchTitle']}, {plan['semester']})")
+        home.append(f"- [{plan['title']}]({base}/) ({branch_label}, {plan['semester']}{reg_label})")
 
     write(f"{DOCS}/index.md", "Study Notes", home)
     write(f"{DOCS}/pyqs/index.md", "All question papers", index or ["No papers added yet."])

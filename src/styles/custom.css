@@ -76,3 +76,10 @@ pre.mermaid svg { max-height:420px; margin-inline:auto; cursor:zoom-in; }
 .card { border:1px solid var(--border-subtle); border-inline-start:5px solid #0f9d8a; border-radius:.75rem; background:var(--surface-elevated); padding:1rem 1.25rem; }
 .card .katex-display { text-align:left; border-inline-start:2px solid var(--border-subtle); padding-inline-start:1rem; }
 .quick .sl-markdown-content > :is(p:not(:has(.katex-display)), ul:not(:has(strong)), ol:not(:has(strong)), .expressive-code, pre) { display:none; }
+
+@media print {
+  header.header, nav.sidebar, .right-sidebar-container, .tools, .pagination-links { display:none !important; }
+  .main-frame, .main-pane { padding-inline:0 !important; margin:0 !important; width:100% !important; max-width:none !important; }
+  details { break-inside:avoid; }
+  details > *:not(summary) { display:block !important; }
+}
