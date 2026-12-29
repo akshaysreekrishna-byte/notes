@@ -1,0 +1,112 @@
+---
+title: "Register Transfer Language, Bus, and Memory Transfers"
+description: "Symbolic RTL notation, conditional transfer hardware, MUX and tri-state common buses, and memory read and write micro-operations."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A computer moves binary words between internal registers on every clock pulse. **Register Transfer Language (RTL)** replaces lengthy English descriptions with concise symbols showing each transfer and its triggering condition. For system-level CPU, memory, and I/O buses, see [Computer Function, Components, and Bus Interconnections](../computer-function-and-bus-interconnections/); for ALU and shift circuits, see [Arithmetic, Logic, Shift Micro-operations, and ALSU](../arithmetic-logic-and-shift-micro-operations/).
+
+:::note[Definition]
+A **micro-operation** is an elementary operation performed on data in one or more registers during one clock pulse. **RTL** is the symbolic notation specifying micro-operation sequences and their control conditions.
+:::
+
+## RTL notation and basic symbols
+
+RTL names registers with uppercase letters (`AR`, `PC`, `DR`, `R2`), denotes copies with a replacement arrow, and precedes conditional transfers with a Boolean **control function** and colon.
+
+| Symbol | Example | Meaning |
+|---|---|---|
+| Letters & digits | `AR`, `PC`, `R2` | Register name |
+| Parentheses | `R2(0-7)`, `PC(H)` | Bit range or register half |
+| Arrow | $R2 \leftarrow R1$ | Copies `R1` into `R2` on clock edge |
+| Colon | $P: R2 \leftarrow R1$ | Executes only when $P = 1$ |
+| Comma | $R2 \leftarrow R1, R1 \leftarrow R2$ | Simultaneous micro-operations |
+| Brackets | `M[AR]` | Memory word at address `AR` |
+
+Commas bind multiple micro-operations to the same clock edge:
+
+$$T: R2 \leftarrow R1, \; R1 \leftarrow R2$$
+
+Because edge-triggered flip-flops sample inputs before updating, `R2` and `R1` swap values simultaneously without a temporary register.
+
+## Hardware for conditional register transfer
+
+The statement $P: R2 \leftarrow R1$ maps directly to synchronous hardware. A control circuit drives the parallel `Load` input of `R2`, while the $n$ outputs of `R1` wire straight to the data inputs of `R2`.
+
+```mermaid
+flowchart LR
+  C["Control Circuit"] -->|"P (Load)"| R2["Register R2 (n-bit)"]
+  R1["Register R1 (n-bit)"] -->|"n parallel lines"| R2
+  CLK["Clock"] -->|"Rising edge"| R2
+```
+
+Each conditional transfer runs in three ordered steps:
+
+1. **Control evaluation:** the control circuit holds $P = 0$ until the condition holds, keeping `R2` unchanged.
+2. **Data setup:** once $P = 1$, `Load` activates while the $n$ bits of `R1` sit at `R2`'s inputs.
+3. **Synchronous latch:** on the next rising clock edge, `R2` captures all $n$ bits while `R1` keeps its original value.
+
+The transfer happens at the clock transition *after* $P$ becomes `1`, never asynchronously mid-cycle.
+
+## Common bus system for registers
+
+Dedicated point-to-point wiring between $k$ registers of $n$ bits needs $k(k - 1)$ multi-bit paths. A **common bus** avoids that quadratic cost by sharing one $n$-bit path, carrying data from a single selected source register per clock pulse.
+
+### Multiplexer-based common bus
+
+A multiplexer bus uses $n$ multiplexers of size $k \times 1$ (one per bit slice) with $\lceil \log_2 k \rceil$ shared select lines. In Morris Mano's 4-register example (`A`, `B`, `C`, `D`, 4 bits each), four $4 \times 1$ multiplexers form $BUS_0$–$BUS_3$, and $S_1 S_0$ chooses the source: `00` (`A`), `01` (`B`), `10` (`C`), or `11` (`D`).
+
+$$BUS \leftarrow C, \; R1 \leftarrow BUS \quad \text{is written as} \quad R1 \leftarrow C$$
+
+<WorkedExample title="Worked example: sizing a multiplexer common bus">
+  <p slot="problem">A CPU has 8 registers (R0 through R7), each 16 bits wide. Find the multiplexer count, size, and select lines.</p>
+
+  **Step 1.** One multiplexer per bit position gives **16 multiplexers**.
+
+  **Step 2.** Selecting from 8 registers gives size **$8 \times 1$**.
+
+  **Step 3.** Addressing 8 inputs needs $\log_2 8 = 3$ select lines ($S_2, S_1, S_0$).
+
+  **Answer:** 16 multiplexers of size $8 \times 1$ with 3 select lines.
+</WorkedExample>
+
+### Three-state buffer common bus
+
+A **three-state (tri-state) buffer** adds an enable input to a standard buffer, letting each register share a bus wire without multiplexers.
+
+- **Enabled (`E = 1`):** drives logic `0` or `1` onto the bus line.
+- **High-impedance (`E = 0`):** acts as an open circuit, isolating the register from the bus.
+- **Decoder control:** a $\lceil \log_2 k \rceil$-to-$k$ decoder enables only one buffer per bus line at a time.
+
+| Feature | Multiplexer bus | Tri-state buffer bus |
+|---|---|---|
+| Per-bit hardware | One $k \times 1$ MUX | $k$ wired tri-state buffers |
+| Selection logic | Shared select inputs | Single enable decoder |
+| Contention risk | None | High if two enables overlap |
+| Scalability | Wide MUXs grow bulky | Easy to tap extra registers |
+| Bidirectional use | Separate paths needed | Naturally bidirectional |
+
+:::caution[Common mistake]
+Enabling two tri-state buffers onto one bus line simultaneously causes **bus contention** (a short between `1` and `0`), corrupting data and risking gate damage. Always drive enables from a decoder guaranteeing mutual exclusion.
+:::
+
+## Memory transfer operations
+
+In Mano's notation, `M[AR]` denotes the memory word addressed by the **Address Register** (`AR`). Data moves through the **Data Register** (`DR`) or another CPU register under `Read` and `Write` control signals.
+
+$$Read: \; DR \leftarrow M[AR]$$
+
+$$Write: \; M[AR] \leftarrow DR$$
+
+- **Memory Read:** loads `AR` with the target address and asserts `Read`, copying `M[AR]` into `DR` non-destructively (memory retains the word).
+- **Memory Write:** places the address in `AR` and data in `DR`, then asserts `Write` to overwrite `M[AR]`.
+
+Students commonly lose marks by omitting brackets on `M[AR]`, reversing the transfer arrow, or claiming a read erases memory.
+
+<QuickCheck items={[
+  { q: 'Why does T: R2 <- R1, R1 <- R2 swap values safely?', a: 'Edge-triggered registers sample their old inputs simultaneously before updating on the same clock edge.' },
+  { q: 'What failure occurs if two tri-state buffers enable at once?', a: 'Bus contention occurs, driving conflicting logic levels onto one line and risking gate damage.' },
+  { q: 'Does DR <- M[AR] clear the memory location?', a: 'No. Memory reads are non-destructive; M[AR] keeps its stored word.' },
+]} />

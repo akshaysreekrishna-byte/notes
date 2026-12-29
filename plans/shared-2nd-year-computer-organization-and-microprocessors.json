@@ -1,0 +1,490 @@
+{
+  "year": "2nd year",
+  "sharedBranches": [
+    {
+      "branch": "aiml",
+      "branchTitle": "AIML",
+      "semester": "sem-4"
+    },
+    {
+      "branch": "cse",
+      "branchTitle": "CSE",
+      "semester": "sem-3"
+    }
+  ],
+  "subject": "computer-organization-and-microprocessors",
+  "title": "Computer Organization and Microprocessors",
+  "conventions": "Follow Morris Mano (Basic Computer, RTL, CPU, Pipelining, Memory) for Units I-III, Ramesh Gaonkar (Intel 8085) for Unit IV, and standard Intel 8051 notation for Unit V. Write RTL transfers with left arrow $\\leftarrow$, control functions with colon (e.g., $T_0: AR \\leftarrow PC$), and hexadecimal values with trailing `H` (e.g., `2050H`) for 8085/8051 assembly and `0x` only when writing C. Name Basic Computer registers `AR`, `PC`, `DR`, `AC`, `IR`, `TR`, `INPR`, `OUTR`, `SC`, `E`, `I`, `R`, `IEN`, `FGI`, `FGO`. Name 8085 registers `A`, `B`, `C`, `D`, `E`, `H`, `L`, `SP`, `PC` and flags `S`, `Z`, `AC`, `P`, `CY`. Write active-low signals with overline (e.g., $\\overline{\\text{RD}}$, $\\overline{\\text{WR}}$) or trailing `#` only in inline code if needed, preferring overline math. Use standard 8085 and 8051 assembly mnemonics in uppercase with `asm` code fences.",
+  "units": [
+    {
+      "slug": "unit-1",
+      "title": "Unit 1: Data Representation, Bus Interconnections, and Register Transfer Micro-operations",
+      "topics": [
+        {
+          "slug": "fixed-and-floating-point-representation",
+          "title": "Fixed and Floating Point Data Representation",
+          "level": "major",
+          "covers": [
+            "Number representation overview: signed integer formats (sign-magnitude, 1's complement, 2's complement) and their ranges",
+            "Fixed-point representation of integers and fractions with scaling factor and binary point position",
+            "Floating-point representation (sign, exponent, mantissa/significand, normalization, excess/bias notation)",
+            "IEEE 754 single-precision (32-bit) and double-precision (64-bit) formats including special values (zero, infinity, NaN, denormals)",
+            "Worked binary-to-decimal and decimal-to-IEEE-754 conversion examples"
+          ],
+          "excludes": [
+            "Floating-point addition, subtraction, multiplication, and division algorithms (see floating-point-arithmetic-operations)"
+          ]
+        },
+        {
+          "slug": "computer-function-and-bus-interconnections",
+          "title": "Computer Function, Components, and Bus Interconnections",
+          "level": "major",
+          "covers": [
+            "Top-level computer components (CPU, main memory, I/O modules) and basic fetch-execute computer function overview",
+            "Interconnection structures and paths between memory, I/O, and processor (read/write, interrupt, DMA paths)",
+            "Bus interconnection and bus structure (data, address, and control lines; bus width and performance)",
+            "Single-bus vs. multiple-bus hierarchy (processor, system, expansion buses)",
+            "Data transfer over buses: synchronous vs. asynchronous timing and basic bus arbitration concepts"
+          ],
+          "excludes": [
+            "MUX and tri-state common bus implementation for CPU registers (see register-transfer-language-and-transfers)",
+            "Detailed Basic Computer instruction cycle RTL (see timing-control-and-instruction-cycle)"
+          ]
+        },
+        {
+          "slug": "register-transfer-language-and-transfers",
+          "title": "Register Transfer Language, Bus, and Memory Transfers",
+          "level": "major",
+          "covers": [
+            "Register Transfer Language (RTL) notation, register symbols, control functions, and simultaneous micro-operations",
+            "Hardware implementation of conditional register transfer with load control input",
+            "Common bus system for registers using multiplexers and using three-state (tri-state) buffers",
+            "Memory transfer operations: memory read (DR <- M[AR]) and memory write (M[AR] <- DR) with address and data registers"
+          ],
+          "excludes": [
+            "System-level CPU-memory-I/O bus structure and timing (see computer-function-and-bus-interconnections)",
+            "Arithmetic, logic, and shift circuits (see arithmetic-logic-and-shift-micro-operations)"
+          ]
+        },
+        {
+          "slug": "arithmetic-logic-and-shift-micro-operations",
+          "title": "Arithmetic, Logic, Shift Micro-operations, and ALSU",
+          "level": "major",
+          "covers": [
+            "Arithmetic micro-operations: binary adder, binary adder-subtractor, binary incrementer, and 4-bit arithmetic circuit with selection table",
+            "Logic micro-operations: truth table of 16 logic functions, hardware implementation, and selective-set, selective-complement, selective-clear, mask, insert, and clear operations",
+            "Shift micro-operations: logical, circular, and arithmetic shifts (left and right) with combinational shifter circuit",
+            "Arithmetic Logic Shift Unit (ALSU) one-stage design and combined function selection table"
+          ],
+          "excludes": [
+            "RTL syntax and common bus transfers (see register-transfer-language-and-transfers)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-2",
+      "title": "Unit 2: Basic Computer Organization, Design, and Microprogrammed Control",
+      "topics": [
+        {
+          "slug": "instruction-codes-registers-and-instructions",
+          "title": "Instruction Codes, Computer Registers, and Instructions",
+          "level": "major",
+          "covers": [
+            "Stored program organization and instruction codes (opcode, address, I-bit for direct vs. indirect addressing, effective address)",
+            "Basic Computer registers (AR, PC, DR, AC, IR, TR, INPR, OUTR) with bit widths, purposes, and common bus connections",
+            "Computer instructions: memory-reference, register-reference, and input-output instruction formats and hexadecimal opcodes",
+            "Instruction set completeness"
+          ],
+          "excludes": [
+            "Timing signals and sequence counter control hardware (see timing-control-and-instruction-cycle)",
+            "RTL execution sequences of memory-reference instructions (see memory-reference-instructions)"
+          ]
+        },
+        {
+          "slug": "timing-control-and-instruction-cycle",
+          "title": "Timing and Control Unit and the Instruction Cycle",
+          "level": "major",
+          "covers": [
+            "Hardwired control unit organization with instruction decoder, sequence counter (SC), and timing signals T0-T15",
+            "Control logic gates and generating INR/CLR control inputs for registers",
+            "Instruction cycle phases: fetch, decode, determine instruction type / indirect addressing, and execute",
+            "Complete RTL and flowchart for fetch (T0-T1), decode (T2), and indirect/register-reference (T3) phases"
+          ],
+          "excludes": [
+            "Execution RTL of AND, ADD, LDA, STA, BUN, BSA, ISZ (see memory-reference-instructions)",
+            "Interrupt cycle hardware and RTL (see input-output-and-interrupt)",
+            "Microprogrammed control unit (see control-memory-and-address-sequencing)"
+          ]
+        },
+        {
+          "slug": "memory-reference-instructions",
+          "title": "Memory-Reference Instructions",
+          "level": "major",
+          "covers": [
+            "Complete RTL micro-operations and timing signals (T4-T6) for AND, ADD, LDA, STA, BUN, BSA, and ISZ",
+            "Branch and Save Return Address (BSA) subroutine call mechanism with worked address trace",
+            "Increment and Skip if Zero (ISZ) loop-control mechanism with worked example",
+            "Control flowchart for all seven memory-reference instructions"
+          ],
+          "excludes": [
+            "Fetch, decode, and register-reference instructions (see timing-control-and-instruction-cycle)",
+            "Input-output instructions (see input-output-and-interrupt)"
+          ]
+        },
+        {
+          "slug": "input-output-and-interrupt",
+          "title": "Input-Output Configuration and Interrupt Cycle",
+          "level": "major",
+          "covers": [
+            "Basic Computer I/O configuration with INPR, OUTR, FGI, FGO, and serial interface",
+            "Input-output instructions (INP, OUT, SKI, SKO, ION, IOF) and program-controlled I/O flow",
+            "Interrupt cycle hardware using interrupt flip-flop R and interrupt-enable flip-flop IEN",
+            "Complete interrupt cycle RTL (RT0-RT2) and flowchart with save-return-address mechanism"
+          ],
+          "excludes": [
+            "Modes of transfer, daisy-chain/parallel priority interrupt, and I/O processors (see io-modes-of-transfer-and-priority-interrupt)"
+          ]
+        },
+        {
+          "slug": "control-memory-and-address-sequencing",
+          "title": "Control Memory and Address Sequencing",
+          "level": "major",
+          "covers": [
+            "Microprogrammed control concepts: control word, microoperation, microinstruction, microprogram, control memory (ROM/WCS), and CAR/CDR registers",
+            "Horizontal vs. vertical microinstruction formats and trade-offs",
+            "Address sequencing capabilities: incrementing CAR, conditional/unconditional branching, mapping opcode to control memory address, and subroutine call/return with SBR",
+            "Selection of address for control memory using multiplexer, branch logic, and status bits"
+          ],
+          "excludes": [
+            "Concrete microprogram example and microprogram sequencer design (see microprogram-example-and-control-unit-design)"
+          ]
+        },
+        {
+          "slug": "microprogram-example-and-control-unit-design",
+          "title": "Microprogram Example and Control Unit Design",
+          "level": "major",
+          "covers": [
+            "Mano microprogrammed computer configuration and 20-bit microinstruction format (F1, F2, F3, CD, BR, AD fields)",
+            "Symbolic and binary microprogram routines for FETCH, INDIRECT, ADD, BRANCH, STORE, and EXCHANGE",
+            "Design of control unit: decoding microinstruction fields and microprogram sequencer (CAR, SBR, MUXs, incrementer, input logic)",
+            "Comparison of hardwired vs. microprogrammed control units"
+          ],
+          "excludes": [
+            "General control memory concepts and address sequencing basics (see control-memory-and-address-sequencing)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-3",
+      "title": "Unit 3: Central Processing Unit, Pipelining, and Memory Organization",
+      "topics": [
+        {
+          "slug": "general-register-and-stack-organization",
+          "title": "General Register Organization and Stack Organization",
+          "level": "major",
+          "covers": [
+            "General register organization with 7 CPU registers, two MUXs, decoder, and ALU connected via common buses",
+            "Control word encoding (SELA, SELB, SELD, OPR fields) with worked micro-operation encoding example",
+            "Register stack and memory stack organizations with SP, FULL, and EMTY flags and PUSH/POP micro-operations",
+            "Reverse Polish Notation (postfix) expression conversion and stack evaluation with worked example"
+          ],
+          "excludes": [
+            "3-, 2-, 1-, and 0-address instruction formats (see instruction-formats-and-addressing-modes)"
+          ]
+        },
+        {
+          "slug": "instruction-formats-and-addressing-modes",
+          "title": "Instruction Formats and Addressing Modes",
+          "level": "major",
+          "covers": [
+            "CPU instruction formats: three-address, two-address, one-address, and zero-address instructions",
+            "Worked arithmetic expression evaluation comparing all four instruction formats",
+            "Addressing modes: implied, immediate, register, register indirect, auto-increment/auto-decrement, direct, indirect, relative, indexed, and base register",
+            "Worked numerical example calculating effective address and loaded operand for each mode"
+          ],
+          "excludes": [
+            "8085-specific addressing modes (see 8085-instructions-and-addressing-modes)",
+            "8051-specific addressing modes (see 8051-instruction-set-addressing-and-programming)"
+          ]
+        },
+        {
+          "slug": "data-transfer-manipulation-and-program-control",
+          "title": "Data Transfer, Manipulation, and Program Control",
+          "level": "major",
+          "covers": [
+            "Data transfer instructions (load, store, move, exchange, input, output, push, pop)",
+            "Data manipulation instructions: arithmetic, logical/bit manipulation (clear, mask, set, complement), and shift/rotate instructions",
+            "Program control instructions: status bit conditions (C, S, Z, V), conditional and unconditional branches, subroutine call and return",
+            "Program interrupts: external, internal (traps/exceptions), and software interrupts, and comparison with subroutine calls"
+          ],
+          "excludes": [
+            "Basic Computer interrupt cycle RTL (see input-output-and-interrupt)"
+          ]
+        },
+        {
+          "slug": "floating-point-arithmetic-operations",
+          "title": "Floating-Point Arithmetic Operations",
+          "level": "major",
+          "covers": [
+            "Register configuration for floating-point arithmetic (mantissa/exponent registers and normalization)",
+            "Floating-point addition and subtraction algorithm with exponent alignment, mantissa operation, overflow check, and normalization",
+            "Floating-point multiplication and division algorithms (biased exponent adjustment and mantissa operation)",
+            "Worked numerical example for floating-point addition and multiplication"
+          ],
+          "excludes": [
+            "IEEE 754 representation formats and conversions (see fixed-and-floating-point-representation)"
+          ]
+        },
+        {
+          "slug": "pipeline-processing",
+          "title": "Pipeline Processing: Arithmetic, Instruction, and RISC Pipelines",
+          "level": "major",
+          "covers": [
+            "Pipelining fundamentals: space-time diagram, latency, throughput, efficiency, and speedup formula with worked numerical example",
+            "Arithmetic pipeline example: 4-segment floating-point adder/subtractor",
+            "Instruction pipeline: 4-segment fetch-decode-effective address-execute pipeline and handling conflicts (resource, data dependency, branch hazards)",
+            "RISC pipeline characteristics: single-cycle instructions, delayed load, delayed branch, and hardware interlocks/operand forwarding"
+          ],
+          "excludes": [
+            "Multi-core processor architectures and GPUs (see multi-core-processors-and-gpu)"
+          ]
+        },
+        {
+          "slug": "cache-memory",
+          "title": "Memory Hierarchy and Cache Memory",
+          "level": "major",
+          "covers": [
+            "Memory hierarchy (registers, cache, main memory, auxiliary storage) and locality of reference (temporal and spatial)",
+            "Cache performance: hit ratio, miss penalty, and average memory access time (AMAT) with worked numerical",
+            "Cache mapping techniques: associative, direct, and k-way set-associative mapping with tag/index/word bit-field calculations",
+            "Cache writing policies (write-through vs. write-back) and replacement policies (LRU, FIFO, random)"
+          ],
+          "excludes": [
+            "Virtual memory, paging, and TLB (see virtual-memory-and-mmh)"
+          ]
+        },
+        {
+          "slug": "virtual-memory-and-mmh",
+          "title": "Virtual Memory and Memory Management Hardware",
+          "level": "major",
+          "covers": [
+            "Virtual memory concept: address space vs. memory space, pages, blocks/frames, and page fault handling",
+            "Address mapping using page table and Translation Lookaside Buffer (TLB / associative memory) with worked address translation",
+            "Page replacement algorithms overview (FIFO, LRU, optimal) with brief hit/fault trace",
+            "Memory management hardware: segmented-page mapping, logical-to-physical address translation diagram, and memory protection bits"
+          ],
+          "excludes": [
+            "Cache memory mapping and write policies (see cache-memory)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-4",
+      "title": "Unit 4: 8085 Microprocessor, Programming, I/O Organization, and Interfacing",
+      "topics": [
+        {
+          "slug": "microprocessors-microcontrollers-and-8085-architecture",
+          "title": "Introduction to Microprocessors and 8085 Architecture",
+          "level": "major",
+          "covers": [
+            "Introduction to microprocessors and microcontrollers: definitions, architectural differences, and typical applications",
+            "Intel 8085 functional block diagram: ALU, register array (A, B, C, D, E, H, L, SP, PC), timing and control, interrupt and serial I/O control",
+            "8085 flag register (S, Z, AC, P, CY) bit positions and meaning with example",
+            "8085 pinout groups, multiplexed address/data bus (AD0-AD7), and address latch demultiplexing using ALE"
+          ],
+          "excludes": [
+            "8085 machine cycles and timing diagrams (see 8085-internal-operations-and-timings)",
+            "8051 microcontroller internal architecture (see 8051-microcontroller-architecture)"
+          ]
+        },
+        {
+          "slug": "8085-internal-operations-and-timings",
+          "title": "8085 Internal Operations, Instructions, and Timings",
+          "level": "major",
+          "covers": [
+            "8085 instruction cycle, machine cycles (opcode fetch, memory read/write, I/O read/write, interrupt acknowledge), and T-states",
+            "Control signal states (IO/M, S1, S0, RD, WR) for each machine cycle",
+            "Timing diagrams for opcode fetch, memory read/write, and representative instructions (MVI, MOV, STA, LDA)",
+            "Worked execution time and T-state calculation for a given clock frequency"
+          ],
+          "excludes": [
+            "Software time-delay loop programs (see 8085-programming-techniques)"
+          ]
+        },
+        {
+          "slug": "8085-instructions-and-addressing-modes",
+          "title": "8085 Instruction Set and Addressing Modes",
+          "level": "major",
+          "covers": [
+            "8085 instruction classification by byte length (1-byte, 2-byte, 3-byte) and functional group (data transfer, arithmetic, logical, branching, stack/I/O/machine control)",
+            "Key instructions with syntax, operation, and flags affected",
+            "8085 addressing modes: immediate, register, direct, register indirect, and implied with concrete examples"
+          ],
+          "excludes": [
+            "General CPU addressing modes (see instruction-formats-and-addressing-modes)",
+            "Complete multi-instruction assembly programs and subroutines (see 8085-programming-techniques)"
+          ]
+        },
+        {
+          "slug": "8085-programming-techniques",
+          "title": "8085 Programming Techniques and Additional Instructions",
+          "level": "major",
+          "covers": [
+            "Structured 8085 programming techniques: looping, counting, indexing, and code modularity",
+            "Additional 16-bit and special instructions (LXI, LHLD, SHLD, DAD, XCHG, DAA, PCHL, SPHL, XTHL)",
+            "Stack, subroutines (CALL/RET, conditional calls/returns), and software time-delay loop calculations",
+            "Worked 8085 assembly programs: block data transfer, 16-bit addition, finding largest element in an array, and delay routine"
+          ],
+          "excludes": [
+            "Hardware timing diagrams (see 8085-internal-operations-and-timings)"
+          ]
+        },
+        {
+          "slug": "io-modes-of-transfer-and-priority-interrupt",
+          "title": "Modes of I/O Transfer, Priority Interrupt, and I/O Processor",
+          "level": "major",
+          "covers": [
+            "Modes of data transfer: programmed I/O (with polling), interrupt-initiated I/O, and brief comparison with DMA",
+            "Priority interrupt systems: software polling, daisy-chaining priority hardware, and parallel priority interrupt (priority encoder, interrupt register, mask register)",
+            "Input-Output Processor (IOP): architecture, CPU-IOP communication sequence, channel program concepts, and comparison with DMA controller"
+          ],
+          "excludes": [
+            "Detailed DMA transfer modes and Intel 8257 controller (see dma-and-intel-8257)",
+            "Intel 8259A Programmable Interrupt Controller internals (see 8085-interfacing-and-8259a-pic)"
+          ]
+        },
+        {
+          "slug": "dma-and-intel-8257",
+          "title": "Direct Memory Access (DMA) and Intel 8257 Controller",
+          "level": "major",
+          "covers": [
+            "DMA principles: HOLD/HLDA handshake, bus takeover, and transfer modes (burst/block, cycle stealing, transparent/interleaved DMA)",
+            "Intel 8257 DMA controller architecture: 4 independent channels, 16-bit address and 14-bit terminal count registers, mode-set and status registers",
+            "8257 pin signals (HRQ, HLDA, DRQ0-DRQ3, DACK0-DACK3, MEMR, MEMW, IOR, IOW, TC, MARK, AEN, ADSTB)",
+            "Basic interfacing of Intel 8257 with the 8085 microprocessor and DMA read/write cycle sequence"
+          ],
+          "excludes": [
+            "Programmed I/O and IOP overview (see io-modes-of-transfer-and-priority-interrupt)"
+          ]
+        },
+        {
+          "slug": "8085-interfacing-and-8259a-pic",
+          "title": "8085 Basic Interfacing and Intel 8259A PIC",
+          "level": "major",
+          "covers": [
+            "Basic I/O interfacing with 8085: memory-mapped I/O vs. I/O-mapped (peripheral-mapped) I/O comparison",
+            "Address decoding techniques (absolute/full vs. partial decoding) and generating chip-select signals using IO/M, RD, and WR",
+            "Intel 8259A Programmable Interrupt Controller architecture: IRR, ISR, IMR, Priority Resolver, Data Bus Buffer, Cascade Buffer",
+            "8259A Initialization Command Words (ICW1-ICW4) and Operation Command Words (OCW1-OCW3) overview, operating modes, and 8085 interfacing"
+          ],
+          "excludes": [
+            "General priority interrupt theory and daisy chaining (see io-modes-of-transfer-and-priority-interrupt)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-5",
+      "title": "Unit 5: 8051 Microcontroller, Interfacing, Communication Standards, and Modern Architectures",
+      "topics": [
+        {
+          "slug": "8051-microcontroller-architecture",
+          "title": "8051 Microcontroller Architecture",
+          "level": "major",
+          "covers": [
+            "Microcontroller system overview leading into the Intel 8051 Harvard architecture and key features",
+            "8051 internal block diagram, clock/oscillator and machine cycle (12 clock periods), and pin diagram overview",
+            "Internal memory organization: 4 KB ROM, 128-byte internal RAM (4 register banks, bit-addressable area, scratchpad), and key SFRs (A, B, PSW, SP, DPTR, TMOD, TCON, SCON, SBUF, IE, IP)",
+            "Four 8-bit I/O ports (P0-P3) and their alternate functions"
+          ],
+          "excludes": [
+            "Microprocessor vs. microcontroller comparison (see microprocessors-microcontrollers-and-8085-architecture)",
+            "Comparison across PIC, AVR, 68HC11, and Z8 families (see 8-bit-microcontroller-families-comparison)"
+          ]
+        },
+        {
+          "slug": "8051-instruction-set-addressing-and-programming",
+          "title": "8051 Instruction Set, Addressing Modes, and Programming",
+          "level": "major",
+          "covers": [
+            "8051 addressing modes: immediate, register, direct, register indirect (@R0/@R1), and indexed (MOVC with A+DPTR / A+PC)",
+            "8051 instruction set groups: data transfer (MOV, MOVC, MOVX, PUSH, POP, XCH), arithmetic, logical, Boolean/bit-manipulation (SETB, CLR, CPL, JB, JNB), and branching (DJNZ, CJNE, LJMP, SJMP, ACALL, LCALL)",
+            "8051 assembly programming techniques: port toggling, time delay calculation, lookup tables, and block copy/arithmetic routines with worked code"
+          ],
+          "excludes": [
+            "8085 assembly instructions and programs (see 8085-instructions-and-addressing-modes)"
+          ]
+        },
+        {
+          "slug": "8-bit-microcontroller-families-comparison",
+          "title": "Comparison of 8-bit Microcontroller Families",
+          "level": "major",
+          "covers": [
+            "Architectural and feature overview of major 8-bit microcontroller families: Intel 8051, Microchip PIC (PIC16/PIC18), Atmel AVR (ATmega), Motorola/Freescale 68HC11, and Zilog Z8",
+            "Side-by-side comparison table across architecture (Harvard vs. von Neumann), ISA (CISC vs. RISC), clock cycles per instruction, memory, on-chip peripherals (ADC, PWM, timers, serial), and power consumption",
+            "Selection criteria for matching a microcontroller family to an embedded application"
+          ],
+          "excludes": [
+            "Detailed 8051 internal RAM map and SFRs (see 8051-microcontroller-architecture)"
+          ]
+        },
+        {
+          "slug": "microcontroller-interfacing-lcd-keyboard-sensors",
+          "title": "Interfacing LCD, Keyboard, and Sensors",
+          "level": "major",
+          "covers": [
+            "16x2 character LCD interfacing with 8051: pin functions (RS, R/W, E, D0-D7), command vs. data write sequence, initialization commands, and connection diagram",
+            "4x4 matrix keyboard interfacing: row/column wiring, scanning algorithm, key-press detection, and software debouncing",
+            "Sensor interfacing with microcontrollers: analog vs. digital sensors, signal conditioning overview, and LM35 temperature sensor interfacing example"
+          ],
+          "excludes": [
+            "ADC, DAC, and stepper motor interfacing details (see microcontroller-interfacing-adc-dac-stepper-motor)"
+          ]
+        },
+        {
+          "slug": "microcontroller-interfacing-adc-dac-stepper-motor",
+          "title": "Interfacing ADC, DAC, and Stepper Motor",
+          "level": "major",
+          "covers": [
+            "ADC interfacing (ADC0804/ADC0808): key pins (CS, RD, WR, INTR, Vref/2), step-size formula, conversion handshake sequence, and connection to 8051",
+            "DAC interfacing (DAC0808): current-to-voltage op-amp conversion, output voltage formula, and generating square, triangular, and ramp waveforms",
+            "Stepper motor interfacing: unipolar vs. bipolar motors, step angle, ULN2003 driver interfacing, and full-step vs. half-step 4-bit excitation sequences for clockwise/counterclockwise rotation"
+          ],
+          "excludes": [
+            "LCD, matrix keypad, and sensor interfacing (see microcontroller-interfacing-lcd-keyboard-sensors)"
+          ]
+        },
+        {
+          "slug": "communication-standards-rs232-and-usb",
+          "title": "Communication Standards: Serial RS-232 and USB",
+          "level": "major",
+          "covers": [
+            "Serial RS-232 standard: voltage levels (mark/space, noise margin), DB-9 pin signals, MAX232 TTL-to-RS232 level shifter, asynchronous frame format (start, data, parity, stop bits), and baud rate",
+            "Universal Serial Bus (USB): tiered-star host-centric topology, differential signaling (D+/D-) and NRZI encoding, four transfer types (control, bulk, interrupt, isochronous), and USB version speeds (1.1, 2.0, 3.x)",
+            "Comparison table of RS-232 vs. USB across topology, speed, distance, voltage levels, and connectors"
+          ],
+          "excludes": [
+            "8051 internal SCON/SBUF register map (see 8051-microcontroller-architecture)"
+          ]
+        },
+        {
+          "slug": "multi-core-processors-and-gpu",
+          "title": "Multi-Core Processor Architectures and GPUs",
+          "level": "major",
+          "covers": [
+            "Motivation for multi-core processors: power wall, memory wall, and ILP limits",
+            "Multi-core architecture features: symmetric vs. asymmetric cores, private vs. shared caches (L1/L2/L3), cache coherence overview, Simultaneous Multithreading (SMT), and Amdahl's law speedup worked example",
+            "Graphics Processing Unit (GPU) architecture: SIMT model, streaming multiprocessors/many lightweight cores, high memory bandwidth, warps/threads, and GPGPU applications",
+            "Comparison of CPU (multi-core) vs. GPU architectures"
+          ],
+          "excludes": [
+            "Single-core instruction and RISC pipelining (see pipeline-processing)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+---
+title: "Instruction Codes, Computer Registers, and Instructions"
+description: "Stored program organization, direct and indirect instruction codes, Basic Computer registers, hexadecimal instruction formats, and instruction set completeness."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+In a **stored program** computer, both program instructions and binary data live inside the same main memory. The Basic Computer from Morris Mano uses a $4096 \times 16$-bit memory unit, so every word holds either a 16-bit instruction or a 16-bit operand. Each instruction tells the hardware what operation to perform and where to find its data.
+
+:::note[Definition]
+An **instruction code** is a group of bits that instructs the computer to perform a specific operation. It normally consists of an **operation code (opcode)** specifying the operation and an **address part** specifying an operand or its location.
+:::
+
+## Stored program organization and addressing
+
+Every Basic Computer instruction is 16 bits wide. Bits 14–12 form a 3-bit opcode, bits 11–0 hold a 12-bit address (covering $2^{12} = 4096$ words, `000H`–`FFFH`), and bit 15 is the mode bit `I` that selects direct or indirect addressing.
+
+```mermaid
+flowchart LR
+  IR["IR: I | Opcode | Addr"] --> D(["I = 0?"])
+  D -- "Yes (direct)" --> EA1["EA = Addr"]
+  D -- "No (indirect)" --> EA2["EA = M[Addr]"]
+  EA1 --> OP["Operand = M[EA]"]
+  EA2 --> OP
+```
+
+- **Direct address (`I = 0`):** The 12-bit address field itself is the **effective address** (EA), so the CPU fetches the operand directly from that memory location.
+- **Indirect address (`I = 1`):** The 12-bit address field points to a memory word whose contents hold the 12-bit effective address, adding one extra memory read before the operand is fetched.
+- **Effective address (EA):** The final memory address of the operand actually used by the operation.
+
+<WorkedExample title="Worked example: direct vs. indirect effective address">
+  <p slot="problem">Instruction 2457H is at 022H and 9300H is at 035H. Given M[300H] = 0520H, M[520H] = 0015H, and AC = 002AH, find the effective address and result of each.</p>
+  **Step 1 (direct).** `2457H` is `0 010 0100 0101 0111`: `I = 0`, opcode `010` (`LDA`), address `457H`. So $EA = \text{457H}$ and `AC` loads `M[457H]`.
+
+  **Step 2 (indirect).** `9300H` is `1 001 0011 0000 0000`: `I = 1`, opcode `001` (`ADD`), address `300H`. So $EA = M[\text{300H}] = \text{520H}$.
+
+  **Step 3 (result).** Operand $M[\text{520H}] = \text{0015H}$, so `AC` becomes $\text{002AH} + \text{0015H} = \text{003FH}$.
+</WorkedExample>
+
+## Basic Computer registers and common bus
+
+Because a single memory holds both code and data, the CPU needs dedicated registers to track addresses, hold instructions, buffer operands, and compute results. These registers share a 16-bit [common bus system](../../unit-1/register-transfer-language-and-transfers/) selected by three encoder lines (`S2 S1 S0`), keeping wiring compact.
+
+| Register | Bits | Purpose | Bus select (`S2 S1 S0`) |
+| --- | --- | --- | --- |
+| `AR` | 12 | Address register; supplies memory address | `001` (1) |
+| `PC` | 12 | Program counter; holds next instruction address | `010` (2) |
+| `DR` | 16 | Data register; holds operand read from memory | `011` (3) |
+| `AC` | 16 | Accumulator; primary processor register | `100` (4) |
+| `IR` | 16 | Instruction register; stores fetched instruction | `101` (5) |
+| `TR` | 16 | Temporary register; holds intermediate data | `110` (6) |
+| `INPR` | 8 | Input register; receives external character | None (feeds `AC`) |
+| `OUTR` | 8 | Output register; holds character for output | None (loads from bus) |
+
+Main memory (`M[AR]`) uses bus select `111` (7), while `000` selects no source. `AR` and `PC` are 12 bits wide to match the 4096-word address space; when placed on the 16-bit bus, their upper 4 bits are zero-filled. How control signals time each bus transfer is covered in [Timing and Control Unit and the Instruction Cycle](../timing-control-and-instruction-cycle/).
+
+## Computer instruction formats and opcodes
+
+A 3-bit opcode yields eight patterns (`000`–`111`). Patterns `000`–`110` select seven memory-reference instructions, while opcode `111` is reserved for instructions that need no memory address; bit 15 (`I`) then separates register-reference (`I = 0`) from input-output (`I = 1`).
+
+| Format | Bit 15 (`I`) | Bits 14–12 | Bits 11–0 | Leading hex digit |
+| --- | --- | --- | --- | --- |
+| Memory-reference | `0` direct, `1` indirect | `000`–`110` | 12-bit address | `0`–`6` / `8`–`E` |
+| Register-reference | `0` | `111` | Operation bit | `7` |
+| Input-output | `1` | `111` | I/O bit (11–6) | `F` |
+
+The seven memory-reference instructions use a placeholder `xxx` for the 12-bit address. Their step-by-step RTL execution appears in [Memory-Reference Instructions](../memory-reference-instructions/).
+
+| Mnemonic | Direct | Indirect | Operation |
+| --- | --- | --- | --- |
+| `AND` | `0xxx` | `8xxx` | AND memory word to `AC` |
+| `ADD` | `1xxx` | `9xxx` | Add memory word to `AC` |
+| `LDA` | `2xxx` | `Axxx` | Load memory word to `AC` |
+| `STA` | `3xxx` | `Bxxx` | Store `AC` into memory |
+| `BUN` | `4xxx` | `Cxxx` | Branch unconditionally |
+| `BSA` | `5xxx` | `Dxxx` | Branch and save return address |
+| `ISZ` | `6xxx` | `Exxx` | Increment and skip if zero |
+
+Register-reference and I/O instructions place a single `1` bit in bits 11–0 to select one of 18 distinct operations, bringing the Basic Computer total to 25 instructions.
+
+| Register-ref | Hex | Operation | I/O | Hex | Operation |
+| --- | --- | --- | --- | --- | --- |
+| `CLA` / `CLE` | `7800` / `7400` | Clear `AC` / `E` | `INP` | `F800` | Input char to `AC` |
+| `CMA` / `CME` | `7200` / `7100` | Complement `AC` / `E` | `OUT` | `F400` | Output char from `AC` |
+| `CIR` / `CIL` | `7080` / `7040` | Circulate right / left `AC`, `E` | `SKI` | `F200` | Skip on input flag |
+| `INC` | `7020` | Increment `AC` | `SKO` | `F100` | Skip on output flag |
+| `SPA` / `SNA` | `7010` / `7008` | Skip if `AC` + / − | `ION` | `F080` | Enable interrupts |
+| `SZA` / `SZE` | `7004` / `7002` | Skip if `AC` = 0 / `E` = 0 | `IOF` | `F040` | Disable interrupts |
+| `HLT` | `7001` | Halt computer | | | |
+
+## Instruction set completeness
+
+An instruction set is **complete** when it contains enough operations to compute any computable function, even if complex arithmetic must be programmed in software. Mano groups the required capabilities into four categories:
+
+- **Arithmetic, logical, and shift:** `ADD`, `AND`, `CMA`, `INC`, and circular shifts support subtraction (via 2's complement), multiplication, division, and masking.
+- **Data transfer:** `LDA` and `STA` move words between memory and `AC`.
+- **Program control and status:** `BUN`, `BSA`, `ISZ`, and four conditional skips support branches, subroutines, and loops.
+- **Input and output:** `INP`, `OUT`, flag skips, and interrupt controls handle external devices.
+
+:::caution[Common mistake]
+Treating opcode `111` with `I = 1` as an indirect memory-reference instruction. When bits 14–12 are `111`, bit 15 no longer selects addressing mode; `7xxx` is always register-reference and `Fxxx` is always input-output.
+:::
+
+<QuickCheck items={[
+  { q: 'Which two registers are 12 bits wide, and why?', a: 'AR and PC, matching the 12-bit address of the 4096-word memory.' },
+  { q: 'How do register-reference and I/O opcodes differ in hex?', a: 'Register-reference codes start with 7 (I = 0); I/O codes start with F (I = 1).' },
+  { q: 'Why is the Basic Computer complete without a SUB instruction?', a: "Subtraction is built from CMA, INC, and ADD using 2's complement." },
+]} />

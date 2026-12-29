@@ -1,0 +1,108 @@
+---
+title: "8085 Internal Operations, Instructions, and Timings"
+description: "How the Intel 8085 executes instructions across machine cycles and T-states, control signal states, timing diagrams, and execution-time calculations."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Every 8085 instruction runs as a timed sequence driven by the processor clock. After demultiplexing the address bus—covered in [8085 architecture](../microprocessors-microcontrollers-and-8085-architecture/)—the CPU coordinates memory and I/O chips through exact control pulses so you can check memory-speed limits and compute execution time.
+
+:::note[Definition]
+An **instruction cycle** is the total time to fetch and execute one instruction. It holds one to five **machine cycles** (one memory or I/O transfer each), and each machine cycle spans three to six **T-states** (one internal clock period).
+:::
+
+## Instruction cycle, machine cycles, and T-states
+
+Every instruction starts with an **opcode fetch (M1)** cycle that reads the instruction byte from memory, followed by zero or more **read or write** cycles for operand bytes or data transfers.
+
+```mermaid
+flowchart LR
+  IC["Instruction Cycle (1-5 M-cycles)"] --> M1["M1: Opcode Fetch (4T or 6T)"]
+  IC --> M2["M2-M5: Data / I/O (3T each)"]
+  M1 --> T1["T1: Address + ALE"]
+  M1 --> T2["T2: RD low, PC+1"]
+  M1 --> T3["T3: Latch opcode"]
+  M1 --> T4["T4: Decode"]
+```
+
+- **Opcode fetch (OF):** Reads the opcode addressed by `PC` and decodes it in 4 T-states, or 6 T-states for instructions needing extra internal work (such as `INX`, `DCX`, `PUSH`, `CALL`, and `RST`).
+- **Memory read (MR):** Reads one operand or data byte from memory in 3 T-states.
+- **Memory write (MW):** Writes one byte from a CPU register to memory in 3 T-states.
+- **I/O read (IOR) and I/O write (IOW):** Transfers one byte between `A` and an 8-bit port (`IN` or `OUT`) in 3 T-states.
+- **Interrupt acknowledge ($\overline{\text{INTA}}$):** Acknowledges `INTR` and reads a vectoring opcode (`RST` in 6 T-states, or `CALL` starting with 3 T-states).
+
+## Control signal states
+
+Memory and I/O chips cannot distinguish an opcode fetch from a data access using the address alone. The 8085 signals each cycle using $\text{IO}/\overline{\text{M}}$, $S_1$, $S_0$, $\overline{\text{RD}}$, $\overline{\text{WR}}$, and $\overline{\text{INTA}}$.
+
+| Machine cycle | $\text{IO}/\overline{\text{M}}$ | $S_1$ | $S_0$ | $\overline{\text{RD}}$ | $\overline{\text{WR}}$ | $\overline{\text{INTA}}$ | T-states |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Opcode fetch | 0 | 1 | 1 | 0 | 1 | 1 | 4 or 6 |
+| Memory read | 0 | 1 | 0 | 0 | 1 | 1 | 3 |
+| Memory write | 0 | 0 | 1 | 1 | 0 | 1 | 3 |
+| I/O read | 1 | 1 | 0 | 0 | 1 | 1 | 3 |
+| I/O write | 1 | 0 | 1 | 1 | 0 | 1 | 3 |
+| Interrupt ack. | 1 | 1 | 1 | 1 | 1 | 0 | 6 (or 3) |
+| Halt | Z | 0 | 0 | Z | Z | 1 | Variable |
+
+Here `Z` means high-impedance. $\text{IO}/\overline{\text{M}} = 0$ selects memory, $1$ selects I/O; $(S_1, S_0)$ encodes read (`10`), write (`01`), or fetch/acknowledge (`11`).
+
+## Core timing diagrams
+
+Because `AD7–AD0` is multiplexed, every machine cycle pulses `ALE` high in $T_1$ to latch `A7–A0` externally before reusing those pins for data in $T_2$ and $T_3$.
+
+![8085 timing diagram showing CLK, A15-A8, AD7-AD0, ALE, IO/M, S1, S0, RD, and WR across Opcode Fetch (T1-T4), Memory Read (T1-T3), and Memory Write (T1-T3)](./images/8085-internal-operations-and-timings-8085-of-mr-mw-timing.jpg)
+
+- **Opcode fetch ($T_1$–$T_4$):** `T1` outputs `PC` on `A15–A8` and `AD7–AD0` with `ALE` high and status `0, 1, 1`. `T2` drops `ALE` and $\overline{\text{RD}}$ low and increments `PC`. `T3` latches the opcode into the instruction register and raises $\overline{\text{RD}}$. `T4` decodes the opcode while the buses float.
+- **Memory read ($T_1$–$T_3$):** Repeats `T1`–`T3` with $S_1 = 1, S_0 = 0$, routing the incoming byte to an internal register (`A`, `W`, or `Z`).
+- **Memory write ($T_1$–$T_3$):** Drives `0, 0, 1` on status lines. In `T2`, the CPU outputs data on `AD7–AD0` and pulls $\overline{\text{WR}}$ low; memory latches it before $\overline{\text{WR}}$ rises in `T3`.
+
+## Timing of representative instructions
+
+Instructions chain these cycles by byte length and memory access. Multi-byte addresses are stored low byte first (little-endian).
+
+```asm title="examples.asm"
+2000H: 78H          ; MOV A, B     (1 byte, 1 M-cycle, 4 T-states)
+2001H: 3EH 45H      ; MVI A, 45H   (2 bytes, 2 M-cycles, 7 T-states)
+2003H: 3AH 50H 20H  ; LDA 2050H    (3 bytes, 4 M-cycles, 13 T-states)
+2006H: 32H 50H 20H  ; STA 2050H    (3 bytes, 4 M-cycles, 13 T-states)
+```
+
+| Instruction | Bytes | Machine cycles | Total T-states |
+| --- | :---: | --- | :---: |
+| `MOV A, B` | 1 | OF (4T) | 4 |
+| `MVI A, 45H` | 2 | OF (4T) + MR (3T) | 7 |
+| `LDA 2050H` | 3 | OF (4T) + MR (`50H`) + MR (`20H`) + MR (data) | 13 |
+| `STA 2050H` | 3 | OF (4T) + MR (`50H`) + MR (`20H`) + MW (data) | 13 |
+
+Both `LDA 2050H` and `STA 2050H` need four cycles: fetch opcode (`M1`), read low address `50H` (`M2`), read high address `20H` (`M3`), and read or write `2050H` (`M4`).
+
+## Execution time calculation
+
+The 8085 divides its external crystal frequency by 2 internally to produce one clock period $T$:
+
+$$
+f_{\text{CLK}} = \frac{f_{\text{crystal}}}{2}, \qquad T = \frac{1}{f_{\text{CLK}}}, \qquad t_{\text{exec}} = N_T \times T
+$$
+
+<WorkedExample title="Worked example: execution time of STA 2050H">
+  <p slot="problem">An 8085 uses a 6 MHz crystal. Find the execution time of <code>STA 2050H</code> and of <code>MVI A, 45H</code> followed by <code>STA 2050H</code>.</p>
+  **Step 1.** Internal clock: $f_{\text{CLK}} = 6 / 2 = 3\text{ MHz}$, so $T = 1/(3\times 10^6\text{ Hz}) = 0.3333\text{ }\mu\text{s}$.
+
+  **Step 2.** `STA 2050H` uses OF + MR + MR + MW = 13 T-states, taking $13 \times 0.3333\text{ }\mu\text{s} \approx 4.33\text{ }\mu\text{s}$.
+
+  **Step 3.** Adding `MVI A, 45H` (7 T-states) gives 20 T-states, taking $20 \times 0.3333\text{ }\mu\text{s} \approx 6.67\text{ }\mu\text{s}$.
+</WorkedExample>
+
+For multi-instruction software delay loops using these counts, see [8085 programming techniques](../8085-programming-techniques/).
+
+:::caution[Common mistake]
+Never plug the crystal frequency directly into $T = 1/f$. A 6 MHz crystal gives a 3 MHz internal clock ($T = 0.333\text{ }\mu\text{s}$), not 6 MHz. Also count the fourth cycle in `LDA` and `STA`: both take 13 T-states, not 10.
+:::
+
+<QuickCheck items={[
+  { q: 'Which signals identify a Memory Write cycle?', a: 'IO/M = 0, S1 = 0, S0 = 1, active-low RD = 1, active-low WR = 0, and active-low INTA = 1.' },
+  { q: 'Why does ALE pulse high only in T1?', a: 'AD7-AD0 is multiplexed; ALE latches A7-A0 externally in T1 before the pins carry data in T2 and T3.' },
+  { q: 'How many T-states do MOV A, M and MOV A, B take?', a: 'MOV A, B takes 4T (OF only); MOV A, M takes 7T (OF 4T + MR 3T) because it reads memory.' },
+]} />

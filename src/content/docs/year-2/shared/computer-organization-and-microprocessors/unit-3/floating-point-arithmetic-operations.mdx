@@ -1,0 +1,117 @@
+---
+title: "Floating-Point Arithmetic Operations"
+description: "Register configuration, algorithms, and worked binary examples for floating-point addition, subtraction, multiplication, and division."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+A floating-point number stores a signed fraction (mantissa $m$) and exponent $e$ to represent $m \times r^e$. Hardware cannot send operands straight into one adder because the mantissas may have different scales. Following Morris Mano's radix-2 model, separate exponent and mantissa steps keep operands aligned. For IEEE 754 layouts and conversions, see [Fixed and Floating Point Data Representation](../../unit-1/fixed-and-floating-point-representation/).
+
+:::note[Definition]
+A binary floating-point number is **normalized** when its mantissa's leading bit is `1` ($0.5 \le |m| < 1$). Zero cannot be normalized and stores all zeros.
+:::
+
+## Register configuration
+
+Floating-point hardware uses three registers—`BR`, `AC`, and `QR`—each split into a mantissa and an exponent. Mantissas store signed-magnitude fractions with sign bits $B_s, A_s, Q_s$ and the binary point left of $A_1$. Parallel adders handle mantissa magnitudes (with overflow flip-flop `E`) and exponents.
+
+| Register | Parts | Add / Subtract | Multiply / Divide |
+|---|---|---|---|
+| `BR` | `B`, $B_s$, `b` | Augend / subtrahend | Multiplicand / divisor |
+| `AC` | `A`, $A_s$, `a` | Addend / minuend; sum | High product; dividend |
+| `QR` | `Q`, $Q_s$, `q` | Unused | Multiplier / low product |
+
+In **biased (excess-$K$)** form, an unsigned value $e + K$ stores the true exponent $e$. Shifting a mantissa right halves it (exponent $+1$); shifting left doubles it (exponent $-1$).
+
+## Addition and subtraction algorithm
+
+Operands must share one exponent before combining mantissas. Subtraction complements $B_s$ ($B_s \leftarrow \overline{B_s}$) and shares the addition path.
+
+```mermaid
+flowchart TD
+    Z(["AC=0 or BR=0?"])
+    ZR["Return nonzero"]
+    AL(["a = b?"])
+    SH["shr smaller, inc exp"]
+    SG(["A_s = B_s?"])
+    AD["EA ← A + B"]
+    SB["EA ← A − B; fix if E=0"]
+    OV(["E = 1?"])
+    SR["shr EA; a+1"]
+    NM["A=0: clear; else shl A, a−1"]
+    DN["Check exp bounds"]
+
+    Z -->|"Yes"| ZR
+    Z -->|"No"| AL
+    AL -->|"No"| SH --> AL
+    AL -->|"Yes"| SG
+    SG -->|"Yes"| AD --> OV
+    SG -->|"No"| SB --> NM
+    OV -->|"Yes"| SR --> DN
+    OV -->|"No"| NM --> DN
+```
+
+The algorithm runs in four steps:
+
+1. **Check for zeros:** If $BR = 0$, keep `AC`. If $AC = 0$, set $AC \leftarrow BR$ (flipping $A_s$ for subtraction) and exit.
+2. **Align mantissas:** Compare $a$ and $b$. Shift the mantissa with the smaller exponent right and increment its exponent until $a = b$; if it shifts to zero, return the other operand.
+3. **Add or subtract:** If $A_s = B_s$, compute $EA \leftarrow A + B$. If $A_s \neq B_s$, compute $EA \leftarrow A + \bar{B} + 1$; when $E = 0$, negate ($A \leftarrow \bar{A} + 1$) and flip $A_s$. If $EA = 0$, clear $a$ and $A_s$.
+4. **Normalize:** If $E = 1$, run `shr EA` and $a \leftarrow a + 1$. Else, while $A_1 = 0$, run `shl A` and $a \leftarrow a - 1$. Check exponent overflow or underflow.
+
+Pipelined CPUs overlap these steps across stages; see [Pipeline Processing](../pipeline-processing/).
+
+## Multiplication and division algorithms
+
+Neither operation aligns exponents. Hardware combines exponents directly and applies fixed-point signed-magnitude arithmetic to mantissas. For bias $K$, adjust once so the bias neither doubles nor cancels:
+
+$$
+(e_1 + K) + (e_2 + K) - K = (e_1 + e_2) + K
+$$
+
+$$
+(e_1 + K) - (e_2 + K) + K = (e_1 - e_2) + K
+$$
+
+| Step | Multiplication (`BR × QR`) | Division (`AC ÷ BR`) |
+|---|---|---|
+| Zero check | Any zero: $AC \leftarrow 0$ | $BR = 0$: error; $AC = 0$: $0$ |
+| Alignment | None | If $A \ge B$, `shr A`, $a+1$ |
+| Exponent | $a \leftarrow (q + b) - K$ | $a \leftarrow (a - b) + K$ |
+| Mantissa | $AQ \leftarrow B \times Q$; $B_s \oplus Q_s$ | $Q \leftarrow A / B$; $A_s \oplus B_s$ |
+| Normalize | If $A_1 = 0$, `shl AQ`, $a-1$ | Already normalized |
+
+Because $0.5 \le |m| < 1$, products lie in $[0.25, 1)$ and need at most one left shift. In division, ensuring $|A| < |B|$ forces the quotient into $[0.5, 1)$ without divide overflow.
+
+## Worked examples
+
+Both examples use 4-bit normalized mantissas ($0.1xxx_2$) and excess-8 exponents ($K = 8$, range $-8$ to $+7$).
+
+<WorkedExample title="Worked example: floating-point addition">
+  <p slot="problem">Add $X = +(0.1110)_2 \times 2^2$ ($3.5$) and $Y = +(0.1100)_2 \times 2^1$ ($1.5$) with excess-8 exponents.</p>
+  **Step 1 (Setup):** $A_s=0, A=1110, a=10$ ($1010_2$); $B_s=0, B=1100, b=9$ ($1001_2$). Neither is zero.
+
+  **Step 2 (Align):** Shift `B` right once (`1100` → `0110`); $b \leftarrow 10$.
+
+  **Step 3 (Add):** $EA \leftarrow 1110_2 + 0110_2 = 1\,0100_2$ ($E=1, A=0100$).
+
+  **Step 4 (Normalize):** Since $E=1$, `shr EA` (`0 1010`) and $a \leftarrow 11$ ($1011_2$, true exp $+3$).
+
+  **Answer:** $+(0.1010)_2 \times 2^3 = 5.0$.
+</WorkedExample>
+
+<WorkedExample title="Worked example: floating-point multiplication">
+  <p slot="problem">Multiply $X = +(0.1010)_2 \times 2^2$ ($2.5$) by $Y = -(0.1100)_2 \times 2^{-1}$ ($-0.375$) with excess-8 exponents.</p>
+  **Step 1 (Setup):** $Q_s=0, Q=1010, q=10$; $B_s=1, B=1100, b=7$. Neither is zero.
+
+  **Step 2 (Exponent):** $a \leftarrow (10 + 7) - 8 = 9$ ($1001_2$, true exp $+1$).
+
+  **Step 3 (Multiply):** $A_s = 1 \oplus 0 = 1$; $AQ = 0.1010_2 \times 0.1100_2 = 0.0111\,1000_2$.
+
+  **Step 4 (Normalize):** Since $A_1=0$, `shl AQ` (`1111 0000`) and $a \leftarrow 8$ ($1000_2$, true exp $0$).
+
+  **Answer:** $-(0.1111)_2 \times 2^0 = -0.9375$.
+</WorkedExample>
+
+:::caution[Common mistake]
+Adjust bias $K$ only in multiplication (subtract $K$) and division (add $K$), never in addition or subtraction—the aligned exponent already includes one bias. During normalization, right shifts **add** 1 to the exponent and left shifts **subtract** 1.
+:::

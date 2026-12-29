@@ -1,0 +1,135 @@
+---
+title: "Arithmetic, Logic, Shift Micro-operations, and ALSU"
+description: "How arithmetic, logic, and shift micro-operations are built in hardware and combined into a one-stage Arithmetic Logic Shift Unit."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Registers store data, and buses move it around, as covered in [Register Transfer Language, Bus, and Memory Transfers](../register-transfer-language-and-transfers/). Inside the CPU, every instruction ultimately performs one of three data-transforming actions on those registers: **arithmetic**, **logic**, or **shift** micro-operations. An **Arithmetic Logic Shift Unit (ALSU)** merges all three into a single combinational block controlled by selection lines.
+
+## Arithmetic micro-operations
+Arithmetic micro-operations treat the contents of registers as signed or unsigned binary numbers and compute sums, differences, increments, or decrements in one clock cycle. Multiplication and division are excluded from basic single-cycle combinational hardware and are instead implemented as sequences of add and shift steps.
+
+Four standard building blocks handle these operations in hardware:
+
+- **Binary adder:** connects $n$ full adders (FA) in cascade so each carry-out feeds the next stage's carry-in, computing $A + B$ in parallel.
+- **Binary adder-subtractor:** places an XOR gate before each $B_i$ input controlled by mode line $M$. Setting $M = 0$ with $C_0 = 0$ computes $A + B$; setting $M = 1$ with $C_0 = 1$ forms $B_i \oplus 1 = \bar{B}_i$ and computes $A + \bar{B} + 1$ (2's complement subtraction).
+- **Binary incrementer:** cascades $n$ half adders (HA) with logic `1` wired into the least significant stage, computing $A + 1$ with less hardware than a full adder.
+- **4-bit arithmetic circuit:** feeds $A_i$ directly into each full adder and feeds $Y_i$ from a 4×1 multiplexer controlled by $S_1, S_0$ (selecting $B_i$, $\bar{B}_i$, `0`, or `1`). Every output follows $D = A + Y + C_{in}$.
+
+| $S_1$ | $S_0$ | $C_{in}$ | Input $Y$ | Output $D = A + Y + C_{in}$ | Micro-operation |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | $B$ | $A + B$ | Add |
+| 0 | 0 | 1 | $B$ | $A + B + 1$ | Add with carry |
+| 0 | 1 | 0 | $\bar{B}$ | $A + \bar{B}$ | Subtract with borrow |
+| 0 | 1 | 1 | $\bar{B}$ | $A + \bar{B} + 1$ | Subtract |
+| 1 | 0 | 0 | $0$ | $A$ | Transfer $A$ |
+| 1 | 0 | 1 | $0$ | $A + 1$ | Increment $A$ |
+| 1 | 1 | 0 | $1$ | $A - 1$ | Decrement $A$ |
+| 1 | 1 | 1 | $1$ | $A$ | Transfer $A$ |
+
+When $S_1 S_0 = 11$, all four bits of $Y$ equal `1` ($1111_2 = 2^4 - 1$). Adding that to $A$ with $C_{in} = 0$ yields $A - 1$ modulo $2^4$; setting $C_{in} = 1$ adds $2^4$, which wraps around and leaves $A$ unchanged.
+
+![4-bit arithmetic circuit using four full adders and four 4x1 multiplexers](./images/arithmetic-logic-and-shift-micro-operations-four-bit-arithmetic-circuit.jpg)
+
+## Logic micro-operations
+Logic micro-operations apply Boolean operations bitwise across corresponding positions of two registers, treating each bit independently with no carry propagation. With two binary inputs $A$ and $B$ (four input rows), there are $2^4 = 16$ distinct logic functions.
+
+Listing output bits in row order $(A, B) = (0,0), (0,1), (1,0), (1,1)$ from MSB to LSB indexes each function from $F_0$ to $F_{15}$:
+
+| Index | Bits | Expression | Name | Index | Bits | Expression | Name |
+|---|---|---|---|---|---|---|---|
+| $F_0$ | `0000` | $F \leftarrow 0$ | Clear | $F_8$ | `1000` | $F \leftarrow \overline{A \vee B}$ | NOR |
+| $F_1$ | `0001` | $F \leftarrow A \wedge B$ | AND | $F_9$ | `1001` | $F \leftarrow \overline{A \oplus B}$ | XNOR |
+| $F_2$ | `0010` | $F \leftarrow A \wedge \bar{B}$ | $A$ and not $B$ | $F_{10}$ | `1010` | $F \leftarrow \bar{B}$ | Complement $B$ |
+| $F_3$ | `0011` | $F \leftarrow A$ | Transfer $A$ | $F_{11}$ | `1011` | $F \leftarrow A \vee \bar{B}$ | $A$ or not $B$ |
+| $F_4$ | `0100` | $F \leftarrow \bar{A} \wedge B$ | Not $A$ and $B$ | $F_{12}$ | `1100` | $F \leftarrow \bar{A}$ | Complement $A$ |
+| $F_5$ | `0101` | $F \leftarrow B$ | Transfer $B$ | $F_{13}$ | `1101` | $F \leftarrow \bar{A} \vee B$ | Not $A$ or $B$ |
+| $F_6$ | `0110` | $F \leftarrow A \oplus B$ | XOR | $F_{14}$ | `1110` | $F \leftarrow \overline{A \wedge B}$ | NAND |
+| $F_7$ | `0111` | $F \leftarrow A \vee B$ | OR | $F_{15}$ | `1111` | $F \leftarrow 1$ | Set to all 1s |
+
+To build one stage of the logic circuit, four gates—AND, OR, XOR, and NOT (on $A_i$)—feed a 4×1 multiplexer controlled by $S_1, S_0$. Selecting `00`, `01`, `10`, and `11` outputs $A_i \wedge B_i$, $A_i \vee B_i$, $A_i \oplus B_i$, and $\bar{A}_i$, respectively. All remaining 12 functions can be formed by combining these four primitives.
+
+In practice, programs use logic micro-operations to alter chosen bits inside register $A$ using operand $B$:
+
+- **Selective-set ($A \leftarrow A \vee B$):** sets bits in $A$ to `1` wherever $B$ has `1`.
+- **Selective-complement ($A \leftarrow A \oplus B$):** flips bits in $A$ wherever $B$ has `1`.
+- **Selective-clear ($A \leftarrow A \wedge \bar{B}$):** clears bits in $A$ to `0` wherever $B$ has `1`.
+- **Mask ($A \leftarrow A \wedge B$):** clears bits in $A$ to `0` wherever $B$ has `0`, keeping bits where $B$ has `1`.
+- **Insert:** masks out the target field with zeros ($A \leftarrow A \wedge B_1$), then writes new bits with OR ($A \leftarrow A \vee B_2$).
+- **Clear ($A \leftarrow A \oplus A$):** XORs a register with itself to force every bit to `0`.
+
+<WorkedExample title="Worked example: selective bit manipulation">
+  <p slot="problem">Given $A = 1010_2$ and $B = 1100_2$, compute the results of selective-set, selective-complement, selective-clear, and mask on $A$. Then insert $1001_2$ into the upper nibble of $0110\,1010_2$.</p>
+
+  **Step 1.** Selective-set: $1010 \vee 1100 = 1110_2$ (upper two bits forced to `1`).
+
+  **Step 2.** Selective-complement: $1010 \oplus 1100 = 0110_2$ (upper two bits inverted).
+
+  **Step 3.** Selective-clear: $1010 \wedge \overline{1100} = 1010 \wedge 0011 = 0010_2$ (upper two bits cleared).
+
+  **Step 4.** Mask: $1010 \wedge 1100 = 1000_2$ (lower two bits cleared).
+
+  **Step 5.** Insert: mask with `0000 1111` to get $0000\,1010_2$, then OR with `1001 0000` to obtain $1001\,1010_2$.
+</WorkedExample>
+
+## Shift micro-operations
+Shift micro-operations transfer bits serially inside a register toward the left or right. They serve serial I/O, bit-field alignment, and fast signed multiplication or division by powers of 2.
+
+| Type | Right / Left RTL | Fill rule and effect |
+|---|---|---|
+| Logical shift | `shr` / `shl` | Shifts in `0` at the vacated end; multiplies/divides unsigned values by 2 |
+| Circular shift | `cir` / `cil` | Wraps the shifted-out bit into the vacated opposite end with no bit loss |
+| Arithmetic shift | `ashr` / `ashl` | Right preserves sign bit $R_{n-1}$ (divides by 2); left shifts in `0` (multiplies by 2) |
+
+:::caution[Common mistake]
+Treating `ashl` as safe for any signed operand. If the two leftmost bits differ before an arithmetic shift left ($R_{n-1} \oplus R_{n-2} = 1$), the sign flips and signed overflow occurs.
+:::
+
+A **4-bit combinational shifter** avoids flip-flop shift delays by using four 2×1 multiplexers sharing one select line $S$. Using standard numbering ($A_3$ MSB, $A_0$ LSB):
+
+- **Shift right ($S = 0$):** connects $H_3 = I_R$, $H_2 = A_3$, $H_1 = A_2$, and $H_0 = A_1$.
+- **Shift left ($S = 1$):** connects $H_3 = A_2$, $H_2 = A_1$, $H_1 = A_0$, and $H_0 = I_L$.
+
+External inputs $I_R$ and $I_L$ supply the serial bits entering the MSB (on right shift) or LSB (on left shift).
+
+## Arithmetic Logic Shift Unit (ALSU)
+Rather than giving each arithmetic, logic, and shift block its own separate register connections, one stage ($i$-th bit) of an **ALSU** places one arithmetic circuit stage and one logic circuit stage in parallel with neighbor bit connections ($A_{i+1}$ and $A_{i-1}$), then selects a single output $F_i$ through a 4×1 multiplexer.
+
+```mermaid
+flowchart LR
+  IN["Ai, Bi"] --> AR["Arithmetic Stage (S1, S0)"]
+  CI["Ci"] --> AR
+  IN --> LG["Logic Stage (S1, S0)"]
+  AR -->|"Di (00)"| MUX["4x1 MUX (S3, S2)"]
+  AR --> CO["Ci+1"]
+  LG -->|"Ei (01)"| MUX
+  SR["A(i+1) (10)"] --> MUX
+  SL["A(i-1) (11)"] --> MUX
+  MUX --> OUT["Fi"]
+```
+
+Using four select inputs ($S_3, S_2, S_1, S_0$) plus carry-in $C_{in}$ produces 14 micro-operations (8 arithmetic, 4 logic, 2 shift). Notice that in Mano's ALSU table, the arithmetic MUX reorders its inputs so $S_1 S_0 = 00$ gives $Y = 0$ (Transfer/Increment $A$), `01` gives $B$, and `10` gives $\bar{B}$.
+
+| $S_3$ | $S_2$ | $S_1$ | $S_0$ | $C_{in}$ | Output | Function |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | $F = A$ | Transfer $A$ |
+| 0 | 0 | 0 | 0 | 1 | $F = A + 1$ | Increment $A$ |
+| 0 | 0 | 0 | 1 | 0 | $F = A + B$ | Add |
+| 0 | 0 | 0 | 1 | 1 | $F = A + B + 1$ | Add with carry |
+| 0 | 0 | 1 | 0 | 0 | $F = A + \bar{B}$ | Subtract with borrow |
+| 0 | 0 | 1 | 0 | 1 | $F = A + \bar{B} + 1$ | Subtract |
+| 0 | 0 | 1 | 1 | 0 | $F = A - 1$ | Decrement $A$ |
+| 0 | 0 | 1 | 1 | 1 | $F = A$ | Transfer $A$ |
+| 0 | 1 | 0 | 0 | X | $F = A \wedge B$ | AND |
+| 0 | 1 | 0 | 1 | X | $F = A \vee B$ | OR |
+| 0 | 1 | 1 | 0 | X | $F = A \oplus B$ | XOR |
+| 0 | 1 | 1 | 1 | X | $F = \bar{A}$ | Complement $A$ |
+| 1 | 0 | X | X | X | $F = \text{shr } A$ | Shift right $A$ |
+| 1 | 1 | X | X | X | $F = \text{shl } A$ | Shift left $A$ |
+
+<QuickCheck items={[
+  { q: 'Why does subtracting in the 4-bit arithmetic circuit require S1 S0 = 01 (or 10 in the ALSU) together with Cin = 1?', a: 'Because Y selects the 1s complement of B, and adding Cin = 1 completes the 2s complement A + ~B + 1.' },
+  { q: 'Which logic micro-operation clears specific bits in register A where mask B has 1s?', a: 'Selective-clear: A <- A AND (NOT B), whereas mask keeps bits where B has 1s.' },
+  { q: 'How many select lines and total micro-operations does one standard Mano ALSU provide?', a: 'Four select lines (S3 to S0) plus Cin give 14 micro-operations: 8 arithmetic, 4 logic, and 2 shift.' },
+]} />

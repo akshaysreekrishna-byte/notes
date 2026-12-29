@@ -1,0 +1,151 @@
+---
+title: "Fixed and Floating Point Data Representation"
+description: "Signed integer formats, fixed-point scaling, floating-point normalization, IEEE 754 single- and double-precision layouts, and conversion examples."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Computer registers store only binary digits `0` and `1`, so both numeric signs and fractional points must be encoded by convention. Signed integer formats handle whole numbers, fixed-point formats assign a constant binary point position, and floating-point formats trade precision for wide dynamic range.
+
+:::note[Definition]
+A **number representation** is a fixed encoding rule that maps a finite pattern of bits in a register to a mathematical value, including its sign and scale.
+:::
+
+## Signed integer representations
+
+Unsigned $n$-bit integers cover $0$ to $2^n - 1$. To represent negative values without adding a separate hardware symbol, computers reserve the most significant bit (MSB) as a sign bit (`0` for positive, `1` for negative). Three standard encodings differ in how they form negative numbers.
+
+| Format | Negative encoding rule | Range for $n$ bits | Zero forms | 8-bit $-13$ |
+|---|---|---|---|---|
+| Sign-magnitude | Flip only the MSB | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | $+0$ and $-0$ | `10001101` |
+| 1's complement | Invert every bit of $+x$ | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | $+0$ and $-0$ | `11110010` |
+| 2's complement | Invert every bit and add 1 | $-2^{n-1}$ to $+(2^{n-1}-1)$ | Unique zero | `11110011` |
+
+For 8-bit registers, sign-magnitude and 1's complement span $-127$ to $+127$, while 2's complement spans $-128$ to $+127$. Modern processors use 2's complement because zero has one encoding and subtraction reuses the binary adder with no end-around carry correction.
+
+## Fixed-point representation
+
+Fixed-point representation encodes both integers and fractions by assuming an **implied binary point** at a predetermined position. No hardware bit stores the point itself, so the scaling factor remains constant for every value in that register.
+
+- **Integer convention:** placing the binary point to the right of the least significant bit gives a scaling factor of $2^0 = 1$, representing exact whole numbers.
+- **Fraction convention:** placing the binary point to the right of the sign bit gives a scaling factor of $2^{-(n-1)}$, keeping signed magnitudes strictly less than $1$.
+- **General $Qm.f$ scaling:** reserving $m$ integer bits and $f$ fractional bits interprets the stored integer $I$ as $I \times 2^{-f}$ with fixed resolution $2^{-f}$.
+
+For example, the unsigned 8-bit Q4.4 pattern `00111010` represents `0011.1010`, which equals $58 \times 2^{-4} = 3.625$ because $2^1 + 2^0 + 2^{-1} + 2^{-3} = 3.625$. Its range is limited to $0$ through $15.9375$ in steps of $0.0625$, making fixed-point unsuitable for scientific quantities spanning many orders of magnitude.
+
+## Floating-point representation
+
+Floating-point representation mirrors scientific notation by separating a value into a sign, a scaled fraction (mantissa or significand), and a power of two (exponent). Storing the exponent lets the binary point "float" across a huge dynamic range inside a fixed register width.
+
+$$
+V = (-1)^S \times M \times 2^{e - B}
+$$
+
+<VariableLegend items={[
+  { symbol: 'S', meaning: 'Sign bit (0 for positive, 1 for negative)', unit: '1 bit' },
+  { symbol: 'M', meaning: 'Normalized mantissa (significand)', unit: 'dimensionless' },
+  { symbol: 'e', meaning: 'Stored biased (excess-B) exponent', unit: 'unsigned integer' },
+  { symbol: 'B', meaning: 'Exponent bias constant', unit: 'integer' },
+]} />
+
+- **Normalization:** shifting the mantissa left while decrementing the exponent removes leading zeros, maximizing precision and ensuring a unique encoding. Morris Mano normalizes binary fractions to $0.1\text{xxx}_2$ ($0.5 \le M < 1$), whereas IEEE 754 normalizes to $1.\text{xxx}_2$ ($1 \le M < 2$).
+- **Excess (bias) notation:** storing $e = E + B$ instead of signed $E$ keeps all exponent fields non-negative, so two positive floating-point bit patterns compare directly as unsigned integers.
+- **Hidden bit:** because every normalized binary IEEE 754 mantissa begins with `1.`, hardware omits that leading `1` from storage and gains one extra bit of precision.
+
+Arithmetic steps that align exponents and renormalize results are covered in [Floating-Point Arithmetic Operations](../../unit-3/floating-point-arithmetic-operations/).
+
+## IEEE 754 standard formats
+
+The IEEE 754 standard defines portable binary layouts so every processor encodes the same floating-point value identically. Both single-precision (32-bit) and double-precision (64-bit) reserve bias $B = 2^{k-1} - 1$ for a $k$-bit exponent field, laid out from MSB to LSB as sign, biased exponent, and fraction $f$.
+
+| Field or property | Single (32-bit) | Double (64-bit) |
+|---|---|---|
+| Sign bit ($S$) | 1 bit (bit 31) | 1 bit (bit 63) |
+| Exponent width ($k$) | 8 bits (bits 30–23) | 11 bits (bits 62–52) |
+| Exponent bias ($B$) | $127$ | $1023$ |
+| Fraction field ($f$) | 23 bits (bits 22–0) | 52 bits (bits 51–0) |
+| Total precision | 24 bits (with hidden `1`) | 53 bits (with hidden `1`) |
+| Normal exponent ($E$) | $-126$ to $+127$ | $-1022$ to $+1023$ |
+| Largest finite value | $\approx 3.40 \times 10^{38}$ | $\approx 1.80 \times 10^{308}$ |
+
+The extreme stored exponent patterns—all zeros ($e = 0$) and all ones ($e = 2^k - 1$)—are reserved to represent zero, subnormals, infinity, and invalid results rather than normal numbers.
+
+```mermaid
+flowchart LR
+  In["Read S, e, f"] --> Z(["e = 0?"])
+  Z -->|Yes| ZF(["f = 0?"])
+  ZF -->|Yes| Zero["Signed Zero"]
+  ZF -->|No| Den["Denormal: 0.f x 2^(1-B)"]
+  Z -->|No| O(["e = all 1s?"])
+  O -->|Yes| OF(["f = 0?"])
+  OF -->|Yes| Inf["Signed Infinity"]
+  OF -->|No| NaN["NaN"]
+  O -->|No| Norm["Normal: 1.f x 2^(e-B)"]
+```
+
+| Special value | Exponent ($e$) | Fraction ($f$) | Meaning and formula |
+|---|---|---|---|
+| Zero | All `0`s | All `0`s | Exact $+0$ ($S=0$) or $-0$ ($S=1$) |
+| Denormal | All `0`s | Nonzero | Gradual underflow: $(-1)^S \times (0.f)_2 \times 2^{1-B}$ |
+| Infinity | All `1`s | All `0`s | Overflow or nonzero divided by zero |
+| NaN | All `1`s | Nonzero | Undefined result such as $0/0$ or $\sqrt{-1}$ |
+
+## Worked conversion examples
+
+To convert a decimal number to IEEE 754, record the sign bit, convert integer and fractional parts to binary, normalize to $1.f \times 2^E$, bias the exponent ($e = E + B$), and pack `S | e | f`. Reversing those steps decodes a stored bit pattern.
+
+<WorkedExample title="Worked example: decimal to IEEE 754 single-precision">
+  <p slot="problem">Encode $-13.625_{10}$ in 32-bit IEEE 754 single-precision format (binary and hexadecimal).</p>
+  **Step 1 (Sign).** Negative value gives $S = 1$.
+
+  **Step 2 (Binary magnitude).** Integer part: $13_{10} = 1101_2$. Fractional part (multiply by $2$ repeatedly):
+
+  $$
+  0.625 \times 2 = 1.25 \quad (\text{bit } 1)
+  $$
+
+  $$
+  0.25 \times 2 = 0.50 \quad (\text{bit } 0)
+  $$
+
+  $$
+  0.50 \times 2 = 1.00 \quad (\text{bit } 1)
+  $$
+
+  So $13.625_{10} = 1101.101_2$.
+
+  **Step 3 (Normalize).** Move the binary point 3 places left:
+  $$
+  1101.101_2 = 1.101101_2 \times 2^{3}
+  $$
+  Thus $E = 3$ and the stored fraction drops the leading `1`: `101101` padded right with 17 zeros.
+
+  **Step 4 (Bias exponent).** $e = 3 + 127 = 130_{10} = 10000010_2$.
+
+  **Answer:** `1 10000010 10110100000000000000000`, grouped into 4-bit nibbles as `C15A0000H`.
+</WorkedExample>
+
+<WorkedExample title="Worked example: IEEE 754 binary to decimal">
+  <p slot="problem">Decode the 32-bit IEEE 754 pattern `0 10000001 10100000000000000000000` (`40D00000H`) to decimal.</p>
+  **Step 1 (Sign).** $S = 0$, so the number is positive.
+
+  **Step 2 (Unbias exponent).** $e = 10000001_2 = 129_{10}$, giving $E = 129 - 127 = 2$.
+
+  **Step 3 (Restore hidden bit).** $M = 1.101_2 = 1 + 0.5 + 0.125 = 1.625$.
+
+  **Answer:**
+  $$
+  V = (-1)^0 \times 1.625 \times 2^2 = 1.625 \times 4 = 6.5_{10}
+  $$
+</WorkedExample>
+
+:::caution[Common mistake]
+Students frequently forget to restore the implicit leading `1` when decoding normal IEEE 754 values, or use exponent $-127$ instead of $1 - 127 = -126$ for single-precision denormals. Remember that denormals drop the hidden bit and hold their exponent at $1 - B$ so values smoothly bridge zero and the smallest normal number.
+:::
+
+<QuickCheck items={[
+  { q: "Why does 8-bit 2's complement represent -128 while sign-magnitude stops at -127?", a: "Because 2's complement has only one encoding for zero (00000000), freeing the extra code 10000000 to represent -128." },
+  { q: 'In IEEE 754 single precision, what does biased exponent 0 with nonzero fraction represent?', a: 'A denormal (subnormal) number with no hidden leading 1 bit and a fixed unbiased exponent of -126.' },
+  { q: 'What distinguishes infinity from NaN in IEEE 754 formats?', a: 'Both have an all-1s exponent field, but infinity has an all-0s fraction field whereas NaN has a nonzero fraction field.' },
+]} />

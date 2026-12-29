@@ -1,0 +1,110 @@
+---
+title: "Pipeline Processing: Arithmetic, Instruction, and RISC Pipelines"
+description: "How arithmetic, instruction, and RISC pipelines overlap work, how speedup and efficiency are computed, and how hazards are resolved."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A non-pipelined processor finishes one task completely before starting the next, leaving most functional circuits idle during each step. **Pipelining** decomposes a sequential task into $k$ suboperations executed concurrently inside dedicated hardware **segments**. Interface registers sit between adjacent segments and transfer intermediate results on every clock pulse.
+
+:::note[Definition]
+**Pipeline processing** is a technique that overlaps the execution of sequential instructions or suboperations across multiple segments connected in series, completing up to one task per clock cycle once the pipeline is full.
+:::
+
+For multi-core processors and GPUs that replicate entire execution pipelines, see [Multi-Core Processor Architectures and GPUs](../../unit-5/multi-core-processors-and-gpu/).
+
+## Pipelining fundamentals
+
+A pipeline with $k$ segments and clock cycle time $t_p$ executes $n$ independent tasks in $k + (n - 1)$ clock cycles. The first task requires $k$ cycles to fill the pipeline, and each remaining task exits one cycle after its predecessor.
+
+The **space-time diagram** below maps four tasks ($T_1$–$T_4$) across four segments ($S_1$–$S_4$) over seven clock cycles:
+
+| Segment | $C_1$ | $C_2$ | $C_3$ | $C_4$ | $C_5$ | $C_6$ | $C_7$ |
+|---|---|---|---|---|---|---|---|
+| $S_1$ | $T_1$ | $T_2$ | $T_3$ | $T_4$ | — | — | — |
+| $S_2$ | — | $T_1$ | $T_2$ | $T_3$ | $T_4$ | — | — |
+| $S_3$ | — | — | $T_1$ | $T_2$ | $T_3$ | $T_4$ | — |
+| $S_4$ | — | — | — | $T_1$ | $T_2$ | $T_3$ | $T_4$ |
+
+If a non-pipelined unit takes $t_n$ time per task, four performance metrics characterize the pipeline:
+
+$$
+\text{Latency} = k \cdot t_p
+$$
+
+$$
+\text{Throughput} = \frac{n}{(k + n - 1)\,t_p} \xrightarrow{n \to \infty} \frac{1}{t_p}
+$$
+
+$$
+\text{Speedup } S_k = \frac{n\,t_n}{(k + n - 1)\,t_p} \xrightarrow{n \to \infty} \frac{t_n}{t_p}
+$$
+
+$$
+\text{Efficiency } \eta = \frac{n}{k + n - 1}
+$$
+
+When $t_n = k\,t_p$, maximum speedup equals $k$ and $\eta = S_k / k$. **Efficiency** measures the fraction of total segment-cycles doing useful work rather than filling or draining.
+
+<WorkedExample title="Worked example: 4-segment pipeline performance">
+  <p slot="problem">A non-pipelined unit takes $t_n = 50\text{ ns}$ per task. The equivalent 4-segment pipeline ($k = 4$) operates with clock period $t_p = 10\text{ ns}$. Find the latency, speedup, throughput, and efficiency for $n = 100$ tasks.</p>
+
+  **Step 1. Single-task latency:** $k \cdot t_p = 4 \times 10 = 40\text{ ns}$.
+
+  **Step 2. Total execution times:** Non-pipelined time is $100 \times 50 = 5000\text{ ns}$. Pipelined time is $(4 + 100 - 1) \times 10 = 1030\text{ ns}$.
+
+  **Step 3. Speedup:** $S_4 = \frac{5000}{1030} \approx 4.85$ (approaching $\frac{t_n}{t_p} = \frac{50}{10} = 5$ as $n \to \infty$).
+
+  **Step 4. Throughput and efficiency:** $H = \frac{100}{1030\text{ ns}} \approx 97.1\text{ million tasks/s}$, and $\eta = \frac{100}{103} \approx 97.1\%$.
+</WorkedExample>
+
+## Arithmetic pipeline
+
+An **arithmetic pipeline** divides complex operations on vectors or floating-point numbers into sequential suboperations. Mano's 4-segment floating-point adder/subtractor computes $X \pm Y$ for $X = A \times 2^a$ and $Y = B \times 2^b$, building directly on [Floating-Point Arithmetic Operations](../floating-point-arithmetic-operations/).
+
+```mermaid
+flowchart LR
+  IN["Inputs: A·2^a, B·2^b"] --> S1["S1: Compare exponents (a - b)"]
+  S1 --> S2["S2: Align mantissas"]
+  S2 --> S3["S3: Add / subtract mantissas"]
+  S3 --> S4["S4: Normalize result"]
+  S4 --> OUT["Normalized sum/diff"]
+```
+
+- **Segment 1 (Compare exponents):** Subtracts $a - b$ to select the larger exponent and determine the alignment shift count.
+- **Segment 2 (Align mantissas):** Shifts the mantissa with the smaller exponent right by $|a - b|$ bits so both exponents match.
+- **Segment 3 (Add/subtract mantissas):** Adds or subtracts the aligned mantissas and records the result sign.
+- **Segment 4 (Normalize result):** Shifts the mantissa left to remove leading zeros or right on carry overflow, adjusting the exponent accordingly.
+
+## Instruction pipeline
+
+An **instruction pipeline** overlaps consecutive machine instructions from the program stream. In Mano's 4-segment design, each instruction moves through four phases: **FI** (Fetch Instruction), **DA** (Decode and calculate effective Address), **FO** (Fetch Operand using modes covered in [Instruction Formats and Addressing Modes](../instruction-formats-and-addressing-modes/)), and **EX** (Execute and write result).
+
+Three classes of **pipeline conflicts (hazards)** prevent ideal one-instruction-per-cycle throughput:
+
+| Hazard type | Cause | Resolution techniques |
+|---|---|---|
+| Resource (structural) | Two segments access the same memory or ALU simultaneously | Separate instruction and data memories; cache buffers |
+| Data dependency | An instruction reads a register not yet written by an earlier instruction | Hardware interlocks; operand forwarding; delayed load |
+| Branch (control) | A branch updates `PC`, invalidating already fetched instructions | Prefetch target stream; branch prediction; loop buffer; delayed branch |
+
+## RISC pipeline
+
+A Reduced Instruction Set Computer (**RISC**) keeps instruction length fixed, restricts memory access to `LOAD` and `STORE`, and runs ALU operations strictly on registers. These rules allow a uniform pipeline that issues one instruction every clock cycle and targets single-cycle execution per instruction.
+
+To eliminate stalls caused by data and branch conflicts, RISC processors rely on four cooperating mechanisms:
+
+1. **Hardware interlocks:** Detect register dependencies between consecutive instructions and insert stall cycles until the source operand is ready.
+2. **Operand forwarding:** Routes the ALU output register directly back to the next instruction's ALU input, bypassing the register file write.
+3. **Delayed load:** Places an independent instruction (or `NOP`) in the slot right after `LOAD` so the loaded value settles before it is read.
+4. **Delayed branch:** Always executes the instruction immediately following a branch—the branch delay slot—allowing the target address to be fetched without losing a cycle.
+
+:::caution[Common mistake]
+Do not claim that pipelining reduces individual instruction latency. Pipelining increases **throughput** by overlapping tasks; register-latch delays actually make a single isolated task slightly slower than an unpipelined circuit. Also, speedup can exceed $k$ when $t_n > k\,t_p$, as shown in the worked example above.
+:::
+
+<QuickCheck items={[
+  { q: 'Why does a 4-segment pipeline need 103 cycles for 100 tasks instead of 100 cycles?', a: 'The first task needs 4 cycles to fill all segments; the remaining 99 tasks then exit at one per cycle, giving 4 + 99 = 103 cycles.' },
+  { q: 'How does delayed branch avoid flushing the pipeline?', a: 'The compiler places an independent instruction in the branch delay slot immediately after the branch, and hardware executes it while fetching the branch target.' },
+]} />
