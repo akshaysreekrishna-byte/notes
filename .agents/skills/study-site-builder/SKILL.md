@@ -7,7 +7,7 @@ description: "Builds a static study-notes website from a syllabus: one page per 
 
 You are the **coordinator**. You plan, delegate, check and build. Subagents write the topic pages. The site uses Astro Starlight, so pages are Markdown (`.md`) or MDX (`.mdx` when using the site's built-in interactive components): authors do not write raw HTML templates, CSS or JavaScript.
 
-Site structure: **Home (Years 1–4) > Year (Shared subjects & Branches) > Branch (Branch-specific subjects) > Subject > Unit > Notes and PYQs** (the top bar has a subject switcher and the sidebar shows only the current subject with unit revision progress). You tag PYQs from the user's papers, and subagents answer them. Never invent or reword a question. Answers appear only on the PYQ pages, never in the notes.
+Site structure: **Home (Years 1–4) > Year (Branches) > Branch (All subjects for that branch, including linked common subjects) > Subject > Unit > Notes and PYQs** (the top bar has a subject switcher and the sidebar shows only the current subject with unit revision progress). You tag PYQs from the user's papers, and subagents answer them. Never invent or reword a question. Answers appear only on the PYQ pages, never in the notes.
 
 `<skill>` means this skill's folder, normally `.agents/skills/study-site-builder`. Run all commands from the site's root folder. Use real paths in commands and prompts.
 
@@ -39,7 +39,12 @@ Write `plans/<branch>-<semester>-<subject>.json` (or `plans/shared-<year-slug>-<
 ```
 
 - Every syllabus item appears in exactly one topic's `covers`. This stops gaps and repeats between subagents that cannot see each other's work.
-- **Cross-branch sharing (by year):** If two or more branches (e.g., AIML, Mining, CSE) share the **exact same syllabus** for a subject, divide it by **year** instead of semester: omit `branch` and `semester`, start the plan with `"year": "2nd year"` and `"sharedBranches": [{"branch": "aiml", "branchTitle": "AIML"}, {"branch": "mining", "branchTitle": "Mining"}, {"branch": "cse", "branchTitle": "CSE"}]` (plus optional `"regulation": "CBCS"`), save it as `plans/shared-<year-slug>-<subject>.json` (e.g. `plans/shared-2nd-year-managerial-economics.json`), and write its notes under `src/content/docs/year-<n>/shared/<subject>/`. If the syllabus differs between branches, create a separate `plans/<branch>-<semester>-<subject>.json` and write its notes under `src/content/docs/year-<n>/<branch>/<semester>/<subject>/`.
+- **Cross-branch sharing (written once, linked per branch):** If two or more branches (e.g., AIML and CSE) share the **exact same syllabus** for a subject, write the notes only **once** under `src/content/docs/year-<n>/shared/<subject>/` and link the same notes inside each matching branch page — **never duplicate notes files across branches** and **never display a separate "Shared Subjects" section at the year level**. Save the plan as `plans/shared-<year-slug>-<subject>.json` (e.g. `plans/shared-2nd-year-managerial-economics.json` or `plans/shared-sem-3-data-structures.json`), omit `branch`, and list every branch that takes it in `"sharedBranches"` (plus optional `"regulation": "CBCS"`).
+  - **Confirm branches and per-branch semesters before planning:** Do **not** assume all branches take a common subject or take it in the same semester (and do not infer branch membership from PYQ paper titles alone). Ask the user for the exact list of branches and each branch's semester.
+  - If all sharing branches take it in the same semester, add a top-level `"semester": "sem-3"`.
+  - If different branches take it in different semesters, set `"semester"` on each `sharedBranches` entry (e.g. `[{"branch": "aiml", "branchTitle": "AIML", "semester": "sem-3"}, {"branch": "cse", "branchTitle": "CSE", "semester": "sem-4"}]`, as in `managerial-economics`).
+  - If a subject genuinely spans the year without a fixed semester, set `"year": "2nd year"` and omit `"semester"` — it will appear under `Both Semesters` on every listed branch page.
+  - If the syllabus differs between branches, create a separate `plans/<branch>-<semester>-<subject>.json` and write its notes under `src/content/docs/year-<n>/<branch>/<semester>/<subject>/`.
 - One topic is one page a student would search for. Split anything needing more than about 1200 words.
 - `level` is `major` (600 to 900 words) or `minor` (150 to 300).
 - Slugs use lowercase letters, digits and hyphens, and are unique within the subject. Do not use `pyqs`, `index` or `images`.
@@ -111,6 +116,7 @@ Do this when the user supplies question papers. Write `pyqs/<same file name as t
 {
   "papers": [
     { "id": "2025-may-regular", "title": "May 2025, Regular", "date": "2025-05",
+      "branches": ["cse"],
       "questions": [
         { "id": "1-a", "number": "1(a)", "section": "Part A", "marks": 5,
           "unit": "unit-3", "type": "explain", "same_as": null,
@@ -119,6 +125,8 @@ Do this when the user supplies question papers. Write `pyqs/<same file name as t
   ]
 }
 ```
+
+- **Shared-subject papers are filtered per branch:** For any shared plan (`plans/shared-*.json`), every paper **must** have a non-empty `"branches"` list of branch slugs from that plan's `sharedBranches` (e.g. `["cse"]` or `["aiml", "cse"]` for a combined paper). `build_pages.py` creates `pyqs-<branch>.md` and `<unit>/pyqs-<branch>.md` **only** for branches that actually have papers — if a subject is shared by two branches and only one branch has PYQs, the other branch gets no PYQ pages or links for that subject. Answers are still written only once in `pyqs/answers/<plan>/`. For single-branch plans, `"branches"` is optional and defaults to the plan's `branch`.
 
 - Copy every question of every paper, in printed order, exactly as printed. Do not fix, shorten or merge questions. Use `$...$` for math. Sub-parts, (a) and (b), are separate questions with their own `id`, unless they cannot be answered separately.
 - `id` is the question number in lowercase letters, digits and hyphens, unique within the paper. `date` is `YYYY-MM`. Never guess a date or a title: ask.
@@ -182,7 +190,7 @@ python <skill>/scripts/build_pages.py
 npm run build
 ```
 
-The first creates the home page (`1st Year`–`4th Year`), year pages (shared subjects + shared PYQ index + branches), branch pages (semester-grouped branch subjects + semester PYQ index), subject overview pages, unit/subject PYQ pages, and the PYQ list at the bottom of every notes page (`.md` and `.mdx`). Re-run it after any change. Do not edit those generated parts by hand. Fix every error before reporting success.
+The first creates the home page (`1st Year`–`4th Year`), year pages (branches only), branch pages (all subjects for that branch, grouped by semester or `Both Semesters`, linking common subjects to their single shared notes folder + semester PYQ index), subject overview pages, unit/subject PYQ pages, and the PYQ list at the bottom of every notes page (`.md` and `.mdx`). Re-run it after any change. Do not edit those generated parts by hand. Fix every error before reporting success.
 
 Preview with `npm run dev`, and open pages with flowcharts: a Mermaid syntax error shows only in the browser. To publish, upload `dist/` to a static host, or connect the repository to Cloudflare Pages (build command `npm run build`, output `dist`). Publish only if the user asks. For hosting under a subpath such as GitHub project pages, set `site` and `base` in `astro.config.mjs`.
 
@@ -192,4 +200,4 @@ Say how many pages were written and which are missing, which you fact-checked, i
 
 ## Changing an existing subject
 
-Edit the plan first, then write only the new or changed topics. Do not rewrite pages that pass unless asked. Re-run steps 4 to 7 as needed.
+Edit the plan first, then write only the new or changed topics. Do not rewrite pages that pass unless asked. Re-run steps 4 to 7 as needed. If you remove a branch from `plans/` (or move a shared subject to a different semester) and that branch folder has no remaining subjects, delete the stale `src/content/docs/year-<n>/<branch>/` directory (or stale `sem-<k>/pyqs.md`) before re-running `build_pages.py` and `npm run build`.

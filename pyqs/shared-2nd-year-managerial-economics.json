@@ -4,6 +4,7 @@
       "id": "2026-jul-main",
       "title": "Jun/Jul 2026, Main (Civil, Mech, CSE)",
       "date": "2026-06",
+      "branches": ["cse"],
       "questions": [
         {
           "id": "1-a",
@@ -131,6 +132,7 @@
       "id": "2026-may-mid2",
       "title": "May 2026, Class Test-II (CSE)",
       "date": "2026-05",
+      "branches": ["cse"],
       "questions": [
         {
           "id": "1-a",
@@ -218,6 +220,7 @@
       "id": "2025-jul-main",
       "title": "July 2025, Main (Mech, CSE, Mining)",
       "date": "2025-07",
+      "branches": ["cse"],
       "questions": [
         {
           "id": "1-a",
@@ -385,6 +388,7 @@
       "id": "2025-jun-mid2",
       "title": "June 2025, Class Test-II (CSE)",
       "date": "2025-06",
+      "branches": ["cse"],
       "questions": [
         {
           "id": "1-a",
@@ -472,6 +476,7 @@
       "id": "2025-mar-mid1",
       "title": "March 2025, Class Test-I (CSE)",
       "date": "2025-03",
+      "branches": ["cse"],
       "questions": [
         {
           "id": "1-a",

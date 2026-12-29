@@ -1,5 +1,5 @@
 ---
-title: "PYQs: Unit 4: Capital Management and Capital Budgeting"
+title: "PYQs: Unit 4: Capital Management and Capital Budgeting (CSE)"
 ---
 
 Questions are grouped by marks. Click a question to see its answer.

@@ -1,5 +1,5 @@
 ---
-title: "PYQs: Unit 5: Book-Keeping, Final Accounts, and Financial Ratio Analysis"
+title: "PYQs: Unit 5: Book-Keeping, Final Accounts, and Financial Ratio Analysis (CSE)"
 ---
 
 Questions are grouped by marks. Click a question to see its answer.

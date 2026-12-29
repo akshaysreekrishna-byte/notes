@@ -1,5 +1,5 @@
 ---
-title: "PYQs: Unit 3: Theory of Production, Cost, Break-Even Analysis, and Markets"
+title: "PYQs: Unit 3: Theory of Production, Cost, Break-Even Analysis, and Markets (CSE)"
 ---
 
 Questions are grouped by marks. Click a question to see its answer.

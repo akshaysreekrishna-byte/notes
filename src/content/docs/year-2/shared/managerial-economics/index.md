@@ -2,14 +2,14 @@
 title: "Managerial Economics and Accountancy"
 ---
 
-**Branches:** AIML / Mining / CSE · **Year:** 2nd Year
+**Branches:** AIML / CSE · **Year:** 2nd Year
 
 ## Unit 1: Meaning, Nature, and Fundamental Concepts of Managerial Economics
 
 - [Meaning, Nature, Scope, and Usefulness to Engineers](unit-1/nature-scope-and-usefulness/)
 - [Fundamental Concepts of Managerial Economics](unit-1/fundamental-economic-concepts/)
 - [Case Study Method and Constrained Resource Allocation](unit-1/case-study-and-resource-allocation/)
-- [PYQs for this unit](unit-1/pyqs/)
+- [PYQs for this unit (CSE)](unit-1/pyqs-cse/)
 
 ## Unit 2: Consumer Behavior, Demand, Supply, and Equilibrium
 
@@ -21,7 +21,7 @@ title: "Managerial Economics and Accountancy"
 - [Demand Forecasting Methods](unit-2/demand-forecasting/)
 - [Law of Supply](unit-2/law-of-supply/)
 - [Consumer Behavior and Concept of Equilibrium](unit-2/consumer-and-market-equilibrium/)
-- [PYQs for this unit](unit-2/pyqs/)
+- [PYQs for this unit (CSE)](unit-2/pyqs-cse/)
 
 ## Unit 3: Theory of Production, Cost, Break-Even Analysis, and Markets
 
@@ -30,7 +30,7 @@ title: "Managerial Economics and Accountancy"
 - [Cost of Production, Cost-Output Relationship, and Revenue](unit-3/cost-and-revenue-concepts/)
 - [Break-Even Analysis and Cost-Volume-Profit Analysis](unit-3/break-even-analysis-and-cvp/)
 - [Market Structures and Price-Output Determination](unit-3/market-structures-and-pricing/)
-- [PYQs for this unit](unit-3/pyqs/)
+- [PYQs for this unit (CSE)](unit-3/pyqs-cse/)
 
 ## Unit 4: Capital Management and Capital Budgeting
 
@@ -38,7 +38,7 @@ title: "Managerial Economics and Accountancy"
 - [Sources and Applications of Funds](unit-4/sources-and-applications-of-funds/)
 - [Capital Budgeting: Cash Flows and Traditional Methods](unit-4/capital-budgeting-traditional-methods/)
 - [Capital Budgeting: Discounted Cash Flow Methods](unit-4/capital-budgeting-discounted-cash-flow/)
-- [PYQs for this unit](unit-4/pyqs/)
+- [PYQs for this unit (CSE)](unit-4/pyqs-cse/)
 
 ## Unit 5: Book-Keeping, Final Accounts, and Financial Ratio Analysis
 
@@ -48,6 +48,6 @@ title: "Managerial Economics and Accountancy"
 - [Bank Reconciliation Statement](unit-5/bank-reconciliation-statement/)
 - [Final Accounts with Simple Adjustments](unit-5/final-accounts-with-adjustments/)
 - [Analysis of Financial Statements through Ratios](unit-5/financial-statement-ratio-analysis/)
-- [PYQs for this unit](unit-5/pyqs/)
+- [PYQs for this unit (CSE)](unit-5/pyqs-cse/)
 
-[All question papers](pyqs/)
+- [Question papers (CSE)](pyqs-cse/)

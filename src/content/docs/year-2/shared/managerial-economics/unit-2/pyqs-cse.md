@@ -1,5 +1,5 @@
 ---
-title: "PYQs: Unit 2: Consumer Behavior, Demand, Supply, and Equilibrium"
+title: "PYQs: Unit 2: Consumer Behavior, Demand, Supply, and Equilibrium (CSE)"
 ---
 
 Questions are grouped by marks. Click a question to see its answer.

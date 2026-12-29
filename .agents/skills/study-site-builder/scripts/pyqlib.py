@@ -54,12 +54,31 @@ def load(plan_path):
     path = os.path.join("pyqs", os.path.basename(plan_path))
     papers = json.load(open(path, encoding="utf-8"))["papers"] if os.path.exists(path) else []
     units = {u["slug"] for u in plan["units"]}
+    is_shared = bool(plan.get("sharedBranches")) or not plan.get("branch")
+    valid_branches = {
+        b["branch"]
+        for b in plan.get("sharedBranches", [])
+        if isinstance(b, dict) and b.get("branch")
+    }
+    if plan.get("branch"):
+        valid_branches.add(plan["branch"])
     problems, seen = [], set()
     for paper in papers:
         paper.setdefault("id", slugify(paper["title"]))
         if not paper.get("date"):
             paper["date"] = ""
             problems.append(f"paper '{paper['title']}' has no date like 2025-05")
+        if is_shared:
+            pb = paper.get("branches")
+            if not isinstance(pb, list) or not pb:
+                paper["branches"] = []
+                problems.append(f"paper '{paper['title']}' in shared plan needs a non-empty 'branches' list")
+            else:
+                unknown = [b for b in pb if b not in valid_branches]
+                if unknown:
+                    problems.append(f"paper '{paper['title']}': unknown branch(es) {', '.join(unknown)}")
+        elif not paper.get("branches") and plan.get("branch"):
+            paper["branches"] = [plan["branch"]]
         for q in paper["questions"]:
             q["paper"] = paper
             q.setdefault("id", slugify(q["number"]))

@@ -2,11 +2,7 @@
 title: "3rd Year"
 ---
 
-Browse shared subjects and branches for **3rd Year**.
-
-## Shared Subjects
-
-No shared subjects added yet.
+Browse branches for **3rd Year**.
 
 ## Branches
 

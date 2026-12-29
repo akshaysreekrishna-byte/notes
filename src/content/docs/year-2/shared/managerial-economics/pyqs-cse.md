@@ -1,5 +1,5 @@
 ---
-title: "Question papers: Managerial Economics and Accountancy"
+title: "Question papers: Managerial Economics and Accountancy (CSE)"
 ---
 
 ## Jun/Jul 2026, Main (Civil, Mech, CSE)

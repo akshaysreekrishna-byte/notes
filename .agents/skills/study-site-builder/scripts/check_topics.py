@@ -88,7 +88,13 @@ def plan_year_num(plan):
         m = re.search(r"[1-4]", str(plan["year"]))
         if m:
             return int(m.group(0))
-    sm = re.search(r"\d+", str(plan.get("semester", "")))
+    sem = plan.get("semester")
+    if not sem:
+        for b in plan.get("sharedBranches", []):
+            if isinstance(b, dict) and b.get("semester"):
+                sem = b["semester"]
+                break
+    sm = re.search(r"\d+", str(sem or ""))
     return (int(sm.group(0)) + 1) // 2 if sm else 1
 
 

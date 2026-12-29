@@ -83,6 +83,8 @@ Do not confuse **creditors** (suppliers owed money for credit purchases) with **
 <!-- pyqs:start -->
 ## Previous year questions from this unit
 
+### CSE
+
 <details>
 <summary>Show 5 question(s)</summary>
 
@@ -127,5 +129,6 @@ What is a Journal?
 
 </details>
 
-[Open the unit PYQ page with answers](../pyqs/)
+[Open the CSE unit PYQ page with answers](../pyqs-cse/)
+
 <!-- pyqs:end -->

@@ -1,5 +1,5 @@
 ---
-title: "PYQs: Unit 1: Meaning, Nature, and Fundamental Concepts of Managerial Economics"
+title: "PYQs: Unit 1: Meaning, Nature, and Fundamental Concepts of Managerial Economics (CSE)"
 ---
 
 Questions are grouped by marks. Click a question to see its answer.

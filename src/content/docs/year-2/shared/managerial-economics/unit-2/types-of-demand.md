@@ -36,6 +36,8 @@ For elasticity formulas and worked numericals, see [Price Elasticity of Demand](
 <!-- pyqs:start -->
 ## Previous year questions from this unit
 
+### CSE
+
 <details>
 <summary>Show 11 question(s)</summary>
 
@@ -85,5 +87,6 @@ Tell about Giffen goods.
 
 </details>
 
-[Open the unit PYQ page with answers](../pyqs/)
+[Open the CSE unit PYQ page with answers](../pyqs-cse/)
+
 <!-- pyqs:end -->

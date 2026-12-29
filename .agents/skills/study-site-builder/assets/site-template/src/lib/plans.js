@@ -5,8 +5,31 @@ const getYearNum = (p) => {
     const m = String(p.year).match(/[1-4]/);
     if (m) return Number(m[0]);
   }
-  const sm = String(p.semester ?? '').match(/\d+/);
+  const sem = p.semester || p.sharedBranches?.find((b) => b?.semester)?.semester || '';
+  const sm = String(sem).match(/\d+/);
   return sm ? Math.ceil(Number(sm[0]) / 2) : null;
+};
+
+const getBranchList = (p) => {
+  const bySlug = new Map();
+  const defaultSem = p.semester || '';
+  if (p.branch) {
+    bySlug.set(p.branch, {
+      branch: p.branch,
+      branchTitle: p.branchTitle || p.branch.toUpperCase(),
+      semester: defaultSem,
+    });
+  }
+  for (const b of p.sharedBranches || []) {
+    if (!b?.branch) continue;
+    const prev = bySlug.get(b.branch);
+    bySlug.set(b.branch, {
+      branch: b.branch,
+      branchTitle: b.branchTitle || prev?.branchTitle || b.branch.toUpperCase(),
+      semester: b.semester || prev?.semester || defaultSem,
+    });
+  }
+  return [...bySlug.values()];
 };
 
 export const plans = Object.values(files).map((p) => {
@@ -16,13 +39,22 @@ export const plans = Object.values(files).map((p) => {
   const base = isShared
     ? `${yearSlug}/shared/${p.subject}`
     : `${yearSlug}/${p.branch}/${p.semester}/${p.subject}`;
-  const branches = [p.branchTitle || p.branch, ...(p.sharedBranches || []).map((b) => b.branchTitle || b.branch)].filter(Boolean);
-  const branchesLabel = [...new Set(branches)].join(' / ');
-  const periodTitle = p.year ? formatYear(p.year) : `Semester ${p.semester.replace('sem-', '')}`;
-  const shortPeriod = p.year ? formatYear(p.year) : `Sem ${p.semester.replace('sem-', '')}`;
+  const branchList = getBranchList(p);
+  const branchesLabel = branchList.map((b) => b.branchTitle).join(' / ');
+  const periodTitle = p.year
+    ? formatYear(p.year)
+    : p.semester
+      ? `Semester ${p.semester.replace('sem-', '')}`
+      : yearNum ? `Year ${yearNum}` : '';
+  const shortPeriod = p.year
+    ? formatYear(p.year)
+    : p.semester
+      ? `Sem ${p.semester.replace('sem-', '')}`
+      : yearNum ? `Year ${yearNum}` : '';
   return {
     ...p,
     base,
+    branchList,
     branchesLabel,
     periodTitle,
     yearNum,

@@ -2,8 +2,14 @@
 title: "CSE \u2014 2nd Year"
 ---
 
-Branch-specific subjects for **CSE** (2nd Year).
+Subjects for **CSE** (2nd Year).
 
-No branch-specific subjects added yet.
+## Semester 4
+
+<div class="nav-grid">
+  <a class="nav-card" href="../shared/managerial-economics/"><strong>Managerial Economics and Accountancy</strong><span>5 unit(s)</span></a>
+</div>
+
+[All Semester 4 Question Papers (PYQs)](sem-4/pyqs/)
 
 [Back to 2nd Year](../)

@@ -16,7 +16,8 @@ const getYearNum = (p) => {
     const m = String(p.year).match(/[1-4]/);
     if (m) return Number(m[0]);
   }
-  const sm = String(p.semester ?? '').match(/\d+/);
+  const sem = p.semester || p.sharedBranches?.find((b) => b?.semester)?.semester || '';
+  const sm = String(sem).match(/\d+/);
   return sm ? Math.ceil(Number(sm[0]) / 2) : 1;
 };
 
@@ -39,9 +40,20 @@ for (const file of fs.readdirSync('plans').filter((f) => f.endsWith('.json')).so
   const base = isShared
     ? `${yearSlug}/shared/${p.subject}`
     : `${yearSlug}/${p.branch}/${p.semester}/${p.subject}`;
-  const branches = [p.branchTitle || p.branch, ...(p.sharedBranches || []).map((b) => b.branchTitle || b.branch)].filter(Boolean);
-  const branchLabel = [...new Set(branches)].join(' / ');
-  const periodLabel = p.year ? formatYear(p.year) : p.semester;
+  const branchList = [];
+  const seenBranch = new Set();
+  if (p.branch) {
+    seenBranch.add(p.branch);
+    branchList.push({ branch: p.branch, branchTitle: p.branchTitle || p.branch.toUpperCase() });
+  }
+  for (const b of p.sharedBranches || []) {
+    if (b?.branch && !seenBranch.has(b.branch)) {
+      seenBranch.add(b.branch);
+      branchList.push({ branch: b.branch, branchTitle: b.branchTitle || b.branch.toUpperCase() });
+    }
+  }
+  const branchLabel = branchList.map((b) => b.branchTitle).join(' / ');
+  const periodLabel = p.year ? formatYear(p.year) : p.semester || formatYear(yearSlug.replace('-', ' '));
   const regLabel = p.regulation ? ` · ${p.regulation}` : '';
   tree.push({
     label: `${p.title} (${branchLabel}, ${periodLabel}${regLabel})`,
@@ -51,10 +63,14 @@ for (const file of fs.readdirSync('plans').filter((f) => f.endsWith('.json')).so
         label: u.title,
         items: [
           ...u.topics.map((t) => `${base}/${u.slug}/${t.slug}`).filter(exists),
-          ...page('PYQs', `${base}/${u.slug}/pyqs`),
+          ...(isShared
+            ? branchList.flatMap((b) => page(`PYQs (${b.branchTitle})`, `${base}/${u.slug}/pyqs-${b.branch}`))
+            : page('PYQs', `${base}/${u.slug}/pyqs`)),
         ],
       })),
-      ...page('Question papers', `${base}/pyqs`),
+      ...(isShared
+        ? branchList.flatMap((b) => page(`Question papers (${b.branchTitle})`, `${base}/pyqs-${b.branch}`))
+        : page('Question papers', `${base}/pyqs`)),
     ],
   });
 }

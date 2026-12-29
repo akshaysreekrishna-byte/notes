@@ -3,15 +3,13 @@
   "sharedBranches": [
     {
       "branch": "aiml",
-      "branchTitle": "AIML"
-    },
-    {
-      "branch": "mining",
-      "branchTitle": "Mining"
+      "branchTitle": "AIML",
+      "semester": "sem-3"
     },
     {
       "branch": "cse",
-      "branchTitle": "CSE"
+      "branchTitle": "CSE",
+      "semester": "sem-4"
     }
   ],
   "subject": "managerial-economics",
