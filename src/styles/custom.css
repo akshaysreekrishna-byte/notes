@@ -77,6 +77,12 @@ pre.mermaid svg { max-height:420px; margin-inline:auto; cursor:zoom-in; }
 .card .katex-display { text-align:left; border-inline-start:2px solid var(--border-subtle); padding-inline-start:1rem; }
 .quick .sl-markdown-content > :is(p:not(:has(.katex-display)), ul:not(:has(strong)), ol:not(:has(strong)), .expressive-code, pre) { display:none; }
 
+.nav-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:.85rem; margin:1rem 0 1.5rem; }
+.nav-card { display:flex; flex-direction:column; gap:.25rem; padding:1rem 1.15rem; border:1px solid var(--border-subtle); border-inline-start:4px solid var(--sl-color-accent); border-radius:.75rem; background:var(--surface-elevated); text-decoration:none; color:var(--sl-color-white); transition:border-color .15s, background .15s, transform .15s; }
+.nav-card:hover { border-color:var(--sl-color-accent); background:var(--surface-accent); transform:translateY(-1px); }
+.nav-card strong { font-family:var(--heading-font); font-size:1.05rem; }
+.nav-card span { font-size:.85rem; color:var(--sl-color-gray-2); }
+
 @media print {
   header.header, nav.sidebar, .right-sidebar-container, .tools, .pagination-links { display:none !important; }
   .main-frame, .main-pane { padding-inline:0 !important; margin:0 !important; width:100% !important; max-width:none !important; }

@@ -1,0 +1,85 @@
+---
+title: "Case Study Method and Constrained Resource Allocation"
+description: "How the case study method applies managerial economics principles to solve a constrained two-machine revenue maximization problem."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+The **case study method** applies [fundamental economic concepts](../fundamental-economic-concepts/) such as scarcity and equimarginalism to real business decisions. Managers model capacity limits as constraints to find the revenue-maximizing output mix.
+
+## Steps of the case study method
+
+Four steps turn an operational allocation problem into a graphical decision model.
+
+1. **Define the objective:** Specify the target function to maximize, such as total revenue $K$.
+2. **Formulate constraints:** Write machine or labour limits as linear inequalities with non-negative outputs.
+3. **Graph the feasible region:** Plot each line from its axis intercepts and mark boundary vertices.
+4. **Evaluate corner points:** Compute the objective at every feasible vertex to select the optimum.
+
+## Graphical resource-allocation case study
+
+Products $A$ (₹25/unit) and $B$ (₹20/unit) share machines $x$ (24 hours) and $y$ (16 hours).
+
+<WorkedExample title="Worked example: maximizing K = 25A + 20B">
+  <p slot="problem">Product $A$ uses 3 hours on $x$ and 4 on $y$; $B$ uses 4 on $x$ and 2 on $y$. Maximize $K = 25A + 20B$.</p>
+
+  **Step 1.** Constraints ($A, B \ge 0$): $3A + 4B \le 24$ (machine $x$) and $4A + 2B \le 16$ (machine $y$).
+  **Step 2.** Intercepts: $x$ passes through $B(0, 6)$ and $A(8, 0)$; $y$ passes through $D(0, 8)$ and $C(4, 0)$.
+  **Step 3.** Solving $3A + 4B = 24$ and $4A + 2B = 16$ yields $5A = 8$, giving $E(1.6, 4.8)$.
+  **Answer:** Maximum joint-feasible revenue is ₹136 at $E(1.6, 4.8)$.
+</WorkedExample>
+
+| Point | $(A, B)$ | Revenue $K$ (₹) | Status |
+|---|---|---|---|
+| $O$ | $(0, 0)$ | $0$ | Feasible |
+| $C$ | $(4, 0)$ | $100$ | Feasible |
+| $E$ | $(1.6, 4.8)$ | $136$ | Optimal (both machines) |
+| $B$ | $(0, 6)$ | $120$ | Feasible |
+| $A$ | $(8, 0)$ | $200$ | Violates $y$ ($32 > 16$) |
+| $D$ | $(0, 8)$ | $160$ | Violates $x$ ($32 > 24$) |
+
+:::caution[Common mistake]
+Class notes list $E$ as $(3, 4)$ (₹155) and pick $A(8, 0)$ (₹200). Both break constraints: $(3, 4)$ needs 25h on $x$ and 20h on $y$; $A(8, 0)$ ignores $y$.
+:::
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 8 question(s)</summary>
+
+**Q2** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the Nature and Scope of managerial economics.
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Analyze the decision areas under the scope of managerial economics.
+
+**Q2(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Analyze the basic concepts of managerial economics.
+
+**Q2(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are production and price decisions?
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the discounting principle concept.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Define Managerial Economics.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+What is management?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+What are production decisions?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

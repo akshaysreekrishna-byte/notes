@@ -1,0 +1,155 @@
+---
+title: "Determinant, Rank, Inverse, and Linear Systems"
+description: "How to compute matrix determinants, rank, and inverses, and solve linear systems using NumPy's linear algebra module."
+---
+
+import WorkedExample from '../../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../../components/QuickCheck.astro';
+
+Many data science workflows—from linear regression to constraint equations—reduce to matrix and vector operations. NumPy's `np.linalg` submodule tests whether a system has a unique solution, measures independent information, inverts matrices, and solves equations directly. Matrix factorizations such as singular value decomposition and eigenvalues are covered in [SVD, Eigenvalues, and Eigenvectors](../svd-and-eigenvalues/).
+
+## Determinant of a square matrix
+
+The determinant maps a square $n \times n$ matrix to a scalar measuring how the transformation scales area or volume. Calling `np.linalg.det()` on a non-square matrix raises `LinAlgError`. For a $2 \times 2$ matrix, it equals:
+
+$$
+\det(A) = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc
+$$
+
+In linear algebra workflows, the sign and zero-status of the determinant decide whether a matrix can be inverted and whether a linear system has a unique solution.
+
+- **Nonsingular matrix ($\det(A) \neq 0$):** the rows and columns are linearly independent, so an inverse $A^{-1}$ exists and $Ax = B$ has a unique solution.
+- **Singular matrix ($\det(A) = 0$):** the transformation collapses at least one dimension onto a lower subspace, so $A^{-1}$ does not exist and $Ax = B$ has either no solution or infinitely many solutions.
+
+```python title="determinant.py"
+import numpy as np
+
+mat = np.array([[2, 4], [5, 7]])
+print("Determinant:", np.linalg.det(mat))
+```
+
+```text title="Output"
+Determinant: -5.999999999999998
+```
+
+Notice that `np.linalg.det(mat)` prints `-5.999999999999998` instead of the exact value $2(7) - 4(5) = -6$. NumPy computes determinants via floating-point LU factorization rather than exact integer arithmetic, leaving a tiny $2 \times 10^{-15}$ rounding residual.
+
+## Finding the rank of a matrix
+
+The **rank** of a matrix is the number of linearly independent rows, which always equals the number of linearly independent columns. It measures how much non-redundant information the matrix holds and applies to any $m \times n$ matrix, bounded above by $\min(m, n)$.
+
+- **Full-rank matrix:** its rank equals $\min(m, n)$, meaning no row or column can be written as a linear combination of the others.
+- **Rank-deficient matrix:** its rank is strictly less than $\min(m, n)$ because at least one row or column repeats information already captured by the remaining vectors.
+
+```python title="rank_example.py"
+import numpy as np
+
+rank_deficient = np.array([[5, 3, 1], [5, 3, 1], [1, 0, 5]])
+full_rank = np.array([[5, 3, 1], [5, 3, 0], [1, 0, 5]])
+
+print("Rank-deficient:", np.linalg.matrix_rank(rank_deficient))
+print("Full-rank:", np.linalg.matrix_rank(full_rank))
+```
+
+```text title="Output"
+Rank-deficient: 2
+Full-rank: 3
+```
+
+In `rank_deficient`, the first two rows are identical, leaving two independent rows so `np.linalg.matrix_rank()` returns `2`. Changing the second row's last entry to `0` removes the dependence, raising the rank to `3`.
+
+## Matrix inverse using NumPy
+
+The inverse of a square matrix unlocks the algebraic equivalent of division for matrices, provided the matrix is nonsingular.
+
+:::note[Definition]
+For a square matrix $A$ with $\det(A) \neq 0$, its **inverse** $A^{-1}$ is the unique matrix satisfying
+$$
+A A^{-1} = A^{-1} A = I
+$$
+where $I$ is the $n \times n$ identity matrix with ones on the main diagonal and zeros elsewhere.
+:::
+
+You compute the inverse in NumPy with `np.linalg.inv(mat)`. Because earlier lecture slides sometimes wrap matrices in `np.mat()`, it is important to use standard `np.array()` objects in modern Python.
+
+```python title="matrix_inverse.py"
+import numpy as np
+
+mat = np.array([[2, 4], [5, 7]])
+inv_mat = np.linalg.inv(mat)
+
+print("Inverse:\n", inv_mat)
+print("Product A @ A^-1:\n", mat @ inv_mat)
+```
+
+```text title="Output"
+Inverse:
+ [[-1.16666667  0.66666667]
+  [ 0.83333333 -0.33333333]]
+Product A @ A^-1:
+ [[1.0000000e+00 0.0000000e+00]
+  [4.4408921e-16 1.0000000e+00]]
+```
+
+The `np.mat()` function (an alias for `np.matrix`) was deprecated in NumPy 1.15 and removed in NumPy 2.0. Always define matrices as 2D `np.array()` objects and multiply with `@` or `np.dot()`, because `*` performs elementwise multiplication (see [Broadcasting Arrays](../numpy-broadcasting/)).
+
+## Solving linear equations using NumPy
+
+A system of $n$ linear equations in $n$ unknowns is written in compact matrix form as $Ax = B$, where $A$ is the $n \times n$ coefficient matrix, $x$ is the unknown vector, and $B$ is the constant target vector. Whereas [Fitting Polynomials with NumPy](../polynomial-fitting-numpy/) approximates overdetermined data by least squares, `np.linalg.solve(A, B)` finds the exact solution vector $x$ when $A$ is square and nonsingular.
+
+```mermaid
+flowchart LR
+    S["Square system Ax = B"] --> D(["det(A) != 0 and full rank?"])
+    D -->|"Yes"| SOL["np.linalg.solve(A, B)"]
+    SOL --> VER["Verify with np.dot(A, x) == B"]
+    D -->|"No (singular)"| ERR["Raises LinAlgError"]
+```
+
+Using `np.linalg.solve(A, B)` is faster and more numerically accurate than computing `np.linalg.inv(A) @ B`, because it solves the system directly via LU factorization without forming $A^{-1}$ explicitly.
+
+| Function | Matrix requirement | Return value | Failure condition |
+|---|---|---|---|
+| `np.linalg.det(A)` | Square ($n \times n$) | Scalar float | Non-square raises `LinAlgError` |
+| `np.linalg.matrix_rank(A)` | Any shape ($m \times n$) | Integer $\le \min(m, n)$ | None (`0` for zero matrix) |
+| `np.linalg.inv(A)` | Square, $\det(A) \neq 0$ | Inverse $A^{-1}$ | Singular raises `LinAlgError` |
+| `np.linalg.solve(A, B)` | Square $A$, matching $B$ | Solution $x$ | Singular or shape mismatch |
+
+<WorkedExample title="Worked example: solving a 2x2 linear system">
+  <p slot="problem">Solve the linear system $x_1 + x_2 = 200$ and $3x_1 + 2x_2 = 450$ using NumPy, and verify that the solution satisfies both equations.</p>
+
+  **Step 1.** Write the system in matrix form $Ax = B$ with $A = \begin{bmatrix} 1 & 1 \\ 3 & 2 \end{bmatrix}$ and $B = \begin{bmatrix} 200 \\ 450 \end{bmatrix}$. Because $\det(A) = 1(2) - 1(3) = -1 \neq 0$, a unique solution exists.
+
+  **Step 2.** Call `np.linalg.solve(A, B)` in Python, then multiply back using `np.dot(A, solution)` to confirm the result matches $B$.
+
+  ```python title="solve_system.py"
+  import numpy as np
+
+  A = np.array([[1, 1], [3, 2]])
+  B = np.array([200, 450])
+
+  solution = np.linalg.solve(A, B)
+  print("Solution:", solution)
+  print("Verification:", np.dot(A, solution))
+  ```
+
+  ```text title="Output"
+  Solution: [ 50. 150.]
+  Verification: [200. 450.]
+  ```
+
+  **Answer:** $x_1 = 50$ and $x_2 = 150$. Note that modern `np.array()` returns a 1D verification array `[200., 450.]`, whereas legacy `np.mat()` produced a 2D row matrix `[[200., 450.]]`.
+</WorkedExample>
+
+## Where students lose marks
+
+In theory exams and NumPy labs, small errors with operators, singular matrices, and floating-point precision cost easy marks.
+
+:::caution[Common mistake]
+Writing `np.linalg.inv(A) * B` instead of `np.linalg.solve(A, B)`. On `np.array` objects, `*` broadcasts elementwise and returns a $2 \times 2$ matrix instead of a solution vector $x$. Always check $\det(A) \neq 0$ before inverting, or singular inputs will raise `LinAlgError`.
+:::
+
+<QuickCheck items={[
+  { q: 'Why does np.linalg.det([[2, 4], [5, 7]]) return -5.999999999999998 instead of -6?', a: 'NumPy evaluates determinants using floating-point LU decomposition, which introduces tiny IEEE-754 rounding errors on the order of 1e-15.' },
+  { q: 'What is the rank of [[5, 3, 1], [5, 3, 1], [1, 0, 5]], and why?', a: 'The rank is 2 because the first two rows are identical, leaving only two linearly independent rows.' },
+  { q: 'Why should you prefer np.linalg.solve(A, B) over np.linalg.inv(A) @ B?', a: 'np.linalg.solve solves Ax = B directly via LU factorization, which is both faster and less sensitive to floating-point rounding error than explicitly inverting A.' }
+]} />

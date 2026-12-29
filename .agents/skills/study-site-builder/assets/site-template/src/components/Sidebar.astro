@@ -2,8 +2,10 @@
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 const route = Astro.locals.starlightRoute;
 const active = (e) => e.type === 'link' ? e.isCurrent : e.entries.some(active);
-// Show only the current subject: Unit → Topics
+// Show only the current subject (Unit → Topics), or only the Years links on index/year/branch pages.
 const subject = route.sidebar.find((e) => e.type === 'group' && active(e));
+const years = route.sidebar.find((e) => e.type === 'group' && e.label === 'Years');
 if (subject) route.sidebar = subject.entries;
+else if (years) route.sidebar = years.entries;
 ---
 <Default><slot /></Default>

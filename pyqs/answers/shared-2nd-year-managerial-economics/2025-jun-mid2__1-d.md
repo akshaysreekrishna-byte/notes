@@ -1,0 +1,1 @@
+**Margin of Safety** ($MS$) is the excess of actual sales over the break-even point ($BEP$), measured in units or rupees as $MS = \text{Sales} - \text{BEP} = \frac{P}{\text{P/V ratio}}$. In plain words, it shows how much sales can fall before a firm crosses from the profit zone into the loss zone; a larger margin of safety means greater earnings stability and lower business risk.

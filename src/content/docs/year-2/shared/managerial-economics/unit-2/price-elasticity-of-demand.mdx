@@ -1,0 +1,198 @@
+---
+title: "Price Elasticity of Demand"
+description: "What price elasticity of demand measures, its percentage and proportionate formulas, the five degrees of elasticity with diagrams, and worked numericals."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+The [Law of Demand](../demand-and-law-of-demand/) tells a manager that quantity demanded falls when price rises, yet direction alone cannot guide pricing. Raising the price of a medicine barely shrinks sales, while raising the price of a streaming subscription can drive half the buyers away. **Elasticity** measures the degree of responsiveness between two economic variables so firms can predict revenue before changing prices.
+
+:::note[Definition]
+**Price elasticity of demand ($E_p$)** is the degree of responsiveness of quantity demanded of a good to a given change in its own price, holding all other determinants constant.
+:::
+
+While businesses also measure responsiveness to buyer income and rival prices—covered in [Income and Cross Elasticity of Demand](../income-and-cross-elasticity/)—own-price elasticity sits at the center of pricing, taxation, and output decisions.
+
+## Price elasticity formulas
+
+Price elasticity compares the percentage change in quantity demanded against the percentage change in own price. Because price and quantity move in opposite directions for normal price demand, the raw ratio is negative; managerial economics usually reports the absolute magnitude $|E_p|$ when classifying degrees.
+
+$$
+E_p = \frac{\%\text{ change in quantity demanded}}{\%\text{ change in price}} = \frac{\text{Relative change in } Q_d}{\text{Relative change in } P}
+$$
+
+Expanding relative changes into initial values and absolute differences yields the **proportionate formula** used in numerical problems:
+
+$$
+\begin{aligned}
+E_p &= \frac{\Delta Q_d / Q_d}{\Delta P / P} && \text{(ratio of relative changes)} \\
+    &= \frac{\Delta Q_d}{\Delta P} \times \frac{P}{Q_d} && \text{(rearranging fractions)} \\
+    &= \frac{Q_2 - Q_1}{P_2 - P_1} \times \frac{P_1}{Q_1} && \text{(substituting } \Delta Q_d = Q_2 - Q_1,\; \Delta P = P_2 - P_1\text{)}
+\end{aligned}
+$$
+
+<VariableLegend items={[
+  { symbol: 'E_p', meaning: 'Price elasticity of demand', unit: 'dimensionless' },
+  { symbol: 'P_1, P_2', meaning: 'Initial and new price per unit', unit: '₹' },
+  { symbol: 'Q_1, Q_2', meaning: 'Initial and new quantity demanded', unit: 'units' },
+  { symbol: String.raw`\Delta P, \Delta Q_d`, meaning: 'Change in price and change in quantity demanded', unit: '₹, units' },
+]} />
+
+<WorkedExample title="Worked example: computing E_p from a price cut">
+  <p slot="problem">A coffee brand sells 500 packets per week at ₹120 per packet. When it cuts the price to ₹90, weekly demand rises to 750 packets. Calculate $E_p$ and state the degree of elasticity.</p>
+  **Step 1.** Identify initial and new values: $P_1 = 120$, $P_2 = 90$, $Q_1 = 500$, and $Q_2 = 750$.
+
+  **Step 2.** Compute changes: $\Delta P = 90 - 120 = -30$ and $\Delta Q_d = 750 - 500 = +250$.
+
+  **Step 3.** Substitute into the proportionate formula:
+
+  $$
+  E_p = \frac{\Delta Q_d}{\Delta P} \times \frac{P_1}{Q_1} = \frac{250}{-30} \times \frac{120}{500} = -2.0
+  $$
+
+  **Answer:** $|E_p| = 2.0 > 1$, so demand is **relatively elastic**. A 25% price drop produced a 50% rise in quantity demanded.
+</WorkedExample>
+
+## Five degrees of price elasticity
+
+Economists group price responsiveness into five standard degrees, ranging from infinite sensitivity to zero response. The slope and flatness of the demand curve $DD$ reflect how strongly buyers react to a price change.
+
+<svg viewBox="0 0 580 315" role="img" aria-label="Five degrees of price elasticity of demand: unitary, relatively elastic, relatively inelastic, perfectly elastic, and perfectly inelastic curves" style={{ maxWidth: '580px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    {/* Panel 1: Ep = 1 */}
+    <path d="M50 30 V120 H170" strokeWidth="1.8" />
+    <path d="M68 38 Q95 92 158 112" strokeWidth="2.4" />
+    <path d="M50 62 H82 V120 M50 92 H112 V120" strokeDasharray="3 3" strokeWidth="1.2" />
+    {/* Panel 2: Ep > 1 */}
+    <path d="M240 30 V120 H360" strokeWidth="1.8" />
+    <path d="M254 58 L352 96" strokeWidth="2.4" />
+    <path d="M240 66 H274 V120 M240 88 H332 V120" strokeDasharray="3 3" strokeWidth="1.2" />
+    {/* Panel 3: Ep < 1 */}
+    <path d="M430 30 V120 H550" strokeWidth="1.8" />
+    <path d="M462 36 L512 115" strokeWidth="2.4" />
+    <path d="M430 50 H471 V120 M430 96 H500 V120" strokeDasharray="3 3" strokeWidth="1.2" />
+    {/* Panel 4: Ep = infinity */}
+    <path d="M140 180 V270 H260" strokeWidth="1.8" />
+    <path d="M140 222 H254" strokeWidth="2.6" />
+    {/* Panel 5: Ep = 0 */}
+    <path d="M350 180 V270 H470" strokeWidth="1.8" />
+    <path d="M408 188 V270" strokeWidth="2.6" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <text x="43" y="38" textAnchor="end">P</text><text x="166" y="133">Qd</text>
+    <text x="155" y="104" fontWeight="700">D</text>
+    <text x="110" y="149" fontWeight="600" textAnchor="middle">Ep = 1 (Unitary)</text>
+
+    <text x="233" y="38" textAnchor="end">P</text><text x="356" y="133">Qd</text>
+    <text x="348" y="88" fontWeight="700">D</text>
+    <text x="300" y="149" fontWeight="600" textAnchor="middle">Ep &gt; 1 (Elastic)</text>
+
+    <text x="423" y="38" textAnchor="end">P</text><text x="546" y="133">Qd</text>
+    <text x="514" y="112" fontWeight="700">D</text>
+    <text x="490" y="149" fontWeight="600" textAnchor="middle">Ep &lt; 1 (Inelastic)</text>
+
+    <text x="133" y="188" textAnchor="end">P</text><text x="256" y="283">Qd</text>
+    <text x="248" y="216" fontWeight="700">D</text>
+    <text x="200" y="299" fontWeight="600" textAnchor="middle">Ep = ∞ (Perfectly Elastic)</text>
+
+    <text x="343" y="188" textAnchor="end">P</text><text x="466" y="283">Qd</text>
+    <text x="414" y="196" fontWeight="700">D</text>
+    <text x="410" y="299" fontWeight="600" textAnchor="middle">Ep = 0 (Perfectly Inelastic)</text>
+  </g>
+</svg>
+
+| Degree | Condition | Curve shape | Price vs. demand response | Real-world example |
+|---|---|---|---|---|
+| Unitary elastic | $E_p = 1$ | Rectangular hyperbola | Same percentage change ($\%\Delta Q_d = \%\Delta P$) | Standardized apparel or mid-range gadgets |
+| Relatively elastic | $E_p > 1$ | Flatter downward curve | More than proportionate ($\%\Delta Q_d > \%\Delta P$) | Air conditioners, branded electronics |
+| Relatively inelastic | $E_p < 1$ | Steeper downward curve | Less than proportionate ($\%\Delta Q_d < \%\Delta P$) | Milk, petrol, daily groceries |
+| Perfectly elastic | $E_p = \infty$ | Horizontal ($DD \parallel X$-axis) | Tiny price rise drops demand to zero | Standardized farm grain in perfect competition |
+| Perfectly inelastic | $E_p = 0$ | Vertical ($DD \parallel Y$-axis) | Demand stays fixed at any price | Table salt, life-saving insulin |
+
+- **Relatively unitary elasticity ($E_p = 1$):** Whatever percentage price changes, quantity demanded changes in the exact same proportion, such as a 10% price fall producing a 10% rise in sales and leaving total expenditure unchanged.
+- **Relatively elastic demand ($E_p > 1$):** A given percentage change in price causes a larger percentage change in demand, so cutting price by 10% expands quantity by more than 10% and raises total revenue.
+- **Relatively inelastic demand ($E_p < 1$):** Buyers need the product urgently or lack close substitutes, so a 10% price cut boosts demand by less than 10% and lowers total revenue.
+- **Perfectly elastic demand ($E_p = \infty$):** Buyers purchase an unlimited quantity at one prevailing market price along a horizontal curve $DD$, and even a tiny price hike drives sales to zero.
+- **Perfectly inelastic demand ($E_p = 0$):** Quantity demanded stays completely fixed along a vertical curve $DD$ regardless of how sharply price rises or falls.
+
+<WorkedExample title="Worked example: finding new quantity from given E_p">
+  <p slot="problem">At ₹50 per litre, monthly demand for cooking oil is 2,000 litres. If $|E_p| = 0.4$ and price rises to ₹60 per litre, find the new quantity demanded.</p>
+  **Step 1.** Compute percentage price change: $\%\Delta P = \frac{60 - 50}{50} \times 100 = +20\%$.
+
+  **Step 2.** Apply the percentage formula with inverse sign ($E_p = -0.4$):
+
+  $$
+  \%\Delta Q_d = E_p \times \%\Delta P = -0.4 \times 20\% = -8\%
+  $$
+
+  **Step 3.** Subtract 8% from initial demand: $Q_2 = 2{,}000 - (0.08 \times 2{,}000) = 2{,}000 - 160 = 1{,}840\text{ litres}$.
+
+  **Answer:** New demand is **1,840 litres** per month, reflecting relatively inelastic demand ($|E_p| < 1$).
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not write $\frac{\Delta P}{\Delta Q_d}$ in the formula or confuse **horizontal** ($E_p = \infty$, parallel to the quantity axis) with **vertical** ($E_p = 0$, parallel to the price axis). Always place quantity change in the numerator and price change in the denominator.
+:::
+
+<QuickCheck items={[
+  { q: 'Why do managers measure price elasticity before changing a product price?', a: 'Because direction alone does not show whether a price cut will raise or lower total sales revenue; the percentage response in demand decides the revenue effect.' },
+  { q: 'A 10% fall in price causes a 15% rise in demand. What is Ep and which degree is this?', a: 'Ep has magnitude 1.5, which is greater than 1, so demand is relatively elastic.' },
+  { q: 'What is the shape of the demand curve for salt when demand is perfectly inelastic?', a: 'A vertical line parallel to the price axis (Y-axis), corresponding to Ep = 0.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

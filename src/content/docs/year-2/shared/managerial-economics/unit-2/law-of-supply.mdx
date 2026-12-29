@@ -1,0 +1,151 @@
+---
+title: "Law of Supply"
+description: "Meaning of supply, supply function S = f(a, b, c, ..., n), upward-sloping supply curve SS', determinants including BOT projects, and exceptions."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Goods stored in a warehouse are **stock**, not supply. **Supply** is only the portion of stock that sellers are willing and able to offer at a given price during a specific period. Firms track supply behavior to plan capacity, manage inventory, and anticipate competitor output when market prices shift.
+
+:::note[Definition]
+**Supply** is the quantity of a commodity that producers or sellers are willing and able to offer for sale at a given price, place, and period.
+:::
+
+## Supply function and ceteris paribus
+
+A **supply function** links quantity supplied to every factor governing producer willingness to sell. In general form, it is $S = f(a, b, c, \dots, n)$, where each symbol denotes a distinct price, technical, or policy variable.
+
+$$
+Q_s = f(P) \quad \text{under ceteris paribus (all non-price factors fixed)}
+$$
+
+Here *ceteris paribus* means one factor varies while every other determinant stays constant. Isolating own price $P$ reveals its direct effect on quantity supplied $Q_s$. See [Demand, Demand Curve, and Law of Demand](../demand-and-law-of-demand/) for the buyer side, and [Consumer Behavior and Concept of Equilibrium](../consumer-and-market-equilibrium/) for market clearing.
+
+## Law of Supply, schedule, and curve
+
+The **Law of Supply** states that, *ceteris paribus*, quantity supplied increases as price rises and decreases as price falls. Higher prices widen unit profit margins, offset rising marginal cost at higher output, and draw higher-cost producers into the market.
+
+| Price $P$ (₹/unit) | Quantity Supplied $Q_s$ (units/month) | Plant Response |
+|---|---|---|
+| 10 | 3,000 | Baseline shift output |
+| 15 | 5,500 | Extra shift added |
+| 20 | 8,000 | Full capacity reached |
+| 25 | 10,500 | New producers enter |
+
+Plotting price $P$ on the vertical axis against $Q_s$ on the horizontal axis produces the upward-sloping **supply curve** $SS'$. Own-price changes cause a **movement along** $SS'$ (extension or contraction), whereas non-price changes cause a **shift** of the entire curve.
+
+<svg viewBox="0 0 400 240" role="img" aria-label="Upward-sloping supply curve SS' plotting price against quantity supplied" style={{ maxWidth: '400px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M60 20 V195 H365" strokeWidth="2" />
+    <path d="M105 165 L325 42" strokeWidth="2.5" />
+    <path d="M60 165 H105 V195 M60 103 H215 V195 M60 42 H325 V195" strokeDasharray="4 4" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <circle cx="105" cy="165" r="3.5" /><circle cx="215" cy="103" r="3.5" /><circle cx="325" cy="42" r="3.5" />
+    <text x="18" y="110" fontSize="12" fontWeight="600" textAnchor="middle" transform="rotate(-90 18 110)">Price P (₹)</text>
+    <text x="215" y="228" fontSize="12" fontWeight="600" textAnchor="middle">Quantity Supplied Qs</text>
+    <text x="90" y="174" fontSize="13" fontWeight="700">S</text><text x="332" y="45" fontSize="13" fontWeight="700">S'</text>
+    <text x="52" y="169" textAnchor="end">10</text><text x="105" y="210" textAnchor="middle">3,000</text>
+    <text x="52" y="107" textAnchor="end">17.5</text><text x="215" y="210" textAnchor="middle">6,750</text>
+    <text x="52" y="46" textAnchor="end">25</text><text x="325" y="210" textAnchor="middle">10,500</text>
+  </g>
+</svg>
+
+<WorkedExample title="Worked example: computing supply from a linear function">
+  <p slot="problem">A firm's monthly supply equation is $Q_s = -2{,}000 + 500P$ ($P$ in ₹). Find the shutdown price where supply becomes zero, and the supply extension when price rises from ₹10 to ₹25.</p>
+  **Step 1.** Set $Q_s = 0$: $-2{,}000 + 500P = 0 \implies P = ₹4$.
+
+  **Step 2.** At $P = ₹10$, $Q_s = -2{,}000 + 500(10) = 3{,}000$ units.
+
+  **Step 3.** At $P = ₹25$, $Q_s = -2{,}000 + 500(25) = 10{,}500$ units.
+
+  **Answer:** Supply ceases at or below ₹4; raising price from ₹10 to ₹25 extends supply by $10{,}500 - 3{,}000 = 7{,}500$ units/month.
+</WorkedExample>
+
+## Determinants of supply
+
+Six main determinants govern how much output firms supply and whether $SS'$ shifts rightward or leftward.
+
+1. **Own price of the good:** Higher prices boost profit per unit, motivating firms to expand output along $SS'$.
+2. **Huge demand and BOT projects:** Sustained large demand drives **Build-Operate-Transfer (BOT)** contracts—such as highways and power plants—where private developers finance, build, and operate assets before transferring them to the state, permanently expanding sector supply.
+3. **Government policies and rules:** Indirect taxes and strict licensing raise costs and contract supply, whereas subsidies, tax relief, and public awareness campaigns expand it.
+4. **Improvement in technology:** Better machinery and process automation cut unit production costs, shifting $SS'$ rightward.
+5. **Geographical conditions:** Climate, soil fertility, mineral deposits, and transport links directly limit or support regional output.
+6. **Size of population:** Supply scales directly with population ($S \propto \text{population}$, such as India's $140\text{ Cr}+$ base), expanding both labor availability and production scale.
+
+## Exceptions to the Law of Supply
+
+Under specific physical, seasonal, or cash constraints, quantity supplied fails to rise with price or moves in the opposite direction.
+
+- **Rare articles and antiques:** Unique paintings, vintage coins, and heritage items have fixed stock, so higher prices cannot produce bulk supply.
+- **High professional incomes versus average conditions:** Supply cannot be measured from exceptional high-income earners alone; market supply must reflect average incomes and typical producer conditions.
+- **Perishable goods:** Sellers of fresh milk, vegetables, and fish must clear stock before spoilage even if prices drop sharply.
+- **Agricultural and seasonal goods:** Crop output depends on monsoons and harvest cycles, keeping short-run supply rigid during price spikes.
+- **Distress sales:** Cash-strapped firms facing urgent debt obligations sell more units at lower prices to meet fixed cash targets.
+- **Backward-bending labor supply:** Above a high wage threshold, workers may prefer leisure over extra pay and supply fewer hours as wages rise.
+
+:::caution[Common mistake]
+Confusing stock with supply, or calling an own-price change a curve shift. Stock is total inventory held; supply is the flow offered at a price, and own-price changes move a point along $SS'$.
+:::
+
+<QuickCheck items={[
+  { q: 'How does stock differ from supply?', a: 'Stock is total held inventory, whereas supply is the quantity offered for sale at a specific price and period.' },
+  { q: 'How do BOT projects affect long-run supply?', a: 'Private firms build and operate large infrastructure under Build-Operate-Transfer concessions to meet huge demand, expanding capacity before handing assets to the government.' },
+  { q: 'Why are rare articles excluded from bulk supply?', a: 'Their stock is fixed and non-reproducible, so rising prices cannot generate additional output.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

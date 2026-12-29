@@ -1,0 +1,11 @@
+**Accounting conventions** are established customs and practical traditions that guide an accountant's judgement when alternative treatments exist in recording transactions or preparing financial statements. While foundational accounting concepts set baseline rules, conventions ensure that financial statements remain objective, realistic, and useful to internal management as well as external users such as investors, creditors, and tax authorities when evaluating profit and solvency.
+
+**1. Convention of Conservatism (Prudence).** Accountants must anticipate no unrecorded profits, yet provide for all expected or probable losses. This prevents overstating earnings or asset values. For example, closing stock is valued at cost price or market price, whichever is lower, and a provision for doubtful debts is created on sundry debtors so anticipated credit losses are charged against current profit.
+
+**2. Convention of Consistency.** A business should apply the same accounting policies and methods—such as the method of depreciation or stock valuation—across successive accounting periods. Keeping methods uniform prevents arbitrary changes from distorting profit trends and keeps multi-year statements directly comparable for owners and investors.
+
+**3. Convention of Full Disclosure.** Financial statements must report all material facts, accounting policies, and contingent obligations clearly either in the main Trading, Profit and Loss, and Balance Sheet accounts or in accompanying footnotes. Complete disclosure ensures that users are not misled about liabilities, risks, or asset commitments.
+
+**4. Convention of Materiality.** Accountants should record decision-significant items separately while grouping minor, insignificant outlays into broader general expense accounts. For instance, major fixed assets like furniture or machinery are tracked individually, whereas low-value items such as routine stationery are combined under general expenses.
+
+**Conclusion.** Together, conservatism, consistency, full disclosure, and materiality complement double-entry concepts by preventing profit inflation, preserving year-to-year comparability, and keeping financial reports transparent without unnecessary clutter.

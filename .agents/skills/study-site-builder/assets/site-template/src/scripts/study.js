@@ -6,7 +6,7 @@ function paint() {
   const done = read();
   document.querySelectorAll('.sidebar-content a[href]').forEach((a) => a.classList.toggle('revised', done.has(a.pathname)));
   document.querySelectorAll('.sidebar-content details').forEach((d) => {
-    const topics = [...d.querySelectorAll('a[href]')].filter((a) => !a.pathname.endsWith('/pyqs/'));
+    const topics = [...d.querySelectorAll('a[href]')].filter((a) => !a.pathname.endsWith('/pyqs/') && !/\/year-[1-4]\/?$/.test(a.pathname));
     const label = d.querySelector('summary .group-label') ?? d.querySelector('summary span');
     if (!label || !topics.length) return;
     label.dataset.name ??= label.textContent.trim();

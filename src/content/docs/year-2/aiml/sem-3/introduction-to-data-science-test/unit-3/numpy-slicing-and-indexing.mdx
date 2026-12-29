@@ -1,0 +1,122 @@
+---
+title: "Slicing, Boolean, and Fancy Indexing"
+description: "How NumPy selects ranges with start:stop:step slicing, filters elements with boolean masks, and gathers arbitrary positions with fancy indexing."
+---
+
+import WorkedExample from '../../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../../components/QuickCheck.astro';
+
+Data analysis workflows rarely process every element of an array at once. Instead, programs isolate contiguous time windows, filter readings above a threshold, or pull specific rows by index. While Python lists support basic integer offsets, NumPy extends bracket notation to strided multi-dimensional slices, boolean condition masks, and integer index arrays created on top of the [NumPy Arrays and Data Types](../numpy-arrays-and-dtypes/) foundation.
+
+:::note[Definition]
+**Basic slicing** extracts a regular `start:stop:step` range as a view, **boolean indexing** filters elements matching a `True`/`False` mask into a copy, and **fancy indexing** gathers elements at explicit lists or arrays of positions into a copy.
+:::
+
+## Positive, negative, and strided slicing
+
+Slicing selects multiple contiguous or evenly spaced elements using the syntax `arr[start:stop:step]`. The interval is half-open: selection begins at `start`, advances by `step`, and halts before reaching `stop`. Omitting `start` defaults to index `0`, omitting `stop` runs through the end of the axis, and omitting `step` defaults to `1`.
+
+NumPy supports both positive and negative indexing simultaneously. For a 10-element array `[0, 1, ..., 9]`, positive indices run `0` through `9` from left to right, while negative indices count backward from `-1` at the last element down to `-10` at the first. Negative offsets let you extract trailing elements without computing the array length first.
+
+```python title="slicing_ranges.py"
+import numpy as np
+
+arr = np.arange(0, 10)
+print("arr[3:6]   ->", arr[3:6])
+print("arr[3:]    ->", arr[3:])
+print("arr[-3:]   ->", arr[-3:])
+print("arr[2:7:2] ->", arr[2:7:2])
+```
+
+```text title="Output"
+arr[3:6]   -> [3 4 5]
+arr[3:]    -> [3 4 5 6 7 8 9]
+arr[-3:]   -> [7 8 9]
+arr[2:7:2] -> [2 4 6]
+```
+
+Crucially, basic slicing returns a **view** rather than copying data into a new memory buffer. Because NumPy stores elements with fixed byte offsets, a slice simply adjusts the starting pointer, shape, and stride. Modifying an element inside a slice immediately mutates the original array; see [NumPy Views and Copies](../numpy-views-and-copies/) for the memory internals and `.copy()` behavior.
+
+## Boolean indexing for conditional filtering
+
+Strided slices cannot select elements based on their values. **Boolean indexing** solves this by placing a conditional expression inside square brackets, filtering an array to keep only entries that satisfy the test without writing an explicit Python loop.
+
+Evaluation happens in three steps:
+
+1. **Mask generation:** Evaluating a comparison such as `arr > 30` compares every element against `30` (relying on scalar shape rules covered in [Broadcasting Arrays](../numpy-broadcasting/)) to build a boolean `ndarray` of the exact same shape.
+2. **Mask application:** Passing that boolean array inside `arr[...]` tells NumPy to inspect each position and retain only values aligned with `True`.
+3. **Flattened copy output:** Because matching elements can lie at irregular positions, NumPy gathers them into a new 1D array copy rather than a strided view.
+
+```python title="boolean_indexing.py"
+import numpy as np
+
+arr = np.arange(21, 41, 2)
+mask = arr > 30
+print("arr  :", arr)
+print("mask :", mask)
+print("gt30 :", arr[mask])
+```
+
+```text title="Output"
+arr  : [21 23 25 27 29 31 33 35 37 39]
+mask : [False False False False False  True  True  True  True  True]
+gt30 : [31 33 35 37 39]
+```
+
+## Fancy indexing on 1D and 2D arrays
+
+When target indices are non-uniform, out of order, or repeated, neither `start:stop:step` slicing nor a boolean condition can specify them directly. **Fancy indexing** passes a Python list or integer NumPy array inside brackets to gather elements at those exact positions.
+
+- **1D arbitrary selection:** Passing `[4, 0, 4]` to a 1D array builds a three-element copy containing the values at indices `4`, `0`, and `4` in that exact sequence.
+- **2D row selection:** On a 2D matrix built with `reshape()` (see [Manipulating Array Shapes, Stacking, and Partitioning](../manipulating-array-shapes/)), passing one index list such as `arr[[1, 2]]` indexes axis `0` and extracts full rows at indices `1` and `2`.
+- **2D coordinate pairs:** Passing two index lists of matching length, such as `arr[[1, 3], [0, 2]]`, pairs entries positionally to select the single elements at `(1, 0)` and `(3, 2)`.
+
+```python title="fancy_indexing.py"
+import numpy as np
+
+arr = np.arange(1, 21).reshape(5, 4)
+print("Rows 1 and 2:\n", arr[[1, 2]])
+print("Rows 2 and 3:\n", arr[[2, 3]])
+print("Pairs (1,0) and (3,2):", arr[[1, 3], [0, 2]])
+```
+
+```text title="Output"
+Rows 1 and 2:
+ [[ 5  6  7  8]
+ [ 9 10 11 12]]
+Rows 2 and 3:
+ [[ 9 10 11 12]
+ [13 14 15 16]]
+Pairs (1,0) and (3,2): [ 5 15]
+```
+
+## Comparing indexing modes and common mistakes
+
+Selecting the right indexing method affects both the output shape and whether assignments mutate the original array. The table below summarizes the structural differences across all three selection mechanisms.
+
+| Mode | Bracket input | Memory behavior | Output structure |
+|---|---|---|---|
+| Basic slicing | `start:stop:step` | View of original buffer | Same rank unless integer reduces axis |
+| Boolean indexing | Boolean `ndarray` mask | Always returns a copy | 1D array of `True` matches |
+| Fancy indexing | List or array of ints | Always returns a copy | Matches shape of index arrays |
+
+<WorkedExample title="Worked example: tracing slices, masks, and mutations">
+  <p slot="problem">Given <code>data = np.array([12, 18, 25, 31, 40, 15])</code>, determine the values produced by <code>s = data[-4:-1]</code>, <code>b = data[data &gt; 20]</code>, and <code>f = data[[5, 0]]</code>, and state what happens to <code>data</code> if <code>s[0] = 99</code> and <code>f[0] = 0</code>.</p>
+
+  **Step 1.** Count negative indices from the right (`-1` is `15`, `-4` is `25`). The half-open slice `data[-4:-1]` reads indices `-4`, `-3`, and `-2`, giving `[25, 31, 40]`.
+
+  **Step 2.** The mask `data > 20` is `[False, False, True, True, True, False]`, so `b` is the copy `[25, 31, 40]`.
+
+  **Step 3.** Fancy indexing `data[[5, 0]]` gathers index `5` then index `0`, producing the copy `[15, 12]`.
+
+  **Answer:** `s[0] = 99` mutates `data[2]` to `99` because `s` is a view, whereas `f[0] = 0` leaves `data` unchanged because `f` is a copy.
+</WorkedExample>
+
+:::caution[Common mistake]
+Students frequently lose marks in two ways: treating `stop` in `arr[3:6]` as inclusive (index `6` is excluded, so the result has three elements `[3, 4, 5]`), and assuming that mutating a variable created by `sub = arr[[1, 2]]` or `sub = arr[arr > 30]` updates `arr`. Only basic slices share memory as views; extracted boolean and fancy results are independent copies.
+:::
+
+<QuickCheck items={[
+  { q: 'Which elements does arr[-3:] return for arr = np.arange(0, 10)?', a: 'It returns array([7, 8, 9]), starting three positions from the end and continuing to the final element.' },
+  { q: 'Does sub = arr[arr > 30] create a view or a copy of arr?', a: 'It creates a copy, because boolean-selected elements can come from non-contiguous positions that cannot be represented by a single stride.' }
+]} />

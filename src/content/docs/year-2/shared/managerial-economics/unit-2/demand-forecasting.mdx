@@ -1,0 +1,162 @@
+---
+title: "Demand Forecasting Methods"
+description: "How firms predict future demand using qualitative surveys, expert panels, market tests, and moving averages."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Before committing funds to raw materials, machinery, or staffing, a firm must estimate how much customers will buy in the coming weeks or years. **Demand forecasting** turns historical sales data, buyer plans, and expert judgment into practical predictions to run the business. While [Price Elasticity of Demand](../price-elasticity-of-demand/) measures how strongly quantity demanded responds to a price change, demand forecasting estimates the total quantity demanded ($Q_d$) expected in a future period.
+
+:::note[Definition]
+**Demand forecasting** is the systematic estimation of the future quantity demanded ($Q_d$) of a product or service over a specified period under assumed market conditions.
+:::
+
+## Why firms forecast demand
+
+Accurate forecasts reduce costly mismatches between what a factory produces and what customers actually purchase. Managers rely on demand estimates across both daily operations and multi-year capacity planning.
+
+- **Production scheduling:** Operations teams plan machine hours, shift rosters, and raw-material orders to prevent both idle capacity and stockouts.
+- **Inventory control:** Warehouses maintain optimal stock levels, lowering storage costs and avoiding spoilage or obsolescence.
+- **Pricing and sales targets:** Marketing managers set realistic regional sales quotas and promotional budgets matched to expected buyer demand.
+- **Capital budgeting:** Long-range demand projections justify investments in new plants, equipment, and distribution networks.
+
+## Qualitative forecasting methods
+
+Qualitative methods rely on buyer intentions, expert judgment, or small-scale trials rather than past sales figures. Firms use these methods when launching a new product, entering a new territory, or facing sudden shifts in market conditions.
+
+### Survey or interview method
+
+Field investigators question prospective customers directly through personal interviews, structured questionnaires, or telephone surveys about the quantities they plan to buy at a given price $P$. This method works well for industrial machinery and consumer durables with a small, identifiable customer base, though respondents may overstate their intentions or change plans later.
+
+### Expert opinion method
+
+Management collects demand estimates from informed insiders such as sales representatives, wholesalers, dealers, or external industry consultants. Gathering these views is fast and inexpensive, although vocal or senior members in a group discussion can sway others toward a biased forecast.
+
+### Delphi technique
+
+The **Delphi technique** removes peer pressure and manipulation from expert forecasting through structured, anonymous rounds. An **administrator** identifies the expert population, forms separate panels, and sends out individual questionnaires. Because panel members never know who else is in the group, no expert can dominate or manipulate another; the administrator summarizes each round and circulates anonymized feedback until the estimates converge.
+
+```mermaid
+flowchart LR
+  A["Administrator selects experts"] --> B["Collect anonymous forecasts"]
+  B --> C["Summarize and share feedback"]
+  C --> D(["Consensus reached?"])
+  D -- "No" --> B
+  D -- "Yes" --> E["Final demand forecast"]
+```
+
+### Market test method
+
+In a **market test**, the firm introduces the product in a limited, representative area—such as one city or a handful of retail outlets—to observe real customer purchases at actual selling prices. Because buyers spend real money, market testing reveals true demand more reliably than surveys, though it is expensive and alerts competitors before the full rollout.
+
+| Method | Data source | Key strength | Main limitation |
+|---|---|---|---|
+| Survey / interview | Direct buyer responses | Captures buyer intentions early | Respondents may overstate plans |
+| Expert opinion | Sales staff and dealers | Quick and low cost to conduct | Group discussions invite bias |
+| Delphi technique | Anonymous expert rounds | Prevents group manipulation | Takes multiple rounds to converge |
+| Market test | Live test-market sales | Measures actual buying behavior | High cost and alerts rivals |
+| Moving average | Past sales records | Smooths short-term noise | Lags behind sudden trend shifts |
+
+## Moving average method
+
+When reliable historical sales data exists, the **moving average method** forecasts future demand by averaging actual demand over the most recent $n$ periods. As each new period ends, its actual figure enters the average and the oldest period drops out—for instance, a two-month forecast for August averages June and July while excluding May.
+
+$$
+F_{t+1} = \frac{D_t + D_{t-1} + \dots + D_{t-n+1}}{n}
+$$
+
+Here, $F_{t+1}$ is the forecast for period $t+1$, $D_t$ is actual demand in period $t$, and $n$ is the chosen window length in periods.
+
+<WorkedExample title="Worked example: 2-month and 3-month moving averages">
+  <p slot="problem">A firm records monthly fan demand from May to September: May = 420 units, June = 480 units, July = 540 units, August = 520 units, and September = 560 units. Compute the 2-month moving average forecast for August and October, and the 3-month moving average forecast for August and October.</p>
+
+  **Step 1.** For the 2-month moving average ($n = 2$), August uses June and July (May is dropped), and October uses August and September.
+
+  $$
+  \begin{aligned}
+  F_{\text{Aug}} &= \frac{480 + 540}{2} = \frac{1020}{2} = 510\text{ units} && \text{(average of June and July)} \\
+  F_{\text{Oct}} &= \frac{520 + 560}{2} = \frac{1080}{2} = 540\text{ units} && \text{(average of August and September)}
+  \end{aligned}
+  $$
+
+  **Step 2.** For the 3-month moving average ($n = 3$), August uses May, June, and July, while October uses July, August, and September.
+
+  $$
+  \begin{aligned}
+  F_{\text{Aug}} &= \frac{420 + 480 + 540}{3} = \frac{1440}{3} = 480\text{ units} && \text{(average of May, June, and July)} \\
+  F_{\text{Oct}} &= \frac{540 + 520 + 560}{3} = \frac{1620}{3} = 540\text{ units} && \text{(average of July, August, and September)}
+  \end{aligned}
+  $$
+
+  **Answer:** The 2-month forecasts are $510$ units for August and $540$ units for October; the 3-month forecasts are $480$ units for August and $540$ units for October.
+</WorkedExample>
+
+## Where students lose marks
+
+Examiners frequently deduct marks when answers mix up qualitative panel methods or include wrong months in a moving average window. Keeping the window size and anonymity rules distinct prevents both errors.
+
+:::caution[Common mistake]
+Do not include earlier months outside the moving-average window—a 2-month forecast for August uses only June and July, never May. Similarly, never describe the **Delphi technique** as an open expert meeting; always state that an administrator keeps panel members anonymous to prevent manipulation.
+:::
+
+<QuickCheck items={[
+  { q: 'Why is manipulation unlikely in the Delphi technique?', a: 'An administrator gathers responses anonymously across separate panels so no expert knows who else is participating or can pressure the group.' },
+  { q: 'Which months are averaged for an October demand forecast under a 2-month moving average?', a: 'August and September only; earlier months such as May, June, and July are dropped from the window.' },
+  { q: 'When should a firm choose a market test over a moving average?', a: 'When launching a new product without historical sales data and needing to observe actual customer purchases before full rollout.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

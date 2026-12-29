@@ -1,0 +1,184 @@
+---
+title: "Consumer Behavior and Concept of Equilibrium"
+description: "Law of Diminishing Marginal Utility, consumer equilibrium (MUx = Px), market equilibrium (Qd = Qs), shortage and surplus adjustments, curve shifts, and linear numericals."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Economic agents adjust their choices until no further change improves their position. A buyer stops purchasing additional units when the extra satisfaction no longer justifies the price, and a market stops changing price when buyers and sellers agree on the same quantity. Understanding both individual **consumer equilibrium** and **market equilibrium** helps engineers and managers forecast pricing, output levels, and inventory imbalances.
+
+:::note[Definition]
+**Equilibrium** is a state of balance in which opposing economic forces cancel out, so neither consumption, price, nor quantity has any tendency to change unless an external determinant shifts.
+:::
+
+## Consumer behavior and diminishing marginal utility
+
+Every purchase decision begins with **utility**, the satisfaction a consumer derives from consuming a good or service. **Total utility ($TU$)** is the cumulative satisfaction from all units consumed, whereas **marginal utility ($MU$)** is the additional satisfaction gained from one more unit. This relationship underpins the downward slope explained in [Demand, Demand Curve, and Law of Demand](../demand-and-law-of-demand/).
+
+The **Law of Diminishing Marginal Utility** states that as a consumer consumes successive identical units of a good within a given period, the marginal utility from each extra unit eventually declines. Consider eating apples one after another in a single sitting:
+
+| Apple Consumed | Marginal Satisfaction | Utility State | Consumer Decision |
+|---|---|---|---|
+| 1st apple | 100% satisfaction | High positive $MU$ | Willingly consumes |
+| 2nd apple | Slightly less satisfaction | Falling positive $MU$ | Consumes if price permits |
+| 3rd apple | No extra satisfaction | Zero $MU$ (point of satiety) | Maximum $TU$; stops here if free |
+| 4th apple | Unpleasant fullness | Negative $MU$ (disutility) | Refuses to consume |
+
+A rational buyer stops well before disutility sets in whenever the good carries a positive price. Measuring marginal utility in money terms ($MU_x$), **consumer equilibrium** occurs where the satisfaction from the last unit equals the price paid:
+
+$$
+MU_x = P_x
+$$
+
+If $MU_x > P_x$, the next unit yields more value than it costs, so the consumer buys more and $MU_x$ falls. If $MU_x < P_x$, the last unit costs more than its worth, so the consumer buys less until $MU_x = P_x$ is restored.
+
+## Market equilibrium: balancing demand and supply
+
+Aggregating individual buyers yields market quantity demanded ($Q_d$), while firm output decisions from the [Law of Supply](../law-of-supply/) yield market quantity supplied ($Q_s$). **Market equilibrium** occurs at the **equilibrium price ($P^*$)** and **equilibrium quantity ($Q^*$)** where buyers and sellers clear the market with zero leftover stock and zero unfulfilled orders:
+
+$$
+Q_d = Q_s = Q^*
+$$
+
+<VariableLegend items={[
+  { symbol: 'MU_x', meaning: 'Marginal utility of good x in money terms', unit: '₹/unit' },
+  { symbol: 'P_x', meaning: 'Price paid for one unit of good x', unit: '₹/unit' },
+  { symbol: 'P^*', meaning: 'Market-clearing equilibrium price', unit: '₹/unit' },
+  { symbol: 'Q^*', meaning: 'Market-clearing equilibrium quantity', unit: 'units' },
+  { symbol: 'Q_d, Q_s', meaning: 'Quantity demanded and quantity supplied', unit: 'units' },
+]} />
+
+Whenever the market price moves away from $P^*$, automatic price pressures restore balance:
+
+- **Excess supply (surplus) when $P > P^*$:** Sellers offer more units than buyers want ($Q_s > Q_d$). Unsold inventory accumulates, pushing sellers to cut prices until demand rises and supply contracts back to $Q^*$.
+- **Excess demand (shortage) when $P < P^*$:** Buyers want more units than sellers supply ($Q_d > Q_s$). Competing buyers bid prices upward, encouraging higher output and reducing quantity demanded until the shortage disappears at $P^*$.
+
+<svg viewBox="0 0 420 260" role="img" aria-label="Market equilibrium diagram showing demand curve DD', supply curve SS', equilibrium E(Q*, P*), surplus above P*, and shortage below P*" style={{ maxWidth: '420px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M62 20 V215 H380" strokeWidth="2" />
+    <path d="M95 45 L335 195" strokeWidth="2.5" />
+    <path d="M95 195 L335 45" strokeWidth="2.5" />
+    <path d="M62 120 H215 V215" strokeDasharray="4 4" />
+    <path d="M153 81 H277" strokeWidth="1.5" strokeDasharray="3 3" />
+    <path d="M153 159 H277" strokeWidth="1.5" strokeDasharray="3 3" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <circle cx="215" cy="120" r="4" />
+    <text x="18" y="120" fontSize="12" fontWeight="600" textAnchor="middle" transform="rotate(-90 18 120)">Price P (₹)</text>
+    <text x="220" y="246" fontSize="12" fontWeight="600" textAnchor="middle">Quantity Q</text>
+    <text x="86" y="42" fontSize="12" fontWeight="700">D</text>
+    <text x="341" y="198" fontSize="12" fontWeight="700">D'</text>
+    <text x="86" y="198" fontSize="12" fontWeight="700">S</text>
+    <text x="341" y="42" fontSize="12" fontWeight="700">S'</text>
+    <text x="224" y="116" fontSize="12" fontWeight="700">E</text>
+    <text x="54" y="124" textAnchor="end">P*</text>
+    <text x="215" y="230" textAnchor="middle">Q*</text>
+    <text x="215" y="74" fontSize="10.5" fontWeight="600" textAnchor="middle">Surplus (Qs &gt; Qd)</text>
+    <text x="215" y="173" fontSize="10.5" fontWeight="600" textAnchor="middle">Shortage (Qd &gt; Qs)</text>
+  </g>
+</svg>
+
+## Worked numerical: finding market equilibrium
+
+Linear demand and supply equations allow managers to calculate $P^*$, $Q^*$, and exact surplus or shortage sizes at any trial price. Set $Q_d = Q_s$, solve for $P^*$, substitute $P^*$ back into both equations to confirm identical quantities, and evaluate any off-equilibrium price directly.
+
+<WorkedExample title="Worked example: linear market equilibrium and price imbalance">
+  <p slot="problem">A component market has monthly demand $Q_d = 1{,}000 - 20P$ and supply $Q_s = -200 + 40P$, where $P$ is in ₹. Find the equilibrium price and quantity, then calculate the market imbalance at ₹25 and ₹15.</p>
+  **Step 1.** Set $Q_d = Q_s$ to find equilibrium price:
+  $$
+  1{,}000 - 20P = -200 + 40P \implies 1{,}200 = 60P \implies P^* = ₹20
+  $$
+
+  **Step 2.** Substitute $P^* = ₹20$ into both equations to verify $Q^*$:
+  $$
+  Q_d = 1{,}000 - 20(20) = 600 \text{ units}, \qquad Q_s = -200 + 40(20) = 600 \text{ units}
+  $$
+
+  **Step 3.** Evaluate $P = ₹25$ (above equilibrium): $Q_d = 1{,}000 - 500 = 500$ and $Q_s = -200 + 1{,}000 = 800$, giving a **surplus** of $800 - 500 = 300$ units.
+
+  **Step 4.** Evaluate $P = ₹15$ (below equilibrium): $Q_d = 1{,}000 - 300 = 700$ and $Q_s = -200 + 600 = 400$, giving a **shortage** of $700 - 400 = 300$ units.
+
+  **Answer:** Market equilibrium is $(Q^* = 600\text{ units}, P^* = ₹20)$; ₹25 creates a 300-unit surplus, and ₹15 creates a 300-unit shortage.
+</WorkedExample>
+
+## Shifts in demand and supply
+
+When *ceteris paribus* breaks because a non-price factor changes—such as income or tastes in [Determinants of Demand](../determinants-of-demand/), or technology in [Law of Supply](../law-of-supply/)—the entire curve shifts and establishes a new equilibrium $(Q_2^*, P_2^*)$.
+
+| Curve Shift | Immediate Imbalance at Old $P^*$ | New $P^*$ | New $Q^*$ |
+|---|---|---|---|
+| Demand increases (right) | Shortage ($Q_d > Q_s$) | Rises | Rises |
+| Demand decreases (left) | Surplus ($Q_s > Q_d$) | Falls | Falls |
+| Supply increases (right) | Surplus ($Q_s > Q_d$) | Falls | Rises |
+| Supply decreases (left) | Shortage ($Q_d > Q_s$) | Rises | Falls |
+
+## Where students lose marks
+
+Examiners frequently penalize answers that mix up utility saturation with market-priced consumer balance or misstate how shortages push prices. Review the two traps below before solving exam questions.
+
+:::caution[Common mistake]
+Equating the **point of satiety** ($MU = 0$, as with the 3rd free apple) with **consumer equilibrium** ($MU_x = P_x$). When a good has a positive price $P_x > 0$, the consumer stops earlier where $MU_x = P_x$, never at $MU = 0$. Also verify $Q_d = Q_s$ in both equations after solving for $P^*$ so arithmetic sign errors are caught immediately.
+:::
+
+<QuickCheck items={[
+  { q: 'In the sequential apple example, what happens at the 3rd apple and the 4th apple?', a: 'The 3rd apple gives zero marginal utility (point of satiety where total utility peaks), and the 4th apple gives negative marginal utility (disutility), so the consumer refuses it.' },
+  { q: 'What condition defines consumer equilibrium for a single priced good?', a: 'Marginal utility measured in money equals price (MUx = Px), because buying more adds less satisfaction than cost while buying less forfeits net gain.' },
+  { q: 'If market price sits above P*, what imbalance occurs and how does price respond?', a: 'Quantity supplied exceeds quantity demanded, creating a surplus that forces sellers to lower prices until equilibrium is restored.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

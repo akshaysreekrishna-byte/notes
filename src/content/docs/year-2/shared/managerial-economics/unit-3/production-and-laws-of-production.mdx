@@ -1,0 +1,236 @@
+---
+title: "Production Function and Law of Variable Proportions"
+description: "Meaning and types of production, raw material classification, the short-run Law of Variable Proportions with its three stages, and Cobb-Douglas and linear homogeneous production functions."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+**Production** is the process of converting physical inputs into physical output over a specific time period. Engineers and managers study how input combinations determine output so they can choose plant locations, staff sizes, and technology levels without wasting scarce resources.
+
+:::note[Definition]
+A **production function** expresses the technical relationship between the quantities of physical inputs employed and the maximum physical output obtained during a given time period under existing technology.
+:::
+
+## Types of production and raw materials
+
+Industrial operations fall into three production patterns depending on how many stages and outputs a raw material undergoes.
+
+1. **Single-output production:** Output is obtained directly from raw materials in a single stage, such as mud bricks from mud and water, cement bricks from cement and water, or salt extraction.
+2. **Processing production:** A raw material passes sequentially through multiple stages using specialised machinery at each step, such as manufacturing a duster across four stages or assembling a mobile phone across many stages.
+3. **Multi-production (multi-processing):** One raw material yields a primary product alongside multiple commercial byproducts, such as refining crude oil into petrol, diesel, kerosene, lubricants, wax, tar, white petrol, and aviation fuel, or processing sugarcane into white sugar, jaggery, brown sugar, molasses spirit, and paper pulp.
+
+Raw materials also shape plant location decisions through two classifications from industrial location theory.
+
+| Classification | Category | Meaning | Examples |
+|---|---|---|---|
+| Availability | **Ubiquitous** | Found almost everywhere | Sand, water |
+| Availability | **Localized** | Concentrated in specific places | Coal, iron, copper, limestone, manganese |
+| Weight loss | **Pure** | No weight lost during production | Cotton yarn, pure assembly parts |
+| Weight loss | **Weight-losing** | Loses mass from mine to plant | Iron ore losing $100\text{–}200\text{ kg}$ or bulk impurities from $100\text{ tons}$ |
+
+Factories using localized, weight-losing materials locate near extraction sites so they do not pay freight on waste mass. Note that handwritten notes sometimes record "eubicants" and "lubricants" as phonetic slips for **ubiquitous** and **localized** materials.
+
+## Factors of production and production function
+
+Five core factors enter industrial production: **land** ($N$), **labour** ($L$), **capital** ($K$), **machinery** ($M$), and **raw materials** ($R$). In general form, output $Q$ is written as a function of all inputs, or simplified to two primary inputs when capital and labour represent the plant:
+
+$$Q = f(L, K, N, M, R) \qquad \text{or} \qquad Q = f(L, K)$$
+
+Every production function shares four defining characteristics: it applies to a **particular time period**, depends on the **technical approach**, relates **physical inputs to physical output** rather than financial costs, and combines **divisible inputs** (labour hours, materials) with **indivisible inputs** (heavy machines). When both capital and labour can vary together in the long run, firms analyse input trade-offs using [Isoquants, Isocost Curve, and Economies of Scale](../isoquants-isocost-and-economies-of-scale/).
+
+<VariableLegend items={[
+  { symbol: 'TP', meaning: 'Total Product: total physical output from all units of labour', unit: 'units' },
+  { symbol: 'AP', meaning: 'Average Product: output per worker, TP / L', unit: 'units/worker' },
+  { symbol: 'MP', meaning: 'Marginal Product: extra output from one more worker, TP_n - TP_{n-1}', unit: 'units/worker' },
+]} />
+
+## Law of Variable Proportions
+
+In the short run, machinery and plant capacity remain fixed while management varies labour ($L$). The **Law of Variable Proportions** states that as successive units of a variable factor are added to fixed factors, marginal product first rises, then diminishes, and eventually turns negative.
+
+$$AP = \frac{TP}{L}, \qquad MP_n = TP_n - TP_{n-1}$$
+
+The table below tracks output as one to eight workers operate a fixed plant, illustrating the transition across all three stages.
+
+| Labour ($L$) | Total Product ($TP$) | Average Product ($AP$) | Marginal Product ($MP$) | Stage and trend |
+|---|---|---|---|---|
+| $1$ | $8$ | $8.0$ | $8$ | Stage I: $AP \uparrow$, $MP \uparrow$ |
+| $2$ | $20$ | $10.0$ | $12$ | Stage I: $AP \uparrow$, $MP \uparrow$ |
+| $3$ | $36$ | $12.0$ | $16$ | Stage I: $MP$ reaches peak |
+| $4$ | $48$ | $12.0$ | $12$ | Boundary I/II: $AP = MP$ (max $AP$) |
+| $5$ | $55$ | $11.0$ | $7$ | Stage II: $TP \uparrow$, $AP \downarrow$, $MP \downarrow$ |
+| $6$ | $60$ | $10.0$ | $5$ | Stage II: diminishing returns |
+| $7$ | $60$ | $8.57$ | $0$ | Boundary II/III: max $TP$, $MP = 0$ |
+| $8$ | $56$ | $7.0$ | $-4$ | Stage III: $TP \downarrow$, $MP$ negative |
+
+Plotting $TP$, $AP$, and $MP$ against labour divides short-run production into three distinct regions.
+
+<svg viewBox="0 0 560 320" role="img" aria-label="Three stages of the Law of Variable Proportions showing Total Product TP, Average Product AP, and Marginal Product MP across 1 to 8 workers" style={{ maxWidth: '560px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M65 35 V280 H505" strokeWidth="1.8" />
+    <path d="M65 245 H505" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
+    <path d="M265 35 V280 M415 35 V280" strokeWidth="1.3" strokeDasharray="5 4" opacity="0.7" />
+    <path d="M65 245 L115 219.4 L165 181 L215 129.8 L265 91.4 L315 69 L365 53 L415 53 L465 65.8" strokeWidth="2.5" />
+    <path d="M115 219.4 L165 213 L215 206.6 L265 206.6 L315 209.8 L365 213 L415 217.5 L465 222.6" strokeWidth="2" strokeDasharray="6 3" />
+    <path d="M115 219.4 L165 206.6 L215 193.8 L265 206.6 L315 222.6 L365 229 L415 245 L465 257.8" strokeWidth="2" strokeDasharray="2 3" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <text x="18" y="160" fontSize="12" fontWeight="600" textAnchor="middle" transform="rotate(-90 18 160)">Output (TP, AP, MP)</text>
+    <text x="285" y="312" fontSize="12" fontWeight="600" textAnchor="middle">Units of Labour (L)</text>
+    <text x="165" y="28" fontSize="12" fontWeight="700" textAnchor="middle">Stage I</text>
+    <text x="340" y="28" fontSize="12" fontWeight="700" textAnchor="middle">Stage II (Rational)</text>
+    <text x="465" y="28" fontSize="12" fontWeight="700" textAnchor="middle">Stage III</text>
+    <text x="388" y="47" fontSize="12" fontWeight="700">TP</text>
+    <text x="472" y="220" fontSize="11" fontWeight="700">AP</text>
+    <text x="472" y="262" fontSize="11" fontWeight="700">MP</text>
+    <text x="57" y="57" textAnchor="end">60</text>
+    <text x="57" y="119" textAnchor="end">40</text>
+    <text x="57" y="185" textAnchor="end">20</text>
+    <text x="57" y="249" textAnchor="end">0</text>
+    <text x="115" y="295" textAnchor="middle">1</text>
+    <text x="165" y="295" textAnchor="middle">2</text>
+    <text x="215" y="295" textAnchor="middle">3</text>
+    <text x="265" y="295" textAnchor="middle">4</text>
+    <text x="315" y="295" textAnchor="middle">5</text>
+    <text x="365" y="295" textAnchor="middle">6</text>
+    <text x="415" y="295" textAnchor="middle">7</text>
+    <text x="465" y="295" textAnchor="middle">8</text>
+  </g>
+</svg>
+
+Each stage reflects a distinct physical interaction between variable labour and fixed machinery.
+
+- **Stage I (Increasing returns, $L = 1$ to $4$):** Fixed capital is initially underutilized, so adding workers enables specialization. $MP$ peaks at $L = 3$ ($16$ units), while $AP$ rises to its maximum of $12$ units at $L = 4$ where $AP = MP$.
+- **Stage II (Diminishing returns, $L = 4$ to $7$):** Each extra worker now gets less machinery support, so $MP$ falls continuously from $12$ to $0$. Total product keeps climbing to its peak of $60$ units at $L = 7$ where $MP = 0$, making Stage II the **rational zone of operation**.
+- **Stage III (Negative returns, $L > 7$):** Overcrowding and coordination delays push $MP$ below zero ($-4$ at $L = 8$) and shrink $TP$ from $60$ to $56$, so no rational manager operates here.
+
+:::caution[Common mistake]
+Do not confuse this short-run law with **returns to scale**, which varies all inputs together, and do not stop hiring at $L = 3$ just because $MP$ peaks there. Stopping at $L = 3$ forfeits Stage II output ($36$ to $60$ units) and leaves fixed plant underused; rational producers always operate inside Stage II ($L = 4$ to $7$) based on input wages and output prices, which directly drives short-run [Cost of Production, Cost-Output Relationship, and Revenue](../cost-and-revenue-concepts/).
+:::
+
+## Cobb-Douglas and linear homogeneous production functions
+
+When all inputs can be scaled together in the long run, economists measure **returns to scale**. A **linear homogeneous production function** of degree one satisfies:
+
+$$mP = F(mx, my)$$
+
+Scaling both inputs $(x, y)$ by any positive factor $m$ scales total output $P$ by the same factor $m$, exhibiting **constant returns to scale** (as opposed to increasing returns where output grows faster than $m$, or decreasing returns where output grows slower than $m$).
+
+Paul H. Douglas and C. W. Cobb formulated the classic empirical production function for manufacturing using two inputs—capital ($C$) and labour ($L$)—with a positive technology constant $A$ and output elasticity $\alpha$ ($0 < \alpha < 1$):
+
+$$P = A C^\alpha L^{1-\alpha}$$
+
+Because the exponents sum to $\alpha + (1 - \alpha) = 1$, the standard Cobb-Douglas specification is linear homogeneous and displays constant returns to scale.
+
+<WorkedExample title="Worked example: verifying constant returns in Cobb-Douglas">
+  <p slot="problem">A factory follows $P = 10 C^{0.4} L^{0.6}$ with $C = 32$ machine units and $L = 32$ workers. Find output $P$, and verify what happens when both inputs are doubled ($m = 2$).</p>
+
+  **Step 1.** Initial output:
+  $$P_1 = 10 (32)^{0.4} (32)^{0.6} = 10 (32)^{0.4 + 0.6} = 10 \times 32 = 320\text{ units}$$
+
+  **Step 2.** Double both inputs to $C' = 64$ and $L' = 64$:
+  $$P_2 = 10 (64)^{0.4} (64)^{0.6} = 10 (2 \times 32)^{1} = 2 \times 320 = 640\text{ units}$$
+
+  **Answer:** Doubling both inputs doubles output from $320$ to $640$ units ($mP = F(mC, mL)$), confirming constant returns to scale.
+</WorkedExample>
+
+<QuickCheck items={[
+  { q: 'Why does a rational producer avoid Stage I even though marginal product is high?', a: 'Because in Stage I fixed capital is still underutilized and average product is still rising; expanding into Stage II increases total output while marginal product remains positive.' },
+  { q: 'What happens to Total Product (TP) when Marginal Product (MP) equals zero?', a: 'Total Product reaches its maximum value at the boundary between Stage II and Stage III.' },
+  { q: 'Which type of raw material attracts factories close to extraction sites?', a: 'Localized, weight-losing raw materials, because processing them near the mine avoids paying transport costs on waste mass.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 17 question(s)</summary>
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What do you mean by breakeven analysis?
+
+**Q4** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What do you mean by production? Explain the production functions.
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain different types of markets. How price will be determined under perfect competition?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate the P/V ratio, BEP and Margin of Safety from the following details.
+- Sales: Rs.4,00,000,
+- Fixed cost: Rs. 1,00,000 and
+- Variable cost: Rs. 2,90,000
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+The following information is collected from the records of a company
+- Production and Sales - 3000 units
+- Selling price per unit - Rs.20
+- Material cost per unit - Rs.10
+- Labour cost per unit - Rs. 4
+
+Overhead cost per unit is 50 % on labour cost
+Total fixed costs – Rs. 6000
+
+Calculate : 1) P/V Ratio 2) BEP in units and volume 3) Margin safety in terms of units and volume
+
+Sales required to earn a profit of Rs.80,000/-
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Examine the production function of three stages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate BEP and Margin of safety from the following details
+Sales: Rs.3,00,000, Fixed expenses: Rs.75,000, Variable expenses:Rs.2,00,000
+
+**Q4(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Explain the Iso-Quant production function and the equilibrium of the firm.
+
+**Q4(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Write a note on the Cobb-Douglas production function.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by production?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of markets?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+State about the Monopoly market.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Give out the formula for the Margin of safety.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Define production function.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Give out the formula of Average product and marginal product.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What is an iso-cost Curve?
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What do you mean by margin of safety?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

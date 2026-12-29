@@ -1,0 +1,201 @@
+---
+title: "Capital, Fixed Capital, and Working Capital Management"
+description: "Types of capital, gross versus net working capital, permanent versus seasonal needs, and estimating fixed and working capital requirements."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Every firm needs funds before earning revenue. Land must be bought, machines installed, materials stocked, and wages paid before customers pay. **Capital** bridges this timing gap so assets and daily operations run smoothly.
+
+:::note[Definition]
+**Capital** is the total money invested in a business to acquire productive assets and finance day-to-day operations.
+:::
+
+## Types of capital
+
+Managers classify capital into four categories based on what it buys and how fast it returns as cash. Confusing these types leads firms to fund multi-year machines with short-term loans or leave expensive long-term funds idle.
+
+| Type of capital | Purpose | Time horizon | Example |
+|---|---|---|---|
+| **Fixed capital** | Procuring permanent productive assets | One-time investment; multi-year life | Land, factory shed, CNC machines |
+| **Long-term capital** | Funding phased multi-year projects | Beyond 5 years | Five-year plant expansion schedule |
+| **Short-term capital** | Covering brief operating or bridge needs | Up to 1 year (one operating cycle) | Peak-season stock, utility bills |
+| **Working capital** | Running day-to-day operations | Continuous operating cycle | Salaries, raw materials, consumables |
+
+In standard finance, **short-term capital** covers obligations up to 1 year (one operating cycle), **medium-term capital** spans 1 to 5 years, and **long-term capital** extends beyond 5 years. Ways of raising these funds are covered in [Sources and Applications of Funds](../sources-and-applications-of-funds/), and project evaluation methods are covered in [Capital Budgeting: Cash Flows and Traditional Methods](../capital-budgeting-traditional-methods/) and [Capital Budgeting: Discounted Cash Flow Methods](../capital-budgeting-discounted-cash-flow/).
+
+## Gross, net, permanent, and seasonal working capital
+
+Working capital is classified by accounting scope and stability across the year. Understanding both prevents cash shortages during peak production.
+
+- **Gross working capital** is the firm's total investment in **current assets**: cash, raw materials, work-in-progress, finished goods, and debtors.
+- **Net working capital** is the liquidity cushion remaining after subtracting **current liabilities** (trade creditors, bank overdrafts, and unpaid wages) from current assets.
+
+$$
+\text{Net Working Capital (NWC)} = \text{Current Assets} - \text{Current Liabilities}
+$$
+
+- **Permanent working capital** is the minimum current-asset base needed continuously even in the slowest month, such as baseline safety stock and monthly payroll cash.
+- **Seasonal working capital** is the extra short-term capital required only during peak demand or supply surges, such as extra materials and temporary labour hired by an air-conditioner plant before summer.
+
+Working capital is needed because cash moves sequentially through the **operating cycle** before returning.
+
+```mermaid
+flowchart LR
+    C["Cash"] --> RM["Raw Materials"]
+    RM --> WIP["Work-in-Progress"]
+    WIP --> FG["Finished Goods"]
+    FG --> D["Debtors"]
+    D --> C
+```
+
+## Determinants of fixed and working capital
+
+Two firms with equal sales can need very different capital depending on their processes and credit terms. Engineers estimate both from operational drivers.
+
+### Factors determining fixed capital
+
+Fixed capital grows whenever operations become more asset-intensive or automated.
+
+- **Nature of industry:** Heavy manufacturing and mining require large investments in plant and machinery, whereas software services need minimal fixed assets.
+- **Scale and technology:** High-volume plants and automated lines demand far higher upfront fixed capital than labour-intensive workshops.
+- **Lease versus purchase:** Leasing equipment or renting factory space converts a large upfront fixed-capital outlay into smaller recurring expenses.
+
+### Factors determining working capital
+
+Working capital depends mainly on how long cash stays locked in inventory and customer credit.
+
+- **Operating cycle length:** Longer production lead times and slower stock turnover tie up more cash in materials, work-in-progress, and finished goods.
+- **Credit policy:** Giving 60 days of credit to customers while paying suppliers in 15 days increases net working capital, whereas longer supplier credit lowers it.
+- **Seasonal peaks and cash buffer:** Sharp demand swings or unreliable deliveries require larger safety stocks and cash reserves.
+
+## Estimating fixed and working capital requirements
+
+Engineers estimate **fixed capital** by summing vendor quotes for land, buildings, machinery, installation, and initial spares, plus contingency. They estimate **working capital** by multiplying monthly costs by holding durations and subtracting current liabilities.
+
+<WorkedExample title="Worked example: estimating working capital requirement">
+  <p slot="problem">Deccan Precision Gears Ltd. produces 12,000 gearboxes per year (1,000 units/month). Cost per unit is raw materials ₹100, wages ₹60, and overheads ₹40 (total cost ₹200). Holding periods are: raw materials 1 month, work-in-progress 0.5 month (100% materials, 50% wages and overheads), finished goods 1 month, and debtors 2 months (at cost). Suppliers allow 1 month credit, wages lag by 0.5 month, and minimum cash is ₹50,000. Find Gross and Net Working Capital.</p>
+
+  **Step 1. Monthly cost flows** (1,000 units/month): raw materials = ₹1,00,000; wages = ₹60,000; overheads = ₹40,000; total cost = ₹2,00,000.
+
+  **Step 2. Current Assets (Gross Working Capital):**
+  - **Raw materials** (1 month): $1{,}00{,}000 \times 1 =$ ₹1,00,000
+  - **Work-in-progress** (0.5 month): $(1{,}00{,}000 \times 0.5 \times 100\%) + (60{,}000 \times 0.5 \times 50\%) + (40{,}000 \times 0.5 \times 50\%) = 50{,}000 + 15{,}000 + 10{,}000 =$ ₹75,000
+  - **Finished goods** (1 month at cost): $2{,}00{,}000 \times 1 =$ ₹2,00,000
+  - **Debtors** (2 months at cost): $2{,}00{,}000 \times 2 =$ ₹4,00,000
+  - **Minimum cash balance:** ₹50,000
+
+  $$\text{Gross Working Capital} = \text{₹}1{,}00{,}000 + \text{₹}75{,}000 + \text{₹}2{,}00{,}000 + \text{₹}4{,}00{,}000 + \text{₹}50{,}000 = \text{₹}8{,}25{,}000$$
+
+  **Step 3. Current Liabilities:** creditors for materials (1 month) = ₹1,00,000; wage lag (0.5 month) = $60{,}000 \times 0.5 =$ ₹30,000; total current liabilities = ₹1,30,000.
+
+  **Step 4. Net Working Capital:**
+
+  $$\text{Net Working Capital} = \text{₹}8{,}25{,}000 - \text{₹}1{,}30{,}000 = \text{₹}6{,}95{,}000$$
+
+  **Answer:** Gross Working Capital is **₹8,25,000**, and Net Working Capital is **₹6,95,000**.
+</WorkedExample>
+
+:::caution[Common mistake]
+In working-capital numericals, students lose marks by valuing work-in-progress at 100% of wages and overheads instead of 50% average completion, forgetting to deduct creditors and wage lags for net working capital, or treating fixed capital and long-term capital as identical.
+:::
+
+<QuickCheck items={[
+  { q: 'How does gross working capital differ from net working capital?', a: 'Gross working capital is total current assets, while net working capital is current assets minus current liabilities.' },
+  { q: 'Why are wages and overheads taken at 50% completion for work-in-progress?', a: 'Materials enter at the start (100% invested), whereas labour and overheads accrue gradually, averaging 50% across the process.' },
+  { q: 'How does extending longer credit to customers affect net working capital?', a: 'It increases debtors and ties up cash longer, raising the net working capital requirement.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 9 question(s)</summary>
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What is working capital ?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+The cost of the project is Rs.1,00,000 which has an expected life of 5 years with zero salvage value. The cash flows for the 5 years where as follows. You are required to calculate 1) Payback period 2) ARR 3) Net present value 4) Profitability index. The expected rate of return is 10%
+
+| Year | Cash Inflows | PV factory 10 % |
+|---|---|---|
+| 1 | Rs.40,000 | .909 |
+| 2 | Rs.35,000 | .823 |
+| 3 | Rs.30,000 | .753 |
+| 4 | Rs.50,000 | .683 |
+| 5 | Rs.45,000 | .621 |
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate NPV and Profitability Index for the following Proposal When the discount Rate is 12%.
+
+Details of the Proposal:
+- Investment: Rs.30,000
+- Scrap value: Rs.2,000
+- Life of Investment: 5 years
+
+| Year | Cash-inflow after taxes |
+|---|---|
+| 1 | 20,000 |
+| 2 | 10,000 |
+| 3 | 5,000 |
+| 4 | 3,000 |
+| 5 | 20,000 |
+
+The above cash inflows are after depreciation and after taxes.
+
+Note: PV at 12% are 0.893, 0.797, 0.712, 0.636, 0.567.
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by funds? How funds are generated and their usages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+A firm is planning to invest in a project you are required to calculate payback period and net present value the companies required rate of return is 10% the initial investment is Rs.50,000 and expected life 5 years the net cash flows after taxes as follows:
+
+| Year | Cash in flows (Rs. ) | Factor Value at 10 % |
+|---|---|---|
+| 1. | 14,000 | 0.909 |
+| 2. | 16,000 | 0.826 |
+| 3. | 18,000 | 0.751 |
+| 4. | 20,000 | 0.683 |
+| 5. | 25,000 | 0.621 |
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate Payback Period and NPV for the following Proposal
+Initial Investment (Rs.)1,00,000, , Life of Investment- 5 years
+
+| YEAR | Proposal |
+|---|---|
+| 1 | 40,000 |
+| 2 | 30,000 |
+| 3 | 30,000 |
+| 4 | 40,000 |
+| 5 | 35,000 |
+
+Note: PV at 10% are 0.909, 0.826, 0.751, 0.683, 0.621
+
+Above cash- inflows after depreciation and after taxes.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of capital?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Restate the seasonal working capital along with a suitable example.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Differentiate between Gross working capital and Net working capital.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

@@ -1,0 +1,145 @@
+---
+title: "Bank Reconciliation Statement"
+description: "Why the Cash Book bank column and Bank Pass Book differ, how to adjust favourable and overdraft balances, and how to prepare a Bank Reconciliation Statement."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A firm records every cheque, deposit, and transfer in its [Three-Column Cash Book](../subsidiary-books-and-cash-books/), while the bank maintains a parallel Pass Book. At month-end, the two closing balances rarely agree because entries reach them at different times. A Bank Reconciliation Statement bridges both figures before preparing [Final Accounts](../final-accounts-with-adjustments/).
+
+:::note[Definition]
+A **Bank Reconciliation Statement (BRS)** is a statement prepared by a depositor to explain the difference between the Cash Book bank balance and the Bank Pass Book balance on a given date.
+:::
+
+## Why Cash Book and Pass Book differ
+
+In the firm's books, the bank is a debtor, so deposits are **debited (`Dr.`)** in the Cash Book. In the bank's books, the customer is a creditor, so deposits are **credited (`Cr.`)** in the Pass Book, and withdrawals reverse both sides. Differences arise mainly from timing lags and direct bank entries.
+
+| Cause of discrepancy | Cash Book entry | Pass Book entry | Effect on Cash Book vs Pass Book |
+|---|---|---|---|
+| Cheques issued, not presented | Credited at once | Debited on payment | Cash Book is lower |
+| Cheques deposited, not cleared | Debited at once | Credited on collection | Cash Book is higher |
+| Bank charges / interest charged | Unrecorded | Debited by bank | Cash Book is higher |
+| Interest / dividend credited | Unrecorded | Credited by bank | Cash Book is lower |
+| Direct deposit by customer | Unrecorded | Credited by bank | Cash Book is lower |
+| Dishonoured cheque or bill | Debited earlier | Debited on return | Cash Book is higher |
+
+Clerical errors—such as omitting an entry or totalling a Cash Book column wrongly—also cause discrepancies until corrected.
+
+## Step-by-step preparation from any starting balance
+
+Preparing a BRS means taking one closing balance as the **starting point** and adjusting it to match the **target book**. First verify whether the starting balance is **favourable** (`Dr.` in Cash Book or `Cr.` in Pass Book) or an **overdraft** (`Cr.` in Cash Book or `Dr.` in Pass Book).
+
+```mermaid
+flowchart LR
+  S["Starting Balance"] --> T["Check Target Book"]
+  T --> A["Target Higher: Add"]
+  T --> L["Target Lower: Deduct"]
+  A --> R["Target Balance"]
+  L --> R
+```
+
+Follow four steps to prepare a BRS without rote memorisation:
+
+1. **Enter the starting balance:** Write `Bank Reconciliation Statement as on [Date]` and place the given favourable or overdraft balance in the outer column.
+2. **Adjust cheque timing lags:** From a favourable Cash Book balance, add cheques issued but not presented and deduct cheques deposited but not cleared.
+3. **Adjust direct bank items:** From a favourable Cash Book balance, add direct customer deposits and bank interest credited; deduct bank charges and dishonoured cheques.
+4. **Reverse signs when needed:** Starting from a favourable Pass Book balance or a Cash Book overdraft reverses every sign, while a Pass Book overdraft uses the same signs as a favourable Cash Book balance.
+
+| Item causing difference | Cash Book Dr. (Favourable) | Cash Book Cr. (Overdraft) | Pass Book Cr. (Favourable) | Pass Book Dr. (Overdraft) |
+|---|---|---|---|---|
+| Cheques issued, not presented | Add | Less | Less | Add |
+| Cheques deposited, not cleared | Less | Add | Add | Less |
+| Bank charges / dishonoured cheque | Less | Add | Add | Less |
+| Direct deposit / interest credited | Add | Less | Less | Add |
+
+## Worked example: Bank Reconciliation Statement
+
+Exam problems provide a closing balance and five or six reconciliation items in Indian Rupees. Group additions together and deductions together so the arithmetic is easy to verify.
+
+<WorkedExample title="Worked example: BRS starting from Cash Book favourable balance">
+  <p slot="problem">On 31 March 2025, Sri Sai Enterprises' Cash Book showed a debit bank balance of ₹48,500, differing from the Pass Book. Reasons: (1) Cheques issued worth ₹14,200 were not presented; (2) Cheques deposited for ₹9,600 were not cleared; (3) A customer directly deposited ₹5,400 into the bank; (4) Bank charges of ₹350 and a dishonoured cheque of ₹2,800 appeared only in the Pass Book; (5) The bank credited ₹950 interest. Prepare a Bank Reconciliation Statement as on 31 March 2025.</p>
+
+  **Step 1: Identify the base.** The Cash Book debit (`Dr.`) balance of ₹48,500 is favourable; each adjustment brings it to the Pass Book balance.
+
+  **Step 2: Prepare the statement.**
+
+  | Particulars | Details (₹) | Amount (₹) |
+  |---|---|---|
+  | **Balance as per Cash Book (Dr. / Favourable)** | | **48,500** |
+  | **Add:** Cheques issued, not presented | 14,200 | |
+  | Direct deposit by customer | 5,400 | |
+  | Interest credited by bank | 950 | 20,550 |
+  | **Subtotal** | | **69,050** |
+  | **Less:** Cheques deposited, not cleared | 9,600 | |
+  | Bank charges debited in Pass Book | 350 | |
+  | Dishonoured cheque debited by bank | 2,800 | 12,750 |
+  | **Balance as per Pass Book (Cr. / Favourable)** | | **56,300** |
+
+  **Step 3: Verify.** Adding ₹20,550 gives ₹69,050, and deducting ₹12,750 leaves **₹56,300** (`Cr.`) in the Pass Book. Before closing the accounts, record the direct deposit, interest, bank charges, and dishonoured cheque in the Cash Book so only timing items remain.
+</WorkedExample>
+
+## Common exam mistakes and quick check
+
+Students often lose marks by misreading overdraft labels or forgetting to reverse signs when starting from the Pass Book. Always verify `Dr.` and `Cr.` labels before placing an item under `Add` or `Less`.
+
+:::caution[Common mistake]
+Treating a Pass Book debit balance (`Dr.`) as favourable cash. In a Pass Book, `Dr.` signals an **overdraft** (amount owed to the bank), while `Cr.` indicates a favourable balance.
+:::
+
+<QuickCheck items={[
+  { q: 'Why is a deposit debited in the Cash Book but credited in the Pass Book?', a: 'The bank is a debtor in the firm books when holding funds, whereas the firm is a creditor in the bank books.' },
+  { q: 'Starting from a favourable Cash Book balance, how are cheques issued but not presented treated?', a: 'Add them, because the Cash Book already subtracted them while the bank has not yet paid them.' },
+  { q: 'Which two starting balances share the same Add and Less signs?', a: 'A favourable Cash Book debit balance and a Pass Book debit overdraft balance share identical signs.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 5 question(s)</summary>
+
+**Q7** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+From the following information you are required to pass the journal entries and post them in individual ledger accounts.
+- Mohan started business with cash Rs. 5,00,000
+- Purchase goods by cash Rs. 40,000
+- Purchase goods from Gopal Rs.4,00,000
+- Sold goods for cash is Rs. 30,000
+- Sold goods to Raja Babu Rs. 2,00,000
+- Paid for salaries is Rs.20,000 by check
+- Received commission Rs. 5,000
+- paid rent Rs.20,0000 by check
+- Amount paid to Gopal on full settlement of Rs.4,00,0000 Discount received is 10%
+- Amount received from Raja Babu on full settlement of account discount allowed is Rs.5,000
+
+**Q7(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Journalise the following transactions in the books of Amrutha. 2012
+- Jan 1 Amrutha commenced business with cash Rs.50,000
+- Jan 2 Purchased goods for cash Rs.10,000
+- Jan 3 Purchased goods from Mohan Rs.6,000
+- Jan 7 Paid into bank Rs.5,000
+- Jan 10 Purchased furniture Rs.2000
+- Jan 20 Sold goods to Suresh on credit Rs.5,000
+- Jan 25 Cash sales Rs. 3,500
+- Jan 26 Paid to Mohan on account Rs.3,000
+- Jan 31 Paid salaries Rs.2,800
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Examine the conventions of accountancy in detail.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What is business entity concept ?
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is a Journal?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

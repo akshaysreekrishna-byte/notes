@@ -1,0 +1,156 @@
+---
+title: "Journal, Ledger Accounts, and Trial Balance"
+description: "How transactions flow through Journal rules, Ledger posting and balancing, and Trial Balance preparation."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Raw business transactions cannot enter financial statements directly because receipts, payments, and credit deals occur in mixed order. Double-entry book-keeping processes each event through the Journal, Ledger accounts, and a Trial Balance so errors surface early and closing balances are ready for reporting.
+
+:::note[Definition]
+The **accounting lifecycle** covers analyzing, summarising, grouping, and recording transactions in the Journal, posting to Ledger accounts, checking totals in a Trial Balance, and preparing final statements.
+:::
+
+## The accounting lifecycle
+
+For each transaction—such as a cash sale—a book-keeper **analyzes** the event, **summarises** flows (`+cash`, `-goods`), **groups** accounts, and **records** the entry via the [golden rules of accounting](../double-entry-concepts-and-conventions/). High-volume entries use [subsidiary books and cash books](../subsidiary-books-and-cash-books/), while verified balances feed [Final Accounts](../final-accounts-with-adjustments/).
+
+```mermaid
+flowchart LR
+  T["Transaction"] --> J["Journal Entry"]
+  J --> L["Ledger Posting"]
+  L --> B["Balancing"]
+  B --> TB["Trial Balance"]
+  TB --> FS["Final Accounts"]
+```
+
+## Passing Journal entries
+
+The **Journal** is the book of original entry recording transactions chronologically across `S.No`, `Date`, `Particulars`, `L.F.`, `Debit`, and `Credit` columns. Each entry names the debited account first, indents `To` before the credited account, and adds a narration `(Being ...)`.
+
+1. **Credit transactions:** When a party's name appears without "by cash" or "for cash", debit or credit that party's Personal Account.
+2. **Cash transactions:** When "by cash" or "for cash" accompanies a party's name, ignore the name and use `Cash A/c`.
+3. **Bank and cheque entries:** When "by cheque" or "by bank" is stated, debit or credit `Bank A/c` instead of `Cash A/c`.
+4. **Incomes and expenses:** Treat routine incomes and expenses as cash transactions unless cheque or credit terms are specified.
+5. **Asset purchases:** Debit the specific **Asset A/c** rather than `Purchases A/c`, which covers only goods bought for resale.
+
+**Trade discount** is deducted from list price upfront and never enters the Journal. **Cash discount** on full settlement creates a **compound entry**: when settling a creditor, debit the creditor for the full due and credit `Cash A/c` and `Discount Received A/c`; when collecting from a debtor (such as ₹2,85,000 cash plus ₹15,000 discount on ₹3,00,000), debit `Cash A/c` and `Discount Allowed A/c` and credit the debtor.
+
+:::caution[Common mistake]
+Recording the full settlement figure under `Discount A/c`. On a ₹5,00,000 settlement with 10% discount received, credit `Discount Received A/c` for ₹50,000 and `Cash A/c` for ₹4,50,000, not ₹5,00,000.
+:::
+
+## Posting to Ledger accounts and balancing
+
+The **Ledger** groups all transactions for one account onto a T-shaped page with `Date`, `Particulars`, `J.F.`, and `Amount` on both `Dr.` and `Cr.` sides. An account **debited** in the Journal receives `To [Credited Account]` on its **Debit** side, while an account **credited** receives `By [Debited Account]` on its **Credit** side; never merge unrelated entries into `Capital A/c`.
+
+1. **Sum both sides:** Total the Debit and Credit amount columns separately.
+2. **Insert the balancing figure:** Write `By Balance c/d` (Debit exceeds Credit) or `To Balance c/d` (Credit exceeds Debit) on the shorter side so totals match.
+3. **Carry forward:** Bring the balance down (`b/d`) to the opposite side to open the next period.
+
+## Preparing the Trial Balance
+
+A **Trial Balance** lists closing Ledger balances across `Particulars`, `L.F.`, `Debit`, and `Credit` columns to verify arithmetical equality ($\sum \text{Debits} = \sum \text{Credits}$) before preparing financial statements.
+
+| Column | Account categories | Typical examples |
+|---|---|---|
+| Debit (Dr.) | Assets, Expenses, Losses, Drawings, Sales Returns | Cash, Bank, Furniture, Purchases, Salaries, Discount Allowed |
+| Credit (Cr.) | Capital, Liabilities, Incomes, Gains, Purchase Returns | Capital, Creditors, Sales, Interest Received, Discount Received |
+
+A tallied Trial Balance verifies debit-credit equality, though it cannot detect omitted entries or postings to the wrong account on the correct side.
+
+## Worked example: Journal to Trial Balance
+
+This worked case adapts Raja Babu's transactions to trace Journal entries, Ledger balancing, and Trial Balance verification.
+
+<WorkedExample title="Worked example: Raja Babu Journal, Ledger, and Trial Balance">
+  <p slot="problem">Journalise Raja Babu's transactions, balance Cash and ABC Ltd., and prepare the Trial Balance: (1) Capital introduced in cash ₹6,00,000; (2) Credit purchases from ABC Ltd. ₹5,00,000; (3) Office furniture purchased ₹50,000; (4) Cash sales ₹3,00,000; (5) Cash deposited into bank ₹1,00,000; (6) Salaries paid by cheque ₹30,000; (7) Paid ABC Ltd. in full settlement at 10% discount.</p>
+
+  **Step 1: Journal entries.**
+
+  | S.No | Particulars | Dr. (₹) | Cr. (₹) |
+  |---|---|---|---|
+  | 1 | **Cash A/c** Dr. / To **Capital A/c** | 6,00,000 | 6,00,000 |
+  | 2 | **Purchases A/c** Dr. / To **ABC Ltd. A/c** | 5,00,000 | 5,00,000 |
+  | 3 | **Furniture A/c** Dr. / To **Cash A/c** | 50,000 | 50,000 |
+  | 4 | **Cash A/c** Dr. / To **Sales A/c** | 3,00,000 | 3,00,000 |
+  | 5 | **Bank A/c** Dr. / To **Cash A/c** | 1,00,000 | 1,00,000 |
+  | 6 | **Salaries A/c** Dr. / To **Bank A/c** | 30,000 | 30,000 |
+  | 7 | **ABC Ltd. A/c** Dr. / To **Cash A/c** (4,50,000) / To **Discount Received A/c** (50,000) | 5,00,000 | 5,00,000 |
+
+  **Step 2: Ledger balancing.**
+
+  **Cash:** Debit `To Capital` 6,00,000 + `To Sales` 3,00,000 = ₹9,00,000. Credit `By Furniture` 50,000 + `By Bank` 1,00,000 + `By ABC Ltd.` 4,50,000 = ₹6,00,000. Closing `By Balance c/d` = **₹3,00,000 (Dr.)**.
+
+  **ABC Ltd.:** Credit `By Purchases` ₹5,00,000 matches Debit `To Cash` ₹4,50,000 + `To Discount Received` ₹50,000 (balance **₹0**). Remaining balances: `Purchases` ₹5,00,000, `Furniture` ₹50,000, `Bank` ₹70,000, `Salaries` ₹30,000 (Dr.); `Capital` ₹6,00,000, `Sales` ₹3,00,000, `Discount Received` ₹50,000 (Cr.).
+
+  **Step 3: Trial Balance.**
+
+  | Particulars | Debit (₹) | Credit (₹) |
+  |---|---|---|
+  | Cash | 3,00,000 | — |
+  | Purchases | 5,00,000 | — |
+  | Furniture | 50,000 | — |
+  | Bank | 70,000 | — |
+  | Salaries | 30,000 | — |
+  | Capital | — | 6,00,000 |
+  | Sales | — | 3,00,000 |
+  | Discount Received | — | 50,000 |
+  | **Total** | **9,50,000** | **9,50,000** |
+</WorkedExample>
+
+<QuickCheck items={[
+  { q: 'Which account is debited when office furniture is bought for cash?', a: 'Furniture A/c is debited, because Purchases A/c applies only to goods bought for resale.' },
+  { q: 'On which side of Cash A/c is cash received from a customer posted?', a: 'On the Debit side as To Customer A/c, matching the debit to Cash A/c in the Journal.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 5 question(s)</summary>
+
+**Q7** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+From the following information you are required to pass the journal entries and post them in individual ledger accounts.
+- Mohan started business with cash Rs. 5,00,000
+- Purchase goods by cash Rs. 40,000
+- Purchase goods from Gopal Rs.4,00,000
+- Sold goods for cash is Rs. 30,000
+- Sold goods to Raja Babu Rs. 2,00,000
+- Paid for salaries is Rs.20,000 by check
+- Received commission Rs. 5,000
+- paid rent Rs.20,0000 by check
+- Amount paid to Gopal on full settlement of Rs.4,00,0000 Discount received is 10%
+- Amount received from Raja Babu on full settlement of account discount allowed is Rs.5,000
+
+**Q7(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Journalise the following transactions in the books of Amrutha. 2012
+- Jan 1 Amrutha commenced business with cash Rs.50,000
+- Jan 2 Purchased goods for cash Rs.10,000
+- Jan 3 Purchased goods from Mohan Rs.6,000
+- Jan 7 Paid into bank Rs.5,000
+- Jan 10 Purchased furniture Rs.2000
+- Jan 20 Sold goods to Suresh on credit Rs.5,000
+- Jan 25 Cash sales Rs. 3,500
+- Jan 26 Paid to Mohan on account Rs.3,000
+- Jan 31 Paid salaries Rs.2,800
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Examine the conventions of accountancy in detail.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What is business entity concept ?
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is a Journal?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

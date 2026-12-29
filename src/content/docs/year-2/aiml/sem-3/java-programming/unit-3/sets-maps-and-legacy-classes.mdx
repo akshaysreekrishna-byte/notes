@@ -1,0 +1,275 @@
+---
+title: "Sets, Maps, and Legacy Collection Classes"
+description: "How HashSet, TreeSet, Map implementations, Map.Entry, and legacy collection classes work, and how ArrayList compares with Vector."
+---
+
+import WorkedExample from '../../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../../components/QuickCheck.astro';
+
+When order and uniqueness matter more than positional indexing, Java replaces lists from [Collection Framework Hierarchy and List Implementations](../collection-framework-and-lists/) with sets and maps. Alongside these modern collections, `java.util` retains synchronized JDK 1.0 containers and cursors for legacy compatibility.
+
+:::note[Definition]
+A **Set** is a `Collection` that forbids duplicate elements, whereas a **Map** is a separate key-value container that maps unique keys to values without extending `Collection`.
+:::
+
+## Set implementations: HashSet and TreeSet
+
+A `Set` enforces uniqueness so each distinct element appears at most once. `HashSet` and `TreeSet` achieve this in different ways, trading predictable ordering for constant-time lookup.
+
+- **`HashSet`:** backed internally by a `HashMap`, it hashes elements into buckets for $O(1)$ average-time `add`, `remove`, and `contains` operations, permits one `null` element, and gives no ordering guarantee.
+- **`TreeSet`:** backed internally by a `TreeMap` Red-Black tree, it keeps elements in sorted ascending order with $O(\log n)$ basic operations and throws `NullPointerException` on `null` under natural ordering.
+
+| Feature | `HashSet` | `TreeSet` |
+|---|---|---|
+| Backing structure | Hash table (`HashMap`) | Red-Black tree (`TreeMap`) |
+| Iteration order | Unordered (hash bucket order) | Sorted (natural or `Comparator`) |
+| Basic time complexity | $O(1)$ average | $O(\log n)$ worst case |
+| Null element support | One `null` allowed | Not allowed (throws `NullPointerException`) |
+
+The program below inserts duplicate and unsorted strings into both implementations to contrast deduplication and ordering.
+
+```java title="SetDemo.java"
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class SetDemo {
+    public static void main(String[] args) {
+        Set<String> hashSet = new HashSet<>();
+        hashSet.add("Java");
+        hashSet.add("Python");
+        hashSet.add("Java"); // ignored duplicate
+        hashSet.add("C");
+
+        Set<String> treeSet = new TreeSet<>(hashSet);
+        System.out.println("HashSet: " + hashSet);
+        System.out.println("TreeSet: " + treeSet);
+    }
+}
+```
+
+```text title="Output"
+HashSet: [Java, C, Python]
+TreeSet: [C, Java, Python]
+```
+
+## Working with Map and Map.Entry
+
+A `Map<K, V>` stores key-value pairs where keys are unique and each key maps to at most one value. Because keys are not plain elements, `Map` defines its own hierarchy instead of extending `Collection`.
+
+- **`HashMap`:** hashes keys into buckets for $O(1)$ average lookup, permits one `null` key and multiple `null` values, and makes no order guarantee.
+- **`LinkedHashMap`:** pairs a hash table with a doubly linked list across entries to preserve insertion order while keeping $O(1)$ average operations.
+- **`TreeMap`:** maintains entries in a Red-Black tree sorted by keys in $O(\log n)$ time and rejects `null` keys under natural ordering.
+- **`Map.Entry` interface:** represents one key-value pair inside the `Set<Map.Entry<K, V>>` returned by `entrySet()`, providing `getKey()`, `getValue()`, and `setValue()` to inspect or update entries during iteration.
+
+| Implementation | Backing structure | Key order | `null` key |
+|---|---|---|---|
+| `HashMap` | Hash table (array + buckets) | Unordered | One allowed |
+| `LinkedHashMap` | Hash table + doubly linked list | Insertion (or access) order | One allowed |
+| `TreeMap` | Red-Black tree | Sorted by key | Throws `NullPointerException` |
+
+Iterating with `entrySet()` avoids calling `get(key)` repeatedly and lets a loop modify values in place through `setValue()`.
+
+```java title="MapEntryDemo.java"
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class MapEntryDemo {
+    public static void main(String[] args) {
+        Map<String, Integer> marks = new LinkedHashMap<>();
+        marks.put("DSA", 78);
+        marks.put("Java", 85);
+        marks.put("DBMS", 80);
+
+        for (Map.Entry<String, Integer> entry : marks.entrySet()) {
+            if (entry.getKey().equals("Java")) {
+                entry.setValue(entry.getValue() + 5);
+            }
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+    }
+}
+```
+
+```text title="Output"
+DSA -> 78
+Java -> 90
+DBMS -> 80
+```
+
+<WorkedExample title="Worked example: counting token frequencies with HashMap and Map.Entry">
+  <p slot="problem">Trace the final contents of a <code>HashMap&lt;String, Integer&gt;</code> when processing the array <code>["ai", "ml", "ai", "dl"]</code>, then double any count equal to 1 using <code>Map.Entry</code>.</p>
+
+  **Step 1.** Insert `"ai"` (absent, so count becomes `1`) and `"ml"` (absent, so count becomes `1`).
+
+  **Step 2.** Process the second `"ai"` (present with `1`, so `put("ai", 2)` overwrites the old value) and `"dl"` (`1`).
+
+  **Step 3.** Iterate over `entrySet()`: entries with `getValue() == 1` (`"ml"` and `"dl"`) call `entry.setValue(2)`.
+
+  **Answer:** Every key (`"ai"`, `"ml"`, `"dl"`) ends with value `2`.
+</WorkedExample>
+
+## Legacy classes and the Enumeration interface
+
+Java 1.0 shipped core container classes before the Java 1.2 Collections Framework standardized interfaces and iterators. These legacy types were retrofitted onto modern interfaces but still carry synchronous locks and older traversal methods.
+
+- **`Dictionary`:** an abstract parent class for key-value mappings (`get`, `put`, `keys`, `elements`) that is obsolete and superseded by `Map`.
+- **`Hashtable`:** a concrete `Dictionary` subclass implementing `Map` whose methods are `synchronized`; unlike `HashMap`, it throws `NullPointerException` for any `null` key or `null` value.
+- **`Vector`:** a synchronized, resizable-array `List` implementation that guards individual method calls with an intrinsic monitor lock.
+- **`Stack`:** a subclass of `Vector` providing Last-In, First-Out methods (`push()`, `pop()`, `peek()`, `search()`), though modern code favors `ArrayDeque` for uncontended stacks.
+- **`Enumeration` interface:** a read-only legacy cursor with `hasMoreElements()` and `nextElement()`, obtained via `Vector.elements()` or `Hashtable.keys()`, that cannot remove elements during traversal.
+
+```java title="LegacyDemo.java"
+import java.util.Enumeration;
+import java.util.Hashtable;
+import java.util.Stack;
+import java.util.Vector;
+
+public class LegacyDemo {
+    public static void main(String[] args) {
+        Vector<String> vec = new Vector<>();
+        vec.add("Unit-1");
+        vec.add("Unit-2");
+
+        Enumeration<String> e = vec.elements();
+        while (e.hasMoreElements()) {
+            System.out.println("Vector item: " + e.nextElement());
+        }
+
+        Stack<Integer> stack = new Stack<>();
+        stack.push(10);
+        stack.push(20);
+        System.out.println("Top popped: " + stack.pop());
+
+        Hashtable<Integer, String> table = new Hashtable<>();
+        table.put(101, "Asha");
+        System.out.println("Hashtable 101: " + table.get(101));
+    }
+}
+```
+
+```text title="Output"
+Vector item: Unit-1
+Vector item: Unit-2
+Top popped: 20
+Hashtable 101: Asha
+```
+
+## ArrayList vs. Vector
+
+Although both `ArrayList` and `Vector` wrap dynamic `Object[]` arrays, `ArrayList` is preferred in single-threaded code because it avoids synchronization overhead and grows more conservatively.
+
+| Property | `ArrayList` | `Vector` |
+|---|---|---|
+| Synchronization | Non-synchronized (faster when uncontended) | Synchronized on each method call |
+| Default capacity growth | Grows by 50% of current capacity | Doubles (100%) or adds `capacityIncrement` |
+| Traversal cursors | Fail-fast `Iterator` and `ListIterator` | `Enumeration`, plus `Iterator` and `ListIterator` |
+| Legacy status | Modern Java 1.2 collection | Legacy Java 1.0 class (retrofitted to `List`) |
+
+:::caution[Common mistake]
+Assuming `HashSet` or `HashMap` keeps insertion order, or inserting `null` into `Hashtable`, `TreeSet`, or `TreeMap`. Always check whether custom keys override both `equals()` and `hashCode()`, and use `LinkedHashMap` or `LinkedHashSet` when insertion order is required.
+:::
+
+## Quick self-check
+
+Use these questions to test your recall of set ordering, map entries, and legacy behavior before exams.
+
+<QuickCheck items={[
+  { q: 'Which Set implementation maintains elements in sorted ascending order, and what happens if you insert null?', a: 'TreeSet maintains elements in sorted ascending order using a Red-Black tree, and inserting null throws NullPointerException under natural ordering.' },
+  { q: 'How do you update a HashMap value safely while iterating over its entries?', a: 'Iterate over map.entrySet() using Map.Entry and call entry.setValue(newValue) on the current entry.' },
+  { q: 'How do ArrayList and Vector differ in synchronization and capacity growth?', a: 'ArrayList is non-synchronized and grows by 50 percent of its current capacity, whereas Vector has synchronized methods and doubles its capacity (100 percent) unless a capacityIncrement is specified.' },
+  { q: 'What is the main limitation of Enumeration compared with Iterator?', a: 'Enumeration only supports read-only forward traversal via hasMoreElements() and nextElement(), whereas Iterator also provides remove().' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 20 question(s)</summary>
+
+**Q4(b)** · <span class="pyq-badge medium">6 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Dec 2024 / Jan 2025, Main (CSE), Dec 2024 / Jan 2025, Main (CSE)
+
+Write down the interface hierarchy of the Collection interface using a neat sketch. Write down all of the concrete class implementations available in the hierarchy with their salient characteristics.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Develop a program using PrintWriter to write employee records with employee_id, employee_name and salary into a text file.
+
+**Q4(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is a BitSet? Explain with an appropriate example where using BitSet is more efficient than using a boolean array.
+
+**Q4(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Differentiate between StringTokenizer and split() method. When would you prefer one over the other? Write a program to read a sentence from the user and split it in to words.
+
+**Q6(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the difference between BufferedReader and FileReader? Write a program that uses BufferedReader to count the number of lines in a file.
+
+**Q6(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Write a program to implement custom serialization by overriding writeObject() and readObject() methods.
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Using the PrintWriter Class, develop a program to save the contents provided within the program itself.
+
+**Q4(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Using StringTokenizer class, display all the tokens by splitting them into protocol, host-name, port , path and searchword of the given address.
+For example: String, address = "http://www.gallant.com:8080/Find?noble";
+Format is: protocol: // hostname [ : port ] / path [ ? searchwords ]
+
+**Q6(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Develop a program to serialize the Student Object state. Address is a POJO Class with the fields: HNo, streetName, city, pin. A Student is also a POJO Class with the fields: name, RNo, specialization, address where address is the reference object of Address. Assume the applicable data types.
+
+**Q6(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What is an Object Graph that is applicable to serialization. How is it achieved that the given object variables NOT get serialized from the plain object.
+
+**Q6(a)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Write a program that demonstrates Data Output Stream and Data Input Stream which writes and then reads back various types of data to and from a file.
+
+**Q6(b)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Explain about comparator and comparable and also mention the snippet to sort accounts by last name using comparator.
+
+**Q7(b)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Explain about serialization and externalization and mention the methods used in both
+
+**Q8(b)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Write a program, to specify the name of the source file and the destination file and copy the contents of file from source to destination.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is an Iterator? How is it different from ListIterator?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+What is the difference between InputStream and Reader?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What is the important difference between the List implementations, ArrayList and Vector.
+
+**Q1** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Write a short notes on Map.Entry interface and what are the methods that give you access to a map entry.
+
+**Q2** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+Mention the reason why type wrappers are needed.
+
+**Q5** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+File defines many methods that obtain the standard properties of a File object, list the various File properties.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

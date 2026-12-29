@@ -1,0 +1,224 @@
+---
+title: "Income and Cross Elasticity of Demand"
+description: "Income elasticity (E_y) and cross elasticity (E_c) formulas, five degrees with diagrams, good classifications (normal, inferior, substitutes, complements), and worked numericals."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+While [Price Elasticity of Demand](../price-elasticity-of-demand/) tracks how buyers react to a product's own price, sales also move when household incomes shift or when rival and companion products change price. **Income elasticity ($E_y$)** and **cross elasticity ($E_c$)** measure those two responses so managers can plan capacity during income growth and anticipate competitor price cuts.
+
+:::note[Definition]
+**Income elasticity of demand ($E_y$)** is the degree of responsiveness of quantity demanded of a good to a given change in consumer income, while **cross elasticity of demand ($E_c$)** is the degree of responsiveness of quantity demanded of one good ($A$) to a given change in the price of another related good ($B$), holding other determinants constant.
+:::
+
+## Income elasticity of demand
+
+Income elasticity compares the percentage change in quantity demanded with the percentage change in consumer income ($Y$). Unlike own-price elasticity, managers keep the algebraic sign of $E_y$ because positive and negative values separate normal goods from inferior goods.
+
+$$
+\begin{aligned}
+E_y &= \frac{\%\text{ change in quantity demanded}}{\%\text{ change in income}} = \frac{\Delta Q_d / Q_d}{\Delta Y / Y} && \text{(ratio of relative changes)} \\
+    &= \frac{Q_2 - Q_1}{Y_2 - Y_1} \times \frac{Y_1}{Q_1} && \text{(proportionate formula)}
+\end{aligned}
+$$
+
+<VariableLegend items={[
+  { symbol: 'E_y', meaning: 'Income elasticity of demand', unit: 'dimensionless' },
+  { symbol: 'Y_1, Y_2', meaning: 'Initial and new consumer income', unit: '₹' },
+  { symbol: 'Q_1, Q_2', meaning: 'Initial and new quantity demanded', unit: 'units' },
+  { symbol: String.raw`\Delta Y, \Delta Q_d`, meaning: 'Change in income and change in quantity demanded', unit: '₹, units' },
+]} />
+
+### Five degrees and normal vs. inferior goods
+
+Economists classify income responsiveness into five standard degrees alongside a separate negative case for inferior goods. For **normal goods**, rising income increases purchases, so the income-demand curve slopes **upward** ($E_y > 0$); only **inferior goods** slope downward ($E_y < 0$), where higher income shifts buyers toward better alternatives.
+
+<svg viewBox="0 0 580 315" role="img" aria-label="Income elasticity of demand curves: unitary, relatively elastic, relatively inelastic, perfectly elastic, perfectly inelastic, and negative inferior good" style={{ maxWidth: '580px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    {/* Panel 1: Ey = 1 */}
+    <path d="M50 30 V120 H170" strokeWidth="1.8" />
+    <path d="M60 112 L150 40" strokeWidth="2.4" />
+    <path d="M50 88 H90 V120 M50 56 H130 V120" strokeDasharray="3 3" strokeWidth="1.2" />
+    {/* Panel 2: Ey > 1 (Luxury) */}
+    <path d="M240 30 V120 H360" strokeWidth="1.8" />
+    <path d="M250 74 L346 44" strokeWidth="2.4" />
+    <path d="M240 67 H274 V120 M240 50 H327 V120" strokeDasharray="3 3" strokeWidth="1.2" />
+    {/* Panel 3: 0 < Ey < 1 (Necessity) */}
+    <path d="M430 30 V120 H550" strokeWidth="1.8" />
+    <path d="M464 114 L506 36" strokeWidth="2.4" />
+    <path d="M430 95 H474 V120 M430 55 H496 V120" strokeDasharray="3 3" strokeWidth="1.2" />
+    {/* Panel 4: Ey = infinity */}
+    <path d="M50 180 V270 H170" strokeWidth="1.8" />
+    <path d="M50 222 H164" strokeWidth="2.6" />
+    {/* Panel 5: Ey = 0 */}
+    <path d="M240 180 V270 H360" strokeWidth="1.8" />
+    <path d="M300 188 V270" strokeWidth="2.6" />
+    {/* Panel 6: Ey < 0 (Inferior) */}
+    <path d="M430 180 V270 H550" strokeWidth="1.8" />
+    <path d="M452 192 L528 258" strokeWidth="2.4" />
+    <path d="M430 212 H475 V270 M430 238 H505 V270" strokeDasharray="3 3" strokeWidth="1.2" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <text x="43" y="38" textAnchor="end">Y</text><text x="166" y="133">Qd</text>
+    <text x="153" y="38" fontWeight="700">D</text>
+    <text x="110" y="149" fontWeight="600" textAnchor="middle">Ey = 1 (Unitary)</text>
+
+    <text x="233" y="38" textAnchor="end">Y</text><text x="356" y="133">Qd</text>
+    <text x="349" y="42" fontWeight="700">D</text>
+    <text x="300" y="149" fontWeight="600" textAnchor="middle">Ey &gt; 1 (Luxury)</text>
+
+    <text x="423" y="38" textAnchor="end">Y</text><text x="546" y="133">Qd</text>
+    <text x="510" y="36" fontWeight="700">D</text>
+    <text x="490" y="149" fontWeight="600" textAnchor="middle">0 &lt; Ey &lt; 1 (Necessity)</text>
+
+    <text x="43" y="188" textAnchor="end">Y</text><text x="166" y="283">Qd</text>
+    <text x="158" y="216" fontWeight="700">D</text>
+    <text x="110" y="299" fontWeight="600" textAnchor="middle">Ey = ∞ (Perfectly Elastic)</text>
+
+    <text x="233" y="188" textAnchor="end">Y</text><text x="356" y="283">Qd</text>
+    <text x="306" y="196" fontWeight="700">D</text>
+    <text x="300" y="299" fontWeight="600" textAnchor="middle">Ey = 0 (Perfectly Inelastic)</text>
+
+    <text x="423" y="188" textAnchor="end">Y</text><text x="546" y="283">Qd</text>
+    <text x="530" y="254" fontWeight="700">D</text>
+    <text x="490" y="299" fontWeight="600" textAnchor="middle">Ey &lt; 0 (Inferior Good)</text>
+  </g>
+</svg>
+
+| Degree / Type | Condition | Curve shape | Income vs. demand response | Typical example |
+|---|---|---|---|---|
+| Unitary elastic | $E_y = 1$ | Upward ray from origin | Same percentage change ($\%\Delta Q_d = \%\Delta Y$) | Standard household apparel |
+| Relatively elastic | $E_y > 1$ | Flatter upward curve | Luxury: demand grows faster than income | Air travel, fine dining |
+| Relatively inelastic | $0 < E_y < 1$ | Steeper upward curve | Necessity: demand grows slower than income | Rice, toothpaste, electricity |
+| Perfectly elastic | $E_y = \infty$ | Horizontal ($DD \parallel X$-axis) | Infinite demand shift at one income level | Theoretical benchmark |
+| Perfectly inelastic | $E_y = 0$ | Vertical ($DD \parallel Y$-axis) | Demand stays fixed across all incomes | Table salt, basic medicine |
+| Inferior good | $E_y < 0$ | Downward-sloping curve | Higher income reduces quantity bought | Coarse millet, local bus rides |
+
+- **Relatively unitary income elasticity ($E_y = 1$):** A given percentage rise in income causes an equal percentage rise in quantity demanded, keeping the budget share constant.
+- **Relatively elastic income elasticity ($E_y > 1$):** Characteristic of **luxury goods**, where a 10% income rise increases quantity demanded by more than 10%.
+- **Relatively inelastic income elasticity ($0 < E_y < 1$):** Characteristic of **necessities**, where households buy slightly more as income rises but less than proportionately.
+- **Perfectly elastic ($E_y = \infty$) and perfectly inelastic ($E_y = 0$):** A horizontal curve ($DD \parallel X$-axis) shows infinite responsiveness at one income, whereas a vertical curve ($DD \parallel Y$-axis) shows zero change in consumption regardless of income growth.
+
+<WorkedExample title="Worked example: computing E_y and classifying a good">
+  <p slot="problem">A household's monthly income rises from ₹30,000 to ₹36,000, and its restaurant visits increase from 4 to 6 per month. Calculate $E_y$ and classify the service.</p>
+  **Step 1.** Identify values: $Y_1 = 30{,}000$, $Y_2 = 36{,}000$, $Q_1 = 4$, and $Q_2 = 6$.
+
+  **Step 2.** Compute changes: $\Delta Y = 36{,}000 - 30{,}000 = +6{,}000$ and $\Delta Q_d = 6 - 4 = +2$.
+
+  **Step 3.** Apply the proportionate formula:
+
+  $$
+  E_y = \frac{\Delta Q_d}{\Delta Y} \times \frac{Y_1}{Q_1} = \frac{2}{6{,}000} \times \frac{30{,}000}{4} = +2.5
+  $$
+
+  **Answer:** $E_y = +2.5 > 1$, so restaurant dining is a **normal luxury good** with relatively elastic income demand.
+</WorkedExample>
+
+## Cross elasticity of demand
+
+Cross elasticity measures how a price change in one product ($B$) shifts the demand for another product ($A$), a relationship introduced in [Types of Demand](../types-of-demand/). Keeping the sign of $E_c$ reveals whether two products compete or are consumed together.
+
+$$
+\begin{aligned}
+E_c &= \frac{\%\text{ change in quantity demanded of } A}{\%\text{ change in price of } B} = \frac{\Delta Q_A / Q_A}{\Delta P_B / P_B} && \text{(ratio of relative changes)} \\
+    &= \frac{Q_{A2} - Q_{A1}}{P_{B2} - P_{B1}} \times \frac{P_{B1}}{Q_{A1}} && \text{(proportionate formula)}
+\end{aligned}
+$$
+
+### Sign convention and five degrees of cross elasticity
+
+The sign of $E_c$ identifies how two goods relate in consumption, while its magnitude measures how strongly a price change in $B$ spills over into sales of $A$.
+
+| Relationship | Sign of $E_c$ | Price of $B$ vs. Demand of $A$ | Economic meaning | Real-world example |
+|---|---|---|---|---|
+| Substitutes | $E_c > 0$ (positive) | Upward-sloping curve | Higher $P_B$ shifts buyers to $A$ | Tea and coffee |
+| Complements | $E_c < 0$ (negative) | Downward-sloping curve | Higher $P_B$ reduces joint use of $A$ | Petrol and petrol cars |
+| Unrelated goods | $E_c = 0$ (zero) | Vertical line ($DD \parallel Y$-axis) | $P_B$ has no effect on demand for $A$ | Salt and laptops |
+
+- **Relatively unitary cross elasticity ($|E_c| = 1$):** Quantity demanded of $A$ changes in the exact same percentage as the price of $B$.
+- **Relatively elastic cross elasticity ($|E_c| > 1$):** Strong substitutes or tight complements, where a small price move in $B$ causes a larger percentage swing in demand for $A$.
+- **Relatively inelastic cross elasticity ($|E_c| < 1$):** Weak substitutes or loose complements, where demand for $A$ changes less than proportionately to the price of $B$.
+- **Perfectly elastic cross elasticity ($E_c = \infty$):** A horizontal curve ($DD \parallel X$-axis) representing homogeneous substitutes where the slightest price rise in $B$ sends all buyers to $A$.
+- **Perfectly inelastic cross elasticity ($E_c = 0$):** A vertical curve ($DD \parallel Y$-axis) representing unrelated goods whose demands never interact.
+
+<WorkedExample title="Worked example: computing E_c between tea and coffee">
+  <p slot="problem">When coffee rises from ₹200 to ₹240 per pack, weekly sales of tea jump from 500 to 650 packs. Find $E_c$ and identify the relationship between tea and coffee.</p>
+  **Step 1.** Set $A = \text{tea}$ and $B = \text{coffee}$: $P_{B1} = 200$, $P_{B2} = 240$, $Q_{A1} = 500$, and $Q_{A2} = 650$.
+
+  **Step 2.** Compute changes: $\Delta P_B = 240 - 200 = +40$ and $\Delta Q_A = 650 - 500 = +150$.
+
+  **Step 3.** Substitute into the proportionate formula:
+
+  $$
+  E_c = \frac{\Delta Q_A}{\Delta P_B} \times \frac{P_{B1}}{Q_{A1}} = \frac{150}{40} \times \frac{200}{500} = +1.5
+  $$
+
+  **Answer:** $E_c = +1.5$. Because $E_c > 0$ and $|E_c| > 1$, tea and coffee are **close substitutes** with relatively elastic cross demand.
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not draw downward-sloping curves for normal-good income elasticity or drop the algebraic sign of $E_y$ and $E_c$. Normal goods slope **upward** ($E_y > 0$) while inferior goods slope downward ($E_y < 0$), and in cross elasticity a positive sign means substitutes whereas a negative sign means complements.
+:::
+
+<QuickCheck items={[
+  { q: 'If household income rises by 10% and demand for a coarse grain falls by 5%, what is Ey and what kind of good is it?', a: 'Ey is -0.5. Because Ey is negative, the product is an inferior good.' },
+  { q: 'Why is cross elasticity negative for complementary goods such as printers and ink cartridges?', a: 'Because a price rise in ink cartridges increases the total cost of printing, which lowers the quantity demanded of printers, making the ratio negative.' },
+  { q: 'What shape does the cross-demand curve take for two completely unrelated goods?', a: 'A vertical line parallel to the price axis (Y-axis), corresponding to Ec = 0.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

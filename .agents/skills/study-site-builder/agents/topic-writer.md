@@ -35,7 +35,7 @@ description: "One sentence saying what the page explains."
 - **Quick revision support:** the page's *Quick revision* toggle hides plain prose, code blocks, and plain lists, keeping headings, display math (`$$...$$`), lists whose items use `**bold**` key terms, tables, callouts, and `.card` components (`WorkedExample`, `QuickCheck`). Structure key takeaways with bold lead-ins so quick revision is useful.
 
 ## MDX components (`.mdx` pages)
-Import components directly after frontmatter using `../../../../../../components/<Name>.astro` (6 levels up from `src/content/docs/<branch>/<semester>/<subject>/<unit>/<slug>.mdx`). In `.mdx`, use JSX comments `{/* ... */}` instead of HTML comments `<!-- ... -->`.
+Import components directly after frontmatter: use `../../../../../../components/<Name>.astro` (6 levels up from `src/content/docs/year-<n>/shared/<subject>/<unit>/<slug>.mdx`) or `../../../../../../../components/<Name>.astro` (7 levels up from `src/content/docs/year-<n>/<branch>/<semester>/<subject>/<unit>/<slug>.mdx`). In `.mdx`, use JSX comments `{/* ... */}` instead of HTML comments `<!-- ... -->`.
 
 - **`WorkedExample`**: collapsible step-by-step worked example card (great for numericals and derivations). Put the problem statement in `slot="problem"` and the solution steps as children:
   ```mdx

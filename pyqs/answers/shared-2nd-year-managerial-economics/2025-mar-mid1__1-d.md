@@ -1,0 +1,1 @@
+**Cross demand** is the change in quantity demanded ($Q_d$) of one good resulting from a change in the price of another related good, holding own price and other factors constant. In plain words, demand for a product rises when the price of a substitute (such as coffee for tea) increases, and falls when the price of a complement (such as petrol for cars) increases.

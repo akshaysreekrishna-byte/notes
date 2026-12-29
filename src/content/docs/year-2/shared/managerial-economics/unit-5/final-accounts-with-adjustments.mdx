@@ -1,0 +1,158 @@
+---
+title: "Final Accounts with Simple Adjustments"
+description: "Preparing the Trading Account, Profit and Loss Account, and Balance Sheet from a Trial Balance with year-end adjustments."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A [Trial Balance](../journal-ledger-and-trial-balance/) checks arithmetic accuracy but does not show profit or financial position. Final Accounts close the books before [ratio analysis](../financial-statement-ratio-analysis/) by preparing the Trading Account, Profit and Loss Account, and Balance Sheet. Under double-entry rules, every Trial Balance item enters **once** (debit balances as expenses or assets; credit balances as incomes or liabilities), whereas every adjustment outside it affects **two** places.
+
+:::note[Definition]
+**Final Accounts** consist of the **Trading Account** (Gross Profit or Loss), the **Profit and Loss Account** (Net Profit or Loss), and the **Balance Sheet** (assets and liabilities on the closing date).
+:::
+
+## Trading Account
+
+The Trading Account matches net sales and closing stock against opening stock, net purchases, and direct costs. When credit exceeds debit, the balance is **Gross Profit** (transferred to P&L credit); otherwise it is **Gross Loss**.
+
+| Debit (Dr.) | Credit (Cr.) |
+|---|---|
+| Opening stock | Sales less Sales returns (returns inwards) |
+| Purchases less Purchase returns, free samples, and owner's goods taken | Goods lost by fire or theft |
+| Direct expenses: wages, carriage inward, coal/gas/water, motive power | Closing stock |
+| Factory and import costs: import/customs duty, clearing, octroi, factory rent/lighting/repairs, works manager salary, manufacturing royalty | Gross Loss c/d (if Dr. > Cr.) |
+| Gross Profit c/d (if Cr. > Dr.) | |
+
+## Profit and Loss Account
+
+The Profit and Loss Account records indirect expenses, losses, and indirect incomes to determine **Net Profit** or **Net Loss**, which adjusts Capital.
+
+- **Selling and distribution:** advertisement, bank charges, warehouse rent, vehicle upkeep, sales staff salaries, carriage outward, bad debts, and export expenses appear on the debit side.
+- **Administrative:** office rent, rates and taxes, salaries, printing and stationery, postage, telephone, audit fee, legal charges, heating and lighting, insurance, and general expenses appear on the debit side.
+- **Financial:** discount allowed, commission paid, interest on loans, interest on capital, and dividends paid appear on the debit side.
+- **Depreciation and extraordinary:** fixed-asset depreciation, repairs and maintenance, and net uninsured loss by fire or theft appear on the debit side.
+- **Indirect incomes (Cr.):** gross profit b/d, commission received, discount received, interest on investments, dividends received, sub-let rent, and profit on asset sales appear on the credit side.
+
+## Balance Sheet
+
+The Balance Sheet (Statement of Affairs) has no Dr./Cr. sides; it lists **Liabilities** on the left and **Assets** on the right on the closing date.
+
+| Group | Side | Items |
+|---|---|---|
+| Fixed Liabilities | Liabilities | Capital (+ Net Profit + Interest on Capital − Net Loss − Drawings − Interest on Drawings), shares, debentures, bank/institutional loans, mortgages |
+| Current Liabilities | Liabilities | Sundry creditors, bills payable, bank overdraft, short-term loans, outstanding expenses, advance income |
+| Fixed Assets | Assets | Land, buildings, plant, machinery, furniture, fixtures, fittings, motor vehicles (net of depreciation) |
+| Current Assets | Assets | Sundry debtors (net of bad debts and provision), bills receivable, short-term investments, cash in hand/bank, closing stock, prepaid expenses, outstanding income |
+| Intangible Assets | Assets | Goodwill, patents, trademarks, copyrights, licenses |
+| Fictitious Assets | Assets | Preliminary expenses, unamortized initial advertisement expenditure |
+
+## Standard year-end adjustments
+
+Adjustments record accruals, prepayments, depreciation, and owner withdrawals belonging to the current period, each affecting both a revenue statement and the Balance Sheet.
+
+| Adjustment | Trading / P&L Effect | Balance Sheet Effect |
+|---|---|---|
+| Closing stock | Credit Trading A/c | Current Asset |
+| Outstanding expenses | Add to expense (Trading/P&L Dr.) | Current Liability |
+| Prepaid expenses | Deduct from expense (Trading/P&L Dr.) | Current Asset |
+| Outstanding income | Add to income (P&L Cr.) | Current Asset |
+| Advance income | Deduct from income (P&L Cr.) | Current Liability |
+| Depreciation | Debit P&L A/c | Deduct from Fixed Asset |
+| Interest on capital | Debit P&L A/c | Add to Capital |
+| Interest on drawings | Credit P&L A/c | Deduct from Capital |
+| Goods taken by owner | Deduct from Purchases (Trading Dr.) | Add to Drawings (deduct from Capital) |
+
+### Bad debts and provision for doubtful debts
+
+Three rules govern bad debts and the provision for doubtful debts depending on where each item appears.
+
+1. **Provision only:** calculate the percentage directly on Sundry Debtors, debit P&L A/c, and deduct from Debtors in the Balance Sheet.
+2. **Further bad debts plus provision:** deduct further bad debts from Debtors first, then apply the rate to the remainder; for Debtors $\text{₹}20{,}000$, further bad debts $\text{₹}3{,}000$, and $5\%$ provision, take $5\%$ of $(20{,}000 - 3{,}000) = \text{₹}850$.
+3. **Trial Balance bad debts and old provision present:** debit TB bad debts plus adjustment bad debts and new provision in P&L A/c, credit old TB provision in P&L A/c, and deduct **only** adjustment items from Debtors in the Balance Sheet.
+
+## Full worked problem
+
+The worked problem below prepares all three statements from Rakshitha's tallied Trial Balance with six adjustments.
+
+<WorkedExample title="Worked example: Final Accounts of Rakshitha (year ended 31-03-2023)">
+  <p slot="problem">Trial Balance (Dr./Cr. total $\text{₹}68{,}900$): Dr. Drawings $\text{₹}4{,}500$, Purchases $\text{₹}20{,}000$, Sales Returns $\text{₹}1{,}500$, Opening Stock $\text{₹}8{,}000$, Salaries $\text{₹}4{,}200$, Wages $\text{₹}1{,}200$, Rent $\text{₹}350$, Bad Debts $\text{₹}400$, Discounts Allowed $\text{₹}700$, Debtors $\text{₹}14{,}000$, Cash $\text{₹}260$, Bank $\text{₹}5{,}940$, Insurance $\text{₹}400$, Trade Expenses $\text{₹}300$, Printing $\text{₹}150$, Furniture $\text{₹}2{,}000$, Machinery $\text{₹}5{,}000$. Cr. Capital $\text{₹}24{,}000$, Sales $\text{₹}30{,}500$, Discounts Received $\text{₹}1{,}900$, Creditors $\text{₹}10{,}000$, Bills Payable $\text{₹}2{,}500$ (corrected from $\text{₹}2{,}400$). Adjustments: Closing stock $\text{₹}7{,}000$; Prepaid insurance $\text{₹}60$; Outstanding salaries $\text{₹}200$, wages $\text{₹}200$; Provision for doubtful debts $5\%$; Interest on capital $5\%$; Depreciation on Machinery $5\%$, Furniture $10\%$.</p>
+
+  **Trading A/c:** Dr. Opening Stock $8{,}000$ + Purchases $20{,}000$ + Wages $(1{,}200 + 200) = \text{₹}29{,}400$. Cr. Net Sales $(30{,}500 - 1{,}500)$ + Closing Stock $7{,}000 = \text{₹}36{,}000$. **Gross Profit c/d** $= \text{₹}6{,}600$.
+
+  **P&L A/c:** Dr. Salaries $4{,}400$ + Rent $350$ + Discounts $700$ + Insurance $340$ + Trade Expenses $300$ + Printing $150$ + Interest on Capital $1{,}200$ + Depreciation (Machinery $250$, Furniture $200$) + Bad Debts $400$ + Provision $700 = \text{₹}8{,}990$. Cr. Gross Profit $6{,}600$ + Discounts Received $1{,}900 = \text{₹}8{,}500$. **Net Loss c/d** $= \text{₹}490$.
+
+  | Liabilities | $\text{₹}$ | Assets | $\text{₹}$ |
+  |---|---:|---|---:|
+  | Capital ($24{,}000 + 1{,}200 - 490 - 4{,}500$) | 20,210 | Machinery ($5{,}000 - 250$) | 4,750 |
+  | Creditors / Bills Payable ($10{,}000 + 2{,}500$) | 12,500 | Furniture ($2{,}000 - 200$) | 1,800 |
+  | Outstanding Wages / Salaries ($200 + 200$) | 400 | Debtors ($14{,}000 - 700$) | 13,300 |
+  | | | Cash / Bank ($260 + 5{,}940$) | 6,200 |
+  | | | Prepaid Insurance / Stock ($60 + 7{,}000$) | 7,060 |
+  | **Total** | **33,110** | **Total** | **33,110** |
+</WorkedExample>
+
+## Where students lose marks
+
+Marks are commonly lost through single-sided adjustment postings and incorrect returns or provision bases.
+
+:::caution[Common mistake]
+1. **Reversing returns or forgetting drawings of goods:** Sales Returns are **debit** (deduct from Sales) and Purchase Returns are **credit** (deduct from Purchases); owner's goods taken must reduce Purchases **and** increase Drawings.
+2. **Gross-debtor provision error:** Always subtract further bad debts before applying the provision percentage.
+3. **Forcing equality with Suspense:** Never plug a Balance Sheet difference with Suspense; check omitted Trial Balance items such as Discount Received or Drawings.
+:::
+
+<QuickCheck items={[
+  { q: 'Why do adjustments appear twice while Trial Balance items appear once?', a: 'Trial Balance items are already posted via double entry; adjustments record unposted accruals or valuations needing both a revenue/expense and Balance Sheet entry.' },
+  { q: 'With Debtors Rs. 50,000, further bad debts Rs. 2,000, and 5% provision, what is the new provision?', a: 'Rs. 2,400, calculated as 5% of Rs. 48,000 after deducting Rs. 2,000 further bad debts.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 5 question(s)</summary>
+
+**Q7** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+From the following information you are required to pass the journal entries and post them in individual ledger accounts.
+- Mohan started business with cash Rs. 5,00,000
+- Purchase goods by cash Rs. 40,000
+- Purchase goods from Gopal Rs.4,00,000
+- Sold goods for cash is Rs. 30,000
+- Sold goods to Raja Babu Rs. 2,00,000
+- Paid for salaries is Rs.20,000 by check
+- Received commission Rs. 5,000
+- paid rent Rs.20,0000 by check
+- Amount paid to Gopal on full settlement of Rs.4,00,0000 Discount received is 10%
+- Amount received from Raja Babu on full settlement of account discount allowed is Rs.5,000
+
+**Q7(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Journalise the following transactions in the books of Amrutha. 2012
+- Jan 1 Amrutha commenced business with cash Rs.50,000
+- Jan 2 Purchased goods for cash Rs.10,000
+- Jan 3 Purchased goods from Mohan Rs.6,000
+- Jan 7 Paid into bank Rs.5,000
+- Jan 10 Purchased furniture Rs.2000
+- Jan 20 Sold goods to Suresh on credit Rs.5,000
+- Jan 25 Cash sales Rs. 3,500
+- Jan 26 Paid to Mohan on account Rs.3,000
+- Jan 31 Paid salaries Rs.2,800
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Examine the conventions of accountancy in detail.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What is business entity concept ?
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is a Journal?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

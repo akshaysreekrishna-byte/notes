@@ -1,0 +1,126 @@
+---
+title: "Fundamental Concepts of Managerial Economics"
+description: "Core decision principles in managerial economics: scarcity, marginalism, equimarginalism, opportunity cost, time perspective, discounting, and risk versus uncertainty."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Every firm faces finite capital, machine hours, skilled labour, and raw materials. **Scarcity** means these resources fall short of all competing uses, forcing managers to make deliberate **choices** in resource allocation. While [Meaning, Nature, Scope, and Usefulness to Engineers](../nature-scope-and-usefulness/) outlines the scope of business problems, seven fundamental economic concepts provide the analytical rules to solve them.
+
+:::note[Definition]
+**Economic choice** is the selection of one course of action from feasible alternatives when resources are scarce, evaluated by comparing extra benefits against foregone alternatives and time value.
+:::
+
+## Scarcity, marginalism, and the incremental concept
+
+Managers rarely decide whether to shut down an entire factory; instead, they decide whether to produce one more batch, add a shift, or enter a new market. **Marginalism** evaluates decisions at the edge of current operations by comparing the extra output or revenue gained against the extra cost incurred.
+
+- **Marginal analysis:** Measures the change in total cost ($MC$) and total revenue ($MR$) from one additional unit of output, so expanding production remains profitable only while $MR \ge MC$.
+- **Incremental concept:** Extends marginalism from single-unit changes to discrete management actions—such as launching a product in local, national, or international markets—by weighing **incremental revenue** ($\Delta R$) against **incremental cost** ($\Delta C$).
+
+When a firm evaluates an advertising campaign or distribution expansion, it compares all additional sales receipts against added promotional, logistics, and production outlays:
+
+$$\Delta R > \Delta C \implies \text{Accept the expansion decision}$$
+
+## Equimarginal principle
+
+Scarce inputs such as land, labour, capital, machinery, and materials can be deployed across multiple products or departments. The **equimarginal principle** states that total output or profit is maximized only when a resource is allocated so that its last unit yields the same **Value of Marginal Product ($VMP$)** in every active use:
+
+$$VMP_a = VMP_b = VMP_c$$
+
+When input prices differ across activities, the manager equalizes the marginal return per rupee spent, $\frac{VMP_a}{P_a} = \frac{VMP_b}{P_b} = \frac{VMP_c}{P_c}$. If $VMP_a$ exceeds $VMP_b$, shifting resources from $B$ to $A$ raises total revenue until diminishing returns bring the two marginal values into equality. A full graphical two-machine allocation example is worked out in [Case Study Method and Constrained Resource Allocation](../case-study-and-resource-allocation/).
+
+:::caution[Common mistake]
+Do not write the equimarginal condition as a sum, $VMP_a = VMP_b + VMP_c$. Optimum allocation requires **equality** across all competing uses ($VMP_a = VMP_b = VMP_c$), not addition.
+:::
+
+## Opportunity cost
+
+Committing capital or machine capacity to one project prevents using those same resources elsewhere. **Opportunity cost** is the return or value of the **next-best alternative foregone** when a resource is committed to a chosen option. Unlike historical accounting outlays recorded in ledgers, opportunity cost measures sacrifice in decision-making.
+
+<WorkedExample title="Worked example: comparing mutually exclusive projects">
+  <p slot="problem">A firm can invest in only one of three mutually exclusive projects: Project A requires $\text{₹}1{,}30{,}000$ investment and yields $\text{₹}2{,}00{,}000$ profit; Project B requires $\text{₹}1{,}80{,}000$ and yields $\text{₹}2{,}10{,}000$ profit; Project C requires $\text{₹}1{,}90{,}000$ and yields $\text{₹}2{,}30{,}000$ profit. Find the best choice and its opportunity cost.</p>
+  **Step 1.** Rank the available profits: Project C ($\text{₹}2{,}30{,}000$) exceeds Project B ($\text{₹}2{,}10{,}000$) and Project A ($\text{₹}2{,}00{,}000$).
+  **Step 2.** Identify the next-best alternative foregone if Project C is chosen: Project B, which would have earned $\text{₹}2{,}10{,}000$.
+  **Step 3.** Compare Project C against its opportunity cost: choosing C yields $\text{₹}2{,}30{,}000 - \text{₹}2{,}10{,}000 = \text{₹}20{,}000$ more profit than B for an extra $\text{₹}10{,}000$ of capital.
+  **Answer:** Select **Project C**; its opportunity cost is the **$\text{₹}2{,}10{,}000$** profit foregone from Project B.
+</WorkedExample>
+
+## Time perspective and the discounting principle
+
+Every business decision unfolds across a time horizon, so managers separate **short-run** impacts from **long-run** consequences. Under the **time perspective concept**, investment choices depend on how quickly capital is consumed and recovered. Seasonal ventures—such as producing Rakhis or Ganesh idols—lock in working capital for a brief peak window, whereas plant expansion commits funds for years.
+
+Because a rupee received today can earn interest immediately, future receipts are worth less than present cash. The **discounting principle** converts expected future returns from fixed assets, machinery, technology upgrades, or long-term projects into today's **present value ($P$)**—the foundation of [Capital Budgeting: Discounted Cash Flow Methods](../../unit-4/capital-budgeting-discounted-cash-flow/):
+
+$$P = \frac{A}{(1 + i)^n}$$
+
+<VariableLegend items={[
+  { symbol: 'P', meaning: 'Present value of the future cash flow', unit: '₹' },
+  { symbol: 'A', meaning: 'Expected future value received after n years', unit: '₹' },
+  { symbol: 'i', meaning: 'Interest rate or discount rate per year', unit: 'decimal' },
+  { symbol: 'n', meaning: 'Time period until receipt', unit: 'years' },
+]} />
+
+For example, receiving $A = \text{₹}1{,}21{,}000$ after $n = 2$ years at $i = 0.10$ ($10\%$) has a present value of $P = \frac{1{,}21{,}000}{(1.10)^2} = \text{₹}1{,}00{,}000$. A machine purchase is worthwhile only if the sum of discounted inflows exceeds its initial cost.
+
+## Risk, uncertainty, and the role of profits
+
+Future business outcomes are shaped by shifting consumer preferences, raw-material price swings, competitor entry, and government policy changes. Managers distinguish **certainty**, **risk**, and **uncertainty** when forecasting returns.
+
+| Condition | Knowledge of outcomes | Probability assignment | Managerial example |
+|---|---|---|---|
+| Certainty | Single known outcome | Exact ($100\%$) | Return on a fixed-rate government bond |
+| Risk | Multiple possible outcomes | Objective probabilities known | Machine failure rate from maintenance logs |
+| Uncertainty | Possible outcomes incomplete | Probabilities cannot be assigned | Entry of a disruptive competitor or sudden tax change |
+
+**Profits** serve three essential roles in a business. First, profit is the reward for bearing uninsurable **uncertainty** that cannot be priced through insurance contracts. Second, sustained profit acts as an objective yardstick of operational efficiency across production and pricing. Third, retained profits provide internal capital to fund growth, absorb shocks, and ensure long-term survival.
+
+<QuickCheck items={[
+  { q: 'Why does the equimarginal principle equate VMP across uses instead of adding them?', a: 'Total output is maximized only when the last unit of a scarce resource yields the same marginal product in every activity; adding them does not describe an optimum.' },
+  { q: 'What is the opportunity cost of choosing Project C (profit ₹2,30,000) over Project B (profit ₹2,10,000) and Project A (profit ₹2,00,000)?', a: 'The opportunity cost is ₹2,10,000, because that is the return of the next-best alternative foregone (Project B).' },
+  { q: 'How does risk differ from uncertainty in business forecasting?', a: 'Under risk, possible outcomes and their probabilities can be estimated from past data; under uncertainty, probabilities cannot be reliably assigned.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 8 question(s)</summary>
+
+**Q2** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the Nature and Scope of managerial economics.
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Analyze the decision areas under the scope of managerial economics.
+
+**Q2(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Analyze the basic concepts of managerial economics.
+
+**Q2(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are production and price decisions?
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the discounting principle concept.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Define Managerial Economics.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+What is management?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+What are production decisions?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

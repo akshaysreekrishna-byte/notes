@@ -1,0 +1,207 @@
+---
+title: "Capital Budgeting: Discounted Cash Flow Methods"
+description: "Evaluating capital projects using Net Present Value, Profitability Index, and Internal Rate of Return with salvage value and multi-method numericals."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Unlike [traditional methods](../capital-budgeting-traditional-methods/) such as Payback Period ($PB$) and Average Rate of Return ($ARR$), discounted cash flow (DCF) techniques account for the time value of money. Following the [discounting principle](../../unit-1/fundamental-economic-concepts/), a rupee today is worth more than a rupee later because today's cash can be reinvested immediately.
+
+:::note[Definition]
+**Discounted Cash Flow (DCF) methods** evaluate long-term projects by converting future net cash inflows after tax ($CFAT$) into present values at a required discount rate.
+:::
+
+## Discounting Cash Inflows
+
+Every DCF method discounts net cash inflows after tax ($CFAT$), never accounting profit. Each year's $CFAT_t$ is multiplied by its Present Value Factor ($PVF$) at discount rate $r$:
+
+$$PVF_{r,t} = \frac{1}{(1 + r)^t}, \qquad PV_{\text{in}} = \sum_{t=1}^{n} CFAT_t \times PVF_{r,t}$$
+
+Summing $PV_t$ across $n$ years gives the total present value of inflows ($PV_{\text{in}}$), compared against the [capital](../capital-and-working-capital-management/) outlay ($I_0$).
+
+## Net Present Value and Salvage Value
+
+The **Net Present Value** ($NPV$) measures net wealth created in today's rupees by subtracting the present value of outflows ($PV_{\text{out}}$) from $PV_{\text{in}}$:
+
+$$NPV = PV_{\text{in}} - PV_{\text{out}} = \sum_{t=1}^{n} \frac{CFAT_t}{(1 + r)^t} - I_0$$
+
+- **Decision rule:** Accept an independent project if $NPV > 0$ and reject if $NPV < 0$; among competing proposals, choose the highest positive $NPV$.
+- **Scrap or salvage value:** When an asset has terminal salvage $S$ in year $n$, include it twice: set straight-line depreciation to $\frac{\text{Cost} - S}{n}$, and add $S$ to Year $n$ $CFAT$ so $S \times PVF_{r,n}$ enters $PV_{\text{in}}$.
+
+## Profitability Index
+
+The **Profitability Index** ($PI$), or benefit-cost ratio, reports present value earned per rupee invested, ranking projects of unequal outlay size:
+
+$$PI = \frac{PV\text{ of Cash Inflows}}{PV\text{ of Cash Outflows}} = \frac{PV_{\text{in}}}{I_0}$$
+
+- **Decision rule:** Accept if $PI \ge 1$ ($NPV \ge 0$) and reject if $PI < 1$; among mutually exclusive alternatives, pick the highest $PI$.
+
+## Internal Rate of Return
+
+The **Internal Rate of Return** ($IRR$) is the discount rate where $NPV = 0$ ($PV_{\text{in}} = PV_{\text{out}}$). Accept a proposal when $IRR$ exceeds the cost of capital.
+
+```mermaid
+flowchart LR
+    A["Find NPV1 at rate r1"] --> B(["NPV1 > 0?"])
+    B -- "Yes" --> C["Try higher rates until NPV2 < 0"]
+    B -- "No" --> D["Try lower rates until NPV2 > 0"]
+    C --> E["Interpolate IRR"]
+    D --> E
+```
+
+For uneven cash flows, $IRR$ uses trial-and-error bracketing and linear interpolation between a positive-NPV rate ($r_{\text{low}}$) and a negative-NPV rate ($r_{\text{high}}$):
+
+$$IRR = r_{\text{low}} + \frac{NPV_{\text{low}}}{NPV_{\text{low}} - NPV_{\text{high}}} \times (r_{\text{high}} - r_{\text{low}})$$
+
+Interpolating downward from $r_{\text{high}}$ instead subtracts $\frac{|NPV_{\text{high}}|}{NPV_{\text{low}} - NPV_{\text{high}}} \times (r_{\text{high}} - r_{\text{low}})$ from $r_{\text{high}}$.
+
+:::caution[Common mistake]
+When initial $NPV$ is negative, never test a higher discount rate; higher rates reduce present values further, so test a lower rate. Remember $NPV_{\text{high}} < 0$, so $NPV_{\text{low}} - NPV_{\text{high}}$ sums magnitudes, and keep the rate bracket narrow.
+:::
+
+## Worked Multi-Method Problems
+
+Exams often evaluate one project across $PB$, $ARR$, $NPV$, $PI$, and $IRR$ together.
+
+<WorkedExample title="Worked example: Five-year project (PB, ARR, NPV, PI, and IRR)">
+  <p slot="problem">A project costs ₹50,000 (5-year life, zero salvage, 10% rate) with CFAT of ₹24,000, ₹26,000, ₹20,000, ₹17,000, and ₹16,000 (total ₹1,03,000). Compute PB, ARR, NPV, PI, and IRR.</p>
+
+  **Step 1 (PB and ARR):** Cumulative $CFAT$ reaches ₹50,000 in Year 2, so $PB = 2\text{ years}$. Average $CFAT$ is ₹20,600; using class base $\frac{50{,}000}{5} = \text{₹}10{,}000$, $ARR_{\text{class}} = \frac{20{,}600}{10{,}000} \times 100 = 206\%$ (standard $\frac{50{,}000}{2}$ gives $82.4\%$ on inflows).
+
+  **Step 2 (NPV and PI at 10%):** Discounting each inflow:
+
+  | Year | CFAT (₹) | PVF 10% | PV 10% (₹) |
+  |---|---|---|---|
+  | 1 | 24,000 | 0.909 | 21,816 |
+  | 2 | 26,000 | 0.826 | 21,476 |
+  | 3 | 20,000 | 0.751 | 15,020 |
+  | 4 | 17,000 | 0.683 | 11,611 |
+  | 5 | 16,000 | 0.621 | 9,936 |
+  | **Total PV** | | | **79,859** |
+
+  $$NPV_{10\%} = 79{,}859 - 50{,}000 = \text{₹}29{,}859 \text{ (Accept)}, \qquad PI = \frac{79{,}859}{50{,}000} = 1.597 \text{ (Accept)}$$
+
+  **Step 3 (IRR):** Since $NPV_{10\%} > 0$, higher rates give $PV_{25\%} = \text{₹}58{,}298$ ($NPV_{25\%} = +\text{₹}8{,}298$) and $PV_{35\%} = \text{₹}48{,}863$ ($NPV_{35\%} = -\text{₹}1{,}137$):
+
+  $$IRR = 25\% + \frac{8{,}298}{8{,}298 - (-1{,}137)} \times (35 - 25)\% = 33.79\%$$
+
+  (The wider $10\%$–$35\%$ class bracket gives $10\% + \frac{29{,}859}{30{,}996} \times 25\% = 34.08\%$.)
+</WorkedExample>
+
+<WorkedExample title="Worked example: Welding Machine evaluation (NPV, PI, and IRR)">
+  <p slot="problem">For the Welding Machine (₹50,000 outlay, 5 years, 10% rate; PB = 4.33 years, class ARR = 122.5%), CFAT are ₹10,000, ₹10,450, ₹11,800, ₹12,251, and ₹16,751. Find NPV, PI, and IRR.</p>
+
+  **Step 1 (NPV and PI at 10%):** Multiplying by $10\%$ PVFs ($0.909, 0.826, 0.751, 0.683, 0.621$) gives PVs of ₹9,090, ₹8,631, ₹8,861, ₹8,367, and ₹10,402 ($PV_{\text{in}} = \text{₹}45{,}351$):
+
+  $$NPV_{10\%} = 45{,}351 - 50{,}000 = -\text{₹}4{,}649 \text{ (Reject)}, \qquad PI = \frac{45{,}351}{50{,}000} = 0.907 \text{ (Reject)}$$
+
+  **Step 2 (IRR at 5%):** Since $NPV_{10\%} < 0$, discounting at $5\%$ ($0.952, 0.907, 0.864, 0.823, 0.784$) yields $PV_{\text{in}} = \text{₹}52{,}408.71$ ($NPV_{5\%} = +\text{₹}2{,}408.71$):
+
+  $$IRR = 5\% + \frac{2{,}408.71}{2{,}408.71 - (-4{,}649)} \times (10 - 5)\% = 6.71\% \text{ (Reject)}$$
+</WorkedExample>
+
+| Method | Metric compared | Accept rule | Primary strength |
+|---|---|---|---|
+| $NPV$ | $PV_{\text{in}} - PV_{\text{out}}$ | $NPV > 0$ | Measures absolute rupee wealth added |
+| $PI$ | $PV_{\text{in}} / PV_{\text{out}}$ | $PI \ge 1$ | Ranks projects of unequal scale |
+| $IRR$ | Rate where $NPV = 0$ | $IRR >$ cut-off | Reports percentage return directly |
+
+<QuickCheck items={[
+  { q: 'How does terminal salvage value affect NPV?', a: 'It lowers annual straight-line depreciation and is added to final-year CFAT before multiplying by the final-year PV factor.' },
+  { q: 'If NPV at 10% is negative, which direction should you move the discount rate for IRR?', a: 'Test a lower rate than 10% until NPV turns positive, because lower rates raise present values.' },
+  { q: 'When do NPV and PI agree on an independent accept or reject decision?', a: 'Always, because NPV > 0 holds if and only if PV of inflows exceeds PV of outflows, so PI > 1.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 9 question(s)</summary>
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What is working capital ?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+The cost of the project is Rs.1,00,000 which has an expected life of 5 years with zero salvage value. The cash flows for the 5 years where as follows. You are required to calculate 1) Payback period 2) ARR 3) Net present value 4) Profitability index. The expected rate of return is 10%
+
+| Year | Cash Inflows | PV factory 10 % |
+|---|---|---|
+| 1 | Rs.40,000 | .909 |
+| 2 | Rs.35,000 | .823 |
+| 3 | Rs.30,000 | .753 |
+| 4 | Rs.50,000 | .683 |
+| 5 | Rs.45,000 | .621 |
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate NPV and Profitability Index for the following Proposal When the discount Rate is 12%.
+
+Details of the Proposal:
+- Investment: Rs.30,000
+- Scrap value: Rs.2,000
+- Life of Investment: 5 years
+
+| Year | Cash-inflow after taxes |
+|---|---|
+| 1 | 20,000 |
+| 2 | 10,000 |
+| 3 | 5,000 |
+| 4 | 3,000 |
+| 5 | 20,000 |
+
+The above cash inflows are after depreciation and after taxes.
+
+Note: PV at 12% are 0.893, 0.797, 0.712, 0.636, 0.567.
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by funds? How funds are generated and their usages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+A firm is planning to invest in a project you are required to calculate payback period and net present value the companies required rate of return is 10% the initial investment is Rs.50,000 and expected life 5 years the net cash flows after taxes as follows:
+
+| Year | Cash in flows (Rs. ) | Factor Value at 10 % |
+|---|---|---|
+| 1. | 14,000 | 0.909 |
+| 2. | 16,000 | 0.826 |
+| 3. | 18,000 | 0.751 |
+| 4. | 20,000 | 0.683 |
+| 5. | 25,000 | 0.621 |
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate Payback Period and NPV for the following Proposal
+Initial Investment (Rs.)1,00,000, , Life of Investment- 5 years
+
+| YEAR | Proposal |
+|---|---|
+| 1 | 40,000 |
+| 2 | 30,000 |
+| 3 | 30,000 |
+| 4 | 40,000 |
+| 5 | 35,000 |
+
+Note: PV at 10% are 0.909, 0.826, 0.751, 0.683, 0.621
+
+Above cash- inflows after depreciation and after taxes.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of capital?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Restate the seasonal working capital along with a suitable example.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Differentiate between Gross working capital and Net working capital.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

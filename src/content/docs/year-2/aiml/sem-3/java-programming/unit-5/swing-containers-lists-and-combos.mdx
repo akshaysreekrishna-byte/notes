@@ -1,0 +1,185 @@
+---
+title: "Swing Containers, Lists, and Combo Boxes"
+description: "Organizing Swing interfaces with JTabbedPane and JScrollPane, and handling item selection with JList and JComboBox."
+---
+
+import QuickCheck from '../../../../../../../components/QuickCheck.astro';
+
+Real applications rarely fit all controls onto one static panel. Swing provides container components such as `JTabbedPane` and `JScrollPane` to manage limited screen space, alongside list-based controls `JList` and `JComboBox` for choosing from collections of items. These components build on the lightweight architecture introduced in [Exploring Swing: Labels, Text Fields, and Buttons](../swing-overview-and-basic-controls/) and the container hierarchy covered in [AWT Hierarchy, Layout Managers, Menus, and MVC](../../unit-4/awt-hierarchy-layouts-and-mvc/).
+
+## Organizing Views with JTabbedPane
+
+A `JTabbedPane` stacks several panels in the same region of a window and displays only one panel at a time when the user clicks its tab header. Instead of opening separate dialog boxes for profile settings, courses, and preferences, each view lives on its own `JPanel` tab inside one container.
+
+- **Adding tabs:** Call `addTab(title, component)` to attach a panel with a text label, or `addTab(title, icon, component, tip)` to include an icon and a hover tooltip.
+- **Setting tab placement:** Pass `JTabbedPane.TOP` (default), `JTabbedPane.BOTTOM`, `JTabbedPane.LEFT`, or `JTabbedPane.RIGHT` to the constructor or `setTabPlacement()`.
+- **Switching tabs in code:** Call `setSelectedIndex(index)` to activate a tab programmatically, or `getSelectedIndex()` to inspect which tab is currently visible.
+
+If a pane holds many tabs that exceed its width, `setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT)` adds navigation arrows instead of wrapping tabs onto multiple rows with `WRAP_TAB_LAYOUT`.
+
+## Scrollable Views with JScrollPane
+
+Components such as `JTextArea` and `JList` do not draw scrollbars by themselves when their contents grow taller or wider than their bounds. Wrapping one target component inside a `JScrollPane` places it inside a scrollable `JViewport` with optional horizontal and vertical scrollbars.
+
+Pass the inner component to `new JScrollPane(view)` or specify explicit policies using `new JScrollPane(view, vsbPolicy, hsbPolicy)`. Both policies use constants defined in `ScrollPaneConstants`.
+
+| Scrollbar Direction | As Needed (Default) | Always Visible | Never Visible |
+|---|---|---|---|
+| Vertical policy | `VERTICAL_SCROLLBAR_AS_NEEDED` | `VERTICAL_SCROLLBAR_ALWAYS` | `VERTICAL_SCROLLBAR_NEVER` |
+| Horizontal policy | `HORIZONTAL_SCROLLBAR_AS_NEEDED` | `HORIZONTAL_SCROLLBAR_ALWAYS` | `HORIZONTAL_SCROLLBAR_NEVER` |
+
+Always add the `JScrollPane` to the parent frame or panel rather than adding the wrapped component directly. Adding the inner component to another container removes it from the scroll pane.
+
+## Selectable Lists with JList
+
+A `JList<E>` renders a vertical column of selectable items and separates stored data from screen rendering through Swing's delegate model. Because a `JList` does not scroll automatically, place it inside a `JScrollPane` whenever the list may grow.
+
+- **Dynamic data with `DefaultListModel`:** Creating `new JList<>(array)` locks the items to a fixed array, whereas passing a `DefaultListModel<E>` lets you call `addElement()` and `removeElement()` at run time.
+- **Selection modes with `ListSelectionModel`:** Call `setSelectionMode()` with `SINGLE_SELECTION` for one item, `SINGLE_INTERVAL_SELECTION` for one contiguous range, or `MULTIPLE_INTERVAL_SELECTION` (default) for multiple non-adjacent selections.
+- **Listening for selections:** Register a `ListSelectionListener` from `javax.swing.event` and implement `valueChanged(ListSelectionEvent e)`, following the event pattern in [Delegation Event Model, Listeners, and Adapter Classes](../../unit-4/delegation-event-model-and-adapters/).
+
+When a user presses and drags across a `JList`, Swing fires intermediate `ListSelectionEvent` notifications with `e.getValueIsAdjusting()` returning `true`. Check `if (!e.getValueIsAdjusting())` before reading `getSelectedValue()` or `getSelectedValuesList()` so your handler runs only once when selection settles.
+
+## Dropdown Choices with JComboBox
+
+A `JComboBox<E>` displays only the selected item inside a compact box and opens a drop-down list on click. It saves vertical screen space when the user needs to pick a single option from many choices.
+
+- **Editable vs. non-editable:** By default a combo box is non-editable, restricting choices to listed entries; calling `setEditable(true)` turns the display box into an editable text field for custom input.
+- **Updating and reading items:** Add or remove options dynamically using `addItem()` and `removeItem()`, and retrieve the active selection with `getSelectedItem()` or `getSelectedIndex()`.
+- **Handling selection events:** Attach an `ActionListener` to react whenever an item is chosen or typed input is confirmed, or an `ItemListener` to distinguish `ItemEvent.SELECTED` from `ItemEvent.DESELECTED`.
+
+## Comparing JList and JComboBox
+
+Choosing between `JList` and `JComboBox` depends on screen budget, multi-selection needs, and whether custom typed entries are allowed.
+
+| Feature | JList | JComboBox |
+|---|---|---|
+| Screen footprint | Shows multiple rows at once | Collapses to one row until clicked |
+| Multi-selection | Supported via `ListSelectionModel` | Single selection only |
+| Editable input | Display only | Supported via `setEditable(true)` |
+| Scrolling | Requires wrapping in `JScrollPane` | Built-in popup scrolling |
+| Primary listener | `ListSelectionListener` | `ActionListener` or `ItemListener` |
+
+## Complete Runnable Example
+
+The following program creates a `JTabbedPane` with two tabs placed along the top edge. Tab one holds a `DefaultListModel`-backed `JList` wrapped in a `JScrollPane`, and tab two holds an editable `JComboBox` with a status label.
+
+```java title="CourseSelectorDemo.java"
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import javax.swing.DefaultListModel;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingUtilities;
+
+public class CourseSelectorDemo {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Swing Containers and Lists");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(420, 260);
+
+            JTabbedPane tabs = new JTabbedPane(JTabbedPane.TOP);
+
+            DefaultListModel<String> model = new DefaultListModel<>();
+            model.addElement("Data Structures");
+            model.addElement("Java Programming");
+            model.addElement("Operating Systems");
+            model.addElement("Database Systems");
+            model.addElement("Machine Learning");
+
+            JList<String> subjectList = new JList<>(model);
+            subjectList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            JLabel listStatus = new JLabel("Select a subject from the list.");
+            subjectList.addListSelectionListener(e -> {
+                if (!e.getValueIsAdjusting()) {
+                    listStatus.setText("Selected: " + subjectList.getSelectedValue());
+                }
+            });
+
+            JScrollPane scrollPane = new JScrollPane(
+                    subjectList,
+                    ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
+            JPanel listTab = new JPanel(new BorderLayout(8, 8));
+            listTab.add(scrollPane, BorderLayout.CENTER);
+            listTab.add(listStatus, BorderLayout.SOUTH);
+            tabs.addTab("Subjects", null, listTab, "Pick one subject");
+
+            JComboBox<String> semesterBox = new JComboBox<>();
+            semesterBox.addItem("Semester 1");
+            semesterBox.addItem("Semester 2");
+            semesterBox.addItem("Semester 3");
+            semesterBox.setEditable(true);
+
+            JLabel comboStatus = new JLabel("Active: Semester 1");
+            semesterBox.addActionListener(e ->
+                    comboStatus.setText("Active: " + semesterBox.getSelectedItem()));
+
+            JPanel comboTab = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 15));
+            comboTab.add(new JLabel("Semester:"));
+            comboTab.add(semesterBox);
+            comboTab.add(comboStatus);
+            tabs.addTab("Semester", null, comboTab, "Choose or type semester");
+
+            frame.add(tabs);
+            frame.setVisible(true);
+        });
+    }
+}
+```
+
+## Common Exam Mistakes
+
+Students often lose marks on Swing lab and theory questions due to subtle container and listener mistakes.
+
+:::caution[Common mistake]
+1. **Adding the wrapped component instead of the `JScrollPane`:** Calling `panel.add(subjectList)` after constructing `new JScrollPane(subjectList)` moves `subjectList` out of the scroll pane, removing all scrollbars. Always add `scrollPane` to the panel.
+2. **Omitting `getValueIsAdjusting()` in `ListSelectionListener`:** Without `if (!e.getValueIsAdjusting())`, clicking an item fires the handler twice, once on mouse press and again on mouse release.
+3. **Mixing up listeners and models:** `JList` uses `DefaultListModel` and `ListSelectionListener`, whereas `JComboBox` manages items directly via `addItem()` and uses `ActionListener` or `ItemListener`.
+:::
+
+<QuickCheck items={[
+  { q: 'Which container should you add to a JFrame after wrapping a JList inside a JScrollPane?', a: 'Add the JScrollPane itself to the JFrame. Adding the JList directly detaches it from the scroll pane viewport and removes scrolling.' },
+  { q: 'Why does a ListSelectionListener check !e.getValueIsAdjusting()?', a: 'Mouse clicks and drags fire intermediate adjusting events while the pointer is pressed. Checking !e.getValueIsAdjusting() ensures your code runs once after the final selection is settled.' },
+  { q: 'How do you allow a user to type a custom value into a JComboBox?', a: 'Call setEditable(true) on the JComboBox instance, which replaces its static label display with an editable text field.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 5 question(s)</summary>
+
+**Q5(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Using java swing GUI, develop a program to form a pattern of series of 5 terms where each term is separated by a comma( ',') from the provided seed and the step/increment values. The 1st term is seed value and any of the next term is the sum of step value and the previous term. The GUI will have a total of 4 components: 2 Text Fields, a Button and a Label which should appear in the same order. The first TextField is meant for entering the seed and the second Text field is for step value. When the button is clicked, the series of the pattern should be displayed in the label. [For Example, seed is 8 and the step is 4, the pattern would look like as: 8, 12, 16, 20, 24]
+
+**Q7(a)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+What is MVC architecture? How does Java swing make use of it?
+
+**Q8(a)** · <span class="pyq-badge medium">5 marks</span> · Nov 2025, Class Test-II (CSE)
+
+What type of event handling mechanism is used by Swing, explain in detail.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What do you understand about the MVC pattern applicable to java swing GUI models
+
+**Q4** · <span class="pyq-badge short">2 marks</span> · Nov 2025, Class Test-II (CSE)
+
+What is the difference between a checkbox and a radio button?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

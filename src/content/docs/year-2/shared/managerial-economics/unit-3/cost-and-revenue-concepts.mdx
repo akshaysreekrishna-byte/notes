@@ -1,0 +1,222 @@
+---
+title: "Cost of Production, Cost-Output Relationship, and Revenue"
+description: "Types of production cost, short-run and long-run cost-output curves, and TR, AR, and MR under competition and monopoly."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Cost of production is the monetary outlay paid to acquire and use inputs to generate goods or services. Tracking how cost and revenue behave as output expands lets managers set profitable output levels, whereas volume-based profit targets are covered in [Break-Even Analysis and Cost-Volume-Profit Analysis](../break-even-analysis-and-cvp/).
+
+<VariableLegend items={[
+  { symbol: 'Q', meaning: 'Total quantity of output produced or sold', unit: 'units' },
+  { symbol: 'TFC, TVC, TC', meaning: 'Total fixed, total variable, and total cost', unit: '₹' },
+  { symbol: 'AFC, AVC, AC', meaning: 'Average fixed, average variable, and average cost', unit: '₹/unit' },
+  { symbol: 'MC, LAC', meaning: 'Marginal cost and long-run average cost', unit: '₹/unit' },
+  { symbol: 'TR, AR, MR', meaning: 'Total, average, and marginal revenue', unit: '₹ or ₹/unit' },
+]} />
+
+## Types of Cost
+
+Managerial accounting and microeconomics classify costs by how they respond to output changes and whether they appear as cash outlays in financial ledgers. Choosing the right cost concept prevents managers from mispricing orders or keeping unprofitable operations running.
+
+| Cost type | Behaviour and meaning | Concrete example |
+|---|---|---|
+| **Fixed cost** | Remains constant in total at all outputs, even zero; per-unit cost falls as output rises | Factory rent and permanent staff salaries |
+| **Variable cost** | Varies in proportion to output and drops to zero when production stops | Raw materials and direct piece-rate wages |
+| **Semi-variable cost** | Combines a fixed standing charge with a usage-based variable component | 3,000 km machine servicing: ₹100 wash, ₹250 oil, ₹150 labour (₹500 total) |
+| **Historical cost** | Past asset outlay recorded in books and charged routinely even when idle | Annual straight-line depreciation on machinery |
+| **Opportunity cost** | Value of the next-best alternative foregone when scarce resources are committed | Foregone profit from a rejected project (see [Fundamental Concepts](../../unit-1/fundamental-economic-concepts/)) |
+| **Explicit cost** | Direct cash payments recorded in accounting books for hired inputs | Wages, electricity bills, and supplier invoices |
+| **Implicit cost** | Imputed value of self-owned resources omitted from cash accounting | Foregone rent on owner-occupied factory premises |
+| **Incremental cost** | Additional total cost caused by a discrete business decision | Extra cost of adding a night shift or new product line |
+| **Sunk cost** | Past expenditure already incurred and unrecoverable regardless of future action | Non-refundable market research fee paid last quarter |
+
+## Short-Run and Long-Run Cost-Output Relationships
+
+In the short run, at least one input such as plant capacity is fixed, so total cost splits into fixed and variable parts. Dividing totals by output yields average cost measures, while marginal cost tracks the extra outlay for one more unit.
+
+$$
+\begin{aligned}
+TC &= TFC + TVC \\
+AFC &= \frac{TFC}{Q}, \quad AVC = \frac{TVC}{Q}, \quad AC = \frac{TC}{Q} = AFC + AVC \\
+MC &= \frac{\Delta TC}{\Delta Q} = \frac{\Delta TVC}{\Delta Q}
+\end{aligned}
+$$
+
+Each short-run and long-run curve follows a distinct path governed by input productivity and plant scale:
+
+- **Total cost curves ($TFC$, $TVC$, $TC$):** $TFC$ stays horizontal at all outputs, whereas $TVC$ rises first at a decreasing rate under increasing returns and then at an increasing rate under diminishing returns; $TC$ stays parallel to $TVC$, shifted upward by $TFC$.
+- **Average fixed cost ($AFC$):** Spreading constant $TFC$ across larger output pulls $AFC$ steadily downward into a rectangular hyperbola that approaches, but never reaches, the horizontal axis.
+- **Average and marginal curves ($AVC$, $AC$, $MC$):** Under the Law of Variable Proportions, $MC$, $AVC$, and $AC$ are all U-shaped; $MC$ falls and rises earliest, intersecting both $AVC$ and $AC$ from below at their minimum points.
+- **Long-run average cost ($LAC$):** With all inputs variable, $LAC$ forms the U-shaped envelope tangent to a family of short-run $AC$ ($SAC$) curves, falling under economies of scale and rising under diseconomies of scale as detailed in [Isoquants, Isocost Curve, and Economies of Scale](../isoquants-isocost-and-economies-of-scale/).
+
+<svg viewBox="0 0 640 230" role="img" aria-label="Short-run unit cost curves AFC, AVC, AC, MC on the left and long-run average cost envelope LAC on the right" style={{ maxWidth: '640px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M48 20 V190 H295" strokeWidth="2" />
+    <path d="M62 42 Q105 142 280 176" strokeWidth="1.6" strokeDasharray="4 3" />
+    <path d="M66 135 Q135 162 278 106" strokeWidth="2" />
+    <path d="M72 62 Q158 148 278 74" strokeWidth="2.2" />
+    <path d="M68 158 Q125 180 235 32" strokeWidth="2" />
+    <path d="M358 20 V190 H615" strokeWidth="2" />
+    <path d="M372 48 Q410 132 455 72" strokeWidth="1.4" strokeDasharray="4 3" />
+    <path d="M440 78 Q488 150 532 82" strokeWidth="1.4" strokeDasharray="4 3" />
+    <path d="M518 68 Q562 130 602 48" strokeWidth="1.4" strokeDasharray="4 3" />
+    <path d="M370 66 Q488 164 604 64" strokeWidth="2.4" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <text x="18" y="105" fontWeight="600" textAnchor="middle" transform="rotate(-90 18 105)">Cost / Unit</text>
+    <text x="170" y="214" fontWeight="600" textAnchor="middle">Short-Run Output (Q)</text>
+    <text x="238" y="34" fontWeight="700">MC</text>
+    <text x="281" y="74" fontWeight="700">AC</text>
+    <text x="281" y="108" fontWeight="700">AVC</text>
+    <text x="281" y="178">AFC</text>
+    <text x="332" y="105" fontWeight="600" textAnchor="middle" transform="rotate(-90 332 105)">Cost / Unit</text>
+    <text x="486" y="214" fontWeight="600" textAnchor="middle">Long-Run Output (Q)</text>
+    <text x="378" y="46">SAC1</text>
+    <text x="476" y="88">SAC2</text>
+    <text x="588" y="44">SAC3</text>
+    <text x="598" y="84" fontWeight="700">LAC</text>
+  </g>
+</svg>
+
+<WorkedExample title="Worked example: computing short-run cost schedules">
+  <p slot="problem">A workshop incurs $TFC = ₹100$. Its $TVC$ for outputs $Q = 0, 1, 2, 3, 4$ is $₹0, ₹60, ₹100, ₹150, ₹240$. Compute $TC, AFC, AVC, AC,$ and $MC$, and identify where $MC$ crosses $AVC$ and $AC$.</p>
+
+  **Step 1.** Add $TFC = ₹100$ to each $TVC$ to get $TC$: at $Q = 0, 1, 2, 3, 4$, $TC = ₹100, ₹160, ₹200, ₹250, ₹340$.
+
+  **Step 2.** Divide by $Q$ for unit averages and take $\Delta TC / \Delta Q$ for $MC$:
+
+  | $Q$ | $TFC$ (₹) | $TVC$ (₹) | $TC$ (₹) | $AFC$ (₹) | $AVC$ (₹) | $AC$ (₹) | $MC$ (₹) |
+  | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+  | 1 | 100 | 60 | 160 | 100.00 | 60.00 | 160.00 | 60 |
+  | 2 | 100 | 100 | 200 | 50.00 | 50.00 | 100.00 | 40 |
+  | 3 | 100 | 150 | 250 | 33.33 | 50.00 | 83.33 | 50 |
+  | 4 | 100 | 240 | 340 | 25.00 | 60.00 | 85.00 | 90 |
+
+  **Answer:** $MC$ equals $AVC$ at $Q = 3$ ($₹50$), where $AVC$ reaches its minimum; $AC$ falls while $MC < AC$ and begins rising at $Q = 4$ once $MC = ₹90 > AC = ₹85$.
+</WorkedExample>
+
+## Concept of Revenue
+
+Revenue is the sales income a firm earns from selling output $Q$ at unit price $P$. Combining revenue curves with cost curves establishes profit-maximizing output in [Market Structures and Price-Output Determination](../market-structures-and-pricing/).
+
+:::note[Definition]
+**Total Revenue ($TR$)** is total sales receipts, **Average Revenue ($AR$)** is revenue per unit (which equals price $P$), and **Marginal Revenue ($MR$)** is the change in total revenue from selling one extra unit.
+:::
+
+$$
+TR = P \times Q, \qquad AR = \frac{TR}{Q} = P, \qquad MR = \frac{\Delta TR}{\Delta Q}
+$$
+
+Revenue curves behave sharply differently depending on whether the firm accepts a market price or sets its own price along a downward-sloping demand curve:
+
+| Market form | Price & Demand | $TR$ curve | $AR$ and $MR$ relationship |
+|---|---|---|---|
+| **Perfect competition** | Firm is a price taker at constant $P$ | Straight line rising from origin with slope $P$ | $AR = MR = P$, a single horizontal line |
+| **Monopoly** | Firm cuts price $P$ to sell additional units | Rises to a peak where $MR = 0$, then declines | Both slope downward with $MR < AR$; $MR$ turns negative after $TR$ peaks |
+
+:::caution[Common mistake]
+Treating $AR = MR$ as universal or including fixed cost in marginal cost. Because $\Delta TFC = 0$, $MC$ depends only on variable cost; likewise, $AR = MR$ holds only under perfect competition, whereas under monopoly $MR < AR$ because lowering price reduces revenue on all prior units.
+:::
+
+<QuickCheck items={[
+  { q: 'Which cost changes when output rises from 0 to 1 unit, and which stays unchanged?', a: 'Variable cost rises from zero with output, while fixed cost remains unchanged at its constant total.' },
+  { q: 'Where does the marginal cost curve intersect AVC and AC?', a: 'MC cuts both AVC and AC from below at their respective minimum points.' },
+  { q: 'Why does MR lie below AR under monopoly?', a: 'To sell an extra unit, a monopolist must lower price on all units sold, so the gain in revenue is less than the new unit price.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 17 question(s)</summary>
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What do you mean by breakeven analysis?
+
+**Q4** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What do you mean by production? Explain the production functions.
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain different types of markets. How price will be determined under perfect competition?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate the P/V ratio, BEP and Margin of Safety from the following details.
+- Sales: Rs.4,00,000,
+- Fixed cost: Rs. 1,00,000 and
+- Variable cost: Rs. 2,90,000
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+The following information is collected from the records of a company
+- Production and Sales - 3000 units
+- Selling price per unit - Rs.20
+- Material cost per unit - Rs.10
+- Labour cost per unit - Rs. 4
+
+Overhead cost per unit is 50 % on labour cost
+Total fixed costs – Rs. 6000
+
+Calculate : 1) P/V Ratio 2) BEP in units and volume 3) Margin safety in terms of units and volume
+
+Sales required to earn a profit of Rs.80,000/-
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Examine the production function of three stages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate BEP and Margin of safety from the following details
+Sales: Rs.3,00,000, Fixed expenses: Rs.75,000, Variable expenses:Rs.2,00,000
+
+**Q4(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Explain the Iso-Quant production function and the equilibrium of the firm.
+
+**Q4(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Write a note on the Cobb-Douglas production function.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by production?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of markets?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+State about the Monopoly market.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Give out the formula for the Margin of safety.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Define production function.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Give out the formula of Average product and marginal product.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What is an iso-cost Curve?
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What do you mean by margin of safety?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

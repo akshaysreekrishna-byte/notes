@@ -1,0 +1,200 @@
+---
+title: "Polymorphism, Method Overriding, and Abstract Classes"
+description: "Compile-time and run-time polymorphism, method overriding rules, abstract classes, and Object class methods in Java."
+---
+import QuickCheck from '../../../../../../../components/QuickCheck.astro';
+
+Polymorphism means "many forms" and lets one method name or reference type exhibit different behaviors depending on context. Rather than writing separate conditional branches for every object type, callers program against a common superclass while new subclasses plug in smoothly. Alongside abstraction and inheritance in [OOP principles](../oop-principles-and-benefits/), polymorphism keeps large Java codebases modular and extensible.
+
+:::note[Definition]
+**Polymorphism** is the ability of a single reference or method name to take multiple forms, while **dynamic method dispatch** is the run-time mechanism by which the JVM selects an overridden method based on the actual object rather than the reference type.
+:::
+
+## Compile-time vs run-time polymorphism
+
+Java supports two forms of polymorphism based on when the compiler or JVM resolves which method body executes. Static binding resolves [method overloading](../classes-objects-constructors-and-methods/) at compile time using parameter lists, whereas dynamic binding resolves overridden instance methods at run time.
+
+| Aspect | Compile-time | Run-time |
+|---|---|---|
+| Mechanism | Method overloading | Method overriding |
+| Resolution time | During compilation | During execution by JVM |
+| Decided by | Parameter count and types | Actual object type |
+| Binding type | Static (early) binding | Dynamic (late) binding |
+| Inheritance | Not required | Required |
+
+Dynamic method dispatch happens when a superclass reference points to a subclass object, such as `Vehicle v = new Car("Honda")`. At compile time, the compiler verifies that the method exists on the superclass type. At run time, the JVM inspects the object on the heap and invokes the subclass override instead of the superclass version.
+
+```mermaid
+flowchart TD
+    A["Call v.start() on Vehicle reference"] --> B["Compiler checks Vehicle has start()"]
+    B --> C(["Is start() overridden in Car?"])
+    C -->|"Yes"| D["Run Car.start() at run time"]
+    C -->|"No"| E["Run Vehicle.start()"]
+```
+
+Notice that dynamic dispatch applies only to instance methods. Instance variables and `static` methods are resolved at compile time using the declared reference type, not the heap object.
+
+## Method overriding rules
+
+Method overriding occurs when a subclass redefines an inherited instance method to provide specialized behavior. Building on [inheritance and super](../inheritance-and-super/), Java enforces strict rules so that any subclass remains safely substitutable for its superclass.
+
+1. **Identical signature:** The overriding method must match the superclass method name and exact parameter list, otherwise it becomes an overload.
+2. **Covariant return type:** The return type must be identical or a subtype of the superclass method's return type when returning objects.
+3. **Access visibility:** The subclass method cannot be more restrictive than the original; widening `protected` to `public` is valid, while narrowing `public` to `protected` fails to compile.
+4. **Non-overridable methods:** Methods marked `static`, `final`, or `private` are bound at compile time and cannot be overridden.
+5. **Checked exceptions:** An overriding method may declare fewer or narrower checked exceptions, never broader ones than the superclass method.
+6. **The `@Override` annotation:** Annotating the method with `@Override` instructs the compiler to verify these rules and catch accidental signature mismatches.
+
+:::caution[Common mistake]
+Redeclaring a `static` method with the same signature in a subclass is **method hiding**, not overriding. Calling it through a superclass reference executes the superclass version, because `static` calls resolve by reference type at compile time.
+:::
+
+## Abstract classes and partial abstraction
+
+An `abstract` class is a class declared with the `abstract` modifier that cannot be instantiated directly with `new`. It sits between a concrete class and a pure contract by combining shared fields, constructors, and implemented methods with `abstract` methods that lack bodies. Full abstraction and the comparison between abstract classes and interfaces are covered in [interfaces](../../unit-2/interfaces-in-java/).
+
+- **Abstract methods:** Any method declared `abstract` has no body and forces the enclosing class to be marked `abstract` as well.
+- **Constructors allowed:** Abstract classes can define constructors to initialize shared state, and subclasses invoke them via `super(...)` during object creation.
+- **Subclass contract:** A concrete subclass must override every inherited abstract method, or else the subclass itself must also be declared `abstract`.
+
+In the example below, `Vehicle` stores a shared `brand` field and defines a concrete `displayBrand()` method alongside an abstract `start()` method. Both `Car` and `Bike` implement `start()`, and `main()` dispatches calls polymorphically through a `Vehicle` reference.
+
+```java title="VehicleDemo.java"
+abstract class Vehicle {
+    String brand;
+
+    Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    void displayBrand() {
+        System.out.println("Brand: " + brand);
+    }
+
+    abstract void start();
+}
+
+class Car extends Vehicle {
+    Car(String brand) {
+        super(brand);
+    }
+
+    @Override
+    void start() {
+        System.out.println(brand + " car starts with a key ignition.");
+    }
+}
+
+class Bike extends Vehicle {
+    Bike(String brand) {
+        super(brand);
+    }
+
+    @Override
+    void start() {
+        System.out.println(brand + " bike starts with a self-starter.");
+    }
+}
+
+public class VehicleDemo {
+    public static void main(String[] args) {
+        Vehicle[] fleet = { new Car("Honda"), new Bike("Yamaha") };
+        for (Vehicle v : fleet) {
+            v.displayBrand();
+            v.start();
+        }
+    }
+}
+```
+
+```text title="Output"
+Brand: Honda
+Honda car starts with a key ignition.
+Brand: Yamaha
+Yamaha bike starts with a self-starter.
+```
+
+## Object class methods overview
+
+Every class in Java implicitly inherits from `java.lang.Object` when no explicit superclass is specified. Overriding three key `Object` methods ensures custom classes print clearly and behave accurately inside collections.
+
+- **String representation with `toString()`:** Returning a readable summary overrides the default `ClassName@hexHash` string whenever an object is printed or concatenated.
+- **Logical equality with `equals(Object obj)`:** Comparing field values lets two distinct instances count as equal, whereas the inherited `Object.equals()` tests reference identity with `==`.
+- **Hash contract with `hashCode()`:** Generating a consistent integer ensures hash-based collections locate equal objects, because any two objects where `equals()` is `true` must return the same `hashCode()`.
+
+<QuickCheck items={[
+  { q: 'Which method runs when calling v.start() on Vehicle v = new Bike("Yamaha")?', a: 'Bike.start() runs because dynamic method dispatch resolves overridden instance methods using the actual object type at run time.' },
+  { q: 'Why can an abstract class define a constructor even though it cannot be instantiated?', a: 'Concrete subclasses invoke the abstract class constructor with super(...) to initialize inherited fields.' },
+  { q: 'What happens if a subclass overrides equals() without overriding hashCode()?', a: 'Two logically equal objects may return different hash codes, causing hash-based collections to fail when storing or looking them up.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 15 question(s)</summary>
+
+**Q2(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Explain with an example different types of Inheritance mechanisms.
+
+**Q2(a)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What are the four principles of Object Oriented Programming. Explain each of them with an example.
+
+**Q2(b)** · <span class="pyq-badge medium">6 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Write a Java Program to print factorial of n using Method Recursion. The value of number, n is provided within the program itself.
+
+**Q2(a)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+How do you prevent a method from being overridden? How do you prevent a class from being inherited?
+
+**Q2(b)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Show how to initialize a one-dimensional array of integers to the value 1 through 5.
+
+**Q3(a)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+How Java implements run-time polymorphism?
+
+**Q3(b)** · <span class="pyq-badge medium">5 marks</span> · Sep 2025, Class Test-I (CSE)
+
+What is the use of inner classes and briefly explain with a code snippet?
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+List any four benefits of Object-Oriented Development.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Dec 2025 / Jan 2026, Main (AI&ML)
+
+Why Static block? When does the static block gets initialized?
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+How to implement inheritance in a child class. Write down the complete code with an example.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+Address is a POJO class representing the mailing address containing houseNo, streetName and city as fields. Employee class is also a POJO class which contains fields, name, id, designation and address, where address is the reference object of Address. Write down the Employee and Address classes.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Dec 2024 / Jan 2025, Main (CSE)
+
+What is the ternary operator. Write down a code snippet with an example.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+Does a short-circuit operator always evaluate both of its operands?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+When must an instance variable or method be accessed through an object reference using the dot operator? When can a variable or method be used directly?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · Sep 2025, Class Test-I (CSE)
+
+In class hierarchy, in what order are the constructors executed?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

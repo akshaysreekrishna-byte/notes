@@ -1,0 +1,133 @@
+---
+title: "Determinants of Demand"
+description: "The 16 factors influencing quantity demanded and how own-price movements differ from demand-curve shifts."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Managers and engineers rarely make pricing or capacity decisions in a vacuum. The quantity of a product that buyers are willing and able to purchase depends on its own selling price alongside fifteen economic, demographic, environmental, and institutional conditions. Identifying these drivers allows a firm to anticipate sales swings before committing capital to inventory or plant expansion.
+
+:::note[Definition]
+**Determinants of demand** are the price and non-price factors that influence the quantity of a commodity consumers buy in a given market during a specific period.
+:::
+
+## The 16 determinants of demand
+
+In the [Demand, Demand Curve, and Law of Demand](../demand-and-law-of-demand/) framework, the demand function $Q_d = f(P, P_r, Y, T, \dots)$ expresses how quantity demanded $Q_d$ responds to multiple variables at once. Classifying these variables into sixteen distinct determinants helps separate controllable firm decisions from external market forces.
+
+1. **Price of the product itself ($P$):** When own price falls, consumers buy more units; when it rises, they buy fewer units, holding all other factors constant.
+2. **Prices of related goods ($P_r$):** Higher prices for substitutes like coffee raise tea demand, whereas higher prices for complements like petrol reduce car demand, as detailed in [Types of Demand](../types-of-demand/).
+3. **Income of individuals ($Y$):** Higher earnings expand demand for normal and superior goods while reducing demand for inferior goods as buyers upgrade.
+4. **Government policies:** Taxes such as GST, subsidies, tariffs, and licensing rules alter retail prices and disposable income, raising or lowering demand.
+5. **Technology:** Innovation introduces improved or cheaper products that draw buyers away from older models while expanding demand for compatible accessories.
+6. **Market conditions:** Local, national, and international market access, transport links, and competition govern how many active buyers a firm reaches.
+7. **Size of the population:** A larger population directly expands the customer base, increasing aggregate demand for essentials, housing, and services.
+8. **Geographical conditions:** Terrain, altitude, and urban density shape buyer needs, such as higher demand for compact two-wheelers in crowded cities.
+9. **Tastes, consumer behaviour, and fashion:** Shifting preferences, lifestyle trends, and brand image rapidly lift demand for fashionable items while depressing demand for outdated products.
+10. **Natural climate conditions:** Long-term regional climate sets baseline demand, keeping air-conditioner sales high in hot regions and woollen sales high in cold zones.
+11. **Business policies:** Credit terms, warranties, after-sales support, and promotional campaigns adopted by firms directly encourage or restrict purchases.
+12. **Discovery of substitute products:** Introducing a cheaper or superior alternative diverts buyers away from the existing product.
+13. **Seasons:** Recurring seasonal cycles create predictable demand spikes, such as raincoat sales during monsoons and cold-beverage sales in summer.
+14. **Distribution of income:** Equal income distribution strengthens demand for mass-market goods, whereas concentrated income shifts spending toward luxury goods.
+15. **Business conditions:** Economic booms with high employment boost durable purchases, while recessions cause households to postpone major spending.
+16. **Savings of individuals:** When households save a larger share of current income, present consumption demand falls even if earnings stay unchanged.
+
+## Movement along the curve versus shift in demand
+
+Separating the first determinant from the remaining fifteen explains how graphical demand analysis works. When only own price $P$ changes while the other fifteen determinants stay fixed, quantity demanded moves along the existing demand curve. When any non-price determinant changes at a constant price, the entire demand curve shifts to a new position.
+
+```mermaid
+flowchart LR
+    A(["Demand change driver?"]) -->|"Own price P changes"| B["Movement along same curve"]
+    A -->|"Non-price factor 2 to 16 changes"| C["Shift of entire curve"]
+    B -->|"P falls"| D["Extension of demand"]
+    B -->|"P rises"| E["Contraction of demand"]
+    C -->|"Favourable change"| F["Rightward shift: increase"]
+    C -->|"Unfavourable change"| G["Leftward shift: decrease"]
+```
+
+To measure the exact percentage sensitivity of $Q_d$ to price, income, and related-good prices, firms use the elasticity ratios covered in [Price Elasticity of Demand](../price-elasticity-of-demand/) and [Income and Cross Elasticity of Demand](../income-and-cross-elasticity/).
+
+| Feature | Movement along curve | Shift of demand curve |
+|---|---|---|
+| Cause | Change in own price $P$ only | Change in factors 2 to 16 |
+| Curve position | Remains on the same curve | Moves to a new parallel curve |
+| Favourable change | Extension (downward movement) | Increase (rightward shift) |
+| Unfavourable change | Contraction (upward movement) | Decrease (leftward shift) |
+
+## Applied scenario: pricing versus seasonal demand
+
+Consider an appliance distributor selling ceiling fans in Hyderabad during spring and peak summer. Comparing a price discount against a seasonal temperature spike shows why managers track own price separately from external demand shifts.
+
+<WorkedExample title="Worked example: separating a price cut from a seasonal shift">
+  <p slot="problem">At ₹2,400 per fan in March, a distributor sells $Q_d = 500$ fans monthly on demand curve $D_1$. A promotional cut to ₹2,000 raises March sales to $650$ fans. Later, in May, a heatwave raises sales at ₹2,400 from $500$ to $800$ fans. Classify each change.</p>
+  **Step 1 (March discount):** Only own price $P$ fell from ₹2,400 to ₹2,000 while climate and seasons stayed unchanged. Moving from $(500, \text{₹}2{,}400)$ to $(650, \text{₹}2{,}000)$ is an **extension of demand** along $D_1$.
+  **Step 2 (May heatwave):** Price stayed at ₹2,400, yet quantity demanded jumped from $500$ to $800$ due to climate and seasonal factors. This is an **increase in demand**, shifting the curve rightward from $D_1$ to $D_2$.
+  **Answer:** The March discount causes a movement along $D_1$ ($150$-unit extension), whereas the May heatwave shifts the curve rightward to $D_2$ ($300$ more units at ₹2,400).
+</WorkedExample>
+
+:::caution[Common mistake]
+Calling a movement along the curve an "increase in demand" or calling a curve shift an "extension of demand." Always tie **extension/contraction** strictly to own price $P$ on one curve, and tie **increase/decrease** strictly to non-price determinants shifting the whole curve.
+:::
+
+<QuickCheck items={[
+  { q: 'Which determinant causes a movement along the demand curve rather than a shift?', a: 'Only the own price of the product, provided all fifteen non-price determinants remain constant.' },
+  { q: 'How does the discovery of a cheaper substitute affect the demand curve for an existing product?', a: 'It causes an unfavourable shift, moving the entire demand curve leftward because buyers switch to the new substitute at every price.' },
+  { q: 'What happens to current demand if individuals decide to increase their savings out of unchanged income?', a: 'Current demand decreases and the demand curve shifts leftward, since a smaller share of income is spent on consumption.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

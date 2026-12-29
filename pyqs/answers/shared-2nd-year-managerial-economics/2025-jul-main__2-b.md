@@ -1,0 +1,7 @@
+**Production and price decisions** are two core decision areas within the scope of managerial economics. Together, they determine how a firm converts scarce economic goods into output and recovers its costs through market sales to sustain profit.
+
+**Production decisions.** Production decisions determine what quantity to produce and which input mix of labour, raw materials, and machinery minimizes waste. Managers and engineers plan machine capacities, batch sizes, and shift schedules so that total cost ($TC = FC + VC$) stays low without compromising product quality. Under capacity limits, constrained allocation methods ensure machine hours are distributed across products to maximize total revenue.
+
+**Price decisions.** Price decisions determine what selling price sustains revenue and ensures cost recovery. Because pure economic models are adapted to real-world frictions, managers set prices after examining demand behaviour, cost structure (fixed, variable, and semi-variable costs), and prevailing market competition.
+
+**How they work together (Example).** Production choices govern unit costs, which directly constrain feasible pricing. For instance, when machining 500 gearboxes, switching from a manual lathe ($FC = \text{₹}25{,}000$, variable cost ₹340 per unit, $TC = \text{₹}1{,}95{,}000$) to a CNC cell ($FC = \text{₹}70{,}000$, variable cost ₹200 per unit, $TC = \text{₹}1{,}70{,}000$) saves ₹25,000, giving management room to price competitively while protecting profit margins.

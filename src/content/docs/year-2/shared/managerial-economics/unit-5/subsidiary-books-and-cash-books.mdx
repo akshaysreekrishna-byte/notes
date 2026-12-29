@@ -1,0 +1,147 @@
+---
+title: "Subsidiary Books, Three-Column Cash Book, and Petty Cash Book"
+description: "Special-purpose subsidiary books, the three-column cash book with contra entry rules, and the analytical imprest petty cash book."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Recording every credit sale, purchase, return, and cash payment in one [Journal](../journal-ledger-and-trial-balance/) makes it bulky and slows posting. Businesses split original entries into **subsidiary books** so clerks work in parallel and post totals to the Ledger.
+
+:::note[Definition]
+**Subsidiary books** are specialized books of original entry that group frequent, similar transactions before posting periodic totals to Ledger accounts.
+:::
+
+## Types and formats of subsidiary books
+
+Non-cash registers track credit dealings and bills, while the **Cash Book** takes four forms: single-column (cash), double-column (cash or bank with discount), three-column (discount, cash, and bank), and petty cash book.
+
+| Book | Transactions recorded | Source document | Ledger posting |
+|---|---|---|---|
+| Purchases Book | Credit purchases of goods | Inward Invoice | Credit suppliers; debit `Purchases A/c` |
+| Sales Book | Credit sales of goods | Outward Invoice | Debit customers; credit `Sales A/c` |
+| Purchases Returns Book | Goods returned to suppliers | Debit Note | Debit suppliers; credit `Purchases Returns A/c` |
+| Sales Returns Book | Goods returned by customers | Credit Note | Credit customers; debit `Sales Returns A/c` |
+| Bills Receivable Book | Bills accepted by debtors | Bills Receivable | Credit drawers; debit `Bills Receivable A/c` |
+| Bills Payable Book | Bills accepted for creditors | Bills Payable | Debit payees; credit `Bills Payable A/c` |
+
+Both **Sales Book** and **Sales Returns Book** use `S.No`, `Date`, `Particulars`, `L.F. No.`, `Bill No.` (or `Returns Bill No.`), `Quantity`, `Unit Price`, and `Total Amount`. For credit sales to Sridevi (₹2,00,000), Babumohan (₹1,00,000), Abhiram & Co. (₹5,00,000), Ramu (₹4,00,000), and ABC Ltd. (₹5,00,000), each customer is debited individually and `Sales A/c` is credited once for ₹17,00,000.
+
+:::caution[Common mistake]
+Writing `Bills table book` instead of **Bills Payable Book**, or debiting `Sales A/c` on sales returns. Always debit `Sales Returns A/c` so gross sales stay intact in [Final Accounts](../final-accounts-with-adjustments/).
+:::
+
+## Three-column cash book and contra entries
+
+The **Three-Column Cash Book** serves as both subsidiary book and Cash/Bank ledger, with `Discount`, `Cash`, and `Bank` columns on Debit (Receipts) and Credit (Payments). Discount columns are totalled—never balanced—to `Discount Allowed A/c` (Dr.) and `Discount Received A/c` (Cr.), while Bank discrepancies are reconciled in a [Bank Reconciliation Statement](../bank-reconciliation-statement/).
+
+### The three contra entry rules
+
+A **contra entry** (`C` in `L.F.`) records an internal transfer between Cash and Bank within the Cash Book, needing no Ledger posting.
+
+1. **Cash deposited into bank:** Debit `Bank` (`To Cash A/c (C)`) and credit `Cash` (`By Bank A/c (C)`).
+2. **Cash withdrawn for office use:** Debit `Cash` (`To Bank A/c (C)`) and credit `Bank` (`By Cash A/c (C)`); personal withdrawals debit `Drawings A/c`.
+3. **Cheque received and banked later:** Record the net cheque in Debit `Cash` on receipt; when banked later, transfer **only the cheque amount**—excluding discount—from Credit `Cash` to Debit `Bank`.
+
+<WorkedExample title="Worked example: Gopinath's Three-Column Cash Book">
+  <p slot="problem">Prepare Gopinath's Three-Column Cash Book (Jan 2025): (1) Opening Cash ₹5,000, Bank ₹15,000; (2) Cash sales ₹1,00,000; (3) Cash sales to Giri ₹1,00,000 at 10% discount; (4) Cash purchases ₹60,000, discount ₹6,000; (5) Banked cash ₹50,000; (6) Interest by cheque banked ₹10,000; (7) Advertisement ₹10,000; (8) Cash sales ₹40,000; (9) Hari's cheque ₹1,70,000 settling ₹2,00,000 (not banked); (10) Rent by cheque ₹20,000; (11) Office withdrawal ₹50,000; (12) Purchases ₹40,000 at 10% discount by cheque; (13) Commission ₹5,000; (14) Hari's cheque banked; salaries ₹20,000 cash and ₹30,000 cheque.</p>
+
+  | Date | Particulars (Dr.) | L.F. | Disc. | Cash | Bank | Date | Particulars (Cr.) | L.F. | Disc. | Cash | Bank |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 01-01 | To Balance b/d | | — | 5,000 | 15,000 | 04-01 | By Purchases | | 6,000 | 60,000 | — |
+  | 02-01 | To Sales | | — | 1,00,000 | — | 05-01 | By Bank | C | — | 50,000 | — |
+  | 03-01 | To Sales | | 10,000 | 90,000 | — | 07-01 | By Advertisement | | — | 10,000 | — |
+  | 05-01 | To Cash | C | — | — | 50,000 | 10-01 | By Rent | | — | — | 20,000 |
+  | 06-01 | To Interest | | — | — | 10,000 | 11-01 | By Cash | C | — | — | 50,000 |
+  | 08-01 | To Sales | | — | 40,000 | — | 12-01 | By Purchases | | 4,000 | — | 36,000 |
+  | 09-01 | To Hari | | 30,000 | 1,70,000 | — | 14-01 | By Bank | C | — | 1,70,000 | — |
+  | 11-01 | To Bank | C | — | 50,000 | — | 15-01 | By Salaries | | — | 20,000 | 30,000 |
+  | 13-01 | To Commission | | — | 5,000 | — | 15-01 | **By Balance c/d** | | — | **1,50,000** | **1,09,000** |
+  | 14-01 | To Cash | C | — | — | 1,70,000 | | | | | | |
+  | | **Total** | | **40,000** | **4,60,000** | **2,45,000** | | **Total** | | **10,000** | **4,60,000** | **2,45,000** |
+
+  **Notes:** On 14-01, Debit shows `To Cash (C)` (never `By Bank`) for Hari's ₹1,70,000 cheque alone. Closing Cash = $4,60,000 - 3,10,000 = ₹1,50,000$; Bank = $2,45,000 - 1,36,000 = ₹1,09,000$.
+</WorkedExample>
+
+## Analytical and imprest petty cash book
+
+Routine small payments like postage, fare, and tea clutter the main Cash Book. Under the **imprest system**, the head cashier advances a fixed **imprest float** to a petty cashier, who classifies vouchers across **analysis columns** and receives exact reimbursement each period to restore the float.
+
+<WorkedExample title="Worked example: Analytical Imprest Petty Cash Book">
+  <p slot="problem">Record May 2025 petty cash (₹2,000 imprest): May 3 stamps ₹250; May 6 paper ₹600; May 12 auto fare ₹320; May 18 tea ₹480. Balance and reimburse on May 31.</p>
+
+  | Receipts | Date | Particulars | V.No | Total Paid | Postage | Stationery | Conveyance | Sundries |
+  |---|---|---|---|---|---|---|---|---|
+  | 2,000 | May 01 | To Cash (Imprest) | — | — | — | — | — | — |
+  | — | May 03 | By Stamps | 01 | 250 | 250 | — | — | — |
+  | — | May 06 | By Paper | 02 | 600 | — | 600 | — | — |
+  | — | May 12 | By Auto fare | 03 | 320 | — | — | 320 | — |
+  | — | May 18 | By Tea | 04 | 480 | — | — | — | 480 |
+  | — | May 31 | **Total expenses** | | **1,650** | **250** | **600** | **320** | **480** |
+  | — | May 31 | By Balance c/d | | 350 | — | — | — | — |
+  | **2,000** | | **Total** | | **2,000** | | | | |
+  | 350 | Jun 01 | To Balance b/d | | | | | | |
+  | 1,650 | Jun 01 | To Cash (Reimbursed) | | | | | | |
+
+  **Answer:** Total spent = ₹1,650; closing balance = ₹350. Reimbursing ₹1,650 restores the ₹2,000 float, and each analysis total posts once to its expense ledger.
+</WorkedExample>
+
+## Self-check questions
+
+Review the rules for subsidiary books, contra entries, and the imprest system before attempting exam problems.
+
+<QuickCheck items={[
+  { q: 'Which transactions enter the Purchases Book?', a: 'Only credit purchases of goods for resale; cash purchases enter the Cash Book and asset purchases enter the Journal Proper.' },
+  { q: 'What amount transfers in a contra entry when a cheque received with discount is later banked?', a: 'Only the net cheque amount transfers from Credit Cash to Debit Bank; the discount remains in Discount Allowed.' },
+  { q: 'Under the imprest system, how much is reimbursed if a ₹2,000 float ends with ₹350?', a: 'Exactly ₹1,650 (total spent), restoring the opening float to ₹2,000.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 5 question(s)</summary>
+
+**Q7** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+From the following information you are required to pass the journal entries and post them in individual ledger accounts.
+- Mohan started business with cash Rs. 5,00,000
+- Purchase goods by cash Rs. 40,000
+- Purchase goods from Gopal Rs.4,00,000
+- Sold goods for cash is Rs. 30,000
+- Sold goods to Raja Babu Rs. 2,00,000
+- Paid for salaries is Rs.20,000 by check
+- Received commission Rs. 5,000
+- paid rent Rs.20,0000 by check
+- Amount paid to Gopal on full settlement of Rs.4,00,0000 Discount received is 10%
+- Amount received from Raja Babu on full settlement of account discount allowed is Rs.5,000
+
+**Q7(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Journalise the following transactions in the books of Amrutha. 2012
+- Jan 1 Amrutha commenced business with cash Rs.50,000
+- Jan 2 Purchased goods for cash Rs.10,000
+- Jan 3 Purchased goods from Mohan Rs.6,000
+- Jan 7 Paid into bank Rs.5,000
+- Jan 10 Purchased furniture Rs.2000
+- Jan 20 Sold goods to Suresh on credit Rs.5,000
+- Jan 25 Cash sales Rs. 3,500
+- Jan 26 Paid to Mohan on account Rs.3,000
+- Jan 31 Paid salaries Rs.2,800
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Examine the conventions of accountancy in detail.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What is business entity concept ?
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is a Journal?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

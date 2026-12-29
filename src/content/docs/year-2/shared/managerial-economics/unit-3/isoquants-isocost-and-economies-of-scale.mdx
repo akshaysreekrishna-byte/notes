@@ -1,0 +1,212 @@
+---
+title: "Isoquants, Isocost Curve, and Economies of Scale"
+description: "How firms choose least-cost input mixes using isoquants and isocost lines, and how scale affects unit cost."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+In the short run, capital is fixed and output varies only with labour, as covered in [Production Function and Law of Variable Proportions](../production-and-laws-of-production/). In the long run, both labour and capital vary freely. Firms use isoquants and isocost lines to choose the cheapest input mix for a target output, and economies of scale to understand unit-cost behaviour as plant size grows.
+
+<VariableLegend items={[
+  { symbol: 'Q', meaning: 'Total output', unit: 'units' },
+  { symbol: 'L, K', meaning: 'Labour and capital quantities', unit: 'units' },
+  { symbol: 'MP_L, MP_K', meaning: 'Marginal products of L and K', unit: 'units/input' },
+  { symbol: 'MRTS_{LK}', meaning: 'Marginal rate of technical substitution', unit: 'K per L' },
+  { symbol: 'C', meaning: 'Total cost outlay', unit: '₹' },
+  { symbol: 'w, r', meaning: 'Wage rate and capital rent', unit: '₹/unit' },
+]} />
+
+## Isoquants and MRTS
+
+An isoquant (equal-product curve) plots all technically efficient combinations of labour and capital that yield the same output $Q$. Moving along an isoquant substitutes one input for the other while holding output fixed.
+
+:::note[Definition]
+An **isoquant** is the locus of all technically efficient combinations of two variable inputs yielding a given output. The **Marginal Rate of Technical Substitution ($MRTS_{LK}$)** measures the capital units given up per extra unit of labour added at constant output.
+:::
+
+Along an isoquant, total output change is zero ($\Delta Q = 0$), so the gain from extra labour equals the loss from reduced capital:
+
+$$
+\begin{aligned}
+MP_L \cdot \Delta L + MP_K \cdot \Delta K &= 0 \\
+MRTS_{LK} &= -\frac{\Delta K}{\Delta L} = \frac{MP_L}{MP_K}
+\end{aligned}
+$$
+
+As labour replaces capital, $MP_L$ falls and $MP_K$ rises, so $MRTS_{LK}$ diminishes. Standard isoquants share four properties:
+
+- **Downward-sloping:** With positive marginal products, raising $L$ requires cutting $K$ to keep $Q$ unchanged.
+- **Convex to origin:** Diminishing $MRTS_{LK}$ flattens the curve rightward, bowing it inward.
+- **Higher curves mean higher output:** Curves to the northeast use more inputs and produce greater $Q$.
+- **Never intersect:** Crossing isoquants would assign two different outputs to one $(L, K)$ bundle, violating efficiency.
+
+## Isocost Line and Slope
+
+An **isocost line** shows every $(L, K)$ bundle a firm can buy for a fixed cost outlay $C$ at input prices $w$ and $r$.
+
+$$
+C = wL + rK \implies K = \frac{C}{r} - \frac{w}{r}L
+$$
+
+The vertical intercept is $C/r$, the horizontal intercept is $C/w$, and the slope is $-w/r$. Raising outlay $C$ shifts the line parallel outward, while changing $w$ or $r$ rotates it around the unchanged intercept.
+
+## Producer Equilibrium
+
+A cost-minimizing firm reaches **equilibrium** where its target isoquant touches the lowest attainable isocost line. At tangency, the slopes are equal:
+
+$$
+MRTS_{LK} = \frac{MP_L}{MP_K} = \frac{w}{r} \implies \frac{MP_L}{w} = \frac{MP_K}{r}
+$$
+
+If $MRTS_{LK} > w/r$, then $MP_L/w > MP_K/r$, so an extra rupee on labour yields more output than on capital; the firm hires more $L$ and less $K$ until equality holds. If $MRTS_{LK} < w/r$, it substitutes $K$ for $L$.
+
+<svg viewBox="0 0 400 230" role="img" aria-label="Producer equilibrium at tangency E between isoquant IQ2 and isocost line AB" style={{ maxWidth: '400px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M55 18 V190 H360" strokeWidth="2" />
+    <path d="M80 34 L320 190" strokeWidth="2" />
+    <path d="M98 66 Q145 152 285 170" strokeWidth="1.5" strokeDasharray="5 4" />
+    <path d="M126 32 Q182 126 330 144" strokeWidth="2.4" />
+    <path d="M170 20 Q226 94 348 112" strokeWidth="1.5" strokeDasharray="5 4" />
+    <path d="M55 113 H204 V190" strokeDasharray="4 4" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <circle cx="204" cy="113" r="3.5" />
+    <text x="16" y="105" fontWeight="600" textAnchor="middle" transform="rotate(-90 16 105)">Capital (K)</text>
+    <text x="208" y="220" fontWeight="600" textAnchor="middle">Labour (L)</text>
+    <text x="72" y="38" fontWeight="700">A (C/r)</text>
+    <text x="323" y="203" fontWeight="700">B (C/w)</text>
+    <text x="212" y="108" fontWeight="700">E (L*, K*)</text>
+    <text x="288" y="174">IQ1</text>
+    <text x="334" y="148" fontWeight="700">IQ2</text>
+    <text x="351" y="116">IQ3</text>
+    <text x="48" y="117" textAnchor="end">K*</text>
+    <text x="204" y="204" textAnchor="middle">L*</text>
+  </g>
+</svg>
+
+In the graph, $IQ_1$ yields lower output for the same cost, while $IQ_3$ is unaffordable at budget $C$. Tangency point $E(L^*, K^*)$ minimizes cost for $IQ_2$.
+
+<WorkedExample title="Worked example: verifying producer equilibrium">
+  <p slot="problem">A plant pays $w = ₹200$ and $r = ₹400$. Currently $MP_L = 12$ and $MP_K = 16$. Check equilibrium and compute total cost if the tangency mix is $L^* = 20$ and $K^* = 10$.</p>
+
+  **Step 1.** Compare $MRTS_{LK}$ with $w/r$: $\frac{MP_L}{MP_K} = \frac{12}{16} = 0.75$ whereas $\frac{w}{r} = \frac{200}{400} = 0.5$.
+
+  **Step 2.** Since $0.75 > 0.5$, labour delivers $\frac{12}{200} = 0.06$ units/₹ against $\frac{16}{400} = 0.04$ for capital. The firm replaces capital with labour until $MRTS_{LK} = 0.5$.
+
+  **Answer:** At $(L^* = 20, K^* = 10)$, minimum cost is $C = 200(20) + 400(10) = ₹8{,}000$.
+</WorkedExample>
+
+## Economies and Diseconomies of Scale
+
+Expanding long-run scale lowers unit cost (**economies of scale**) before eventual inefficiencies raise it (**diseconomies of scale**), producing the U-shaped long-run average cost curve in [Cost of Production, Cost-Output Relationship, and Revenue](../cost-and-revenue-concepts/).
+
+| Basis | Internal (firm-specific) | External (industry-wide) |
+|---|---|---|
+| Cause | Growth of one firm's plant or output | Growth of the whole industry in an area |
+| Economies | Specialized machines, expert managers, bulk input discounts, cheaper credit | Skilled local labour, shared transport, joint research, specialist suppliers |
+| Diseconomies | Coordination delays, bureaucracy, higher supervision costs | Traffic congestion, scarce land, bid-up wages and input prices |
+
+:::caution[Common mistake]
+Confusing **returns to scale** with **economies of scale**. Returns to scale track physical output changes when inputs scale proportionally, whereas economies of scale track monetary cost per unit, including bulk-buying and financial advantages.
+:::
+
+<QuickCheck items={[
+  { q: 'Why is an isoquant convex to the origin?', a: 'Because MRTS diminishes as labour substitutes for capital, so less capital can be sacrificed for each extra unit of labour.' },
+  { q: 'What action restores equilibrium when MP_L / w exceeds MP_K / r?', a: 'Hire more labour and less capital until the marginal product per rupee is equal across both inputs.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 17 question(s)</summary>
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What do you mean by breakeven analysis?
+
+**Q4** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What do you mean by production? Explain the production functions.
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain different types of markets. How price will be determined under perfect competition?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate the P/V ratio, BEP and Margin of Safety from the following details.
+- Sales: Rs.4,00,000,
+- Fixed cost: Rs. 1,00,000 and
+- Variable cost: Rs. 2,90,000
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+The following information is collected from the records of a company
+- Production and Sales - 3000 units
+- Selling price per unit - Rs.20
+- Material cost per unit - Rs.10
+- Labour cost per unit - Rs. 4
+
+Overhead cost per unit is 50 % on labour cost
+Total fixed costs – Rs. 6000
+
+Calculate : 1) P/V Ratio 2) BEP in units and volume 3) Margin safety in terms of units and volume
+
+Sales required to earn a profit of Rs.80,000/-
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Examine the production function of three stages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate BEP and Margin of safety from the following details
+Sales: Rs.3,00,000, Fixed expenses: Rs.75,000, Variable expenses:Rs.2,00,000
+
+**Q4(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Explain the Iso-Quant production function and the equilibrium of the firm.
+
+**Q4(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Write a note on the Cobb-Douglas production function.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by production?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of markets?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+State about the Monopoly market.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Give out the formula for the Margin of safety.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Define production function.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Give out the formula of Average product and marginal product.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What is an iso-cost Curve?
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What do you mean by margin of safety?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

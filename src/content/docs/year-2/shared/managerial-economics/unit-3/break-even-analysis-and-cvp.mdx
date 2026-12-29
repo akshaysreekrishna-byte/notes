@@ -1,0 +1,233 @@
+---
+title: "Break-Even Analysis and Cost-Volume-Profit Analysis"
+description: "Meaning, assumptions, graphical break-even chart, core CVP formulas, sensitivity to price, cost, and volume changes, and worked numericals."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Managers use **Break-Even Analysis** and **Cost-Volume-Profit (CVP) analysis** to determine the minimum sales needed to cover all costs and to evaluate how pricing, cost control, and volume shifts alter profit. This analysis builds directly on the fixed, variable, and revenue relationships introduced in [Cost of Production, Cost-Output Relationship, and Revenue](../cost-and-revenue-concepts/).
+
+:::note[Definition]
+The **Break-Even Point (BEP)** is the output or sales level at which total revenue equals total expenditure ($\text{Revenue} = \text{Expenditure}$), leaving **no profit and no loss** ($P = 0$). **Cost-Volume-Profit (CVP) analysis** studies how fixed costs, variable costs, selling price, and volume interact to drive contribution and profit.
+:::
+
+Class notes occasionally abbreviate CVP as "Cost value profit" and P/V ratio as "Profit-value ratio"; the standard terms in examinations are **Cost-Volume-Profit (CVP)** analysis and **Profit-Volume (P/V) ratio**.
+
+## Assumptions and the break-even chart
+
+Linear CVP equations hold within a relevant operating range under four simplifying assumptions.
+
+1. **Clean cost separation:** Total costs divide strictly into constant fixed cost ($FC$) and variable cost ($VC$) proportional to output.
+2. **Constant unit rates:** Selling price per unit ($SP$) and variable cost per unit ($VC/u$) do not change with volume.
+3. **Single period and mix:** All units produced are sold without inventory build-up, and the product mix remains unchanged.
+4. **Linear behaviour:** Total revenue ($TR$) and total cost ($TC$) plot as straight lines across the activity range.
+
+On a **break-even chart**, total revenue starts at the origin with slope $SP$, whereas total cost starts at $FC$ on the vertical axis with slope $VC/u$. Their intersection defines **BEP**: output below BEP lies in the **loss zone**, output above BEP enters the **profit zone**, and the horizontal excess over BEP is the **Margin of Safety ($MS$)**.
+
+<svg viewBox="0 0 540 310" role="img" aria-label="Break-even chart plotting Total Revenue, Total Cost, and Fixed Cost for 0 to 12,000 units with BEP at 7,500 units and Rs. 7,50,000" style={{ maxWidth: '540px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <polygon points="70,205 332.5,122.5 70,260" fill="currentColor" opacity="0.07" />
+  <polygon points="332.5,122.5 490,40 490,73" fill="currentColor" opacity="0.11" />
+  <g stroke="currentColor" fill="none">
+    <path d="M70 32 V260 H505" strokeWidth="1.8" />
+    <path d="M70 205 H490" strokeWidth="1.5" strokeDasharray="6 4" opacity="0.8" />
+    <path d="M70 205 L490 73" strokeWidth="2.4" strokeDasharray="7 3" />
+    <path d="M70 260 L490 40" strokeWidth="2.5" />
+    <path d="M332.5 122.5 V260 M70 122.5 H332.5" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.7" />
+    <path d="M420 76.7 V260" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.7" />
+    <path d="M332.5 244 H420" strokeWidth="1.4" />
+  </g>
+  <circle cx="332.5" cy="122.5" r="4.5" fill="currentColor" />
+  <g fill="currentColor" fontSize="11">
+    <text x="20" y="148" fontSize="12" fontWeight="600" textAnchor="middle" transform="rotate(-90 20 148)">Cost / Revenue (₹ Lakhs)</text>
+    <text x="285" y="298" fontSize="12" fontWeight="600" textAnchor="middle">Output and Sales (Units)</text>
+    <text x="62" y="264" textAnchor="end">0</text>
+    <text x="62" y="209" textAnchor="end">3.0L</text>
+    <text x="62" y="126" textAnchor="end">7.5L</text>
+    <text x="62" y="44" textAnchor="end">12.0L</text>
+    <text x="70" y="276" textAnchor="middle">0</text>
+    <text x="201" y="276" textAnchor="middle">3,750</text>
+    <text x="332.5" y="276" textAnchor="middle" fontWeight="700">7,500 (BEP)</text>
+    <text x="420" y="276" textAnchor="middle">10,000</text>
+    <text x="490" y="276" textAnchor="middle">12,000</text>
+    <text x="494" y="43" fontSize="11" fontWeight="700">TR</text>
+    <text x="494" y="76" fontSize="11" fontWeight="700">TC</text>
+    <text x="494" y="209" fontSize="11" fontWeight="600">FC</text>
+    <text x="326" y="112" fontSize="11" fontWeight="700" textAnchor="end">BEP (₹7.5L)</text>
+    <text x="155" y="228" fontSize="11" fontWeight="600" textAnchor="middle">Loss Zone</text>
+    <text x="448" y="88" fontSize="11" fontWeight="600" textAnchor="middle">Profit</text>
+    <text x="376" y="239" fontSize="10" fontWeight="600" textAnchor="middle">MS = 2,500</text>
+  </g>
+</svg>
+
+## Core CVP formulas and marginal income statement
+
+CVP analysis arranges costs in marginal format: subtracting variable cost ($VC$) from sales ($S$) leaves **Contribution ($C = S - VC$)**, which first recovers fixed cost ($FC$) and then generates **Profit ($P = C - FC$)**.
+
+<VariableLegend items={[
+  { symbol: 'S, VC, C', meaning: 'Sales revenue, variable cost, and contribution (S - VC)', unit: '₹ or ₹/unit' },
+  { symbol: 'FC, P, DP', meaning: 'Fixed cost, actual profit (C - FC), and desired profit', unit: '₹' },
+  { symbol: 'P/V', meaning: 'Profit-Volume ratio: contribution as a percentage of sales', unit: '%' },
+  { symbol: 'BEP, MS', meaning: 'Break-even point and margin of safety (Sales - BEP)', unit: 'units or ₹' },
+]} />
+
+Every CVP calculation flows from three formula groups: contribution ratio, break-even level, and target profit or safety margin.
+
+$$\text{P/V ratio} = \frac{C/u}{SP/u} \times 100 = \frac{C}{S} \times 100, \qquad \text{P/V ratio (two periods)} = \frac{\Delta P}{\Delta S} \times 100$$
+
+$$\text{BEP (units)} = \frac{FC}{C/u}, \qquad \text{BEP (₹)} = \frac{FC}{\text{P/V ratio}}, \qquad FC = S \times \text{P/V ratio} - P$$
+
+$$S_{\text{target}} = \frac{FC + DP}{C/u \text{ or } \text{P/V ratio}}, \qquad DP = S \times \text{P/V ratio} - FC, \qquad MS = \text{Sales} - \text{BEP} = \frac{P}{\text{P/V ratio}}$$
+
+:::caution[Common mistake]
+Do not invert the P/V ratio as $\text{Sales} \div \text{Contribution}$, and check units carefully: dividing $FC$ or $FC + DP$ by $\text{P/V ratio}$ gives **sales in Rupees ($\text{₹}$)**, whereas dividing by $C/u$ gives **units**. Similarly, $DP = S \times \text{P/V ratio} - FC$ yields profit in Rupees, not units.
+:::
+
+## Worked CVP problems
+
+Exam numericals appear in two forms: single-period problems starting from unit cost data, and two-period sales-profit tables where fixed cost is initially unknown.
+
+<WorkedExample title="Worked example 1: Single-period unit cost data">
+  <p slot="problem">A company reports Selling Price = ₹400/unit, Material = ₹40/unit, Labour = ₹100/unit, Overheads = 100% of labour cost, and Fixed Expenses = ₹60,000. Find: (1) P/V ratio, (2) BEP in units and Rupees, (3) profit at ₹5,00,000 sales, and (4) sales needed for ₹2,00,000 profit.</p>
+  **Step 1 (Contribution and P/V ratio).** Total $VC/u = 40 + 100 + 100 = \text{₹}240$, so $C/u = 400 - 240 = \text{₹}160$ and $\text{P/V ratio} = \frac{160}{400} \times 100 = 40\%$.
+
+  **Step 2 (BEP).** $\text{BEP (units)} = \frac{60,000}{160} = 375\text{ units}$ and $\text{BEP (₹)} = \frac{60,000}{40} \times 100 = \text{₹}1,50,000$.
+
+  **Step 3 (Profit at ₹5,00,000 sales).** $DP = 5,00,000 \times \frac{40}{100} - 60,000 = 2,00,000 - 60,000 = \text{₹}1,40,000$.
+
+  **Answer (4).** Sales for $DP = \text{₹}2,00,000$ is $S = \frac{2,00,000 + 60,000}{40} \times 100 = \text{₹}6,50,000$.
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: Two-period sales and profit data">
+  <p slot="problem">A firm records Sales of ₹1,50,000 (Profit ₹20,000) in 2016 and Sales of ₹1,70,000 (Profit ₹25,000) in 2017. Calculate: (1) P/V ratio, (2) Fixed Cost and BEP, (3) sales for ₹40,000 profit, (4) profit at ₹2,50,000 sales, and (5) Margin of Safety.</p>
+  **Step 1 (P/V ratio).** $\text{P/V ratio} = \frac{25,000 - 20,000}{1,70,000 - 1,50,000} \times 100 = \frac{5,000}{20,000} \times 100 = 25\%$.
+
+  **Step 2 (Fixed Cost and BEP).** Using 2016 figures, $FC = 1,50,000 \times \frac{25}{100} - 20,000 = 37,500 - 20,000 = \text{₹}17,500$, giving $\text{BEP} = \frac{17,500}{25} \times 100 = \text{₹}70,000$.
+
+  **Step 3 (Target sales and profit).** For $DP = \text{₹}40,000$, $S = \frac{17,500 + 40,000}{25} \times 100 = \text{₹}2,30,000$. At $S = \text{₹}2,50,000$, $DP = 2,50,000 \times \frac{25}{100} - 17,500 = \text{₹}45,000$.
+
+  **Answer (5).** $MS_{2016} = 1,50,000 - 70,000 = \text{₹}80,000$ (and $MS_{2017} = 1,70,000 - 70,000 = \text{₹}1,00,000$).
+</WorkedExample>
+
+## Sensitivity analysis: price, cost, and volume changes
+
+Consider a base firm producing $10,000\text{ units}$ at $SP = \text{₹}100$, $VC = \text{₹}60$, and $FC = \text{₹}3,00,000$ ($\text{BEP} = 7,500\text{ units}$ or $\text{₹}7,50,000$, $\text{Profit} = \text{₹}1,00,000$). Varying each driver by $\pm 10\%$ exposes distinct managerial levers.
+
+| Case ($\pm 10\%$) | P/V Ratio | BEP (Units) | BEP (₹) | Profit (₹) | MS (Units) |
+|---|---|---|---|---|---|
+| **Base Case** ($10,000$ u) | $40.00\%$ | $7,500$ | $7,50,000$ | $1,00,000$ | $2,500$ |
+| **II(a) SP $+10\%$** (₹110) | $45.45\%$ | $6,000$ | $6,60,000$ | $2,00,000$ | $4,000$ |
+| **II(b) SP $-10\%$** (₹90) | $33.33\%$ | $10,000$ | $9,00,000$ | $0$ | $0$ |
+| **III(a) VC $+10\%$** (₹66) | $34.00\%$ | $8,823.53$ | $8,82,352.94$ | $40,000$ | $1,176.47$ |
+| **III(b) VC $-10\%$** (₹54) | $46.00\%$ | $6,521.74$ | $6,52,173.91$ | $1,60,000$ | $3,478.26$ |
+| **IV(a) FC $+10\%$** (₹3.3L) | $40.00\%$ | $8,250$ | $8,25,000$ | $70,000$ | $1,750$ |
+| **IV(b) FC $-10\%$** (₹2.7L) | $40.00\%$ | $6,750$ | $6,75,000$ | $1,30,000$ | $3,250$ |
+| **V(a) Volume $+10\%$** ($11,000$ u) | $40.00\%$ | $7,500$ | $7,50,000$ | $1,40,000$ | $3,500$ |
+| **V(b) Volume $-10\%$** ($9,000$ u) | $40.00\%$ | $7,500$ | $7,50,000$ | $60,000$ | $1,500$ |
+
+Four exam-critical rules emerge from comparing these cases, while keeping exact fractions ($5/11$ and $1/3$) instead of rounded decimals avoids small Rupee discrepancies such as ₹6,60,066 or ₹9,00,090 in Case II.
+
+- **Selling price changes move every metric:** Raising $SP$ increases P/V ratio, lowers BEP, and widens both Profit and Margin of Safety; cutting $SP$ reverses all four.
+- **Variable cost changes alter contribution:** Lowering $VC/u$ raises P/V ratio and reduces BEP without changing price, whereas higher $VC/u$ squeezes P/V ratio and pushes BEP higher.
+- **Fixed cost changes leave P/V ratio unchanged:** Higher $FC$ raises BEP and reduces Profit and Margin of Safety while keeping unit contribution and P/V ratio constant.
+- **Sales volume changes leave both P/V ratio and BEP unchanged:** Changing output alters only Profit and Margin of Safety because unit margins and fixed overhead remain constant.
+
+<QuickCheck items={[
+  { q: 'Why does a 10% increase in fixed cost leave the P/V ratio unchanged while raising BEP?', a: 'P/V ratio depends only on selling price and variable cost per unit, whereas BEP equals fixed cost divided by contribution or P/V ratio.' },
+  { q: 'If sales volume increases by 10% with price and costs unchanged, what happens to BEP and Margin of Safety?', a: 'BEP stays unchanged because unit contribution and fixed cost do not move, while Margin of Safety increases by the added sales volume.' },
+  { q: 'How do you find Fixed Cost when only two years of sales and profit figures are given?', a: 'First compute P/V ratio as change in profit divided by change in sales, then apply Fixed Cost equals Sales times P/V ratio minus Profit using either year.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 17 question(s)</summary>
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What do you mean by breakeven analysis?
+
+**Q4** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What do you mean by production? Explain the production functions.
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain different types of markets. How price will be determined under perfect competition?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate the P/V ratio, BEP and Margin of Safety from the following details.
+- Sales: Rs.4,00,000,
+- Fixed cost: Rs. 1,00,000 and
+- Variable cost: Rs. 2,90,000
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+The following information is collected from the records of a company
+- Production and Sales - 3000 units
+- Selling price per unit - Rs.20
+- Material cost per unit - Rs.10
+- Labour cost per unit - Rs. 4
+
+Overhead cost per unit is 50 % on labour cost
+Total fixed costs – Rs. 6000
+
+Calculate : 1) P/V Ratio 2) BEP in units and volume 3) Margin safety in terms of units and volume
+
+Sales required to earn a profit of Rs.80,000/-
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Examine the production function of three stages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate BEP and Margin of safety from the following details
+Sales: Rs.3,00,000, Fixed expenses: Rs.75,000, Variable expenses:Rs.2,00,000
+
+**Q4(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Explain the Iso-Quant production function and the equilibrium of the firm.
+
+**Q4(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Write a note on the Cobb-Douglas production function.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by production?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of markets?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+State about the Monopoly market.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Give out the formula for the Margin of safety.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Define production function.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Give out the formula of Average product and marginal product.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What is an iso-cost Curve?
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What do you mean by margin of safety?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

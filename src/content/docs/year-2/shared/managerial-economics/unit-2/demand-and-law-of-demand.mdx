@@ -1,0 +1,155 @@
+---
+title: "Demand, Demand Curve, and Law of Demand"
+description: "Effective demand, the demand function, schedule and downward-sloping curve DD', why demand rises when price falls, and exceptions to the Law of Demand."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Wanting a product is not demand in economics. **Effective demand** requires both willingness to buy and ability to pay at a given price, place, and time. Firms measure this absorption capacity before setting prices or planning output.
+
+:::note[Definition]
+**Demand** is the quantity of a good that consumers are willing and able to buy at a given price during a specific period and at a specific place.
+:::
+
+## Demand function and ceteris paribus
+
+A demand function relates quantity demanded to every factor that shapes buyer decisions. In general form it is $D = f(a, b, c, d, \dots, n)$, covering own price, income, related-good prices, tastes, population, and policy.
+
+$$
+Q_d = f(P) \quad \text{under ceteris paribus (non-price factors constant)}
+$$
+
+Holding non-price factors fixed under **ceteris paribus** isolates the effect of own price $P$. See [Determinants of Demand](../determinants-of-demand/) for all 16 factors and shifts versus movements, and [Types of Demand](../types-of-demand/) for price, income, and cross demand.
+
+## Demand schedule and demand curve
+
+A **demand schedule** tabulates quantities demanded at alternative prices over a period. Plotting these pairs with price $P$ on the vertical axis and $Q_d$ on the horizontal axis gives the downward-sloping **demand curve** $DD'$.
+
+| Price $P$ (₹/unit) | Quantity Demanded $Q_d$ (units/month) |
+|---|---|
+| 10 | 2,000 |
+| 8 | 4,000 |
+| 6 | 6,000 |
+| 4 | 8,000 |
+| 2 | 10,000 |
+
+As price falls from ₹10 to ₹2, monthly demand rises from 2,000 to 10,000 units, sloping $DD'$ downward from left to right.
+
+<svg viewBox="0 0 400 240" role="img" aria-label="Downward-sloping demand curve DD' plotting price against quantity demanded" style={{ maxWidth: '400px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M60 20 V195 H365" strokeWidth="2" />
+    <path d="M110 40 L325 165" strokeWidth="2.5" />
+    <path d="M60 40 H110 V195 M60 102 H217 V195 M60 165 H325 V195" strokeDasharray="4 4" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <circle cx="110" cy="40" r="3.5" /><circle cx="217" cy="102" r="3.5" /><circle cx="325" cy="165" r="3.5" />
+    <text x="18" y="110" fontSize="12" fontWeight="600" textAnchor="middle" transform="rotate(-90 18 110)">Price P (₹)</text>
+    <text x="215" y="228" fontSize="12" fontWeight="600" textAnchor="middle">Quantity Demanded Qd</text>
+    <text x="98" y="36" fontSize="13" fontWeight="700">D</text><text x="332" y="170" fontSize="13" fontWeight="700">D'</text>
+    <text x="52" y="44" textAnchor="end">10</text><text x="110" y="210" textAnchor="middle">2,000</text>
+    <text x="52" y="106" textAnchor="end">6</text><text x="217" y="210" textAnchor="middle">6,000</text>
+    <text x="52" y="169" textAnchor="end">2</text><text x="325" y="210" textAnchor="middle">10,000</text>
+  </g>
+</svg>
+
+<WorkedExample title="Worked example: computing demand from a linear equation">
+  <p slot="problem">A firm's monthly demand function is $Q_d = 12{,}000 - 1{,}000P$ ($P$ in ₹). Find the change in quantity demanded when price falls from ₹8 to ₹4.</p>
+  **Step 1.** At $P = 8$, $Q_d = 12{,}000 - 1{,}000(8) = 4{,}000$ units.
+
+  **Step 2.** At $P = 4$, $Q_d = 12{,}000 - 1{,}000(4) = 8{,}000$ units.
+
+  **Answer:** A ₹4 cut raises demand by $8{,}000 - 4{,}000 = 4{,}000$ units, matching the inverse slope of $DD'$.
+</WorkedExample>
+
+## The Law of Demand and why it slopes downward
+
+The **Law of Demand** states that, *ceteris paribus*, quantity demanded rises when price falls and falls when price rises.
+
+$$
+P \uparrow \;\implies\; Q_d \downarrow \qquad \text{and} \qquad P \downarrow \;\implies\; Q_d \uparrow
+$$
+
+Five forces explain why $DD'$ slopes downward from left to right.
+
+- **Diminishing marginal utility:** Each extra unit adds less satisfaction, so buyers purchase more only at a lower price, as explained in [Consumer Behavior and Concept of Equilibrium](../consumer-and-market-equilibrium/).
+- **Substitution effect:** When a good becomes cheaper relative to rivals, buyers switch from costlier substitutes to it.
+- **Income effect:** A price drop raises real purchasing power, letting households afford more units.
+- **Entry of new buyers:** Lower prices bring the product within the budget of lower-income consumers.
+- **Multiple uses:** A cheaper commodity like electricity or steel is put to less urgent secondary uses.
+
+:::caution[Common mistake]
+Never write that price and demand are "directly proportionate." Price demand is **inversely** related to own price, and every row of a demand schedule must show $Q_d$ rising as $P$ falls.
+:::
+
+## Exceptions to the Law of Demand
+
+In special cases the demand curve slopes **upward**, so quantity demanded rises with price.
+
+- **Giffen goods:** Inferior staples such as coarse grain for very poor households show higher demand when prices rise, because the costlier staple drains budgets so badly that buyers drop wheat or meat and eat more staple.
+- **Veblen prestige goods:** Status symbols such as diamonds and luxury cars gain exclusivity from high prices, increasing conspicuous consumption.
+- **Rare articles:** Antiques, artworks, and collector coins derive value from scarcity, prompting higher bids as prices climb.
+- **Special income groups:** High-income buyers sometimes judge quality solely by price tag, preferring costlier brands.
+- **Future price expectations:** When buyers expect prices of gold or fuel to keep rising, they buy more now despite higher current prices.
+- **Emergencies:** During floods, wars, or pandemics, households stockpile medicines and grain even as prices surge.
+
+<QuickCheck items={[
+  { q: 'What turns desire into effective demand?', a: 'Willingness to buy, ability to pay, and a specified price, time, and place.' },
+  { q: 'Why does a price fall expand quantity demanded?', a: 'Higher real purchasing power (income effect), switching from rivals (substitution effect), and lower marginal utility.' },
+  { q: 'How do Giffen goods differ from Veblen goods?', a: 'Giffen goods are inferior staples bought more under extreme poverty when prices rise, whereas Veblen goods are luxuries bought for status.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 11 question(s)</summary>
+
+**Q3** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+List out and compare various types of price and income elasticity of demand along with the diagrams.
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Explain the factors influencing demand of a product or service?
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · March 2025, Class Test-I (CSE)
+
+Define price elasticity of demand. Also diagrammatically explain various types of it.
+
+**Q3(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What are the exceptional cases of the law of Demand?
+
+**Q3(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Why does the Price demand curve slope downward only? Explain the reasons behind it.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain the different types of demand.
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain elasticity.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is Price demand?
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Define Law of Demand.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Restate Cross demand.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · March 2025, Class Test-I (CSE)
+
+Tell about Giffen goods.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

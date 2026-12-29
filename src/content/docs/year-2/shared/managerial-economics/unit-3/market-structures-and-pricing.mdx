@@ -1,0 +1,221 @@
+---
+title: "Market Structures and Price-Output Determination"
+description: "How markets are classified and how price and output are determined under perfect competition and monopoly."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A market is any setting where buyers and sellers exchange goods and establish a price. Pricing power depends on seller count, product differentiation, and entry barriers; break-even output decisions appear in [Break-Even Analysis and Cost-Volume-Profit Analysis](../break-even-analysis-and-cvp/).
+
+## Classification of Markets
+
+Markets fall into four structures based on competition intensity and price control.
+
+| Market structure | Sellers | Product type | Entry barriers | Price control |
+|---|---|---|---|---|
+| Perfect Competition | Very many | Homogeneous | None | Price-taker |
+| Monopoly | Single | Unique | High or legal | Price-maker |
+| Monopolistic Comp. | Many | Differentiated | Low | Limited |
+| Oligopoly / Duopoly | Few / two | Identical or diff. | High | Strategic / joint |
+
+In an **oligopoly** (or **duopoly** with two sellers), firms often form associations to fix prices by consent, as in OPEC oil pricing; shortages or poor quality can prompt **nationalization**. Class notes sometimes mislabel **Monopoly** as "Monopolystic": a single seller without rivals is monopoly, whereas monopolistic competition has many sellers offering differentiated substitutes.
+
+## Perfect Competition and Price Determination
+
+Perfect competition is a benchmark in which no buyer or seller can influence market price.
+
+:::note[Definition]
+**Perfect competition** is a market with many buyers and sellers trading a homogeneous good at one uniform price set by industry demand and supply.
+:::
+
+Class notes list nine features (determinants) required for competitive pricing:
+
+1. **Free mobility of factors:** Inputs move freely across firms and regions without restriction.
+2. **Free entry and exit:** Firms enter or exit freely without legal barriers.
+3. **Absence of publicity:** Firms avoid promotional campaigns that sway buyer perception.
+4. **Absence of transport cost:** Zero freight keeps price uniform, unlike real routes costing ₹100 (Hyderabad–Andhra) versus ₹1,000 (Hyderabad–Delhi).
+5. **Large number of participants:** No single buyer or seller can alter market totals.
+6. **Perfect market information:** Buyers and sellers know all prevailing prices and quality.
+7. **Homogeneous products:** Identical goods yield equal production costs and perfect substitution.
+8. **Absence of advertisement:** Advertising adds cost without shifting demand for identical goods.
+9. **Price-taking and profit motive:** Firms accept market price without state controls to maximize profit.
+
+Industry equilibrium price $P^*$ occurs where downward-sloping demand $DD$ meets upward-sloping supply $SS$, as shown in [Consumer Behavior and Concept of Equilibrium](../../unit-2/consumer-and-market-equilibrium/). Each price-taking firm faces a horizontal demand curve ($AR = MR = P^*$) and maximizes profit where $MR = MC$ with $MC$ rising; see [Cost of Production, Cost-Output Relationship, and Revenue](../cost-and-revenue-concepts/).
+
+In the **short run**, a firm earns supernormal profit ($P^* > AC$), normal profit ($P^* = AC$), or minimizes loss ($P^* \ge AVC$). In the **long run**, free entry and exit shift industry supply until every firm earns only normal profit at $P^* = AR = MR = MC = \min LAC$.
+
+<svg viewBox="0 0 460 210" role="img" aria-label="Perfect competition: industry DD and SS intersection sets price P* for the price-taking firm" style={{ maxWidth: '460px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M40 20 V175 H205" strokeWidth="2" />
+    <path d="M60 40 L185 155" strokeWidth="2" />
+    <path d="M60 155 L185 40" strokeWidth="2" />
+    <path d="M40 97.5 H122.5 V175" strokeDasharray="4 4" />
+    <path d="M265 20 V175 H435" strokeWidth="2" />
+    <path d="M265 97.5 H425" strokeWidth="2" />
+    <path d="M295 145 Q340 160 395 40" strokeWidth="2" />
+    <path d="M285 75 Q345 135 415 78" strokeWidth="1.6" />
+    <path d="M363 97.5 V175" strokeDasharray="4 4" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <circle cx="122.5" cy="97.5" r="3.5" />
+    <circle cx="363" cy="97.5" r="3.5" />
+    <text x="122" y="198" textAnchor="middle" fontWeight="600">Industry Quantity</text>
+    <text x="350" y="198" textAnchor="middle" fontWeight="600">Firm Output (Q*)</text>
+    <text x="26" y="101" fontWeight="700">P*</text>
+    <text x="251" y="101" fontWeight="700">P*</text>
+    <text x="64" y="38" fontWeight="600">D</text>
+    <text x="186" y="160" fontWeight="600">D</text>
+    <text x="186" y="42" fontWeight="600">S</text>
+    <text x="62" y="162" fontWeight="600">S</text>
+    <text x="368" y="91" fontWeight="700">E</text>
+    <text x="402" y="44" fontWeight="600">MC</text>
+    <text x="417" y="80" fontWeight="600">AC</text>
+    <text x="396" y="112" fontWeight="600">AR = MR = P*</text>
+  </g>
+</svg>
+
+## Monopoly and Price-Output Determination
+
+A **monopoly** exists when one producer controls a product without close substitutes across many buyers, as in Indian Railways or historically state-run NTPC, ONGC, and Air India. Unchecked monopolies can inflate prices, create artificial shortages, or lower quality, prompting regulation or **nationalization** via government takeover.
+
+Because a monopolist faces the downward-sloping demand curve ($AR$), selling more lowers price on every unit, so $MR < AR$. Equilibrium output $Q^*$ satisfies $MR = MC$ (with $MC$ rising), and price $P^*$ is read vertically up on $AR$, yielding persistent supernormal profit $(P^* - AC)Q^*$.
+
+<svg viewBox="0 0 360 215" role="img" aria-label="Monopoly equilibrium where MR equals MC at Q* and price P* is read on the AR curve" style={{ maxWidth: '360px', width: '100%', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  <g stroke="currentColor" fill="none">
+    <path d="M50 20 V180 H330" strokeWidth="2" />
+    <path d="M70 35 L310 155" strokeWidth="2" />
+    <path d="M70 35 L195 175" strokeWidth="2" />
+    <path d="M90 140 Q150 155 245 45" strokeWidth="2" />
+    <path d="M85 95 Q165 135 280 98" strokeWidth="1.6" />
+    <path d="M50 85 H170 V180" strokeDasharray="4 4" />
+    <path d="M50 112 H170" strokeDasharray="4 4" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <circle cx="170" cy="147" r="3.5" />
+    <circle cx="170" cy="85" r="3.5" />
+    <text x="190" y="202" textAnchor="middle" fontWeight="600">Output (Q)</text>
+    <text x="170" y="194" textAnchor="middle" fontWeight="700">Q*</text>
+    <text x="34" y="89" fontWeight="700">P*</text>
+    <text x="30" y="116" fontWeight="600">AC</text>
+    <text x="306" y="148" fontWeight="600">AR</text>
+    <text x="198" y="172" fontWeight="600">MR</text>
+    <text x="247" y="47" fontWeight="600">MC</text>
+    <text x="177" y="147" fontWeight="700">E</text>
+  </g>
+</svg>
+
+<WorkedExample title="Worked example: competitive vs. monopoly equilibrium">
+  <p slot="problem">Inverse demand is $P = 140 - Q$ and total cost is $TC = 200 + 20Q + Q^2$ ($MC = 20 + 2Q$). Find price, output, and profit under (a) competitive pricing ($P = MC$) and (b) monopoly ($MR = MC$).</p>
+
+  **Step 1 (Competitive pricing):** Equate price to marginal cost:
+  $$140 - Q_c = 20 + 2Q_c \implies 3Q_c = 120 \implies Q_c = 40\text{ units}$$
+  Thus $P_c = 140 - 40 = ₹100$, $TR_c = ₹4{,}000$, $TC_c = 200 + 800 + 1600 = ₹2{,}600$, and profit $= ₹1{,}400$.
+
+  **Step 2 (Monopoly pricing):** From $TR = 140Q - Q^2$, marginal revenue is $MR = 140 - 2Q$. Setting $MR = MC$:
+  $$140 - 2Q_m = 20 + 2Q_m \implies 4Q_m = 120 \implies Q_m = 30\text{ units}$$
+  Reading demand gives $P_m = 140 - 30 = ₹110$, $TR_m = ₹3{,}300$, $TC_m = 200 + 600 + 900 = ₹1{,}700$, and profit $= ₹1{,}600$. Monopoly restricts output ($30 < 40$) and raises price ($₹110 > ₹100$).
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not read the monopoly price directly from the $MR = MC$ intersection $E$. Determine $Q^*$ at $MR = MC$, then project vertically up to the $AR$ curve to find $P^*$.
+:::
+
+<QuickCheck items={[
+  { q: 'Why does a perfectly competitive firm earn only normal profit in the long run?', a: 'Free entry and exit shift industry supply until price equals minimum long-run average cost, eliminating excess profit and loss.' },
+  { q: 'Why does MR lie below AR under monopoly?', a: 'Because the monopolist faces a downward-sloping demand curve and must cut price on all units to sell one more unit.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 17 question(s)</summary>
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What do you mean by breakeven analysis?
+
+**Q4** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What do you mean by production? Explain the production functions.
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+Explain different types of markets. How price will be determined under perfect competition?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate the P/V ratio, BEP and Margin of Safety from the following details.
+- Sales: Rs.4,00,000,
+- Fixed cost: Rs. 1,00,000 and
+- Variable cost: Rs. 2,90,000
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+The following information is collected from the records of a company
+- Production and Sales - 3000 units
+- Selling price per unit - Rs.20
+- Material cost per unit - Rs.10
+- Labour cost per unit - Rs. 4
+
+Overhead cost per unit is 50 % on labour cost
+Total fixed costs – Rs. 6000
+
+Calculate : 1) P/V Ratio 2) BEP in units and volume 3) Margin safety in terms of units and volume
+
+Sales required to earn a profit of Rs.80,000/-
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Examine the production function of three stages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate BEP and Margin of safety from the following details
+Sales: Rs.3,00,000, Fixed expenses: Rs.75,000, Variable expenses:Rs.2,00,000
+
+**Q4(a)** · <span class="pyq-badge long">8 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Explain the Iso-Quant production function and the equilibrium of the firm.
+
+**Q4(b)** · <span class="pyq-badge medium">4 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Write a note on the Cobb-Douglas production function.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by production?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of markets?
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+State about the Monopoly market.
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Give out the formula for the Margin of safety.
+
+**Q1(a)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Define production function.
+
+**Q1(b)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Give out the formula of Average product and marginal product.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What is an iso-cost Curve?
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+What do you mean by margin of safety?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

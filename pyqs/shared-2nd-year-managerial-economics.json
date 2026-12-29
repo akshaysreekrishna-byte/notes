@@ -1,0 +1,559 @@
+{
+  "papers": [
+    {
+      "id": "2026-jul-main",
+      "title": "Jun/Jul 2026, Main (Civil, Mech, CSE)",
+      "date": "2026-06",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Explain the discounting principle concept."
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Explain the different types of demand."
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "definition",
+          "same_as": "2026-may-mid2:1-b",
+          "text": "What do you mean by breakeven analysis?"
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "definition",
+          "same_as": "2026-may-mid2:1-d",
+          "text": "What is working capital ?"
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-5",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is business entity concept ?"
+        },
+        {
+          "id": "1-f",
+          "number": "1(f)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "definition",
+          "same_as": null,
+          "text": "Explain elasticity."
+        },
+        {
+          "id": "2",
+          "number": "2",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain the Nature and Scope of managerial economics."
+        },
+        {
+          "id": "3",
+          "number": "3",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-2",
+          "type": "compare",
+          "same_as": null,
+          "text": "List out and compare various types of price and income elasticity of demand along with the diagrams."
+        },
+        {
+          "id": "4",
+          "number": "4",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "What do you mean by production? Explain the production functions."
+        },
+        {
+          "id": "5",
+          "number": "5",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain different types of markets. How price will be determined under perfect competition?"
+        },
+        {
+          "id": "6",
+          "number": "6",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-4",
+          "type": "numerical",
+          "same_as": null,
+          "text": "The cost of the project is Rs.1,00,000 which has an expected life of 5 years with zero salvage value. The cash flows for the 5 years where as follows. You are required to calculate 1) Payback period 2) ARR 3) Net present value 4) Profitability index. The expected rate of return is 10%\n\n| Year | Cash Inflows | PV factory 10 % |\n|---|---|---|\n| 1 | Rs.40,000 | .909 |\n| 2 | Rs.35,000 | .823 |\n| 3 | Rs.30,000 | .753 |\n| 4 | Rs.50,000 | .683 |\n| 5 | Rs.45,000 | .621 |"
+        },
+        {
+          "id": "7",
+          "number": "7",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-5",
+          "type": "numerical",
+          "same_as": null,
+          "text": "From the following information you are required to pass the journal entries and post them in individual ledger accounts.\n- Mohan started business with cash Rs. 5,00,000\n- Purchase goods by cash Rs. 40,000\n- Purchase goods from Gopal Rs.4,00,000\n- Sold goods for cash is Rs. 30,000\n- Sold goods to Raja Babu Rs. 2,00,000\n- Paid for salaries is Rs.20,000 by check\n- Received commission Rs. 5,000\n- paid rent Rs.20,0000 by check\n- Amount paid to Gopal on full settlement of Rs.4,00,0000 Discount received is 10%\n- Amount received from Raja Babu on full settlement of account discount allowed is Rs.5,000"
+        }
+      ]
+    },
+    {
+      "id": "2026-may-mid2",
+      "title": "May 2026, Class Test-II (CSE)",
+      "date": "2026-05",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "definition",
+          "same_as": null,
+          "text": "What do you mean by production?"
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is Break – Even Analysis?"
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Explain different types of capital?"
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "definition",
+          "same_as": null,
+          "text": "What do you mean by working capital?"
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Explain different types of markets?"
+        },
+        {
+          "id": "2",
+          "number": "2",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-4",
+          "type": "explain",
+          "same_as": null,
+          "text": "What do you mean by funds? How funds are generated and their usages."
+        },
+        {
+          "id": "3",
+          "number": "3",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-3",
+          "type": "numerical",
+          "same_as": null,
+          "text": "The following information is collected from the records of a company\n- Production and Sales - 3000 units\n- Selling price per unit - Rs.20\n- Material cost per unit - Rs.10\n- Labour cost per unit - Rs. 4\n\nOverhead cost per unit is 50 % on labour cost\nTotal fixed costs – Rs. 6000\n\nCalculate : 1) P/V Ratio 2) BEP in units and volume 3) Margin safety in terms of units and volume\n\nSales required to earn a profit of Rs.80,000/-"
+        },
+        {
+          "id": "4",
+          "number": "4",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-4",
+          "type": "numerical",
+          "same_as": null,
+          "text": "A firm is planning to invest in a project you are required to calculate payback period and net present value the companies required rate of return is 10% the initial investment is Rs.50,000 and expected life 5 years the net cash flows after taxes as follows:\n\n| Year | Cash in flows (Rs. ) | Factor Value at 10 % |\n|---|---|---|\n| 1. | 14,000 | 0.909 |\n| 2. | 16,000 | 0.826 |\n| 3. | 18,000 | 0.751 |\n| 4. | 20,000 | 0.683 |\n| 5. | 25,000 | 0.621 |"
+        }
+      ]
+    },
+    {
+      "id": "2025-jul-main",
+      "title": "July 2025, Main (Mech, CSE, Mining)",
+      "date": "2025-07",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "definition",
+          "same_as": null,
+          "text": "Define Managerial Economics."
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is Price demand?"
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "State about the Monopoly market."
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Give out the formula for the Margin of safety."
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Restate the seasonal working capital along with a suitable example."
+        },
+        {
+          "id": "1-f",
+          "number": "1(f)",
+          "section": null,
+          "marks": 2,
+          "unit": "unit-5",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is a Journal?"
+        },
+        {
+          "id": "2-a",
+          "number": "2(a)",
+          "section": null,
+          "marks": 8,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "Analyze the basic concepts of managerial economics."
+        },
+        {
+          "id": "2-b",
+          "number": "2(b)",
+          "section": null,
+          "marks": 4,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "What are production and price decisions?"
+        },
+        {
+          "id": "3-a",
+          "number": "3(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "explain",
+          "same_as": null,
+          "text": "What are the exceptional cases of the law of Demand?"
+        },
+        {
+          "id": "3-b",
+          "number": "3(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-2",
+          "type": "explain",
+          "same_as": null,
+          "text": "Why does the Price demand curve slope downward only? Explain the reasons behind it."
+        },
+        {
+          "id": "4-a",
+          "number": "4(a)",
+          "section": null,
+          "marks": 8,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain the Iso-Quant production function and the equilibrium of the firm."
+        },
+        {
+          "id": "4-b",
+          "number": "4(b)",
+          "section": null,
+          "marks": 4,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Write a note on the Cobb-Douglas production function."
+        },
+        {
+          "id": "5",
+          "number": "5",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-4",
+          "type": "numerical",
+          "same_as": null,
+          "text": "Calculate NPV and Profitability Index for the following Proposal When the discount Rate is 12%.\n\nDetails of the Proposal:\n- Investment: Rs.30,000\n- Scrap value: Rs.2,000\n- Life of Investment: 5 years\n\n| Year | Cash-inflow after taxes |\n|---|---|\n| 1 | 20,000 |\n| 2 | 10,000 |\n| 3 | 5,000 |\n| 4 | 3,000 |\n| 5 | 20,000 |\n\nThe above cash inflows are after depreciation and after taxes.\n\nNote: PV at 12% are 0.893, 0.797, 0.712, 0.636, 0.567."
+        },
+        {
+          "id": "6",
+          "number": "6",
+          "section": null,
+          "marks": 12,
+          "unit": "unit-3",
+          "type": "numerical",
+          "same_as": null,
+          "text": "Calculate the P/V ratio, BEP and Margin of Safety from the following details.\n- Sales: Rs.4,00,000,\n- Fixed cost: Rs. 1,00,000 and\n- Variable cost: Rs. 2,90,000"
+        },
+        {
+          "id": "7-a",
+          "number": "7(a)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-5",
+          "type": "numerical",
+          "same_as": null,
+          "text": "Journalise the following transactions in the books of Amrutha. 2012\n- Jan 1 Amrutha commenced business with cash Rs.50,000\n- Jan 2 Purchased goods for cash Rs.10,000\n- Jan 3 Purchased goods from Mohan Rs.6,000\n- Jan 7 Paid into bank Rs.5,000\n- Jan 10 Purchased furniture Rs.2000\n- Jan 20 Sold goods to Suresh on credit Rs.5,000\n- Jan 25 Cash sales Rs. 3,500\n- Jan 26 Paid to Mohan on account Rs.3,000\n- Jan 31 Paid salaries Rs.2,800"
+        },
+        {
+          "id": "7-b",
+          "number": "7(b)",
+          "section": null,
+          "marks": 6,
+          "unit": "unit-5",
+          "type": "explain",
+          "same_as": null,
+          "text": "Examine the conventions of accountancy in detail."
+        }
+      ]
+    },
+    {
+      "id": "2025-jun-mid2",
+      "title": "June 2025, Class Test-II (CSE)",
+      "date": "2025-06",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "definition",
+          "same_as": null,
+          "text": "Define production function."
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Give out the formula of Average product and marginal product."
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is an iso-cost Curve?"
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-3",
+          "type": "definition",
+          "same_as": null,
+          "text": "What do you mean by margin of safety?"
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-4",
+          "type": "compare",
+          "same_as": null,
+          "text": "Differentiate between Gross working capital and Net working capital."
+        },
+        {
+          "id": "2",
+          "number": "2",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-3",
+          "type": "explain",
+          "same_as": null,
+          "text": "Examine the production function of three stages."
+        },
+        {
+          "id": "3",
+          "number": "3",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-4",
+          "type": "numerical",
+          "same_as": null,
+          "text": "Calculate Payback Period and NPV for the following Proposal\nInitial Investment (Rs.)1,00,000, , Life of Investment- 5 years\n\n| YEAR | Proposal |\n|---|---|\n| 1 | 40,000 |\n| 2 | 30,000 |\n| 3 | 30,000 |\n| 4 | 40,000 |\n| 5 | 35,000 |\n\nNote: PV at 10% are 0.909, 0.826, 0.751, 0.683, 0.621\n\nAbove cash- inflows after depreciation and after taxes."
+        },
+        {
+          "id": "4",
+          "number": "4",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-3",
+          "type": "numerical",
+          "same_as": null,
+          "text": "Calculate BEP and Margin of safety from the following details\nSales: Rs.3,00,000, Fixed expenses: Rs.75,000, Variable expenses:Rs.2,00,000"
+        }
+      ]
+    },
+    {
+      "id": "2025-mar-mid1",
+      "title": "March 2025, Class Test-I (CSE)",
+      "date": "2025-03",
+      "questions": [
+        {
+          "id": "1-a",
+          "number": "1(a)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "definition",
+          "same_as": null,
+          "text": "What is management?"
+        },
+        {
+          "id": "1-b",
+          "number": "1(b)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "definition",
+          "same_as": null,
+          "text": "Define Law of Demand."
+        },
+        {
+          "id": "1-c",
+          "number": "1(c)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-1",
+          "type": "short-note",
+          "same_as": null,
+          "text": "What are production decisions?"
+        },
+        {
+          "id": "1-d",
+          "number": "1(d)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "definition",
+          "same_as": null,
+          "text": "Restate Cross demand."
+        },
+        {
+          "id": "1-e",
+          "number": "1(e)",
+          "section": "PART A",
+          "marks": 2,
+          "unit": "unit-2",
+          "type": "short-note",
+          "same_as": null,
+          "text": "Tell about Giffen goods."
+        },
+        {
+          "id": "2",
+          "number": "2",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-1",
+          "type": "explain",
+          "same_as": null,
+          "text": "Analyze the decision areas under the scope of managerial economics."
+        },
+        {
+          "id": "3",
+          "number": "3",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-2",
+          "type": "explain",
+          "same_as": null,
+          "text": "Explain the factors influencing demand of a product or service?"
+        },
+        {
+          "id": "4",
+          "number": "4",
+          "section": "PART B",
+          "marks": 10,
+          "unit": "unit-2",
+          "type": "diagram",
+          "same_as": null,
+          "text": "Define price elasticity of demand. Also diagrammatically explain various types of it."
+        }
+      ]
+    }
+  ]
+}

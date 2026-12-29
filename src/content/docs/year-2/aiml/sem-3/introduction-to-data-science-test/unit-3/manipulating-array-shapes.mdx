@@ -1,0 +1,166 @@
+---
+title: "Manipulating Array Shapes, Stacking, and Partitioning"
+description: "How to reshape, transpose, stack, and split NumPy arrays along axes while managing memory references and dimension compatibility."
+---
+
+import WorkedExample from '../../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../../components/QuickCheck.astro';
+
+Datasets rarely arrive in the exact layout a matrix computation or machine learning model expects. A flat sensor stream may need to become a 2D batch table, or separate feature vectors may need to merge into one matrix. NumPy changes dimensions, joins arrays, and partitions blocks without slow Python loops.
+
+:::note[Definition]
+**Shape manipulation** alters how NumPy indexes an array's dimensions (`shape`), whereas **stacking** and **partitioning** join multiple arrays or split one array along a chosen axis (`axis=0` for rows, `axis=1` for columns, `axis=2` for depth).
+:::
+
+## Manipulating array shapes
+
+Reshaping changes the tuple of dimension sizes without altering the underlying data values. Because `reshape()` only re-interprets the buffer layout, the product of the new dimensions must equal the original element count, or NumPy raises a `ValueError`. When you need to alter the original array object itself rather than return a new object, use `resize()` in-place.
+
+- **`reshape(r, c)`:** Returns an array with the new shape while leaving the original array's shape unchanged.
+- **`flatten()`:** Collapses any multi-dimensional array into a new 1D array by allocating an independent copy in memory.
+- **`ravel()`:** Collapses a multi-dimensional array into 1D by returning a view referencing the original buffer whenever possible, avoiding extra memory allocation.
+- **`transpose()`:** Swaps the rows and columns of a 2D matrix so an $m \times n$ matrix becomes $n \times m$.
+- **`resize(r, c)`:** Modifies the original array's shape in-place instead of returning a reshaped copy or view.
+
+| Method | Return or mutation | Memory behavior | Key requirement |
+|---|---|---|---|
+| `reshape()` | Returns new view or array | Shares memory when contiguous | Product of shape matches `size` |
+| `flatten()` | Returns new 1D array | Allocates independent copy | Always safe to mutate |
+| `ravel()` | Returns 1D array | References original buffer | Edits can mutate source array |
+| `transpose()` | Returns transposed view | Shares underlying data | Reverses axis order |
+| `resize()` | Mutates array in-place | Updates existing object | No external array references |
+
+The distinction between `flatten()` and `ravel()` matters whenever you modify the resulting 1D vector. For the deeper internals of memory sharing and object identity, see [NumPy Views and Copies](../numpy-views-and-copies/).
+
+```python title="shape_ops.py"
+import numpy as np
+
+arr = np.arange(12)
+print("4x3:\n", arr.reshape(4, 3))
+print("3x4:\n", arr.reshape(3, 4))
+
+mat = np.arange(1, 10).reshape(3, 3)
+flat = mat.flatten()
+rav = mat.ravel()
+flat[0] = 99
+print("After flat[0]=99, mat[0, 0]:", mat[0, 0])
+rav[0] = 99
+print("After rav[0]=99, mat[0, 0]:", mat[0, 0])
+
+del flat, rav
+mat2 = np.arange(1, 10).reshape(3, 3)
+print("Transpose:\n", mat2.transpose())
+mat2.resize(1, 9)
+print("In-place resize:", mat2, mat2.shape)
+```
+
+```text title="Output"
+4x3:
+ [[ 0  1  2]
+ [ 3  4  5]
+ [ 6  7  8]
+ [ 9 10 11]]
+3x4:
+ [[ 0  1  2  3]
+ [ 4  5  6  7]
+ [ 8  9 10 11]]
+After flat[0]=99, mat[0, 0]: 1
+After rav[0]=99, mat[0, 0]: 99
+Transpose:
+ [[1 4 7]
+ [2 5 8]
+ [3 6 9]]
+In-place resize: [[1 2 3 4 5 6 7 8 9]] (1, 9)
+```
+
+## Stacking NumPy arrays
+
+Stacking combines a sequence of compatible arrays into one larger array along an existing or new axis. Unlike element-wise arithmetic covered in [Broadcasting Arrays](../numpy-broadcasting/), stacking physically joins array blocks side by side, top to bottom, or across depth. All inputs must agree on the dimensions along every axis except the concatenation axis.
+
+- **`hstack()` and `concatenate(..., axis=1)`:** Join arrays horizontally side by side along columns, turning two $3 \times 3$ matrices into a $3 \times 6$ matrix.
+- **`vstack()` and `concatenate(..., axis=0)`:** Join arrays vertically top to bottom along rows, turning two $3 \times 3$ matrices into a $6 \times 3$ matrix.
+- **`dstack()`:** Joins arrays depth-wise along a third axis, turning two $3 \times 3$ matrices into a 3D array of shape `(3, 3, 2)`.
+- **`column_stack()`:** Places 1D vectors as columns of a 2D matrix, turning two length-3 vectors into a $3 \times 2$ matrix.
+- **`vstack()` for 1D rows (replaces `row_stack()`):** Stacks 1D vectors as rows into a $2 \times 3$ matrix; older notes mention `np.row_stack()`, which was deprecated in NumPy 2.0 and removed in NumPy 2.x.
+
+```python title="stack_arrays.py"
+import numpy as np
+
+arr1 = np.arange(1, 10).reshape(3, 3)
+arr2 = 2 * arr1
+
+print("hstack:\n", np.hstack((arr1, arr2)))
+print("vstack:\n", np.vstack((arr1, arr2)))
+print("dstack shape:", np.dstack((arr1, arr2)).shape)
+
+v1 = np.arange(4, 7)
+v2 = 2 * v1
+print("column_stack:\n", np.column_stack((v1, v2)))
+print("row stacking via vstack:\n", np.vstack((v1, v2)))
+```
+
+```text title="Output"
+hstack:
+ [[ 1  2  3  2  4  6]
+ [ 4  5  6  8 10 12]
+ [ 7  8  9 14 16 18]]
+vstack:
+ [[ 1  2  3]
+ [ 4  5  6]
+ [ 7  8  9]
+ [ 2  4  6]
+ [ 8 10 12]
+ [14 16 18]]
+dstack shape: (3, 3, 2)
+column_stack:
+ [[ 4  8]
+ [ 5 10]
+ [ 6 12]]
+row stacking via vstack:
+ [[ 4  5  6]
+ [ 8 10 12]]
+```
+
+## Partitioning NumPy arrays
+
+Partitioning reverses stacking by dividing one array into a Python list of sub-arrays along an axis. You can pass an integer $k$ to divide an axis into $k$ equal parts, or pass a list of split indices such as `[1, 2]` to cut at custom boundaries. Equal splitting requires the chosen axis length to be evenly divisible by $k$.
+
+| Function | Equivalent call | Cut direction | Input `(3, 3)` split by `3` |
+|---|---|---|---|
+| `np.hsplit(arr, 3)` | `np.split(arr, 3, axis=1)` | Vertical cuts across columns | Three `(3, 1)` arrays |
+| `np.vsplit(arr, 3)` | `np.split(arr, 3, axis=0)` | Horizontal cuts across rows | Three `(1, 3)` arrays |
+| `np.dsplit(d, 2)` | `np.split(d, 2, axis=2)` | Depth cuts along 3rd axis | Splits `(3, 3, 2)` into two `(3, 3, 1)` |
+
+<WorkedExample title="Worked example: stacking and partitioning a 3x3 grid">
+  <p slot="problem">Given <code>arr1 = np.arange(1, 10).reshape(3, 3)</code> and <code>arr2 = 2 * arr1</code>, find the output shapes of <code>np.hstack((arr1, arr2))</code>, <code>np.dstack((arr1, arr2))</code>, and <code>np.hsplit(arr1, [1, 2])</code>.</p>
+  **Step 1.** `arr1` and `arr2` both have shape `(3, 3)`. Calling `np.hstack((arr1, arr2))` joins along `axis=1` (columns), so rows stay `3` and columns become $3 + 3 = 6$, yielding shape `(3, 6)`.
+  **Step 2.** Calling `np.dstack((arr1, arr2))` introduces a third depth axis (`axis=2`), placing `arr1` at slice `[:, :, 0]` and `arr2` at slice `[:, :, 1]` for shape `(3, 3, 2)`.
+  **Step 3.** Calling `np.hsplit(arr1, [1, 2])` slices columns at indices `[:1]`, `[1:2]`, and `[2:]`, returning three sub-arrays each of shape `(3, 1)`.
+</WorkedExample>
+
+```python title="split_arrays.py"
+import numpy as np
+
+arr = np.arange(1, 10).reshape(3, 3)
+print("hsplit:", [a.shape for a in np.hsplit(arr, 3)])
+print("vsplit:", [a.shape for a in np.vsplit(arr, 3)])
+
+depth_arr = np.dstack((arr, 2 * arr))
+print("dsplit:", [a.shape for a in np.dsplit(depth_arr, 2)])
+```
+
+```text title="Output"
+hsplit: [(3, 1), (3, 1), (3, 1)]
+vsplit: [(1, 3), (1, 3), (1, 3)]
+dsplit: [(3, 3, 1), (3, 3, 1)]
+```
+
+:::caution[Common mistake]
+Students often mix up `axis=0` and `axis=1` when switching between `hstack`/`hsplit` and `vstack`/`vsplit`, or treat `ravel()` as an independent copy. On 2D arrays, `hstack` and `hsplit` always operate along `axis=1` (columns), whereas `vstack` and `vsplit` operate along `axis=0` (rows). Always use `flatten()` if you plan to edit the 1D output without altering the original matrix.
+:::
+
+<QuickCheck items={[
+  { q: 'Why is ravel() faster than flatten() on a contiguous 2D array?', a: 'ravel() returns a view referencing the original memory buffer whenever possible, whereas flatten() always allocates and copies into a new array.' },
+  { q: 'Which concatenate axis matches np.hstack() on 2D arrays?', a: 'axis=1, because horizontal stacking appends columns side by side.' },
+  { q: 'What replaces the removed np.row_stack() in NumPy 2.x?', a: 'np.vstack(), which stacks 1D arrays as rows into a 2D array.' },
+]} />

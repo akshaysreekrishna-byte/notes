@@ -7,7 +7,7 @@ description: "Builds a static study-notes website from a syllabus: one page per 
 
 You are the **coordinator**. You plan, delegate, check and build. Subagents write the topic pages. The site uses Astro Starlight, so pages are Markdown (`.md`) or MDX (`.mdx` when using the site's built-in interactive components): authors do not write raw HTML templates, CSS or JavaScript.
 
-Site structure: **Branch > Semester > Subject > Unit > Notes and PYQs** (the top bar has a subject switcher and the sidebar shows only the current subject with unit revision progress). You tag PYQs from the user's papers, and subagents answer them. Never invent or reword a question. Answers appear only on the PYQ pages, never in the notes.
+Site structure: **Home (Years 1–4) > Year (Shared subjects & Branches) > Branch (Branch-specific subjects) > Subject > Unit > Notes and PYQs** (the top bar has a subject switcher and the sidebar shows only the current subject with unit revision progress). You tag PYQs from the user's papers, and subagents answer them. Never invent or reword a question. Answers appear only on the PYQ pages, never in the notes.
 
 `<skill>` means this skill's folder, normally `.agents/skills/study-site-builder`. Run all commands from the site's root folder. Use real paths in commands and prompts.
 
@@ -17,7 +17,7 @@ Copy the contents of `assets/site-template/` (including `.gitignore`) into the s
 
 ## 2. Plan
 
-Write `plans/<branch>-<semester>-<subject>.json`. The sidebar, overview pages and checks are all built from it. Ask for the branch if you do not know it.
+Write `plans/<branch>-<semester>-<subject>.json` (or `plans/shared-<year-slug>-<subject>.json` for shared subjects divided by year). The sidebar, overview pages and checks are all built from it. Ask for the branch if you do not know it.
 
 ```json
 {
@@ -39,7 +39,7 @@ Write `plans/<branch>-<semester>-<subject>.json`. The sidebar, overview pages an
 ```
 
 - Every syllabus item appears in exactly one topic's `covers`. This stops gaps and repeats between subagents that cannot see each other's work.
-- **Cross-branch sharing:** If two or more branches (e.g., CSE, IT, AIML) share the **exact same syllabus** for a subject, keep one canonical plan + notes folder and list the additional branches in `"sharedBranches": [{"branch": "cse", "branchTitle": "Computer Science"}]` (plus optional `"regulation": "CBCS"`). If the syllabus differs between branches, create a separate `plans/<branch>-<semester>-<subject>.json` and content folder.
+- **Cross-branch sharing (by year):** If two or more branches (e.g., AIML, Mining, CSE) share the **exact same syllabus** for a subject, divide it by **year** instead of semester: omit `branch` and `semester`, start the plan with `"year": "2nd year"` and `"sharedBranches": [{"branch": "aiml", "branchTitle": "AIML"}, {"branch": "mining", "branchTitle": "Mining"}, {"branch": "cse", "branchTitle": "CSE"}]` (plus optional `"regulation": "CBCS"`), save it as `plans/shared-<year-slug>-<subject>.json` (e.g. `plans/shared-2nd-year-managerial-economics.json`), and write its notes under `src/content/docs/year-<n>/shared/<subject>/`. If the syllabus differs between branches, create a separate `plans/<branch>-<semester>-<subject>.json` and write its notes under `src/content/docs/year-<n>/<branch>/<semester>/<subject>/`.
 - One topic is one page a student would search for. Split anything needing more than about 1200 words.
 - `level` is `major` (600 to 900 words) or `minor` (150 to 300).
 - Slugs use lowercase letters, digits and hyphens, and are unique within the subject. Do not use `pyqs`, `index` or `images`.
@@ -49,7 +49,7 @@ Write `plans/<branch>-<semester>-<subject>.json`. The sidebar, overview pages an
 
 ## 3. Delegate (Antigravity)
 
-Each topic is one task with one output file: `src/content/docs/<branch>/<semester>/<subject>/<unit>/<slug>.md` (or `.mdx` when the page uses `WorkedExample`, `QuickCheck`, or `VariableLegend`; never keep both `.md` and `.mdx` for the same slug).
+Each topic is one task with one output file: `src/content/docs/year-<n>/shared/<subject>/<unit>/<slug>.md` for shared subjects or `src/content/docs/year-<n>/<branch>/<semester>/<subject>/<unit>/<slug>.md` for branch-specific subjects (use `.mdx` when the page uses `WorkedExample`, `QuickCheck`, or `VariableLegend`; never keep both `.md` and `.mdx` for the same slug).
 
 Use `invoke_subagent` with the built-in `self` subagent, one subagent per topic, with the workspace set to `inherit`. Do not use `branch`: the pages would be written to a separate worktree and go missing from the site.
 
@@ -147,7 +147,7 @@ For each batch, start one `self` subagent (workspace `inherit`) with this prompt
 You are writing model answers to previous year questions. Do not plan, delegate or start subagents.
 1. Read <skill>/agents/pyq-answerer.md and follow it.
 2. Read <skill>/references/example-answers.md for the required length and shape.
-3. Read <plan file>. The questions belong to the unit "<unit slug>": read its notes pages in src/content/docs/<branch>/<semester>/<subject>/<unit slug>/.
+3. Read <plan file>. The questions belong to the unit "<unit slug>": read its notes pages in src/content/docs/year-<n>/shared/<subject>/<unit slug>/ (or src/content/docs/year-<n>/<branch>/<semester>/<subject>/<unit slug>/).
 4. Write one answer file per question:
    <REF> | <marks> marks | type <type> | <low>-<high> words | write to <OUT path>
    Question: <full question text>
@@ -182,7 +182,7 @@ python <skill>/scripts/build_pages.py
 npm run build
 ```
 
-The first creates the overview pages, the PYQ pages and the PYQ list at the bottom of every notes page (`.md` and `.mdx`). Re-run it after any change. Do not edit those generated parts by hand. Fix every error before reporting success.
+The first creates the home page (`1st Year`–`4th Year`), year pages (shared subjects + shared PYQ index + branches), branch pages (semester-grouped branch subjects + semester PYQ index), subject overview pages, unit/subject PYQ pages, and the PYQ list at the bottom of every notes page (`.md` and `.mdx`). Re-run it after any change. Do not edit those generated parts by hand. Fix every error before reporting success.
 
 Preview with `npm run dev`, and open pages with flowcharts: a Mermaid syntax error shows only in the browser. To publish, upload `dist/` to a static host, or connect the repository to Cloudflare Pages (build command `npm run build`, output `dist`). Publish only if the user asks. For hosting under a subpath such as GitHub project pages, set `site` and `base` in `astro.config.mjs`.
 

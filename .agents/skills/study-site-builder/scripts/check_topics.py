@@ -83,9 +83,26 @@ def check_page(text, level, page_url, valid_urls, is_mdx=False):
     return problems, words
 
 
+def plan_year_num(plan):
+    if plan.get("year"):
+        m = re.search(r"[1-4]", str(plan["year"]))
+        if m:
+            return int(m.group(0))
+    sm = re.search(r"\d+", str(plan.get("semester", "")))
+    return (int(sm.group(0)) + 1) // 2 if sm else 1
+
+
+def plan_base(plan):
+    year_slug = f"year-{plan_year_num(plan)}"
+    is_shared = bool(plan.get("sharedBranches")) or not plan.get("branch")
+    if is_shared:
+        return f"{year_slug}/shared/{plan['subject']}"
+    return f"{year_slug}/{plan['branch']}/{plan['semester']}/{plan['subject']}"
+
+
 def main(plan_path, only=None):
     plan = json.load(open(plan_path, encoding="utf-8"))
-    base = f"{plan['branch']}/{plan['semester']}/{plan['subject']}"
+    base = plan_base(plan)
     topics = [(u["slug"], t) for u in plan["units"] for t in u["topics"]]
     urls = {f"/{base}/{u}/{t['slug']}" for u, t in topics}
     seen, failed = set(), 0

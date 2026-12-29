@@ -1,0 +1,419 @@
+{
+  "year": "2nd year",
+  "sharedBranches": [
+    {
+      "branch": "aiml",
+      "branchTitle": "AIML"
+    },
+    {
+      "branch": "mining",
+      "branchTitle": "Mining"
+    },
+    {
+      "branch": "cse",
+      "branchTitle": "CSE"
+    }
+  ],
+  "subject": "managerial-economics",
+  "title": "Managerial Economics and Accountancy",
+  "conventions": "Use standard microeconomic, capital budgeting, and Indian double-entry accounting notation: price $P$, quantity demanded $Q_d$, quantity supplied $Q_s$, income $Y$, price/income/cross elasticity $E_p, E_y, E_c$, total/average/marginal product $TP, AP, MP$, fixed/variable/total cost $FC, VC, TC$, contribution $C$, P/V ratio, break-even point $BEP$, margin of safety $MS$, payback period $PB$, average rate of return $ARR$, net present value $NPV$, profitability index $PI$, and internal rate of return $IRR$. Use Indian Rupees ($\\text{₹}$) or Rs. as in the Osmania University syllabus and class notes, and follow standard debit/credit (Dr./Cr.) formats for Journal, Ledger, Cash Book, Trial Balance, and Final Accounts.",
+  "units": [
+    {
+      "slug": "unit-1",
+      "title": "Unit 1: Meaning, Nature, and Fundamental Concepts of Managerial Economics",
+      "topics": [
+        {
+          "slug": "nature-scope-and-usefulness",
+          "title": "Meaning, Nature, Scope, and Usefulness to Engineers",
+          "level": "major",
+          "covers": [
+            "Meaning and definitions of management and managerial economics (application of economic theory to business decision-making)",
+            "Nature of managerial economics (microeconomic, theory of the firm, prospective, bridge between theory and practice, science and art)",
+            "Scope and decision areas (demand analysis and forecasting, cost analysis with fixed/variable/semi-variable and free vs. economic goods, production decisions, pricing decisions, profit management, capital management)",
+            "Internal vs. external business problems",
+            "Usefulness of managerial economics to engineers across production, marketing, finance, administration, and project evaluation"
+          ],
+          "excludes": [
+            "Fundamental economic concepts such as scarcity, marginalism, opportunity cost, and discounting (see fundamental-economic-concepts)",
+            "Case study method and graphical resource-allocation case study (see case-study-and-resource-allocation)"
+          ]
+        },
+        {
+          "slug": "fundamental-economic-concepts",
+          "title": "Fundamental Concepts of Managerial Economics",
+          "level": "major",
+          "covers": [
+            "Scarcity and choice in resource allocation",
+            "Marginalism and the incremental concept (incremental cost vs. incremental revenue)",
+            "Equimarginalism principle (optimum allocation where VMP_a = VMP_b = VMP_c)",
+            "Opportunity cost concept with worked investment comparison example",
+            "Time perspective concept (short-run vs. long-run and seasonal investment decisions)",
+            "Discounting principle with present value formula P = A / (1 + i)^n and fixed-asset/project evaluation",
+            "Risk and uncertainty vs. certainty, and role of profits in business decisions"
+          ],
+          "excludes": [
+            "Scope and engineering usefulness overview (see nature-scope-and-usefulness)",
+            "Graphical two-machine case study (see case-study-and-resource-allocation)"
+          ]
+        },
+        {
+          "slug": "case-study-and-resource-allocation",
+          "title": "Case Study Method and Constrained Resource Allocation",
+          "level": "minor",
+          "covers": [
+            "Meaning and steps of the case study method in managerial economics",
+            "Worked graphical resource-allocation case study maximizing total revenue K = 25A + 20B across two machines x and y with hour constraints"
+          ],
+          "excludes": [
+            "Definitions of all fundamental concepts (see fundamental-economic-concepts)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-2",
+      "title": "Unit 2: Consumer Behavior, Demand, Supply, and Equilibrium",
+      "topics": [
+        {
+          "slug": "demand-and-law-of-demand",
+          "title": "Demand, Demand Curve, and Law of Demand",
+          "level": "major",
+          "covers": [
+            "Definition of demand (willingness, ability to pay, given price, time, and place)",
+            "Demand function D = f(a, b, c, ..., n) and ceteris paribus assumption",
+            "Demand schedule (tabular representation) and downward-sloping demand curve DD'",
+            "Law of Demand and reasons why the price demand curve slopes downward",
+            "Exceptions to the Law of Demand (Giffen goods, Veblen prestige goods, rare articles, special income groups, future price expectations, emergencies)"
+          ],
+          "excludes": [
+            "All 16 demand determinants and shift vs. movement (see determinants-of-demand)",
+            "Classification into price, income, and cross demand (see types-of-demand)"
+          ]
+        },
+        {
+          "slug": "determinants-of-demand",
+          "title": "Determinants of Demand",
+          "level": "major",
+          "covers": [
+            "All 16 determinants of demand from class notes (own price, prices of related goods, income, government policies, technology, market conditions, population, geography, tastes/fashion, climate, business policies, substitute discovery, seasons, income distribution, business conditions, savings)",
+            "Distinction between movement along the demand curve and shift of the demand curve"
+          ],
+          "excludes": [
+            "Law of Demand exceptions and downward-slope reasons (see demand-and-law-of-demand)",
+            "Elasticity formulas (see price-elasticity-of-demand and income-and-cross-elasticity)"
+          ]
+        },
+        {
+          "slug": "types-of-demand",
+          "title": "Types of Demand",
+          "level": "minor",
+          "covers": [
+            "Price demand (inverse relationship between own price and quantity demanded)",
+            "Income demand (superior/normal vs. inferior goods, and domestic/capital/industrial goods)",
+            "Cross demand (substitutes like tea and coffee vs. complements)"
+          ],
+          "excludes": [
+            "All 16 determinants of demand (see determinants-of-demand)",
+            "Elasticity degrees and numericals (see price-elasticity-of-demand and income-and-cross-elasticity)"
+          ]
+        },
+        {
+          "slug": "price-elasticity-of-demand",
+          "title": "Price Elasticity of Demand",
+          "level": "major",
+          "covers": [
+            "Concept of elasticity and pricing significance",
+            "Price elasticity of demand (E_p) percentage and proportionate formulas",
+            "Five degrees of price elasticity (unitary, relatively elastic, relatively inelastic, perfectly elastic, perfectly inelastic) with diagrams and examples",
+            "Worked numerical problems calculating E_p"
+          ],
+          "excludes": [
+            "Income elasticity and cross elasticity (see income-and-cross-elasticity)"
+          ]
+        },
+        {
+          "slug": "income-and-cross-elasticity",
+          "title": "Income and Cross Elasticity of Demand",
+          "level": "major",
+          "covers": [
+            "Income elasticity of demand (E_y) formula, five degrees, normal/luxury/necessity vs. inferior goods, and diagrams",
+            "Cross elasticity of demand (E_c) formula, five degrees, positive E_c for substitutes, negative E_c for complements, zero for unrelated goods",
+            "Worked numerical problems for E_y and E_c"
+          ],
+          "excludes": [
+            "Price elasticity of demand (see price-elasticity-of-demand)"
+          ]
+        },
+        {
+          "slug": "demand-forecasting",
+          "title": "Demand Forecasting Methods",
+          "level": "major",
+          "covers": [
+            "Meaning and business purpose of demand forecasting",
+            "Survey / interview method, expert opinion method, Delphi technique, and market test method",
+            "Moving average method with worked multi-month numerical problem"
+          ],
+          "excludes": [
+            "Elasticity measurement (see price-elasticity-of-demand)"
+          ]
+        },
+        {
+          "slug": "law-of-supply",
+          "title": "Law of Supply",
+          "level": "major",
+          "covers": [
+            "Meaning of supply and supply function S = f(a, b, c, ..., n)",
+            "Law of Supply, supply schedule, and upward-sloping supply curve",
+            "Determinants of supply (own price, huge demand and BOT projects, government policies, technology, geography, population)",
+            "Exceptions to the Law of Supply"
+          ],
+          "excludes": [
+            "Market equilibrium intersection (see consumer-and-market-equilibrium)"
+          ]
+        },
+        {
+          "slug": "consumer-and-market-equilibrium",
+          "title": "Consumer Behavior and Concept of Equilibrium",
+          "level": "major",
+          "covers": [
+            "Law of Diminishing Marginal Utility and consumer equilibrium (MU_x = P_x)",
+            "Market equilibrium where Q_d = Q_s, excess demand (shortage), excess supply (surplus), and demand/supply shifts",
+            "Worked linear Q_d and Q_s equilibrium numerical problem"
+          ],
+          "excludes": [
+            "Supply determinants and exceptions (see law-of-supply)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-3",
+      "title": "Unit 3: Theory of Production, Cost, Break-Even Analysis, and Markets",
+      "topics": [
+        {
+          "slug": "production-and-laws-of-production",
+          "title": "Production Function and Law of Variable Proportions",
+          "level": "major",
+          "covers": [
+            "Meaning of production, types of production (single-output, processing, multi-production), and raw material classifications (ubiquitous/localized, pure/weight-losing)",
+            "Factors of production and general production function Q = f(L, K, ...)",
+            "Law of Variable Proportions (short-run three stages of production with TP, AP, MP formulas, table, and diagram)",
+            "Cobb-Douglas production function and linear homogeneous production function (returns to scale)"
+          ],
+          "excludes": [
+            "Isoquants, isocost curves, producer equilibrium, and economies of scale (see isoquants-isocost-and-economies-of-scale)"
+          ]
+        },
+        {
+          "slug": "isoquants-isocost-and-economies-of-scale",
+          "title": "Isoquants, Isocost Curve, and Economies of Scale",
+          "level": "major",
+          "covers": [
+            "Isoquants (equal-product curves), Marginal Rate of Technical Substitution (MRTS), and properties of isoquants",
+            "Isocost line / curve (C = wL + rK) and slope",
+            "Equilibrium of the firm / producer equilibrium (tangency of isoquant and isocost MRTS_LK = w/r)",
+            "Internal and external economies and diseconomies of scale"
+          ],
+          "excludes": [
+            "Short-run three stages and Cobb-Douglas function (see production-and-laws-of-production)"
+          ]
+        },
+        {
+          "slug": "cost-and-revenue-concepts",
+          "title": "Cost of Production, Cost-Output Relationship, and Revenue",
+          "level": "major",
+          "covers": [
+            "Types of cost (fixed, variable, semi-variable, historical, opportunity, explicit, implicit, incremental, sunk)",
+            "Short-run cost-output relationship (TFC, TVC, TC, AFC, AVC, AC, MC curves and behavior) and long-run average cost (LAC) envelope",
+            "Concept of revenue (TR, AR, MR) under perfect competition and monopoly"
+          ],
+          "excludes": [
+            "Break-even analysis and CVP numericals (see break-even-analysis-and-cvp)"
+          ]
+        },
+        {
+          "slug": "break-even-analysis-and-cvp",
+          "title": "Break-Even Analysis and Cost-Volume-Profit Analysis",
+          "level": "major",
+          "covers": [
+            "Meaning, assumptions, and graphical break-even chart (BEP)",
+            "Core CVP formulas: Contribution, P/V Ratio (unit, total, and two-period change), BEP in units and rupees, Margin of Safety (units and rupees), and Sales for Desired Profit",
+            "Impact of changes in selling price, variable cost, fixed cost, and sales volume on P/V ratio, BEP, and Margin of Safety",
+            "Worked CVP numerical problems (single-period and two-period sales-profit)"
+          ],
+          "excludes": [
+            "General cost curves and revenue concepts (see cost-and-revenue-concepts)"
+          ]
+        },
+        {
+          "slug": "market-structures-and-pricing",
+          "title": "Market Structures and Price-Output Determination",
+          "level": "major",
+          "covers": [
+            "Classification of markets (Perfect Competition, Monopoly, Monopolistic Competition, Oligopoly / Duopoly)",
+            "Features of Perfect Competition and short-run / long-run price-output determination (industry demand-supply intersection and firm AR = MR = P = MC)",
+            "Features of Monopoly, nationalization/regulation concerns, and price-output determination (MR = MC with downward-sloping AR)"
+          ],
+          "excludes": [
+            "Break-even analysis (see break-even-analysis-and-cvp)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-4",
+      "title": "Unit 4: Capital Management and Capital Budgeting",
+      "topics": [
+        {
+          "slug": "capital-and-working-capital-management",
+          "title": "Capital, Fixed Capital, and Working Capital Management",
+          "level": "major",
+          "covers": [
+            "Meaning and significance of capital and types of capital (fixed, long-term, short-term, working capital)",
+            "Gross working capital vs. Net working capital, and permanent vs. seasonal working capital with examples",
+            "Determinants and estimation of fixed and working capital requirements with a worked working-capital estimation numerical"
+          ],
+          "excludes": [
+            "Internal/external sources and uses of funds (see sources-and-applications-of-funds)",
+            "Capital budgeting evaluation methods (see capital-budgeting-traditional-methods and capital-budgeting-discounted-cash-flow)"
+          ]
+        },
+        {
+          "slug": "sources-and-applications-of-funds",
+          "title": "Sources and Applications of Funds",
+          "level": "major",
+          "covers": [
+            "Meaning of funds and capital mobilization",
+            "Internal sources of funds (sale of unproductive assets, mortgaging assets, sale of unsold stocks, sale of investments, retained earnings)",
+            "External sources of funds (equity shares, preference shares, debentures, term deposits, financial institutions like IDBI/ICICI/IFC, commercial banks, hand loans)",
+            "Internal and external applications / usages of funds"
+          ],
+          "excludes": [
+            "Working capital estimation (see capital-and-working-capital-management)"
+          ]
+        },
+        {
+          "slug": "capital-budgeting-traditional-methods",
+          "title": "Capital Budgeting: Cash Flows and Traditional Methods",
+          "level": "major",
+          "covers": [
+            "Meaning and significance of capital budgeting",
+            "Converting Cash Flow Before Tax (CFBT) to Cash Flow After Tax (CFAT) using straight-line depreciation and tax rate",
+            "Payback Period (PB) for uniform and uneven cash flows with acceptance criteria and worked numericals",
+            "Average / Accounting Rate of Return (ARR) formula, acceptance criteria, and worked numericals"
+          ],
+          "excludes": [
+            "Discounted cash flow methods: NPV, PI, and IRR (see capital-budgeting-discounted-cash-flow)"
+          ]
+        },
+        {
+          "slug": "capital-budgeting-discounted-cash-flow",
+          "title": "Capital Budgeting: Discounted Cash Flow Methods",
+          "level": "major",
+          "covers": [
+            "Time value of money and discounting cash inflows using PV factors",
+            "Net Present Value (NPV) method including scrap/salvage value treatment and decision rule",
+            "Profitability Index (PI) formula and decision rule",
+            "Internal Rate of Return (IRR) trial-and-error bracketing and linear interpolation formula",
+            "Worked multi-method capital budgeting numericals (PB, ARR, NPV, PI, IRR)"
+          ],
+          "excludes": [
+            "Traditional non-discounted methods alone (see capital-budgeting-traditional-methods)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-5",
+      "title": "Unit 5: Book-Keeping, Final Accounts, and Financial Ratio Analysis",
+      "topics": [
+        {
+          "slug": "double-entry-concepts-and-conventions",
+          "title": "Double-Entry Book-Keeping, Concepts, and Conventions",
+          "level": "major",
+          "covers": [
+            "Users of accounting information (internal and external), branches of accounting (financial, cost, management), and systems (cash, mercantile, hybrid; single vs. double entry)",
+            "Accounting Concepts (Business Entity, Money Measurement, Cost, Objective Evidence, Realisation, Accrual, Matching, Dual Aspect, Going Concern, Accounting Period)",
+            "Accounting Conventions (Conservatism, Consistency, Full Disclosure, Materiality)",
+            "Fundamental/Golden Rules of Personal, Real, and Nominal accounts, and Capital vs. Revenue expenditure, income, profit, and loss"
+          ],
+          "excludes": [
+            "Journal, ledger posting, and trial balance problems (see journal-ledger-and-trial-balance)",
+            "Subsidiary books and cash books (see subsidiary-books-and-cash-books)"
+          ]
+        },
+        {
+          "slug": "journal-ledger-and-trial-balance",
+          "title": "Journal, Ledger Accounts, and Trial Balance",
+          "level": "major",
+          "covers": [
+            "Accounting lifecycle from source transactions to financial statements",
+            "Rules and format for passing Journal entries (cash vs. credit transactions, cheque/bank entries, asset purchases, compound trade/cash discount entries)",
+            "Posting Journal entries into individual Ledger accounts and balancing",
+            "Purpose, format, and preparation of a Trial Balance with worked Journal-to-Ledger example"
+          ],
+          "excludes": [
+            "Special subsidiary books and three-column cash book (see subsidiary-books-and-cash-books)",
+            "Trading, P&L, and Balance Sheet preparation (see final-accounts-with-adjustments)"
+          ]
+        },
+        {
+          "slug": "subsidiary-books-and-cash-books",
+          "title": "Subsidiary Books, Three-Column Cash Book, and Petty Cash Book",
+          "level": "major",
+          "covers": [
+            "Purpose and formats of Subsidiary Books (Purchases Book, Sales Book, Purchases Returns Book, Sales Returns Book, Bills Books)",
+            "Three-Column Cash Book (Discount, Cash, Bank) and all three Contra Entry rules (cash deposited, cash withdrawn for office use, cheque received and deposited later)",
+            "Analytical / Imprest Petty Cash Book with worked example"
+          ],
+          "excludes": [
+            "Bank reconciliation statement (see bank-reconciliation-statement)"
+          ]
+        },
+        {
+          "slug": "bank-reconciliation-statement",
+          "title": "Bank Reconciliation Statement",
+          "level": "major",
+          "covers": [
+            "Purpose of Bank Reconciliation Statement (BRS) and causes of discrepancy between Cash Book bank balance and Bank Pass Book",
+            "Step-by-step preparation starting from favourable or overdraft balance (cheques issued not presented, cheques deposited not cleared, bank charges, interest, direct deposits, dishonoured cheques)",
+            "Worked Bank Reconciliation Statement numerical problem"
+          ],
+          "excludes": [
+            "Three-column cash book preparation (see subsidiary-books-and-cash-books)"
+          ]
+        },
+        {
+          "slug": "final-accounts-with-adjustments",
+          "title": "Final Accounts with Simple Adjustments",
+          "level": "major",
+          "covers": [
+            "Trading Account format and direct expenses to compute Gross Profit / Gross Loss",
+            "Profit and Loss Account format (selling/distribution, administrative, financial, depreciation, extraordinary expenses and indirect incomes) to compute Net Profit / Net Loss",
+            "Balance Sheet classification of Liabilities and Assets (fixed, current, intangible, fictitious)",
+            "All standard adjustments (closing stock, outstanding/prepaid expenses, outstanding/advance income, depreciation, interest on capital/drawings, goods taken by owner, bad debts and provision for doubtful debts) with full worked problem"
+          ],
+          "excludes": [
+            "Trial balance and journal preparation (see journal-ledger-and-trial-balance)",
+            "Financial ratios (see financial-statement-ratio-analysis)"
+          ]
+        },
+        {
+          "slug": "financial-statement-ratio-analysis",
+          "title": "Analysis of Financial Statements through Ratios",
+          "level": "major",
+          "covers": [
+            "Meaning, importance, and classification of financial ratios",
+            "Liquidity ratios (Current Ratio, Quick / Acid-Test Ratio)",
+            "Profitability and Expense ratios (Gross Profit, Net Profit, Operating, Operating Expense, Selling, Administrative, Financial Expense ratios)",
+            "Turnover / Activity ratios (Stock Turnover, Debtors Turnover & collection period, Creditors Turnover & payment period, Fixed/Total/Working Capital Turnover ratios)",
+            "Worked ratio analysis problem from Trading and P&L / Balance Sheet data"
+          ],
+          "excludes": [
+            "Preparation of Final Accounts (see final-accounts-with-adjustments)"
+          ]
+        }
+      ]
+    }
+  ]
+}

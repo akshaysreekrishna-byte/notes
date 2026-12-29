@@ -1,0 +1,205 @@
+---
+title: "Capital Budgeting: Cash Flows and Traditional Methods"
+description: "How to convert CFBT to CFAT and evaluate capital projects using Payback Period and Average Rate of Return."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Engineers decide whether to buy machinery, automate lines, or expand capacity. Because these projects lock up large [capital](../capital-and-working-capital-management/) outlays and [funds](../sources-and-applications-of-funds/) for years, errors are costly to reverse. Capital budgeting ranks proposals and filters out unprofitable investments before cash is committed.
+
+:::note[Definition]
+**Capital budgeting** is evaluating and selecting long-term fixed-asset investments whose returns extend beyond one year.
+:::
+
+Techniques fall into two groups: **traditional (non-discounted) methods**, which ignore the [discounting principle](../../unit-1/fundamental-economic-concepts/), and [discounted cash flow methods](../capital-budgeting-discounted-cash-flow/), which adjust future inflows for time value.
+
+## Converting CFBT to CFAT
+
+Proposals often report **Cash Flow Before Tax** ($CFBT$), the operating cash surplus before depreciation and tax. Decisions require **Cash Flow After Tax** ($CFAT$) because tax drains cash while depreciation is a non-cash shield that lowers taxable profit without cash outflow.
+
+```mermaid
+flowchart LR
+    A["CFBT"] --> B["Less: Depreciation"]
+    B --> C["EBT (Taxable)"]
+    C --> D["Less: Tax"]
+    D --> E["PAT"]
+    E --> F["Add: Depreciation"]
+    F --> G["CFAT"]
+```
+
+Convert annual $CFBT$ to $CFAT$ under straight-line depreciation in four steps:
+
+1. **Compute annual depreciation:** $\text{Depreciation} = \frac{\text{Cost} - \text{Salvage Value}}{\text{Life}}$.
+2. **Find taxable profit ($EBT$):** subtract depreciation so $\text{EBT} = CFBT - \text{Depreciation}$.
+3. **Subtract income tax:** apply tax rate $t$ to positive $EBT$ ($\text{Tax} = \text{EBT} \times t$), giving $PAT = \text{EBT} - \text{Tax}$.
+4. **Add back depreciation:** restore the non-cash charge to obtain $CFAT = PAT + \text{Depreciation}$.
+
+<WorkedExample title="Worked example: CFBT to CFAT conversion (Welding Machine)">
+  <p slot="problem">A welding machine costs ₹50,000, lasts 5 years with zero salvage value, uses straight-line depreciation, and faces a 35% tax rate. Given Years 1–5 CFBT of ₹10,000, ₹10,692, ₹12,769, ₹13,462, and ₹20,385, find annual CFAT.</p>
+
+  Annual depreciation is $\frac{50{,}000 - 0}{5} = \text{₹}10{,}000$.
+
+  | Year | CFBT (₹) | Dep (₹) | EBT (₹) | Tax 35% (₹) | PAT (₹) | + Dep (₹) | CFAT (₹) |
+  |---|---|---|---|---|---|---|---|
+  | 1 | 10,000 | 10,000 | 0 | 0 | 0 | 10,000 | 10,000 |
+  | 2 | 10,692 | 10,000 | 692 | 242 | 450 | 10,000 | 10,450 |
+  | 3 | 12,769 | 10,000 | 2,769 | 969 | 1,800 | 10,000 | 11,800 |
+  | 4 | 13,462 | 10,000 | 3,462 | 1,211 | 2,251 | 10,000 | 12,251 |
+  | 5 | 20,385 | 10,000 | 10,385 | 3,634 | 6,751 | 10,000 | 16,751 |
+
+  **Answer:** Total $PAT = \text{₹}11{,}252$ and total $CFAT = \text{₹}61{,}252$ (class rounding).
+</WorkedExample>
+
+## Payback Period
+
+The **Payback Period** ($PB$) is the number of years required for cumulative $CFAT$ to recover the initial outlay. Firms facing tight liquidity favor shorter payback periods.
+
+- **Uniform cash inflows:** divide initial outlay by the constant annual inflow:
+  $$PB = \frac{\text{Initial Investment}}{\text{Annual Cash Inflow}}$$
+- **Uneven cash inflows:** accumulate $CFAT$ until year $N$, the last year before full recovery, then add the fractional recovery from year $N+1$:
+  $$PB = N + \frac{\text{Initial Investment} - \text{Cumulative CFAT at Year } N}{\text{CFAT in Year } (N + 1)}$$
+- **Acceptance criteria:** accept if $PB$ does not exceed the management cut-off; among competing proposals, choose the **lowest** $PB$.
+
+<WorkedExample title="Worked example: PB for uniform and uneven cash flows">
+  <p slot="problem">Part A: ₹1,00,000 outlay earns ₹25,000 yearly for 5 years. Part B: ₹1,00,000 outlay earns ₹30,000, ₹35,000, ₹40,000, ₹30,000, and ₹50,000 in Years 1–5. Find PB for each.</p>
+
+  **Part A (Uniform):** $PB = \frac{1{,}00{,}000}{25{,}000} = 4\text{ years}$.
+
+  **Part B (Uneven):** Cumulative inflows reach ₹30,000 (Year 1), ₹65,000 (Year 2), and ₹1,05,000 (Year 3). Thus $N = 2$ with ₹35,000 remaining:
+  $$PB = 2 + \frac{35{,}000}{40{,}000} = 2.875\text{ years}$$
+
+  **Answer:** Part A takes $4\text{ years}$; Part B takes $2.875\text{ years}$ (2 years 10.5 months), so Part B wins.
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not state fractional $PB$ directly as months, and check division carefully: $2 + \frac{35{,}000}{40{,}000} = 2.875\text{ years}$, not $2.57\text{ months}$. Also note that $PB$ ignores inflows after payback.
+:::
+
+## Average Rate of Return
+
+The **Average Rate of Return** ($ARR$) expresses average annual return as a percentage of investment across the asset's full life. Two formula conventions appear in exams, so state which one you apply:
+
+1. **Standard accounting convention:** divides average Profit After Tax ($\overline{PAT}$) by average book investment:
+   $$ARR_{\text{std}} = \frac{\text{Average Annual } PAT}{\text{Average Investment}} \times 100, \qquad \text{Average Investment} = \frac{\text{Initial Investment} + \text{Salvage Value}}{2}$$
+2. **Class-notes convention:** divides average $CFAT$ by initial investment divided by project life:
+   $$ARR_{\text{class}} = \frac{\text{Average Annual } CFAT}{\text{Initial Investment} / \text{Life}} \times 100$$
+
+- **Acceptance criteria:** accept if $ARR$ meets the target minimum rate; among alternatives, accept the **highest** $ARR$.
+
+<WorkedExample title="Worked example: ARR and PB on the Welding Machine">
+  <p slot="problem">For the Welding Machine (cost ₹50,000, 5 years, zero salvage, total PAT ₹11,252, total CFAT ₹61,252), compute PB and both ARR measures.</p>
+
+  **Payback Period:** Cumulative $CFAT$ is ₹44,501 in Year 4 and ₹61,252 in Year 5:
+  $$PB = 4 + \frac{50{,}000 - 44{,}501}{16{,}751} = 4.33\text{ years}$$
+
+  **ARR (Class-notes):** $\overline{CFAT} = \frac{61{,}252}{5} = \text{₹}12{,}250.4$ and $\frac{\text{Investment}}{\text{Life}} = \frac{50{,}000}{5} = \text{₹}10{,}000$:
+  $$ARR_{\text{class}} = \frac{12{,}250.4}{10{,}000} \times 100 = 122.5\%$$
+
+  **ARR (Standard):** $\overline{PAT} = \frac{11{,}252}{5} = \text{₹}2{,}250.4$ and Average Investment $= \frac{50{,}000}{2} = \text{₹}25{,}000$:
+  $$ARR_{\text{std}} = \frac{2{,}250.4}{25{,}000} \times 100 = 9.00\%$$
+</WorkedExample>
+
+| Method | Basis used | Decision rule | Key limitation |
+|---|---|---|---|
+| Payback Period | Cumulative $CFAT$ | Accept lowest $PB$ | Ignores post-payback inflows |
+| Standard $ARR$ | Average $PAT$ | Accept highest $ARR$ | Ignores cash timing and liquidity |
+
+<QuickCheck items={[
+  { q: 'Why is depreciation subtracted before tax and added back to get CFAT?', a: 'Depreciation lowers taxable profit and tax paid, then is added back to PAT because it is a non-cash expense.' },
+  { q: 'Which project wins under the Payback Period criterion?', a: 'The project with the shortest payback period within the firm cut-off.' },
+  { q: 'How do standard ARR and class-notes ARR differ?', a: 'Standard ARR divides average PAT by half of initial plus salvage value; class ARR divides average CFAT by Investment over Life.' },
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 9 question(s)</summary>
+
+**Q1(d)** · <span class="pyq-badge short">2 marks</span> · <span class="pyq-badge hot">Asked 2 times</span> Jun/Jul 2026, Main (Civil, Mech, CSE), May 2026, Class Test-II (CSE)
+
+What is working capital ?
+
+**Q6** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+The cost of the project is Rs.1,00,000 which has an expected life of 5 years with zero salvage value. The cash flows for the 5 years where as follows. You are required to calculate 1) Payback period 2) ARR 3) Net present value 4) Profitability index. The expected rate of return is 10%
+
+| Year | Cash Inflows | PV factory 10 % |
+|---|---|---|
+| 1 | Rs.40,000 | .909 |
+| 2 | Rs.35,000 | .823 |
+| 3 | Rs.30,000 | .753 |
+| 4 | Rs.50,000 | .683 |
+| 5 | Rs.45,000 | .621 |
+
+**Q5** · <span class="pyq-badge long">12 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Calculate NPV and Profitability Index for the following Proposal When the discount Rate is 12%.
+
+Details of the Proposal:
+- Investment: Rs.30,000
+- Scrap value: Rs.2,000
+- Life of Investment: 5 years
+
+| Year | Cash-inflow after taxes |
+|---|---|
+| 1 | 20,000 |
+| 2 | 10,000 |
+| 3 | 5,000 |
+| 4 | 3,000 |
+| 5 | 20,000 |
+
+The above cash inflows are after depreciation and after taxes.
+
+Note: PV at 12% are 0.893, 0.797, 0.712, 0.636, 0.567.
+
+**Q2** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+What do you mean by funds? How funds are generated and their usages.
+
+**Q4** · <span class="pyq-badge long">10 marks</span> · May 2026, Class Test-II (CSE)
+
+A firm is planning to invest in a project you are required to calculate payback period and net present value the companies required rate of return is 10% the initial investment is Rs.50,000 and expected life 5 years the net cash flows after taxes as follows:
+
+| Year | Cash in flows (Rs. ) | Factor Value at 10 % |
+|---|---|---|
+| 1. | 14,000 | 0.909 |
+| 2. | 16,000 | 0.826 |
+| 3. | 18,000 | 0.751 |
+| 4. | 20,000 | 0.683 |
+| 5. | 25,000 | 0.621 |
+
+**Q3** · <span class="pyq-badge long">10 marks</span> · June 2025, Class Test-II (CSE)
+
+Calculate Payback Period and NPV for the following Proposal
+Initial Investment (Rs.)1,00,000, , Life of Investment- 5 years
+
+| YEAR | Proposal |
+|---|---|
+| 1 | 40,000 |
+| 2 | 30,000 |
+| 3 | 30,000 |
+| 4 | 40,000 |
+| 5 | 35,000 |
+
+Note: PV at 10% are 0.909, 0.826, 0.751, 0.683, 0.621
+
+Above cash- inflows after depreciation and after taxes.
+
+**Q1(c)** · <span class="pyq-badge short">2 marks</span> · May 2026, Class Test-II (CSE)
+
+Explain different types of capital?
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Restate the seasonal working capital along with a suitable example.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · June 2025, Class Test-II (CSE)
+
+Differentiate between Gross working capital and Net working capital.
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}

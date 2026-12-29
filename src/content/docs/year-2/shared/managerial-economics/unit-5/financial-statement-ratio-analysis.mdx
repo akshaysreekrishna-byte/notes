@@ -1,0 +1,159 @@
+---
+title: "Analysis of Financial Statements through Ratios"
+description: "Liquidity, profitability, expense, and turnover ratios used to evaluate financial performance from Final Accounts."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Raw rupee totals in [Final Accounts](../final-accounts-with-adjustments/) show profit or asset size in isolation, not whether performance is strong relative to sales or capital. Ratio analysis expresses one accounting figure in relation to another as a pure ratio, percentage, or turnover rate. Comparing ratios across periods or industry benchmarks reveals short-term solvency, cost control, asset efficiency, and profitability.
+
+:::note[Definition]
+**Financial ratio analysis** relates items from the Trading Account, Profit and Loss Account, and Balance Sheet to assess **liquidity**, **profitability**, **expenses**, and **turnover (activity)**.
+:::
+
+## Liquidity Ratios
+
+Liquidity ratios test whether a firm can pay short-term debts within one year without selling fixed assets. Two ratios are used because stock and prepaid expenses do not turn into cash immediately.
+
+$$
+\text{Current Ratio} = \frac{\text{Current Assets}}{\text{Current Liabilities}}, \qquad \text{Quick (Acid-Test) Ratio} = \frac{\text{Quick Assets}}{\text{Current Liabilities}}
+$$
+
+Here, $\text{Quick Assets} = \text{Current Assets} - \text{Closing Stock}$ (and deducts **Prepaid Expenses** when present). Standard benchmarks are $2:1$ for the Current Ratio and $1:1$ for the Quick Ratio; values below $1:1$ signal cash-flow stress.
+
+| Current Assets (8) | Current Liabilities (6) |
+|---|---|
+| Sundry debtors | Sundry creditors |
+| Bills receivable | Bills payable |
+| Short-term investments | Short-term loans |
+| Cash in hand | Bank overdraft |
+| Cash at bank | Outstanding expenses |
+| Closing stock | Advance income receipts |
+| Prepaid expenses | — |
+| Outstanding incomes | — |
+
+## Profitability and Expense Ratios
+
+Profitability and expense ratios express Trading and Profit and Loss items as a percentage of **Net Sales** ($\text{Sales} - \text{Sales Returns}$).
+
+| Ratio | Formula |
+|---|---|
+| Gross Profit Ratio | $\frac{\text{Gross Profit}}{\text{Net Sales}} \times 100$ |
+| Net Profit Ratio | $\frac{\text{Net Profit}}{\text{Net Sales}} \times 100$ |
+| Operating Ratio | $\frac{\text{COGS} + \text{Operating Expenses}}{\text{Net Sales}} \times 100$ |
+| Operating Exp. Ratio | $\frac{\text{Operating Expenses}}{\text{Net Sales}} \times 100$ |
+| Selling Exp. Ratio | $\frac{\text{Selling Expenses}}{\text{Net Sales}} \times 100$ |
+| Admin. Exp. Ratio | $\frac{\text{Administrative Expenses}}{\text{Net Sales}} \times 100$ |
+| Financial Exp. Ratio | $\frac{\text{Financial Expenses}}{\text{Net Sales}} \times 100$ |
+| General Exp. Ratio | $\frac{\text{General Expenses}}{\text{Net Sales}} \times 100$ |
+
+Compute Cost of Goods Sold (COGS) and Operating Expenses before finding the Operating Ratio, excluding non-operating items like loss by fire or land compensation:
+
+$$
+\text{COGS} = \text{Net Sales} - \text{Gross Profit}, \qquad \text{Operating Expenses} = \text{Selling \& Dist.} + \text{Admin.} + \text{Financial} + \text{General}
+$$
+
+## Turnover and Activity Ratios
+
+Turnover ratios measure how many **times** a year stock, receivables, payables, or assets cycle through operations. Use the simple average of opening and closing balances when both are given; if only one figure is given, use it directly.
+
+| Turnover Ratio | Formula |
+|---|---|
+| Stock Turnover | $\frac{\text{COGS}}{\text{Average Stock}}$ |
+| Debtors Turnover | $\frac{\text{Net Credit Sales}}{\text{Average Debtors}}$ |
+| Debt Collection | $\frac{12\text{ months}}{\text{Debtors Turnover Ratio}}$ |
+| Creditors Turnover | $\frac{\text{Net Credit Purchases}}{\text{Average Creditors}}$ |
+| Avg. Payment Period | $\frac{12\text{ months}}{\text{Creditors Turnover Ratio}}$ |
+| Fixed Assets Turnover | $\frac{\text{COGS}}{\text{Average Fixed Assets}}$ |
+| Total Assets Turnover | $\frac{\text{COGS}}{\text{Average Total Assets}}$ |
+| Capital Turnover | $\frac{\text{COGS}}{\text{Average Capital Employed}}$ |
+| Working Cap. Turnover | $\frac{\text{COGS}}{\text{Net Working Capital}}$ |
+| Current Assets Turn. | $\frac{\text{COGS}}{\text{Average Current Assets}}$ |
+
+Debtors and Creditors Turnover use **Net Credit Sales** and **Net Credit Purchases**, whereas Stock and asset turnover ratios use **COGS** to measure utilization on a uniform cost basis. Here $\text{Net Working Capital} = \text{Current Assets} - \text{Current Liabilities}$ (see [Working Capital Management](../../unit-4/capital-and-working-capital-management/)).
+
+## Worked Ratio Analysis Problem
+
+Exam numericals typically give a Trading and Profit and Loss Account and ask for profitability, expense, and stock turnover ratios. Separate direct costs, operating expenses, and non-operating items first.
+
+<WorkedExample title="Worked example: Alpha Manufacturing Company Limited">
+  <p slot="problem">From Alpha Manufacturing Co. Ltd.'s accounts for the year ended 31-03-2022, find (1) Gross Profit Ratio, (2) Stock Turnover Ratio, (3) Net Profit Ratio, (4) Operating Ratio, and (5) Expense Ratios. Trading A/c Dr.: Opening stock ₹26,000; Purchases ₹80,000; Wages ₹24,000; Manufacturing exp. ₹16,000; Gross Profit ₹52,000. Cr.: Sales ₹1,60,000; Closing stock ₹38,000 (Total ₹1,98,000). P&amp;L A/c Dr.: Selling &amp; dist. exp. ₹4,000; Administrative exp. ₹22,800; Loss by fire ₹800; General exp. ₹1,200; Net Profit ₹28,000. Cr.: Gross Profit ₹52,000; Land compensation ₹4,800 (Total ₹56,800).</p>
+
+  **Step 1. Gross Profit Ratio:**
+  $$\frac{52,000}{1,60,000} \times 100 = 32.5\%$$
+
+  **Step 2. Stock Turnover Ratio:** $\text{COGS} = 1,60,000 - 52,000 = ₹1,08,000$; $\text{Average Stock} = \frac{26,000 + 38,000}{2} = ₹32,000$.
+  $$\frac{1,08,000}{32,000} = 3.375\text{ times}$$
+
+  **Step 3. Net Profit Ratio:**
+  $$\frac{28,000}{1,60,000} \times 100 = 17.5\%$$
+
+  **Step 4. Operating Ratio:** Exclude Loss by fire (₹800). $\text{Operating Expenses} = 4,000 + 22,800 + 1,200 = ₹28,000$.
+  $$\frac{1,08,000 + 28,000}{1,60,000} \times 100 = 85\%$$
+
+  **Step 5. Expense Ratios:**
+  - **Selling Exp. Ratio:** $\frac{4,000}{1,60,000} \times 100 = 2.5\%$
+  - **Admin. Exp. Ratio:** $\frac{22,800}{1,60,000} \times 100 = 14.25\%$
+  - **General Exp. Ratio:** $\frac{1,200}{1,60,000} \times 100 = 0.75\%$
+</WorkedExample>
+
+:::caution[Common mistake]
+Students often include non-operating **loss by fire** in Operating Expenses, confuse **Operating Ratio** ($85\%$) with **Operating Expenses Ratio** ($17.5\%$), or divide Sales instead of COGS in Stock Turnover Ratio.
+:::
+
+<QuickCheck items={[
+  { q: 'Why are closing stock and prepaid expenses excluded from Quick Assets?', a: 'Stock takes time to sell and prepaid expenses are already spent services, so neither pays immediate debts.' },
+  { q: 'If Net Sales are ₹1,60,000 and Gross Profit is ₹52,000, what is COGS?', a: 'COGS equals Net Sales minus Gross Profit, which is ₹1,08,000.' },
+  { q: 'Why is Loss by fire omitted from the Operating Ratio?', a: 'It is an extraordinary non-operating loss rather than a recurring operating cost.' }
+]} />
+
+{/* pyqs:start */}
+## Previous year questions from this unit
+
+<details>
+<summary>Show 5 question(s)</summary>
+
+**Q7** · <span class="pyq-badge long">12 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+From the following information you are required to pass the journal entries and post them in individual ledger accounts.
+- Mohan started business with cash Rs. 5,00,000
+- Purchase goods by cash Rs. 40,000
+- Purchase goods from Gopal Rs.4,00,000
+- Sold goods for cash is Rs. 30,000
+- Sold goods to Raja Babu Rs. 2,00,000
+- Paid for salaries is Rs.20,000 by check
+- Received commission Rs. 5,000
+- paid rent Rs.20,0000 by check
+- Amount paid to Gopal on full settlement of Rs.4,00,0000 Discount received is 10%
+- Amount received from Raja Babu on full settlement of account discount allowed is Rs.5,000
+
+**Q7(a)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Journalise the following transactions in the books of Amrutha. 2012
+- Jan 1 Amrutha commenced business with cash Rs.50,000
+- Jan 2 Purchased goods for cash Rs.10,000
+- Jan 3 Purchased goods from Mohan Rs.6,000
+- Jan 7 Paid into bank Rs.5,000
+- Jan 10 Purchased furniture Rs.2000
+- Jan 20 Sold goods to Suresh on credit Rs.5,000
+- Jan 25 Cash sales Rs. 3,500
+- Jan 26 Paid to Mohan on account Rs.3,000
+- Jan 31 Paid salaries Rs.2,800
+
+**Q7(b)** · <span class="pyq-badge medium">6 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+Examine the conventions of accountancy in detail.
+
+**Q1(e)** · <span class="pyq-badge short">2 marks</span> · Jun/Jul 2026, Main (Civil, Mech, CSE)
+
+What is business entity concept ?
+
+**Q1(f)** · <span class="pyq-badge short">2 marks</span> · July 2025, Main (Mech, CSE, Mining)
+
+What is a Journal?
+
+</details>
+
+[Open the unit PYQ page with answers](../pyqs/)
+{/* pyqs:end */}
