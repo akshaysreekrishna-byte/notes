@@ -32,6 +32,6 @@ $$
 
 If $MRTS_{LK} > w/r$, then $MP_L/w > MP_K/r$, meaning an extra rupee spent on labour yields more output than on capital, so the firm hires more $L$ and less $K$ until equality holds. Conversely, if $MRTS_{LK} < w/r$, it substitutes capital for labour. Lower isoquants like $IQ_1$ give less output for budget $C$, while higher ones like $IQ_3$ exceed the budget.
 
-**Example.** Suppose a plant faces $w = \text{₹}200$ and $r = \text{₹}400$, with $MP_L = 12$ and $MP_K = 16$. Since $MRTS_{LK} = 12/16 = 0.75 > w/r = 200/400 = 0.5$, labour yields $0.06$ units per rupee against $0.04$ for capital. The firm replaces capital with labour until tangency, say at $(L^* = 20, K^* = 10)$, giving minimum cost $C = 200(20) + 400(10) = \text{₹}8{,}000$.
+**Example.** Suppose a plant faces $w = \text{Rs.\ }200$ and $r = \text{Rs.\ }400$, with $MP_L = 12$ and $MP_K = 16$. Since $MRTS_{LK} = 12/16 = 0.75 > w/r = 200/400 = 0.5$, labour yields $0.06$ units per rupee against $0.04$ for capital. The firm replaces capital with labour until tangency, say at $(L^* = 20, K^* = 10)$, giving minimum cost $C = 200(20) + 400(10) = \text{Rs.\ }8{,}000$.
 
 **Conclusion.** Pairing isoquants with isocost lines identifies the unique tangency point where a firm produces a target output at minimum total cost.

@@ -63,7 +63,7 @@ $$
 | 4 | 50,000 | 1,55,000 |
 | 5 | 45,000 | 2,00,000 |
 
-By the end of Year 2 ($N = 2$), ₹75,000 has been recovered. The remaining balance is $\text{₹}1{,}00{,}000 - \text{₹}75{,}000 = \text{₹}25{,}000$, which is recovered from Year 3's cash inflow of ₹30,000:
+By the end of Year 2 ($N = 2$), ₹75,000 has been recovered. The remaining balance is $\text{Rs.\ }1{,}00{,}000 - \text{Rs.\ }75{,}000 = \text{Rs.\ }25{,}000$, which is recovered from Year 3's cash inflow of ₹30,000:
 
 $$
 PB = 2 + \frac{25{,}000}{30{,}000} = 2 + 0.8333 = 2.833\text{ years}
@@ -77,18 +77,18 @@ Converting the decimal fraction to months gives $0.8333 \times 12 = 10\text{ mon
 The Average Rate of Return expresses average annual return as a percentage of investment. Total cash inflows over 5 years equal ₹2,00,000, so the average annual cash inflow is:
 
 $$
-\text{Average Annual Cash Inflow} = \frac{\text{₹}2{,}00{,}000}{5} = \text{₹}40{,}000
+\text{Average Annual Cash Inflow} = \frac{\text{Rs.\ }2{,}00{,}000}{5} = \text{Rs.\ }40{,}000
 $$
 
-With zero salvage value, annual straight-line depreciation is $\frac{\text{₹}1{,}00{,}000 - 0}{5} = \text{₹}20{,}000$. Two investment-base conventions appear in unit notes, so both are reported below:
+With zero salvage value, annual straight-line depreciation is $\frac{\text{Rs.\ }1{,}00{,}000 - 0}{5} = \text{Rs.\ }20{,}000$. Two investment-base conventions appear in unit notes, so both are reported below:
 
-- **Class-notes convention:** Uses $\text{Average Investment} = \frac{\text{Cost}}{\text{Life}} = \frac{\text{₹}1{,}00{,}000}{5} = \text{₹}20{,}000$ and average $CFAT = \text{₹}40{,}000$:
+- **Class-notes convention:** Uses $\text{Average Investment} = \frac{\text{Cost}}{\text{Life}} = \frac{\text{Rs.\ }1{,}00{,}000}{5} = \text{Rs.\ }20{,}000$ and average $CFAT = \text{Rs.\ }40{,}000$:
 
 $$
 ARR_{\text{class}} = \frac{\text{Average Annual } CFAT}{\text{Initial Investment} / \text{Life}} \times 100 = \frac{40{,}000}{20{,}000} \times 100 = 200\%
 $$
 
-- **Standard accounting convention:** Uses $\text{Average Investment} = \frac{\text{Cost} + \text{Salvage}}{2} = \frac{\text{₹}1{,}00{,}000 + 0}{2} = \text{₹}50{,}000$. Evaluating on average cash inflows gives $\frac{40{,}000}{50{,}000} \times 100 = 80\%$. Deducting annual depreciation (₹20,000) from average $CFAT$ to obtain average accounting Profit After Tax ($\overline{PAT} = \text{₹}40{,}000 - \text{₹}20{,}000 = \text{₹}20{,}000$) yields the standard accounting $ARR$:
+- **Standard accounting convention:** Uses $\text{Average Investment} = \frac{\text{Cost} + \text{Salvage}}{2} = \frac{\text{Rs.\ }1{,}00{,}000 + 0}{2} = \text{Rs.\ }50{,}000$. Evaluating on average cash inflows gives $\frac{40{,}000}{50{,}000} \times 100 = 80\%$. Deducting annual depreciation (₹20,000) from average $CFAT$ to obtain average accounting Profit After Tax ($\overline{PAT} = \text{Rs.\ }40{,}000 - \text{Rs.\ }20{,}000 = \text{Rs.\ }20{,}000$) yields the standard accounting $ARR$:
 
 $$
 ARR_{\text{std}} = \frac{\text{Average Annual } PAT}{\text{Average Investment}} \times 100 = \frac{20{,}000}{50{,}000} \times 100 = 40\%
@@ -105,11 +105,11 @@ $$
 
 Under the $NPV$ decision rule, an independent project is accepted if $NPV > 0$ and rejected if $NPV < 0$. Using the exact printed $10\%$ PV factors, each year's discounted cash inflow is:
 
-- Year 1: $\text{₹}40{,}000 \times 0.909 = \text{₹}36{,}360$
-- Year 2: $\text{₹}35{,}000 \times 0.823 = \text{₹}28{,}805$
-- Year 3: $\text{₹}30{,}000 \times 0.753 = \text{₹}22{,}590$
-- Year 4: $\text{₹}50{,}000 \times 0.683 = \text{₹}34{,}150$
-- Year 5: $\text{₹}45{,}000 \times 0.621 = \text{₹}27{,}945$
+- Year 1: $\text{Rs.\ }40{,}000 \times 0.909 = \text{Rs.\ }36{,}360$
+- Year 2: $\text{Rs.\ }35{,}000 \times 0.823 = \text{Rs.\ }28{,}805$
+- Year 3: $\text{Rs.\ }30{,}000 \times 0.753 = \text{Rs.\ }22{,}590$
+- Year 4: $\text{Rs.\ }50{,}000 \times 0.683 = \text{Rs.\ }34{,}150$
+- Year 5: $\text{Rs.\ }45{,}000 \times 0.621 = \text{Rs.\ }27{,}945$
 
 | Year | Cash Inflow (₹) | Printed PV Factor (10%) | Present Value (₹) |
 |---|---|---|---|
@@ -120,10 +120,10 @@ Under the $NPV$ decision rule, an independent project is accepted if $NPV > 0$ a
 | 5 | 45,000 | 0.621 | 27,945 |
 | **Total** | **2,00,000** | | **1,49,850** |
 
-Subtracting the initial outlay ($PV_{\text{out}} = \text{₹}1{,}00{,}000$) from $PV_{\text{in}} = \text{₹}1{,}49{,}850$:
+Subtracting the initial outlay ($PV_{\text{out}} = \text{Rs.\ }1{,}00{,}000$) from $PV_{\text{in}} = \text{Rs.\ }1{,}49{,}850$:
 
 $$
-NPV = \text{₹}1{,}49{,}850 - \text{₹}1{,}00{,}000 = \text{₹}49{,}850
+NPV = \text{Rs.\ }1{,}49{,}850 - \text{Rs.\ }1{,}00{,}000 = \text{Rs.\ }49{,}850
 $$
 
 **Net Present Value ($NPV$) = ₹49,850.**
@@ -132,7 +132,7 @@ $$
 The **Profitability Index** (benefit-cost ratio) expresses the present value earned per rupee of initial investment, making it suitable for ranking proposals of different outlay sizes:
 
 $$
-PI = \frac{PV_{\text{in}}}{PV_{\text{out}}} = \frac{\text{₹}1{,}49{,}850}{\text{₹}1{,}00{,}000} = 1.4985 \approx 1.499
+PI = \frac{PV_{\text{in}}}{PV_{\text{out}}} = \frac{\text{Rs.\ }1{,}49{,}850}{\text{Rs.\ }1{,}00{,}000} = 1.4985 \approx 1.499
 $$
 
 Under the $PI$ decision rule, a project is accepted when $PI \ge 1$ and rejected when $PI < 1$.
@@ -325,12 +325,12 @@ Note: PV at 12% are 0.893, 0.797, 0.712, 0.636, 0.567.
 To evaluate whether the investment proposal is financially viable at a $12\%$ required discount rate, two discounted cash flow ($DCF$) techniques from capital budgeting are applied: **Net Present Value** ($NPV$) and **Profitability Index** ($PI$). Unlike traditional measures such as Payback Period, both methods account for the time value of money by converting future cash inflows into today's rupees.
 
 **Given data and cash-flow treatment.**
-The proposal requires an initial cash outlay of $I_0 = \text{₹}30{,}000$, has an expected economic life of $n = 5\text{ years}$, and carries a terminal scrap value of $S = \text{₹}2{,}000$ at the end of Year 5. The discount rate is $r = 12\%$, with given Present Value Factors ($PVF$) of $0.893$, $0.797$, $0.712$, $0.636$, and $0.567$ for Years 1 to 5.
+The proposal requires an initial cash outlay of $I_0 = \text{Rs.\ }30{,}000$, has an expected economic life of $n = 5\text{ years}$, and carries a terminal scrap value of $S = \text{Rs.\ }2{,}000$ at the end of Year 5. The discount rate is $r = 12\%$, with given Present Value Factors ($PVF$) of $0.893$, $0.797$, $0.712$, $0.636$, and $0.567$ for Years 1 to 5.
 
 Because the annual cash inflows are stated as **cash inflows after depreciation and after taxes** ($CFAT$), the non-cash depreciation tax shield and income tax liabilities are already incorporated into each year's figure. No further tax or depreciation adjustment is required before discounting. However, the terminal scrap value of ₹2,000 represents an additional real cash inflow recovered when the asset is disposed of at the end of Year 5. Therefore, the total Year 5 cash inflow used for discounting is:
 
 $$
-\text{Year 5 Total Cash Inflow} = \text{₹}20{,}000 + \text{₹}2{,}000 = \text{₹}22{,}000
+\text{Year 5 Total Cash Inflow} = \text{Rs.\ }20{,}000 + \text{Rs.\ }2{,}000 = \text{Rs.\ }22{,}000
 $$
 
 **Formulas and acceptance criteria.**
@@ -359,14 +359,14 @@ $$
 **Step 1: Present value of cash inflows.**
 Multiplying each year's cash inflow (including the ₹2,000 scrap recovery in Year 5) by the $12\%$ present value factor gives the discounted cash inflows:
 
-- Year 1: $\text{₹}20{,}000 \times 0.893 = \text{₹}17{,}860$
-- Year 2: $\text{₹}10{,}000 \times 0.797 = \text{₹}7{,}970$
-- Year 3: $\text{₹}5{,}000 \times 0.712 = \text{₹}3{,}560$
-- Year 4: $\text{₹}3{,}000 \times 0.636 = \text{₹}1{,}908$
-- Year 5 (operating inflow): $\text{₹}20{,}000 \times 0.567 = \text{₹}11{,}340$
-- Year 5 (scrap value): $\text{₹}2{,}000 \times 0.567 = \text{₹}1{,}134$
+- Year 1: $\text{Rs.\ }20{,}000 \times 0.893 = \text{Rs.\ }17{,}860$
+- Year 2: $\text{Rs.\ }10{,}000 \times 0.797 = \text{Rs.\ }7{,}970$
+- Year 3: $\text{Rs.\ }5{,}000 \times 0.712 = \text{Rs.\ }3{,}560$
+- Year 4: $\text{Rs.\ }3{,}000 \times 0.636 = \text{Rs.\ }1{,}908$
+- Year 5 (operating inflow): $\text{Rs.\ }20{,}000 \times 0.567 = \text{Rs.\ }11{,}340$
+- Year 5 (scrap value): $\text{Rs.\ }2{,}000 \times 0.567 = \text{Rs.\ }1{,}134$
 
-Combining the Year 5 operating cash flow and scrap value gives a total Year 5 discounted inflow of $\text{₹}11{,}340 + \text{₹}1{,}134 = \text{₹}12{,}474$. These workings are summarized in the schedule below.
+Combining the Year 5 operating cash flow and scrap value gives a total Year 5 discounted inflow of $\text{Rs.\ }11{,}340 + \text{Rs.\ }1{,}134 = \text{Rs.\ }12{,}474$. These workings are summarized in the schedule below.
 
 | Year | Cash Inflow after Taxes (₹) | Scrap Value (₹) | Total Cash Inflow (₹) | PV Factor at 12% | Present Value (₹) |
 |---|---|---|---|---|---|
@@ -377,13 +377,13 @@ Combining the Year 5 operating cash flow and scrap value gives a total Year 5 di
 | 5 | 20,000 | 2,000 | 22,000 | 0.567 | 12,474 |
 | **Total** | | | **60,000** | | **43,772** |
 
-Thus, the total present value of cash inflows is $PV_{\text{in}} = \text{₹}43{,}772$.
+Thus, the total present value of cash inflows is $PV_{\text{in}} = \text{Rs.\ }43{,}772$.
 
 **Step 2: Net Present Value ($NPV$).**
-Subtracting the initial investment $PV_{\text{out}} = \text{₹}30{,}000$ from the total present value of inflows gives:
+Subtracting the initial investment $PV_{\text{out}} = \text{Rs.\ }30{,}000$ from the total present value of inflows gives:
 
 $$
-NPV = \text{₹}43{,}772 - \text{₹}30{,}000 = \text{₹}13{,}772
+NPV = \text{Rs.\ }43{,}772 - \text{Rs.\ }30{,}000 = \text{Rs.\ }13{,}772
 $$
 
 **Net Present Value ($NPV$) = ₹13,772.**
@@ -392,7 +392,7 @@ $$
 Dividing the total present value of inflows by the initial investment gives:
 
 $$
-PI = \frac{\text{₹}43{,}772}{\text{₹}30{,}000} = 1.4591 \approx 1.459
+PI = \frac{\text{Rs.\ }43{,}772}{\text{Rs.\ }30{,}000} = 1.4591 \approx 1.459
 $$
 
 **Profitability Index ($PI$) = 1.459.**

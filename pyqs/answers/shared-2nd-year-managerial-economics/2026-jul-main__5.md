@@ -34,6 +34,6 @@ $$
 140 - Q_c = 20 + 2Q_c \implies 3Q_c = 120 \implies Q_c = 40\text{ units}
 $$
 
-Substituting $Q_c = 40$ gives competitive price $P_c = 140 - 40 = ₹100$, total revenue $TR = ₹4{,}000$, total cost $TC = 200 + 800 + 1600 = ₹2{,}600$, and profit $= ₹1{,}400$.
+Substituting $Q_c = 40$ gives competitive price $P_c = 140 - 40 = \text{Rs.\ }100$, total revenue $TR = \text{Rs.\ }4{,}000$, total cost $TC = 200 + 800 + 1600 = \text{Rs.\ }2{,}600$, and profit $= \text{Rs.\ }1{,}400$.
 
 **Conclusion.** Market structures differ sharply in seller concentration, product differentiation, and pricing power. Under perfect competition, industry demand and supply jointly determine a uniform price $P^*$, and individual firms adjust output to $P^* = MC$, ensuring only normal profits in the long run.

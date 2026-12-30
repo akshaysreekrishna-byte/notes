@@ -43,7 +43,7 @@ From the following information you are required to pass the journal entries and 
 | 10 | **Cash A/c** Dr. / **Discount Allowed A/c** Dr. / To **Raja Babu A/c**<br>*(Full settlement received after Rs. 5,000 discount)* | | 1,95,000<br>5,000 | 2,00,000 |
 | | **Total** | | **18,15,000** | **18,15,000** |
 
-**Working:** Discount received from Gopal = $10\% \times 4,00,000 = \text{₹}40,000$; cash paid = $\text{₹}3,60,000$. Cash from Raja Babu = $2,00,000 - 5,000 = \text{₹}1,95,000$.
+**Working:** Discount received from Gopal = $10\% \times 4,00,000 = \text{Rs.\ }40,000$; cash paid = $\text{Rs.\ }3,60,000$. Cash from Raja Babu = $2,00,000 - 5,000 = \text{Rs.\ }1,95,000$.
 
 **Individual Ledger Accounts**
 

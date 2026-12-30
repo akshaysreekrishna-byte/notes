@@ -14,7 +14,7 @@
   ],
   "subject": "managerial-economics",
   "title": "Managerial Economics and Accountancy",
-  "conventions": "Use standard microeconomic, capital budgeting, and Indian double-entry accounting notation: price $P$, quantity demanded $Q_d$, quantity supplied $Q_s$, income $Y$, price/income/cross elasticity $E_p, E_y, E_c$, total/average/marginal product $TP, AP, MP$, fixed/variable/total cost $FC, VC, TC$, contribution $C$, P/V ratio, break-even point $BEP$, margin of safety $MS$, payback period $PB$, average rate of return $ARR$, net present value $NPV$, profitability index $PI$, and internal rate of return $IRR$. Use Indian Rupees ($\\text{₹}$) or Rs. as in the Osmania University syllabus and class notes, and follow standard debit/credit (Dr./Cr.) formats for Journal, Ledger, Cash Book, Trial Balance, and Final Accounts.",
+  "conventions": "Use standard microeconomic, capital budgeting, and Indian double-entry accounting notation: price $P$, quantity demanded $Q_d$, quantity supplied $Q_s$, income $Y$, price/income/cross elasticity $E_p, E_y, E_c$, total/average/marginal product $TP, AP, MP$, fixed/variable/total cost $FC, VC, TC$, contribution $C$, P/V ratio, break-even point $BEP$, margin of safety $MS$, payback period $PB$, average rate of return $ARR$, net present value $NPV$, profitability index $PI$, and internal rate of return $IRR$. Use Indian Rupees (`₹` in plain prose and tables, or `\\text{Rs.\\ }` inside KaTeX math because KaTeX lacks glyph metrics for `₹`) as in the Osmania University syllabus and class notes, and follow standard debit/credit (Dr./Cr.) formats for Journal, Ledger, Cash Book, Trial Balance, and Final Accounts.",
   "units": [
     {
       "slug": "unit-1",

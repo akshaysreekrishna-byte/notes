@@ -164,7 +164,7 @@ Here $P_1, P_2$ are initial and new prices, $Q_1, Q_2$ are initial and new quant
 | Perfectly elastic | $E_p = \infty$ | Horizontal ($DD \parallel X$-axis) | Unlimited at one price | Standardized farm grain |
 | Perfectly inelastic | $E_p = 0$ | Vertical ($DD \parallel Y$-axis) | Fixed at any price | Table salt, insulin |
 
-**Worked illustration.** Suppose a coffee brand sells $Q_1 = 500$ packets per week at $P_1 = \text{₹}120$ and cuts price to $P_2 = \text{₹}90$, raising demand to $Q_2 = 750$ packets. Using the proportionate formula,
+**Worked illustration.** Suppose a coffee brand sells $Q_1 = 500$ packets per week at $P_1 = \text{Rs.\ }120$ and cuts price to $P_2 = \text{Rs.\ }90$, raising demand to $Q_2 = 750$ packets. Using the proportionate formula,
 
 $$
 E_p = \frac{750 - 500}{90 - 120} \times \frac{120}{500} = \frac{250}{-30} \times \frac{120}{500} = -2.0
@@ -226,7 +226,7 @@ Why does the Price demand curve slope downward only? Explain the reasons behind 
 
 **5. Multiple uses.** Goods with several applications, such as electricity or steel, are restricted to urgent primary uses when expensive. When their price drops, buyers extend them to less urgent secondary uses.
 
-**Example.** Consider a firm's monthly demand function $Q_d = 12{,}000 - 1{,}000P$ ($P$ in ₹). At $P = ₹8$, $Q_d = 4{,}000$ units; when price falls to $P = ₹4$, $Q_d$ doubles to $8{,}000$ units, tracing a downward-sloping curve from left to right.
+**Example.** Consider a firm's monthly demand function $Q_d = 12{,}000 - 1{,}000P$ ($P$ in ₹). At $P = \text{Rs.\ }8$, $Q_d = 4{,}000$ units; when price falls to $P = \text{Rs.\ }4$, $Q_d$ doubles to $8{,}000$ units, tracing a downward-sloping curve from left to right.
 
 **Conclusion.** Under *ceteris paribus*, these five effects ensure that the normal price demand curve slopes downward, barring rare exceptions such as Giffen or Veblen prestige goods.
 

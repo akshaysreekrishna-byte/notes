@@ -10,6 +10,6 @@
 
 **5. Multiple uses.** Goods with several applications, such as electricity or steel, are restricted to urgent primary uses when expensive. When their price drops, buyers extend them to less urgent secondary uses.
 
-**Example.** Consider a firm's monthly demand function $Q_d = 12{,}000 - 1{,}000P$ ($P$ in ₹). At $P = ₹8$, $Q_d = 4{,}000$ units; when price falls to $P = ₹4$, $Q_d$ doubles to $8{,}000$ units, tracing a downward-sloping curve from left to right.
+**Example.** Consider a firm's monthly demand function $Q_d = 12{,}000 - 1{,}000P$ ($P$ in ₹). At $P = \text{Rs.\ }8$, $Q_d = 4{,}000$ units; when price falls to $P = \text{Rs.\ }4$, $Q_d$ doubles to $8{,}000$ units, tracing a downward-sloping curve from left to right.
 
 **Conclusion.** Under *ceteris paribus*, these five effects ensure that the normal price demand curve slopes downward, barring rare exceptions such as Giffen or Veblen prestige goods.

@@ -1,12 +1,12 @@
 To evaluate whether the investment proposal is financially viable at a $12\%$ required discount rate, two discounted cash flow ($DCF$) techniques from capital budgeting are applied: **Net Present Value** ($NPV$) and **Profitability Index** ($PI$). Unlike traditional measures such as Payback Period, both methods account for the time value of money by converting future cash inflows into today's rupees.
 
 **Given data and cash-flow treatment.**
-The proposal requires an initial cash outlay of $I_0 = \text{₹}30{,}000$, has an expected economic life of $n = 5\text{ years}$, and carries a terminal scrap value of $S = \text{₹}2{,}000$ at the end of Year 5. The discount rate is $r = 12\%$, with given Present Value Factors ($PVF$) of $0.893$, $0.797$, $0.712$, $0.636$, and $0.567$ for Years 1 to 5.
+The proposal requires an initial cash outlay of $I_0 = \text{Rs.\ }30{,}000$, has an expected economic life of $n = 5\text{ years}$, and carries a terminal scrap value of $S = \text{Rs.\ }2{,}000$ at the end of Year 5. The discount rate is $r = 12\%$, with given Present Value Factors ($PVF$) of $0.893$, $0.797$, $0.712$, $0.636$, and $0.567$ for Years 1 to 5.
 
 Because the annual cash inflows are stated as **cash inflows after depreciation and after taxes** ($CFAT$), the non-cash depreciation tax shield and income tax liabilities are already incorporated into each year's figure. No further tax or depreciation adjustment is required before discounting. However, the terminal scrap value of ₹2,000 represents an additional real cash inflow recovered when the asset is disposed of at the end of Year 5. Therefore, the total Year 5 cash inflow used for discounting is:
 
 $$
-\text{Year 5 Total Cash Inflow} = \text{₹}20{,}000 + \text{₹}2{,}000 = \text{₹}22{,}000
+\text{Year 5 Total Cash Inflow} = \text{Rs.\ }20{,}000 + \text{Rs.\ }2{,}000 = \text{Rs.\ }22{,}000
 $$
 
 **Formulas and acceptance criteria.**
@@ -35,14 +35,14 @@ $$
 **Step 1: Present value of cash inflows.**
 Multiplying each year's cash inflow (including the ₹2,000 scrap recovery in Year 5) by the $12\%$ present value factor gives the discounted cash inflows:
 
-- Year 1: $\text{₹}20{,}000 \times 0.893 = \text{₹}17{,}860$
-- Year 2: $\text{₹}10{,}000 \times 0.797 = \text{₹}7{,}970$
-- Year 3: $\text{₹}5{,}000 \times 0.712 = \text{₹}3{,}560$
-- Year 4: $\text{₹}3{,}000 \times 0.636 = \text{₹}1{,}908$
-- Year 5 (operating inflow): $\text{₹}20{,}000 \times 0.567 = \text{₹}11{,}340$
-- Year 5 (scrap value): $\text{₹}2{,}000 \times 0.567 = \text{₹}1{,}134$
+- Year 1: $\text{Rs.\ }20{,}000 \times 0.893 = \text{Rs.\ }17{,}860$
+- Year 2: $\text{Rs.\ }10{,}000 \times 0.797 = \text{Rs.\ }7{,}970$
+- Year 3: $\text{Rs.\ }5{,}000 \times 0.712 = \text{Rs.\ }3{,}560$
+- Year 4: $\text{Rs.\ }3{,}000 \times 0.636 = \text{Rs.\ }1{,}908$
+- Year 5 (operating inflow): $\text{Rs.\ }20{,}000 \times 0.567 = \text{Rs.\ }11{,}340$
+- Year 5 (scrap value): $\text{Rs.\ }2{,}000 \times 0.567 = \text{Rs.\ }1{,}134$
 
-Combining the Year 5 operating cash flow and scrap value gives a total Year 5 discounted inflow of $\text{₹}11{,}340 + \text{₹}1{,}134 = \text{₹}12{,}474$. These workings are summarized in the schedule below.
+Combining the Year 5 operating cash flow and scrap value gives a total Year 5 discounted inflow of $\text{Rs.\ }11{,}340 + \text{Rs.\ }1{,}134 = \text{Rs.\ }12{,}474$. These workings are summarized in the schedule below.
 
 | Year | Cash Inflow after Taxes (₹) | Scrap Value (₹) | Total Cash Inflow (₹) | PV Factor at 12% | Present Value (₹) |
 |---|---|---|---|---|---|
@@ -53,13 +53,13 @@ Combining the Year 5 operating cash flow and scrap value gives a total Year 5 di
 | 5 | 20,000 | 2,000 | 22,000 | 0.567 | 12,474 |
 | **Total** | | | **60,000** | | **43,772** |
 
-Thus, the total present value of cash inflows is $PV_{\text{in}} = \text{₹}43{,}772$.
+Thus, the total present value of cash inflows is $PV_{\text{in}} = \text{Rs.\ }43{,}772$.
 
 **Step 2: Net Present Value ($NPV$).**
-Subtracting the initial investment $PV_{\text{out}} = \text{₹}30{,}000$ from the total present value of inflows gives:
+Subtracting the initial investment $PV_{\text{out}} = \text{Rs.\ }30{,}000$ from the total present value of inflows gives:
 
 $$
-NPV = \text{₹}43{,}772 - \text{₹}30{,}000 = \text{₹}13{,}772
+NPV = \text{Rs.\ }43{,}772 - \text{Rs.\ }30{,}000 = \text{Rs.\ }13{,}772
 $$
 
 **Net Present Value ($NPV$) = ₹13,772.**
@@ -68,7 +68,7 @@ $$
 Dividing the total present value of inflows by the initial investment gives:
 
 $$
-PI = \frac{\text{₹}43{,}772}{\text{₹}30{,}000} = 1.4591 \approx 1.459
+PI = \frac{\text{Rs.\ }43{,}772}{\text{Rs.\ }30{,}000} = 1.4591 \approx 1.459
 $$
 
 **Profitability Index ($PI$) = 1.459.**

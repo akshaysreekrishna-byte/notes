@@ -72,7 +72,7 @@ A business buys a delivery bike for ₹90,000, later sells it for ₹1,05,000, a
 
 **Step 1.** The ₹90,000 purchase buys a fixed asset (**capital expenditure**), and the ₹1,05,000 proceeds are **capital income**.
 
-**Step 2.** Since proceeds exceed cost, the sale yields a capital profit of $₹1,05,000 - ₹90,000 = ₹15,000$ (whereas selling at ₹70,000 produces a ₹20,000 **capital loss**).
+**Step 2.** Since proceeds exceed cost, the sale yields a capital profit of $\text{Rs.\ }1,05,000 - \text{Rs.\ }90,000 = \text{Rs.\ }15,000$ (whereas selling at ₹70,000 produces a ₹20,000 **capital loss**).
 
 **Step 3.** The 10% discount on ₹1,00,000 sales equals ₹10,000, representing a **revenue loss** to the seller and a **revenue profit** to the buyer.
 
