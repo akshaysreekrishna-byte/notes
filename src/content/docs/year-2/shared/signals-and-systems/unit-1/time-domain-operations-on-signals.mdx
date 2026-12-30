@@ -1,0 +1,173 @@
+---
+title: "Time-Domain Operations on Signals"
+description: "Continuous-time signal transformations including time shifting, scaling, inversion, and the precedence rules for combined operations."
+---
+
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+A **signal** is a function of one or more independent variables that conveys information about a physical quantity or phenomenon. In continuous-time system analysis, the independent variable is time $t$, written as a real or complex function $x(t)$ such as voltage across a resistor or acoustic pressure at a microphone.
+
+This page focuses on the three fundamental transformations acting strictly on the independent variable $t$: **time shifting**, **time scaling**, and **time inversion**. Standard building-block waveforms are covered in [Impulse, Unit Step, and Exponential Signal Models](../standard-continuous-time-signal-models/), while sequence operations such as decimation and interpolation appear in [Useful Operations on Discrete-Time Signals](../../unit-4/discrete-time-signal-operations/).
+
+<VariableLegend items={[
+  { symbol: 'x(t)', meaning: 'Original continuous-time signal', unit: 'varies' },
+  { symbol: 'y(t)', meaning: 'Transformed output signal', unit: 'varies' },
+  { symbol: 't', meaning: 'Continuous independent time variable', unit: 's' },
+  { symbol: 't_0', meaning: 'Positive time shift magnitude', unit: 's' },
+  { symbol: 'a', meaning: 'Non-zero time scaling factor', unit: 'dimensionless' },
+  { symbol: 'b', meaning: 'Offset constant in x(at - b)', unit: 's' },
+]} />
+
+:::note[Definition]
+A **time-domain transformation** replaces the argument $t$ of $x(t)$ with an affine function $at - b$. Amplitude values remain identical, while their occurrence times shift, stretch, compress, or reflect.
+:::
+
+## Time shifting (delay and advance)
+
+Time shifting moves a waveform left or right along the time axis without altering its shape, duration, or amplitude. For a positive constant $t_0 > 0$, we obtain two cases:
+
+- **Time delay $y(t) = x(t - t_0)$:** Shifts the signal to the **right** by $t_0$. The feature that originally occurred at $t = 0$ now occurs when $t - t_0 = 0$, or $t = t_0$, which is later in time.
+- **Time advance $y(t) = x(t + t_0)$:** Shifts the signal to the **left** by $t_0$. The feature at $t = 0$ now occurs when $t + t_0 = 0$, or $t = -t_0$, which is earlier in time.
+
+If $x(t)$ is nonzero only on $[t_1, t_2]$, then $x(t - t_0)$ is nonzero on $[t_1 + t_0, t_2 + t_0]$ and $x(t + t_0)$ is nonzero on $[t_1 - t_0, t_2 - t_0]$.
+
+## Time scaling (compression and expansion)
+
+Time scaling alters the speed at which a signal evolves by replacing $t$ with $at$, where $a \neq 0$. Consider $a > 0$ first:
+
+- **Time compression ($a > 1$):** The signal $y(t) = x(at)$ traces its values $a$ times faster, compressing the waveform horizontally toward the origin by factor $a$. A pulse on $[t_1, t_2]$ shrinks to $[t_1/a, t_2/a]$, like playing audio at double speed for $x(2t)$.
+- **Time expansion ($0 < a < 1$):** The signal $y(t) = x(at)$ traces its values $1/a$ times slower, stretching the waveform horizontally away from the origin by factor $1/a$. A pulse on $[t_1, t_2]$ widens to $[t_1/a, t_2/a]$, like slow-motion playback for $x(t/2)$.
+
+When $a < 0$, the operation combines scaling by $|a|$ with time inversion, mapping each endpoint $t_k$ to $t_k / a$ and reversing endpoint order.
+
+## Time inversion (reversal or reflection)
+
+Time inversion is the special case of time scaling with $a = -1$, written as $y(t) = x(-t)$. It reflects the entire waveform as a mirror image across the vertical axis $t = 0$.
+
+Any point originally at $t = t_1$ relocates to $t = -t_1$, so a signal defined on $[t_1, t_2]$ maps to $[-t_2, -t_1]$. Time reversal underpins convolution integrals and symmetry decomposition in [Even and Odd Signals](../even-and-odd-signals/).
+
+<svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Four-panel plot showing a ramp-flat pulse x(t), right-shifted x(t-2), compressed x(2t), and time-reversed x(-t)" style={{ width: "100%", maxWidth: "640px", height: "auto", display: "block", margin: "1rem auto", color: "currentColor" }}>
+  <text x="152.5" y="26" textAnchor="middle" fontSize="13" fontWeight="600" fill="currentColor">x(t)</text>
+  <line x1="42" y1="125" x2="285" y2="125" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="101.2" y1="135" x2="101.2" y2="38" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="289" y="129" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+  <text x="105.2" y="50.8" fontSize="10" fill="currentColor" opacity="0.8">2</text>
+  <line x1="101.2" y1="122" x2="101.2" y2="128" stroke="currentColor" strokeWidth="1" />
+  <text x="101.2" y="141" textAnchor="middle" fontSize="10" fill="currentColor">0</text>
+  <line x1="160.5" y1="122" x2="160.5" y2="128" stroke="currentColor" strokeWidth="1" />
+  <text x="160.5" y="141" textAnchor="middle" fontSize="10" fill="currentColor">2</text>
+  <line x1="219.8" y1="122" x2="219.8" y2="128" stroke="currentColor" strokeWidth="1" />
+  <text x="219.8" y="141" textAnchor="middle" fontSize="10" fill="currentColor">4</text>
+  <path d="M101.2,125.0 L160.5,56.8 L219.8,56.8 L219.8,125.0" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+  <text x="462.5" y="26" textAnchor="middle" fontSize="13" fontWeight="600" fill="currentColor">x(t - 2)</text>
+  <line x1="352" y1="125" x2="595" y2="125" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="352.0" y1="135" x2="352.0" y2="38" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="599" y="129" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+  <text x="356.0" y="50.8" fontSize="10" fill="currentColor" opacity="0.8">2</text>
+  <line x1="411.2" y1="122" x2="411.2" y2="128" stroke="currentColor" strokeWidth="1" />
+  <text x="411.2" y="141" textAnchor="middle" fontSize="10" fill="currentColor">2</text>
+  <line x1="470.5" y1="122" x2="470.5" y2="128" stroke="currentColor" strokeWidth="1" />
+  <text x="470.5" y="141" textAnchor="middle" fontSize="10" fill="currentColor">4</text>
+  <line x1="529.8" y1="122" x2="529.8" y2="128" stroke="currentColor" strokeWidth="1" />
+  <text x="529.8" y="141" textAnchor="middle" fontSize="10" fill="currentColor">6</text>
+  <path d="M411.2,125.0 L470.5,56.8 L529.8,56.8 L529.8,125.0" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+  <text x="152.5" y="201" textAnchor="middle" fontSize="13" fontWeight="600" fill="currentColor">x(2t)</text>
+  <line x1="42" y1="300" x2="285" y2="300" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="89.4" y1="310" x2="89.4" y2="213" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="289" y="304" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+  <text x="93.4" y="225.8" fontSize="10" fill="currentColor" opacity="0.8">2</text>
+  <line x1="89.4" y1="297" x2="89.4" y2="303" stroke="currentColor" strokeWidth="1" />
+  <text x="89.4" y="316" textAnchor="middle" fontSize="10" fill="currentColor">0</text>
+  <line x1="136.8" y1="297" x2="136.8" y2="303" stroke="currentColor" strokeWidth="1" />
+  <text x="136.8" y="316" textAnchor="middle" fontSize="10" fill="currentColor">1</text>
+  <line x1="184.2" y1="297" x2="184.2" y2="303" stroke="currentColor" strokeWidth="1" />
+  <text x="184.2" y="316" textAnchor="middle" fontSize="10" fill="currentColor">2</text>
+  <path d="M89.4,300.0 L136.8,231.8 L184.2,231.8 L184.2,300.0" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+  <text x="462.5" y="201" textAnchor="middle" fontSize="13" fontWeight="600" fill="currentColor">x(-t)</text>
+  <line x1="352" y1="300" x2="595" y2="300" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="529.8" y1="310" x2="529.8" y2="213" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="599" y="304" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+  <text x="533.8" y="225.8" fontSize="10" fill="currentColor" opacity="0.8">2</text>
+  <line x1="411.2" y1="297" x2="411.2" y2="303" stroke="currentColor" strokeWidth="1" />
+  <text x="411.2" y="316" textAnchor="middle" fontSize="10" fill="currentColor">-4</text>
+  <line x1="470.5" y1="297" x2="470.5" y2="303" stroke="currentColor" strokeWidth="1" />
+  <text x="470.5" y="316" textAnchor="middle" fontSize="10" fill="currentColor">-2</text>
+  <line x1="529.8" y1="297" x2="529.8" y2="303" stroke="currentColor" strokeWidth="1" />
+  <text x="529.8" y="316" textAnchor="middle" fontSize="10" fill="currentColor">0</text>
+  <path d="M411.2,300.0 L411.2,231.8 L470.5,231.8 L529.8,300.0" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+</svg>
+
+| Operation | Expression | Condition | Effect on $x(t)$ | Support of $[t_1, t_2]$ |
+|---|---|---|---|---|
+| Delay | $x(t - t_0)$ | $t_0 > 0$ | Shift right by $t_0$ | $[t_1 + t_0,\, t_2 + t_0]$ |
+| Advance | $x(t + t_0)$ | $t_0 > 0$ | Shift left by $t_0$ | $[t_1 - t_0,\, t_2 - t_0]$ |
+| Compression | $x(at)$ | $\|a\| > 1$ | Shrink horizontally by $\|a\|$ | $[t_1/a,\, t_2/a]$ (for $a>0$) |
+| Expansion | $x(at)$ | $0 < \|a\| < 1$ | Stretch horizontally by $1/\|a\|$ | $[t_1/a,\, t_2/a]$ (for $a>0$) |
+| Inversion | $x(-t)$ | $a = -1$ | Mirror about $t = 0$ | $[-t_2,\, -t_1]$ |
+
+## Combined transformations $x(at - b)$
+
+Practical waveforms frequently combine shifting, scaling, and inversion into $y(t) = x(at - b)$. Because every operation replaces the current independent variable $t$, the **order of precedence** determines whether the final signal matches the expression.
+
+```mermaid
+flowchart LR
+  X["x(t)"] --> V["Shift by b: v(t) = x(t - b)"]
+  V --> Y1["Scale by a: v(at) = x(at - b)"]
+  X --> W["Scale by a: w(t) = x(at)"]
+  W --> Y2["Shift by b/a: w(t - b/a) = x(at - b)"]
+```
+
+1. **Shift then scale:** First shift $x(t)$ by $b$ to create $v(t) = x(t - b)$ (right if $b > 0$, left if $b < 0$). Then replace $t$ with $at$ in $v(t)$ to get $y(t) = v(at) = x(at - b)$. If $a < 0$, scaling by $a$ includes reflection about $t = 0$.
+2. **Scale then shift (factored form):** Rewrite the argument as $a\left(t - \frac{b}{a}\right)$. First scale (and invert if $a < 0$) to form $w(t) = x(at)$, then shift $w(t)$ by $\frac{b}{a}$ to get $y(t) = w\!\left(t - \frac{b}{a}\right) = x(at - b)$.
+
+As a fast exam verification, solve $at - b = \tau_k$ for each breakpoint $\tau_k$ of the original signal $x(\tau)$. Each breakpoint moves directly to $t_k = (\tau_k + b)/a$.
+
+<WorkedExample title="Worked example 1: combined shift and compression">
+  <p slot="problem">A pulse is defined as $x(t) = t$ for $0 \le t \le 2$, $x(t) = 2$ for $2 \le t \le 4$, and $0$ otherwise. Find the key coordinates and support of $y(t) = x(2t - 4)$ using both methods.</p>
+
+  The original key points are $(0,0)$, $(2,2)$, $(4,2)$, and the drop $(4,0)$.
+
+  **Method 1 (shift then scale):**
+
+  $$
+  v(t) = x(t - 4) \quad \text{(shift right by } 4 \text{)}
+  $$
+
+  Key points move to $(4,0)$, $(6,2)$, $(8,2)$, and $(8,0)$. Now replace $t$ by $2t$ (divide each $t$-coordinate by $2$):
+
+  $$
+  y(t) = v(2t) = x(2t - 4)
+  $$
+
+  Key points become $(2,0)$, $(3,2)$, $(4,2)$, and $(4,0)$.
+
+  **Method 2 (scale then shift):** Rewrite $x(2t - 4) = x(2(t - 2))$. First compress by $2$ to get $w(t) = x(2t)$ with points $(0,0)$, $(1,2)$, $(2,2)$, and $(2,0)$. Then shift right by $2$ to get $w(t - 2)$ with points $(2,0)$, $(3,2)$, $(4,2)$, and $(4,0)$.
+
+  **Verification:** Setting $2t - 4 = 0, 2, 4$ gives $t = 2, 3, 4$, confirming support $[2, 4]$.
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: shift, expansion, and inversion">
+  <p slot="problem">For the same pulse $x(t)$ on $[0, 4]$, find the support and shape of $z(t) = x(-0.5t + 1)$.</p>
+
+  **Step 1 (shift):** Form $v(t) = x(t + 1)$ by shifting left by $1$. Breakpoints $0, 2, 4$ move to $-1, 1, 3$.
+
+  **Step 2 (scale and invert):** Form $z(t) = v(-0.5t)$ by multiplying every $t$-coordinate by $1/(-0.5) = -2$ (expand by $2$ and reflect across $t = 0$).
+
+  $$
+  t = -1 \to 2, \qquad t = 1 \to -2, \qquad t = 3 \to -6
+  $$
+
+  **Answer:** The pulse spans $[-6, 2]$, starting with a step rise to $2$ at $t = -6$, staying flat at $2$ on $[-6, -2]$, and ramping linearly down to $0$ at $t = 2$.
+</WorkedExample>
+
+:::caution[Common mistake]
+Scaling first and then shifting by $b$ instead of $b/a$. Compressing $x(t)$ to $x(2t)$ and shifting right by $4$ produces $x(2(t - 4)) = x(2t - 8)$, not $x(2t - 4)$. Equally common is reversing the sign rule (shifting $x(t - 3)$ left instead of right) or multiplying $t$ by $a$ instead of dividing by $a$.
+:::
+
+<QuickCheck items={[
+  { q: 'Does x(t + 5) delay or advance x(t)?', a: 'It advances x(t) by 5 seconds, shifting the waveform 5 units to the left.' },
+  { q: 'If x(t) spans [0, 6], what is the support of x(3t)?', a: 'Dividing each endpoint by 3 compresses the signal to [0, 2].' },
+  { q: 'When sketching x(2t + 6) by scaling first, how much must you shift x(2t)?', a: 'Factor out 2 to get x(2(t + 3)), so shift x(2t) left by 3 units.' },
+]} />

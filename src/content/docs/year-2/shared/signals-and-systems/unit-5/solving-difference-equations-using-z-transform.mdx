@@ -1,0 +1,115 @@
+---
+title: "Solution of Linear Difference Equations Using Z-Transform"
+description: "Invert Z-transforms by partial fractions and solve causal difference equations with initial conditions using the unilateral Z-transform."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A discrete-time LTI system is governed by a linear constant-coefficient difference equation (LCCDE), the discrete-time counterpart to [solving differential equations using the Laplace transform](../../unit-3/solving-differential-equations-using-laplace/). Solving it directly in time by recursion gives only one sample at a time and obscures the system modes. Taking the unilateral [Z-transform and Region of Convergence](../z-transform-and-roc/) converts shifts into powers of $z^{-1}$, turning the equation into algebra whose inverse gives a closed-form $y[n]$.
+
+:::note[Definition]
+An $N$th-order causal LCCDE relates input $x[n]$ and output $y[n]$ for $n \ge 0$ by:
+
+$$\sum_{k=0}^{N} a_k y[n-k] = \sum_{r=0}^{M} b_r x[n-r], \quad a_0 = 1$$
+
+with auxiliary initial conditions $y[-1], y[-2], \dots, y[-N]$.
+:::
+
+## Inverse Z-transform methods
+
+Finding $y[n]$ from $Y(z)$ requires inverting a rational transform together with its Region of Convergence (ROC). The standard exam method is partial fraction expansion applied to $X(z)/z$, rather than $X(z)$ directly, because basic right-sided pairs take the form $\frac{z}{z - p} \leftrightarrow p^n u[n]$ for $|z| > |p|$.
+
+Suppose $X(z) = N(z)/D(z)$ is strictly proper or proper in $z^{-1}$. Multiply numerator and denominator by positive powers of $z$, divide by $z$, expand $X(z)/z$ according to the pole type of $D(z)$, and multiply back by $z$:
+
+- **Distinct real poles:** expand $\frac{X(z)}{z} = \sum_{k=1}^{N} \frac{A_k}{z - p_k}$, where $A_k = \left.(z - p_k)\frac{X(z)}{z}\right|_{z = p_k}$. For ROC $|z| > \max_k |p_k|$, each term inverts to $A_k p_k^n u[n]$.
+- **Repeated real pole (order $m$):** a pole at $p$ contributes $\sum_{i=1}^{m} \frac{A_i}{(z - p)^i}$. Multiply back by $z$ and use $\mathcal{Z}^{-1}\left\{\frac{z}{(z - p)^2}\right\} = n p^{n-1}u[n]$ (and higher binomial shifts for $i \ge 3$) for $|z| > |p|$.
+- **Complex conjugate poles:** pair $p, p^* = r e^{\pm j\Omega_0}$ to get $\frac{A z}{z - r e^{j\Omega_0}} + \frac{A^* z}{z - r e^{-j\Omega_0}}$ with $A = |A|e^{j\theta}$. For $|z| > r$, the pair combines into $2|A|r^n \cos(\Omega_0 n + \theta)u[n]$.
+
+Power-series expansion (long division) is a quick alternative when you need only the first few samples $y[0], y[1], y[2]$. Divide $N(z)$ by $D(z)$ in descending powers of $z$ (for a causal ROC $|z| > |p_{\max}|$) to read coefficients directly from $X(z) = x[0] + x[1]z^{-1} + x[2]z^{-2} + \cdots$.
+
+| Attribute | Partial fraction expansion | Power-series (long division) |
+|---|---|---|
+| Output form | Closed-form expression for all $n$ | Numerical sequence sample by sample |
+| Best suited for | Finding ZIR, ZSR, modes, and stability | Quick checks of $y[0], y[1], y[2]$ |
+| ROC handling | Selects causal or anti-causal terms per pole | Division order sets right- or left-sided series |
+| Algebraic effort | Moderate; relies on residue formulas | Low for early terms; tedious for large $n$ |
+
+## Solving difference equations step by step
+
+Unlike the bilateral transform, the unilateral Z-transform $\mathcal{Z}_u\{y[n]\} = \sum_{n=0}^{\infty} y[n]z^{-n}$ embeds initial conditions automatically through the delay shift rule covered in [Properties of the Z-transform](../properties-of-z-transform/).
+
+```mermaid
+flowchart LR
+  A["LCCDE + ICs"] --> B["Unilateral Z-transform"]
+  B --> C["Separate ZIR & ZSR"]
+  C --> D["Partial fractions of Y(z)/z"]
+  D --> E["Invert to y[n] (n >= 0)"]
+```
+
+1. **Transform both sides:** apply the unilateral right-shift rule $\mathcal{Z}_u\{y[n-k]\} = z^{-k}Y(z) + \sum_{m=1}^{k} y[-m]z^{-(k-m)}$ to every delayed term, and transform $x[n]$ to $X(z)$ with its ROC. (Equations written in advance form use $\mathcal{Z}_u\{y[n+1]\} = zY(z) - zy[0]$ instead.)
+2. **Isolate $Y(z)$:** collect all $Y(z)$ terms on the left and move initial-condition terms to the right, then divide by $A(z) = \sum_{k=0}^{N} a_k z^{-k}$.
+3. **Expand and invert:** apply the $Y(z)/z$ partial fraction method separately to the initial-condition and input fractions, keeping the intersection ROC $|z| > |p_{\max}|$ for causal solutions.
+4. **Verify early samples:** substitute $n = 0$ and $n = 1$ into your closed-form $y[n]$ and compare with direct recursion on the original difference equation.
+
+## Zero-input response, zero-state response, and H(z)
+
+Separating the transformed output algebraically reveals how initial stored energy and the external input contribute independently. For block-diagram hardware implementations built from $H(z)$, see [discrete-time system realization](../discrete-time-system-realization/).
+
+- **Zero-input response (ZIR):** $y_{zi}[n]$ is the output produced solely by initial conditions when $x[n] = 0$. Its transform $Y_{zi}(z) = I(z)/A(z)$ depends only on the denominator characteristic roots.
+- **Zero-state response (ZSR):** $y_{zs}[n]$ is the output produced solely by the input $x[n]$ when all initial conditions are zero. Total response is the linear sum $y[n] = y_{zi}[n] + y_{zs}[n]$.
+- **Transfer function $H(z)$:** defined under zero initial conditions as the ratio $H(z) = \frac{Y_{zs}(z)}{X(z)} = \frac{B(z)}{A(z)}$, where $B(z) = \sum_{r=0}^{M} b_r z^{-r}$.
+- **Impulse response $h[n]$:** the inverse Z-transform of $H(z)$ with its specified ROC. A causal system has ROC $|z| > |p_{\max}|$, and it is BIBO stable if all poles lie strictly inside the unit circle ($|p_k| < 1$).
+
+## Worked second-order example
+
+The example below applies the full unilateral Z-transform workflow to a causal second-order LCCDE with a unit-step input and non-zero initial conditions.
+
+<WorkedExample title="Worked example: second-order difference equation">
+  <p slot="problem">Solve $y[n] - \frac{3}{4}y[n-1] + \frac{1}{8}y[n-2] = u[n]$ for $n \ge 0$, given $y[-1] = 1$ and $y[-2] = 0$. Also find $H(z)$ and $h[n]$.</p>
+
+  **Step 1. Apply the unilateral Z-transform.** Using $X(z) = \frac{1}{1 - z^{-1}}$ for $|z| > 1$ and the delay shift rule:
+
+  $$
+  \begin{aligned}
+  Y(z) - \tfrac{3}{4}\left[z^{-1}Y(z) + y[-1]\right] + \tfrac{1}{8}\left[z^{-2}Y(z) + z^{-1}y[-1] + y[-2]\right] &= \frac{1}{1 - z^{-1}} \\
+  \left(1 - \tfrac{3}{4}z^{-1} + \tfrac{1}{8}z^{-2}\right)Y(z) - \tfrac{3}{4} + \tfrac{1}{8}z^{-1} &= \frac{1}{1 - z^{-1}}
+  \end{aligned}
+  $$
+
+  **Step 2. Separate ZIR and ZSR.** Factor $1 - \frac{3}{4}z^{-1} + \frac{1}{8}z^{-2} = (1 - \frac{1}{2}z^{-1})(1 - \frac{1}{4}z^{-1})$:
+
+  $$Y(z) = \underbrace{\frac{\frac{3}{4} - \frac{1}{8}z^{-1}}{\left(1 - \frac{1}{2}z^{-1}\right)\left(1 - \frac{1}{4}z^{-1}\right)}}_{Y_{zi}(z)} + \underbrace{\frac{1}{\left(1 - z^{-1}\right)\left(1 - \frac{1}{2}z^{-1}\right)\left(1 - \frac{1}{4}z^{-1}\right)}}_{Y_{zs}(z)}$$
+
+  **Step 3. Invert $Y_{zi}(z)$.** Convert to positive powers of $z$ and expand $Y_{zi}(z)/z$ (ROC $|z| > \frac{1}{2}$):
+
+  $$\frac{Y_{zi}(z)}{z} = \frac{\frac{3}{4}z - \frac{1}{8}}{\left(z - \frac{1}{2}\right)\left(z - \frac{1}{4}\right)} = \frac{1}{z - \frac{1}{2}} - \frac{\frac{1}{4}}{z - \frac{1}{4}}$$
+
+  Multiplying by $z$ and inverting gives $y_{zi}[n] = \left[\left(\frac{1}{2}\right)^n - \frac{1}{4}\left(\frac{1}{4}\right)^n\right]u[n]$.
+
+  **Step 4. Invert $Y_{zs}(z)$.** Expand $Y_{zs}(z)/z$ (ROC $|z| > 1$):
+
+  $$\frac{Y_{zs}(z)}{z} = \frac{z^2}{(z - 1)\left(z - \frac{1}{2}\right)\left(z - \frac{1}{4}\right)} = \frac{\frac{8}{3}}{z - 1} - \frac{2}{z - \frac{1}{2}} + \frac{\frac{1}{3}}{z - \frac{1}{4}}$$
+
+  Multiplying by $z$ and inverting gives $y_{zs}[n] = \left[\frac{8}{3} - 2\left(\frac{1}{2}\right)^n + \frac{1}{3}\left(\frac{1}{4}\right)^n\right]u[n]$.
+
+  **Step 5. Combine and verify.** Summing $y_{zi}[n] + y_{zs}[n]$ yields:
+
+  $$y[n] = \left[\frac{8}{3} - \left(\frac{1}{2}\right)^n + \frac{1}{12}\left(\frac{1}{4}\right)^n\right]u[n]$$
+
+  Check at $n = 0$: formula gives $\frac{8}{3} - 1 + \frac{1}{12} = \frac{7}{4}$; recursion gives $\frac{3}{4}(1) - \frac{1}{8}(0) + 1 = \frac{7}{4}$. At $n = 1$: both give $\frac{35}{16}$.
+
+  **Step 6. Find $H(z)$ and $h[n]$.** From $Y_{zs}(z)/X(z)$ with ROC $|z| > \frac{1}{2}$:
+
+  $$H(z) = \frac{z^2}{\left(z - \frac{1}{2}\right)\left(z - \frac{1}{4}\right)} \implies h[n] = \left[2\left(\frac{1}{2}\right)^n - \left(\frac{1}{4}\right)^n\right]u[n]$$
+</WorkedExample>
+
+:::caution[Common mistake]
+Expanding $Y(z)$ directly by partial fractions instead of $Y(z)/z$ leaves fractions like $\frac{A}{z - p}$, whose inverse is $A p^{n-1}u[n-1]$ rather than $A p^n u[n]$. Equally costly errors are dropping the $z^{-1}y[-1]$ term in $\mathcal{Z}_u\{y[n-2]\}$ and forgetting to state the ROC.
+:::
+
+<QuickCheck items={[
+  { q: 'Why do we expand X(z)/z instead of X(z) when taking the inverse Z-transform?', a: 'Because standard right-sided Z-transform pairs contain a factor of z in the numerator, z/(z - p), which maps cleanly to p^n u[n] after multiplying the partial fractions back by z.' },
+  { q: 'Which terms remain in Y(z) when calculating the zero-input response?', a: 'Only the initial-condition terms divided by the characteristic polynomial A(z), with the external input X(z) set to zero.' },
+  { q: 'When is a causal rational transfer function H(z) also BIBO stable?', a: 'When all poles of H(z) lie strictly inside the unit circle (|p| < 1), so the causal ROC |z| > |p_max| includes the unit circle |z| = 1.' },
+]} />

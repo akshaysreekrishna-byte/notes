@@ -1,0 +1,162 @@
+---
+title: "Even and Odd Signals"
+description: "Definitions, graphical symmetry, even-odd decomposition, algebraic and integral properties, and worked examples for continuous-time signals."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Many continuous-time signals look identical or upside down when flipped across the vertical axis. Comparing a signal $x(t)$ with its [time-reversed version](../time-domain-operations-on-signals/) $x(-t)$ classifies it as even, odd, or neither. Exploiting this symmetry cuts integral calculations in half and later simplifies [trigonometric Fourier series](../../unit-2/trigonometric-fourier-series/) coefficients.
+
+:::note[Definition]
+A real signal $x(t)$ is **even** if $x(-t) = x(t)$ for all $t$, and **odd** if $x(-t) = -x(t)$ for all $t$. Setting $t = 0$ in the odd condition gives $x(0) = -x(0)$, so every odd signal satisfies $x(0) = 0$.
+:::
+
+## Definitions and Graphical Symmetry
+
+An even signal is a mirror image across the vertical axis $t = 0$, such as $\cos(\omega_0 t)$ or $t^2$. An odd signal is unchanged after reflecting across both the vertical and horizontal axes (a $180^\circ$ rotation about the origin), such as $\sin(\omega_0 t)$ or $t$. Most practical signals—including the [unit step $u(t)$](../standard-continuous-time-signal-models/)—are neither even nor odd.
+
+<svg viewBox="0 0 600 175" width="600" height="175" role="img" aria-label="Comparison of an even signal symmetric about the vertical axis and an odd signal antisymmetric about the origin" style={{ width: '100%', maxWidth: '600px', height: 'auto', display: 'block', margin: '1rem auto', color: 'currentColor' }}>
+  {/* Even signal panel */}
+  <line x1="25" y1="120" x2="275" y2="120" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+  <line x1="150" y1="22" x2="150" y2="145" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+  <path d="M 55 120 L 90 120 L 90 55 L 150 38 L 210 55 L 210 120 L 245 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+  <text x="275" y="135" font-size="11" fill="currentColor" text-anchor="end">t</text>
+  <text x="157" y="30" font-size="11" fill="currentColor">xₑ(t)</text>
+  <text x="150" y="165" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">Even: x(−t) = x(t)</text>
+  {/* Odd signal panel */}
+  <line x1="325" y1="85" x2="575" y2="85" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+  <line x1="450" y1="22" x2="450" y2="145" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+  <path d="M 355 85 L 390 85 L 390 125 L 450 85 L 510 45 L 510 85 L 545 85" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+  <circle cx="450" cy="85" r="3.5" fill="currentColor" />
+  <text x="575" y="100" font-size="11" fill="currentColor" text-anchor="end">t</text>
+  <text x="457" y="30" font-size="11" fill="currentColor">xₒ(t)</text>
+  <text x="450" y="165" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">Odd: x(−t) = −x(t), x(0) = 0</text>
+</svg>
+
+- **Even signal:** the left half ($t < 0$) mirrors the right half ($t > 0$) across the vertical axis, and $x(0)$ may take any finite value.
+- **Odd signal:** the left half equals the negative mirror image of the right half, forcing the curve to pass through $(0, 0)$ whenever it is continuous there.
+- **Neither even nor odd:** adding a non-zero constant to an odd signal, or starting a signal only at $t = 0$, breaks both symmetry tests.
+
+## Even and Odd Decomposition
+
+Even when $x(t)$ has no symmetry of its own, it can be split uniquely into the sum of an even component $x_e(t)$ and an odd component $x_o(t)$. Write the decomposition and substitute $-t$ for $t$:
+
+$$
+x(t) = x_e(t) + x_o(t)
+$$
+
+$$
+x(-t) = x_e(-t) + x_o(-t) = x_e(t) - x_o(t)
+$$
+
+Adding these two equations cancels $x_o(t)$, and subtracting the second from the first cancels $x_e(t)$:
+
+$$
+x_e(t) = \frac{1}{2}\left[x(t) + x(-t)\right] \qquad \text{(even component)}
+$$
+
+$$
+x_o(t) = \frac{1}{2}\left[x(t) - x(-t)\right] \qquad \text{(odd component)}
+$$
+
+- **Symmetry check:** replacing $t$ with $-t$ leaves $x_e(t)$ unchanged and flips the sign of $x_o(t)$, confirming each part has the required symmetry.
+- **Reconstruction check:** adding $x_e(t) + x_o(t)$ cancels the $\pm \frac{1}{2}x(-t)$ terms and recovers $x(t)$ exactly.
+- **Uniqueness:** if two decompositions existed, their difference would require a signal to be both even and odd, which holds only for the identically zero signal.
+
+## Algebraic and Integral Properties
+
+Symmetry predicts the result of combining or integrating signals before doing any algebra. The table below summarizes sums and products of even and odd signals.
+
+| Combination | Result | Concrete example |
+|---|---|---|
+| Even + Even | Even | $t^2 + \cos t$ |
+| Odd + Odd | Odd | $t + \sin t$ |
+| Even + Odd | Neither | $1 + t$ (unless one part is zero) |
+| Even $\times$ Even | Even | $t^2 \cos t$ |
+| Odd $\times$ Odd | Even | $t \sin t$ |
+| Even $\times$ Odd | Odd | $t \cos t$ |
+
+For integrals over any symmetric interval $[-a, a]$ (including $-\infty$ to $\infty$), the left and right halves either reinforce or cancel completely:
+
+$$
+\int_{-a}^{a} x_e(t)\,dt = 2\int_{0}^{a} x_e(t)\,dt \qquad \text{(halves add)}
+$$
+
+$$
+\int_{-a}^{a} x_o(t)\,dt = 0 \qquad \text{(halves cancel)}
+$$
+
+Because $x_e(t)x_o(t)$ is odd, its symmetric integral vanishes. Therefore, total signal energy separates cleanly into even and odd contributions:
+
+$$
+\int_{-\infty}^{\infty} x^2(t)\,dt = \int_{-\infty}^{\infty} x_e^2(t)\,dt + \int_{-\infty}^{\infty} x_o^2(t)\,dt
+$$
+
+## Worked Examples
+
+Follow three steps for every decomposition: write $x(-t)$ carefully, compute $\frac{1}{2}[x(t) \pm x(-t)]$, and verify that $x_e(t) + x_o(t) = x(t)$ with $x_o(0) = 0$.
+
+<WorkedExample title="Worked example 1: unit step function u(t)">
+<p slot="problem">Find the even and odd components of the unit step signal $x(t) = u(t)$, assuming $u(0) = \frac{1}{2}$.</p>
+
+**Step 1.** Form the time-reversed signal: $x(-t) = u(-t)$, which equals $1$ for $t < 0$, $\frac{1}{2}$ at $t = 0$, and $0$ for $t > 0$.
+
+**Step 2.** Apply the decomposition formulas:
+
+$$
+x_e(t) = \frac{1}{2}\left[u(t) + u(-t)\right] = \frac{1}{2} \quad \text{for all } t
+$$
+
+$$
+x_o(t) = \frac{1}{2}\left[u(t) - u(-t)\right] = \frac{1}{2}\operatorname{sgn}(t) = \begin{cases} \frac{1}{2}, & t > 0 \\ 0, & t = 0 \\ -\frac{1}{2}, & t < 0 \end{cases}
+$$
+
+**Step 3.** Check at sample points: for $t > 0$, $\frac{1}{2} + \frac{1}{2} = 1$; for $t < 0$, $\frac{1}{2} - \frac{1}{2} = 0$; at $t = 0$, $\frac{1}{2} + 0 = \frac{1}{2}$.
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: causal exponential e⁻ᵃᵗu(t)">
+<p slot="problem">Decompose $x(t) = e^{-at}u(t)$ into its even and odd components.</p>
+
+**Step 1.** Reflect both factors: $x(-t) = e^{at}u(-t)$, which is non-zero only for $t < 0$. Notice that for $t < 0$, $|t| = -t$, so $e^{at} = e^{-a|t|}$.
+
+**Step 2.** Evaluate on each half-line:
+
+- For $t > 0$: $x(t) = e^{-at}$ and $x(-t) = 0$, so $x_e(t) = \frac{1}{2}e^{-at}$ and $x_o(t) = \frac{1}{2}e^{-at}$.
+- For $t < 0$: $x(t) = 0$ and $x(-t) = e^{at}$, so $x_e(t) = \frac{1}{2}e^{at}$ and $x_o(t) = -\frac{1}{2}e^{at}$.
+
+**Step 3.** Combine using $|t|$ and the signum function $\operatorname{sgn}(t)$:
+
+$$
+x_e(t) = \frac{1}{2}e^{-a|t|}, \qquad x_o(t) = \frac{1}{2}\operatorname{sgn}(t)\,e^{-a|t|}
+$$
+
+For $t > 0$, $x_e(t) + x_o(t) = e^{-at}$; for $t < 0$, $\frac{1}{2}e^{at} - \frac{1}{2}e^{at} = 0$.
+</WorkedExample>
+
+<WorkedExample title="Worked example 3: piecewise signal">
+<p slot="problem">Find $x_e(t)$ and $x_o(t)$ for $x(t) = 4$ on $-1 < t < 0$, $x(t) = 2$ on $0 < t < 2$, and $0$ otherwise.</p>
+
+**Step 1.** Reverse every inequality to form $x(-t)$: $-1 < -t < 0$ becomes $0 < t < 1$ (value $4$), and $0 < -t < 2$ becomes $-2 < t < 0$ (value $2$).
+
+**Step 2.** Split the axis into matching sub-intervals and compute $\frac{1}{2}[x(t) \pm x(-t)]$:
+
+| Interval | $x(t)$ | $x(-t)$ | $x_e(t)$ | $x_o(t)$ |
+|---|---|---|---|---|
+| $-2 < t < -1$ | $0$ | $2$ | $1$ | $-1$ |
+| $-1 < t < 0$ | $4$ | $2$ | $3$ | $1$ |
+| $0 < t < 1$ | $2$ | $4$ | $3$ | $-1$ |
+| $1 < t < 2$ | $2$ | $0$ | $1$ | $1$ |
+
+**Step 3.** Outside $|t| < 2$ and at the open boundary points $t = 0, \pm 1, \pm 2$, both parts equal $0$. Notice $x_e(-t) = x_e(t)$, $x_o(-t) = -x_o(t)$, and $x_e(t) + x_o(t) = x(t)$ on every interval.
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not write the even and odd parts of $e^{-at}u(t)$ as $\cosh(at)$ and $-\sinh(at)$. Those formulas apply only to the two-sided signal $e^{-at}$ (without $u(t)$), because $u(t)$ changes to $u(-t)$ under time reversal. For piecewise signals, always reverse the inequality limits when forming $x(-t)$.
+:::
+
+<QuickCheck items={[
+  { q: 'What value must a continuous odd signal take at t = 0?', a: 'Zero, because substituting t = 0 into x(-t) = -x(t) gives x(0) = -x(0).' },
+  { q: 'What is the symmetry type of the product of two odd signals?', a: 'Even, because (-x1(t))(-x2(t)) = +x1(t)x2(t).' },
+  { q: 'Why does the integral of an odd signal from -a to a equal zero?', a: 'The area for t < 0 is the exact negative of the area for t > 0, so the two halves cancel.' },
+]} />

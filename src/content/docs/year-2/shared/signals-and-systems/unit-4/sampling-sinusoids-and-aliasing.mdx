@@ -1,0 +1,133 @@
+---
+title: "Sampling Continuous-Time Sinusoids and Aliasing"
+description: "How uniform sampling maps continuous frequencies to discrete ones, why aliasing occurs, and how to find Nyquist and aliased frequencies."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Digital processors cannot store a continuous-time waveform at every instant $t$. Instead, they record its amplitude at equally spaced instants separated by a sampling period $T_s$. Unlike continuous-time sinusoids, whose distinct frequencies span $(-\infty, \infty)$, sampled sinusoids repeat identically once their discrete frequency moves by $2\pi$. That repetition creates **aliasing**, where a high-frequency tone impersonates a lower one.
+
+:::note[Definition]
+**Ideal uniform sampling** converts a continuous-time analog signal $x_a(t)$ into a discrete-time sequence $x[n] = x_a(nT_s)$ for integer indices $n \in \mathbb{Z}$, where $f_s = 1/T_s$ is the sampling rate in Hz (samples per second).
+:::
+
+## Frequency Mapping in Uniform Sampling
+
+Sampling a continuous-time sinusoid $x_a(t) = A\cos(\omega t + \theta) = A\cos(2\pi f t + \theta)$ at $t = nT_s$ replaces the continuous time variable with an integer index.
+
+$$
+\begin{aligned}
+x[n] &= A\cos(2\pi f n T_s + \theta) && \text{(substitute } t = nT_s\text{)} \\
+     &= A\cos\!\left(2\pi \frac{f}{f_s} n + \theta\right) && \text{(since } T_s = 1/f_s\text{)} \\
+     &= A\cos(\Omega n + \theta) && \text{(define } \Omega = \omega T_s = 2\pi f/f_s\text{)}
+\end{aligned}
+$$
+
+The ratio $\Omega$ directly links physical frequency in Hz to normalized discrete frequency in radians per sample. Increasing $f_s$ shrinks $\Omega$ for a fixed analog tone, packing more samples into each cycle.
+
+<VariableLegend items={[
+  { symbol: 'T_s', meaning: 'Sampling period between consecutive samples', unit: 's' },
+  { symbol: 'f_s', meaning: 'Sampling frequency (1/Ts)', unit: 'Hz' },
+  { symbol: String.raw`\omega`, meaning: 'Continuous angular frequency (2πf)', unit: 'rad/s' },
+  { symbol: String.raw`\Omega`, meaning: 'Normalized discrete angular frequency', unit: 'rad/sample' },
+  { symbol: 'f_N', meaning: 'Folding (Nyquist) frequency (fs/2)', unit: 'Hz' },
+]} />
+
+## Uniqueness Range of Discrete-Time Sinusoids
+
+In [Discrete-Time Signals and Standard Signal Models](../discrete-time-signals-and-models/), we note that discrete-time sinusoids differ from continuous ones in how they repeat. Shifting $\Omega$ by any integer multiple $2\pi k$ leaves every sample unchanged.
+
+$$
+\begin{aligned}
+\cos\big((\Omega + 2\pi k)n + \theta\big) &= \cos(\Omega n + \theta + 2\pi k n) \\
+&= \cos(\Omega n + \theta) \quad (k \in \mathbb{Z})
+\end{aligned}
+$$
+
+Because $kn$ is always an integer, $2\pi kn$ adds complete revolutions of cosine. Expressing $\Omega + 2\pi k$ back in Hz shows that every analog frequency $f + kf_s$ yields the exact same sample sequence.
+
+- **Fundamental range:** Distinct discrete-time complex exponentials exist only on $-\pi < \Omega \le \pi$, corresponding to $-f_s/2 < f \le f_s/2$.
+- **Real-signal symmetry:** Because $\cos(-\Omega n - \theta) = \cos(\Omega n + \theta)$, a zero-phase real cosine has unique apparent frequencies only on $0 \le \Omega \le \pi$ (or $0 \le f \le f_s/2$).
+- **Alias family:** For a real cosine of frequency $f_0$, every analog frequency $|kf_s \pm f_0|$ (integer $k$) samples to the identical sequence.
+
+## Nyquist Theorem and Aliasing
+
+**Aliasing** occurs when a continuous-time component exceeds half the sampling rate, so its discrete frequency falls outside $(-\pi, \pi]$ and folds back into the fundamental range. Once folded, no digital filter can distinguish the alias from a genuine low-frequency signal.
+
+```mermaid
+flowchart LR
+  A["Analog tone at f"] --> B["Sample at fs: Omega = 2pi f / fs"]
+  B --> C(["Is |f| <= fs/2?"])
+  C -- "Yes" --> D["Unique representation"]
+  C -- "No" --> E["Subtract integer k*fs to fold into (-fs/2, fs/2]"]
+  E --> F["Aliased apparent frequency"]
+```
+
+To prevent aliasing in a signal whose highest frequency component is $f_{\max}$, the sampling rate must satisfy the **Nyquist sampling theorem**:
+
+$$
+f_s \ge 2f_{\max} \qquad \text{with folding frequency } f_N = \frac{f_s}{2}
+$$
+
+The minimum required rate $2f_{\max}$ is the **Nyquist rate**. For a fixed sampling rate $f_s$, the threshold $f_N = f_s/2$ is the **folding frequency**, because frequencies above $f_N$ mirror back across it.
+
+<svg viewBox="0 0 640 232" width="640" height="232" role="img" aria-label="Two continuous-time cosines at 10 Hz and 90 Hz intersecting at identical sample instants for fs = 100 Hz" style={{ width: "100%", maxWidth: "640px", height: "auto", display: "block", margin: "1rem auto", color: "currentColor" }}>
+  <line x1="58" y1="118" x2="603" y2="118" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="58" y1="208" x2="58" y2="28" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="50" y="194.0" textAnchor="end" fontSize="10" fill="currentColor">-1</text>
+  <text x="50" y="122.0" textAnchor="end" fontSize="10" fill="currentColor">0</text>
+  <text x="50" y="50.0" textAnchor="end" fontSize="10" fill="currentColor">1</text>
+  <text x="58.0" y="218" textAnchor="middle" fontSize="9.5" fill="currentColor">0.00</text>
+  <text x="165.4" y="218" textAnchor="middle" fontSize="9.5" fill="currentColor">0.02</text>
+  <text x="272.8" y="218" textAnchor="middle" fontSize="9.5" fill="currentColor">0.04</text>
+  <text x="380.2" y="218" textAnchor="middle" fontSize="9.5" fill="currentColor">0.06</text>
+  <text x="487.6" y="218" textAnchor="middle" fontSize="9.5" fill="currentColor">0.08</text>
+  <text x="595.0" y="218" textAnchor="middle" fontSize="9.5" fill="currentColor">0.10</text>
+  <text x="609" y="122" fontSize="11" fontStyle="italic" fill="currentColor">t (s)</text>
+  <path d="M58.0,46.0 L59.2,46.6 L60.4,48.3 L61.6,51.1 L62.8,54.9 L64.0,59.8 L65.2,65.5 L66.4,72.1 L67.5,79.4 L68.7,87.3 L69.9,95.8 L71.1,104.5 L72.3,113.5 L73.5,122.5 L74.7,131.5 L75.9,140.2 L77.1,148.7 L78.3,156.6 L79.5,163.9 L80.7,170.5 L81.9,176.2 L83.1,181.1 L84.3,184.9 L85.4,187.7 L86.6,189.4 L87.8,190.0 L89.0,189.4 L90.2,187.7 L91.4,184.9 L92.6,181.1 L93.8,176.2 L95.0,170.5 L96.2,163.9 L97.4,156.6 L98.6,148.7 L99.8,140.2 L101.0,131.5 L102.2,122.5 L103.3,113.5 L104.5,104.5 L105.7,95.8 L106.9,87.3 L108.1,79.4 L109.3,72.1 L110.5,65.5 L111.7,59.8 L112.9,54.9 L114.1,51.1 L115.3,48.3 L116.5,46.6 L117.7,46.0 L118.9,46.6 L120.1,48.3 L121.2,51.1 L122.4,54.9 L123.6,59.8 L124.8,65.5 L126.0,72.1 L127.2,79.4 L128.4,87.3 L129.6,95.8 L130.8,104.5 L132.0,113.5 L133.2,122.5 L134.4,131.5 L135.6,140.2 L136.8,148.7 L138.0,156.6 L139.1,163.9 L140.3,170.5 L141.5,176.2 L142.7,181.1 L143.9,184.9 L145.1,187.7 L146.3,189.4 L147.5,190.0 L148.7,189.4 L149.9,187.7 L151.1,184.9 L152.3,181.1 L153.5,176.2 L154.7,170.5 L155.9,163.9 L157.0,156.6 L158.2,148.7 L159.4,140.2 L160.6,131.5 L161.8,122.5 L163.0,113.5 L164.2,104.5 L165.4,95.8 L166.6,87.3 L167.8,79.4 L169.0,72.1 L170.2,65.5 L171.4,59.8 L172.6,54.9 L173.8,51.1 L174.9,48.3 L176.1,46.6 L177.3,46.0 L178.5,46.6 L179.7,48.3 L180.9,51.1 L182.1,54.9 L183.3,59.8 L184.5,65.5 L185.7,72.1 L186.9,79.4 L188.1,87.3 L189.3,95.8 L190.5,104.5 L191.7,113.5 L192.8,122.5 L194.0,131.5 L195.2,140.2 L196.4,148.7 L197.6,156.6 L198.8,163.9 L200.0,170.5 L201.2,176.2 L202.4,181.1 L203.6,184.9 L204.8,187.7 L206.0,189.4 L207.2,190.0 L208.4,189.4 L209.6,187.7 L210.7,184.9 L211.9,181.1 L213.1,176.2 L214.3,170.5 L215.5,163.9 L216.7,156.6 L217.9,148.7 L219.1,140.2 L220.3,131.5 L221.5,122.5 L222.7,113.5 L223.9,104.5 L225.1,95.8 L226.3,87.3 L227.5,79.4 L228.6,72.1 L229.8,65.5 L231.0,59.8 L232.2,54.9 L233.4,51.1 L234.6,48.3 L235.8,46.6 L237.0,46.0 L238.2,46.6 L239.4,48.3 L240.6,51.1 L241.8,54.9 L243.0,59.8 L244.2,65.5 L245.4,72.1 L246.5,79.4 L247.7,87.3 L248.9,95.8 L250.1,104.5 L251.3,113.5 L252.5,122.5 L253.7,131.5 L254.9,140.2 L256.1,148.7 L257.3,156.6 L258.5,163.9 L259.7,170.5 L260.9,176.2 L262.1,181.1 L263.3,184.9 L264.4,187.7 L265.6,189.4 L266.8,190.0 L268.0,189.4 L269.2,187.7 L270.4,184.9 L271.6,181.1 L272.8,176.2 L274.0,170.5 L275.2,163.9 L276.4,156.6 L277.6,148.7 L278.8,140.2 L280.0,131.5 L281.2,122.5 L282.3,113.5 L283.5,104.5 L284.7,95.8 L285.9,87.3 L287.1,79.4 L288.3,72.1 L289.5,65.5 L290.7,59.8 L291.9,54.9 L293.1,51.1 L294.3,48.3 L295.5,46.6 L296.7,46.0 L297.9,46.6 L299.1,48.3 L300.2,51.1 L301.4,54.9 L302.6,59.8 L303.8,65.5 L305.0,72.1 L306.2,79.4 L307.4,87.3 L308.6,95.8 L309.8,104.5 L311.0,113.5 L312.2,122.5 L313.4,131.5 L314.6,140.2 L315.8,148.7 L317.0,156.6 L318.1,163.9 L319.3,170.5 L320.5,176.2 L321.7,181.1 L322.9,184.9 L324.1,187.7 L325.3,189.4 L326.5,190.0 L327.7,189.4 L328.9,187.7 L330.1,184.9 L331.3,181.1 L332.5,176.2 L333.7,170.5 L334.9,163.9 L336.0,156.6 L337.2,148.7 L338.4,140.2 L339.6,131.5 L340.8,122.5 L342.0,113.5 L343.2,104.5 L344.4,95.8 L345.6,87.3 L346.8,79.4 L348.0,72.1 L349.2,65.5 L350.4,59.8 L351.6,54.9 L352.8,51.1 L353.9,48.3 L355.1,46.6 L356.3,46.0 L357.5,46.6 L358.7,48.3 L359.9,51.1 L361.1,54.9 L362.3,59.8 L363.5,65.5 L364.7,72.1 L365.9,79.4 L367.1,87.3 L368.3,95.8 L369.5,104.5 L370.7,113.5 L371.8,122.5 L373.0,131.5 L374.2,140.2 L375.4,148.7 L376.6,156.6 L377.8,163.9 L379.0,170.5 L380.2,176.2 L381.4,181.1 L382.6,184.9 L383.8,187.7 L385.0,189.4 L386.2,190.0 L387.4,189.4 L388.6,187.7 L389.7,184.9 L390.9,181.1 L392.1,176.2 L393.3,170.5 L394.5,163.9 L395.7,156.6 L396.9,148.7 L398.1,140.2 L399.3,131.5 L400.5,122.5 L401.7,113.5 L402.9,104.5 L404.1,95.8 L405.3,87.3 L406.5,79.4 L407.6,72.1 L408.8,65.5 L410.0,59.8 L411.2,54.9 L412.4,51.1 L413.6,48.3 L414.8,46.6 L416.0,46.0 L417.2,46.6 L418.4,48.3 L419.6,51.1 L420.8,54.9 L422.0,59.8 L423.2,65.5 L424.4,72.1 L425.5,79.4 L426.7,87.3 L427.9,95.8 L429.1,104.5 L430.3,113.5 L431.5,122.5 L432.7,131.5 L433.9,140.2 L435.1,148.7 L436.3,156.6 L437.5,163.9 L438.7,170.5 L439.9,176.2 L441.1,181.1 L442.3,184.9 L443.4,187.7 L444.6,189.4 L445.8,190.0 L447.0,189.4 L448.2,187.7 L449.4,184.9 L450.6,181.1 L451.8,176.2 L453.0,170.5 L454.2,163.9 L455.4,156.6 L456.6,148.7 L457.8,140.2 L459.0,131.5 L460.2,122.5 L461.3,113.5 L462.5,104.5 L463.7,95.8 L464.9,87.3 L466.1,79.4 L467.3,72.1 L468.5,65.5 L469.7,59.8 L470.9,54.9 L472.1,51.1 L473.3,48.3 L474.5,46.6 L475.7,46.0 L476.9,46.6 L478.1,48.3 L479.2,51.1 L480.4,54.9 L481.6,59.8 L482.8,65.5 L484.0,72.1 L485.2,79.4 L486.4,87.3 L487.6,95.8 L488.8,104.5 L490.0,113.5 L491.2,122.5 L492.4,131.5 L493.6,140.2 L494.8,148.7 L496.0,156.6 L497.1,163.9 L498.3,170.5 L499.5,176.2 L500.7,181.1 L501.9,184.9 L503.1,187.7 L504.3,189.4 L505.5,190.0 L506.7,189.4 L507.9,187.7 L509.1,184.9 L510.3,181.1 L511.5,176.2 L512.7,170.5 L513.9,163.9 L515.0,156.6 L516.2,148.7 L517.4,140.2 L518.6,131.5 L519.8,122.5 L521.0,113.5 L522.2,104.5 L523.4,95.8 L524.6,87.3 L525.8,79.4 L527.0,72.1 L528.2,65.5 L529.4,59.8 L530.6,54.9 L531.8,51.1 L532.9,48.3 L534.1,46.6 L535.3,46.0 L536.5,46.6 L537.7,48.3 L538.9,51.1 L540.1,54.9 L541.3,59.8 L542.5,65.5 L543.7,72.1 L544.9,79.4 L546.1,87.3 L547.3,95.8 L548.5,104.5 L549.7,113.5 L550.8,122.5 L552.0,131.5 L553.2,140.2 L554.4,148.7 L555.6,156.6 L556.8,163.9 L558.0,170.5 L559.2,176.2 L560.4,181.1 L561.6,184.9 L562.8,187.7 L564.0,189.4 L565.2,190.0 L566.4,189.4 L567.6,187.7 L568.7,184.9 L569.9,181.1 L571.1,176.2 L572.3,170.5 L573.5,163.9 L574.7,156.6 L575.9,148.7 L577.1,140.2 L578.3,131.5 L579.5,122.5 L580.7,113.5 L581.9,104.5 L583.1,95.8 L584.3,87.3 L585.5,79.4 L586.6,72.1 L587.8,65.5 L589.0,59.8 L590.2,54.9 L591.4,51.1 L592.6,48.3 L593.8,46.6 L595.0,46.0" fill="none" stroke="currentColor" strokeWidth="1.3" strokeDasharray="4,3" opacity="0.6" />
+  <path d="M58.0,46.0 L59.8,46.0 L61.6,46.1 L63.4,46.1 L65.2,46.3 L67.0,46.4 L68.7,46.6 L70.5,46.8 L72.3,47.0 L74.1,47.3 L75.9,47.6 L77.7,47.9 L79.5,48.3 L81.3,48.7 L83.1,49.1 L84.9,49.5 L86.6,50.0 L88.4,50.5 L90.2,51.1 L92.0,51.6 L93.8,52.2 L95.6,52.9 L97.4,53.5 L99.2,54.2 L101.0,54.9 L102.8,55.6 L104.5,56.4 L106.3,57.2 L108.1,58.0 L109.9,58.9 L111.7,59.8 L113.5,60.6 L115.3,61.6 L117.1,62.5 L118.9,63.5 L120.7,64.5 L122.4,65.5 L124.2,66.6 L126.0,67.6 L127.8,68.7 L129.6,69.8 L131.4,71.0 L133.2,72.1 L135.0,73.3 L136.8,74.5 L138.6,75.7 L140.3,76.9 L142.1,78.2 L143.9,79.4 L145.7,80.7 L147.5,82.0 L149.3,83.3 L151.1,84.6 L152.9,86.0 L154.7,87.3 L156.4,88.7 L158.2,90.1 L160.0,91.5 L161.8,92.9 L163.6,94.3 L165.4,95.8 L167.2,97.2 L169.0,98.6 L170.8,100.1 L172.6,101.6 L174.4,103.0 L176.1,104.5 L177.9,106.0 L179.7,107.5 L181.5,109.0 L183.3,110.5 L185.1,112.0 L186.9,113.5 L188.7,115.0 L190.5,116.5 L192.2,118.0 L194.0,119.5 L195.8,121.0 L197.6,122.5 L199.4,124.0 L201.2,125.5 L203.0,127.0 L204.8,128.5 L206.6,130.0 L208.4,131.5 L210.2,133.0 L211.9,134.4 L213.7,135.9 L215.5,137.4 L217.3,138.8 L219.1,140.2 L220.9,141.7 L222.7,143.1 L224.5,144.5 L226.3,145.9 L228.0,147.3 L229.8,148.7 L231.6,150.0 L233.4,151.4 L235.2,152.7 L237.0,154.0 L238.8,155.3 L240.6,156.6 L242.4,157.8 L244.2,159.1 L245.9,160.3 L247.7,161.5 L249.5,162.7 L251.3,163.9 L253.1,165.0 L254.9,166.2 L256.7,167.3 L258.5,168.4 L260.3,169.4 L262.1,170.5 L263.9,171.5 L265.6,172.5 L267.4,173.5 L269.2,174.4 L271.0,175.4 L272.8,176.2 L274.6,177.1 L276.4,178.0 L278.2,178.8 L280.0,179.6 L281.8,180.4 L283.5,181.1 L285.3,181.8 L287.1,182.5 L288.9,183.1 L290.7,183.8 L292.5,184.4 L294.3,184.9 L296.1,185.5 L297.9,186.0 L299.6,186.5 L301.4,186.9 L303.2,187.3 L305.0,187.7 L306.8,188.1 L308.6,188.4 L310.4,188.7 L312.2,189.0 L314.0,189.2 L315.8,189.4 L317.6,189.6 L319.3,189.7 L321.1,189.9 L322.9,189.9 L324.7,190.0 L326.5,190.0 L328.3,190.0 L330.1,189.9 L331.9,189.9 L333.7,189.7 L335.5,189.6 L337.2,189.4 L339.0,189.2 L340.8,189.0 L342.6,188.7 L344.4,188.4 L346.2,188.1 L348.0,187.7 L349.8,187.3 L351.6,186.9 L353.4,186.5 L355.1,186.0 L356.9,185.5 L358.7,184.9 L360.5,184.4 L362.3,183.8 L364.1,183.1 L365.9,182.5 L367.7,181.8 L369.5,181.1 L371.2,180.4 L373.0,179.6 L374.8,178.8 L376.6,178.0 L378.4,177.1 L380.2,176.2 L382.0,175.4 L383.8,174.4 L385.6,173.5 L387.4,172.5 L389.2,171.5 L390.9,170.5 L392.7,169.4 L394.5,168.4 L396.3,167.3 L398.1,166.2 L399.9,165.0 L401.7,163.9 L403.5,162.7 L405.3,161.5 L407.1,160.3 L408.8,159.1 L410.6,157.8 L412.4,156.6 L414.2,155.3 L416.0,154.0 L417.8,152.7 L419.6,151.4 L421.4,150.0 L423.2,148.7 L424.9,147.3 L426.7,145.9 L428.5,144.5 L430.3,143.1 L432.1,141.7 L433.9,140.2 L435.7,138.8 L437.5,137.4 L439.3,135.9 L441.1,134.4 L442.9,133.0 L444.6,131.5 L446.4,130.0 L448.2,128.5 L450.0,127.0 L451.8,125.5 L453.6,124.0 L455.4,122.5 L457.2,121.0 L459.0,119.5 L460.8,118.0 L462.5,116.5 L464.3,115.0 L466.1,113.5 L467.9,112.0 L469.7,110.5 L471.5,109.0 L473.3,107.5 L475.1,106.0 L476.9,104.5 L478.6,103.0 L480.4,101.6 L482.2,100.1 L484.0,98.6 L485.8,97.2 L487.6,95.8 L489.4,94.3 L491.2,92.9 L493.0,91.5 L494.8,90.1 L496.6,88.7 L498.3,87.3 L500.1,86.0 L501.9,84.6 L503.7,83.3 L505.5,82.0 L507.3,80.7 L509.1,79.4 L510.9,78.2 L512.7,76.9 L514.5,75.7 L516.2,74.5 L518.0,73.3 L519.8,72.1 L521.6,71.0 L523.4,69.8 L525.2,68.7 L527.0,67.6 L528.8,66.6 L530.6,65.5 L532.3,64.5 L534.1,63.5 L535.9,62.5 L537.7,61.6 L539.5,60.6 L541.3,59.8 L543.1,58.9 L544.9,58.0 L546.7,57.2 L548.5,56.4 L550.2,55.6 L552.0,54.9 L553.8,54.2 L555.6,53.5 L557.4,52.9 L559.2,52.2 L561.0,51.6 L562.8,51.1 L564.6,50.5 L566.4,50.0 L568.1,49.5 L569.9,49.1 L571.7,48.7 L573.5,48.3 L575.3,47.9 L577.1,47.6 L578.9,47.3 L580.7,47.0 L582.5,46.8 L584.3,46.6 L586.0,46.4 L587.8,46.3 L589.6,46.1 L591.4,46.1 L593.2,46.0 L595.0,46.0" fill="none" stroke="currentColor" strokeWidth="2.4" />
+  <circle cx="58.0" cy="46.0" r="4.2" fill="currentColor" />
+  <circle cx="111.7" cy="59.8" r="4.2" fill="currentColor" />
+  <circle cx="165.4" cy="95.8" r="4.2" fill="currentColor" />
+  <circle cx="219.1" cy="140.2" r="4.2" fill="currentColor" />
+  <circle cx="272.8" cy="176.2" r="4.2" fill="currentColor" />
+  <circle cx="326.5" cy="190.0" r="4.2" fill="currentColor" />
+  <circle cx="380.2" cy="176.2" r="4.2" fill="currentColor" />
+  <circle cx="433.9" cy="140.2" r="4.2" fill="currentColor" />
+  <circle cx="487.6" cy="95.8" r="4.2" fill="currentColor" />
+  <circle cx="541.3" cy="59.8" r="4.2" fill="currentColor" />
+  <circle cx="595.0" cy="46.0" r="4.2" fill="currentColor" />
+  <text x="326.5" y="20" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="currentColor">Solid: 10 Hz cosine · Dashed: 90 Hz cosine · Dots: samples at fs = 100 Hz</text>
+</svg>
+
+| Quantity | Formula | Exam Meaning |
+|---|---|---|
+| Normalized frequency | $\Omega = 2\pi f / f_s$ | Rad/sample position in the discrete spectrum |
+| Nyquist rate | $2f_{\max}$ | Lowest sampling rate to avoid aliasing |
+| Folding frequency | $f_N = f_s / 2$ | Highest uniquely captured frequency at fixed $f_s$ |
+| Aliased frequency | $f_a \in [0, f_s/2]$ from $f - kf_s$ | Apparent low frequency after folding |
+
+<WorkedExample title="Worked example: identifying aliased frequencies and Nyquist rate">
+  <p slot="problem">A continuous-time signal $x_a(t) = 3\cos(180\pi t) + 2\cos(320\pi t)$ is sampled at $f_s = 200\text{ Hz}$. Find the sampled sequence $x[n]$, the apparent analog frequencies, and the minimum Nyquist rate.</p>
+  **Step 1.** Read the analog frequencies from $\omega = 2\pi f$: $f_1 = 90\text{ Hz}$ and $f_2 = 160\text{ Hz}$. Here $f_N = f_s/2 = 100\text{ Hz}$.
+
+  **Step 2.** Convert $f_1$ to discrete frequency: $\Omega_1 = 2\pi(90)/200 = 0.9\pi\text{ rad/sample}$. Since $|\Omega_1| \le \pi$, $f_1 = 90\text{ Hz}$ is not aliased.
+
+  **Step 3.** Convert $f_2$: $\Omega_2 = 2\pi(160)/200 = 1.6\pi\text{ rad/sample}$, which exceeds $\pi$. Subtract $2\pi$ to fold it into $(-\pi, \pi]$: $\Omega_2' = 1.6\pi - 2\pi = -0.4\pi$. Because cosine is even, $\cos(-0.4\pi n) = \cos(0.4\pi n)$.
+
+  **Step 4.** Convert $\Omega_2' = 0.4\pi$ back to Hz: $f_2' = \frac{0.4\pi}{2\pi}(200) = 40\text{ Hz}$ (matching $|160 - 200| = 40\text{ Hz}$).
+
+  **Answer:** $x[n] = 3\cos(0.9\pi n) + 2\cos(0.4\pi n)$ with apparent frequencies $90\text{ Hz}$ and $40\text{ Hz}$. Since $f_{\max} = 160\text{ Hz}$, the Nyquist rate is $2(160) = 320\text{ Hz}$.
+</WorkedExample>
+
+:::caution[Common mistake]
+Sampling a sine wave at *exactly* $f_s = 2f_{\max}$ can lose the entire signal: $x_a(t) = \sin(2\pi f_{\max} t)$ yields $x[n] = \sin(\pi n) = 0$ for every $n$, so strict inequality $f_s > 2f_{\max}$ is required in practice. Also, when folding a **sine** or phase-shifted cosine to negative frequency $-\Omega'$, negate the sine term because $\sin(-\Omega' n) = -\sin(\Omega' n)$ (a $180^\circ$ phase reversal).
+:::
+
+<QuickCheck items={[
+  { q: 'Why do Omega and Omega + 2pi produce identical discrete-time sequences?', a: 'Because adding 2pi*n for integer n adds an integer number of full cycles, leaving the complex exponential and sinusoid values unchanged.' },
+  { q: 'A 130 Hz cosine is sampled at 100 Hz. What is its apparent frequency?', a: '30 Hz, because 130 - 100 = 30 Hz lies inside [0, 50] Hz.' },
+  { q: 'What happens to sin(2pi * 90 * t) when sampled at fs = 100 Hz?', a: 'It folds to sin(-0.2pi*n) = -sin(0.2pi*n), an inverted 10 Hz sine wave.' },
+]} />

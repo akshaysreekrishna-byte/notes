@@ -1,0 +1,528 @@
+{
+  "year": "2nd year",
+  "semester": "sem-4",
+  "sharedBranches": [
+    {
+      "branch": "aiml",
+      "branchTitle": "AIML",
+      "semester": "sem-4"
+    },
+    {
+      "branch": "cse",
+      "branchTitle": "CSE",
+      "semester": "sem-4"
+    }
+  ],
+  "subject": "signals-and-systems",
+  "title": "Signals and Systems",
+  "conventions": "Follow B. P. Lathi notation consistently. Continuous-time signals use $x(t), y(t), h(t)$ and continuous angular frequency $\\omega$ (rad/s) or $f$ (Hz); discrete-time signals use $x[n], y[n], h[n]$ and normalized angular frequency $\\Omega$ (rad/sample) with sampling period $T_s$ ($\\Omega = \\omega T_s$). Use $\\delta(t), u(t), r(t)$ for continuous-time impulse, unit step, and unit ramp, and $\\delta[n], u[n], r[n]$ for discrete-time equivalents. Fourier series uses fundamental period $T_0$ ($N$ for DTFS), fundamental frequency $\\omega_0 = 2\\pi/T_0$ ($\\Omega_0 = 2\\pi/N$), trigonometric coefficients $a_0, a_n, b_n$, compact coefficients $C_n, \\theta_n$, and exponential coefficients $D_n$ ($D_k$ for DTFS). Continuous-time Fourier transform uses $X(\\omega) = \\int_{-\\infty}^{\\infty} x(t)e^{-j\\omega t}\\,dt$ and $x(t) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} X(\\omega)e^{j\\omega t}\\,d\\omega$. Laplace transform uses $s = \\sigma + j\\omega$ and $X(s)$ with explicit Region of Convergence (ROC); Z-transform uses $X(z)$ with explicit ROC; DTFT uses $X(e^{j\\Omega})$ (or $X(\\Omega)$). Use $j = \\sqrt{-1}$ throughout (engineering convention). Use worked step-by-step derivations and state ROC explicitly whenever discussing Laplace or Z-transforms.",
+  "units": [
+    {
+      "slug": "unit-1",
+      "title": "Unit 1: Signals, Operations, Signal Models, and Systems",
+      "topics": [
+        {
+          "slug": "time-domain-operations-on-signals",
+          "title": "Time-Domain Operations on Signals",
+          "level": "major",
+          "covers": [
+            "Definition of a signal as a function of an independent variable (time)",
+            "Time shifting (delay and advance): $x(t - t_0)$ and $x(t + t_0)$",
+            "Time scaling (compression and expansion): $x(at)$ for $|a| > 1$ and $0 < |a| < 1$",
+            "Time inversion (reversal/reflection): $x(-t)$",
+            "Combined transformations $x(at - b)$: order of precedence (shift-then-scale vs. scale-then-shift) with worked examples"
+          ],
+          "excludes": [
+            "Discrete-time signal operations including decimation and interpolation (see discrete-time-signal-operations)",
+            "Impulse, step, and exponential signal models (see standard-continuous-time-signal-models)"
+          ]
+        },
+        {
+          "slug": "standard-continuous-time-signal-models",
+          "title": "Impulse, Unit Step, and Exponential Signal Models",
+          "level": "major",
+          "covers": [
+            "Unit impulse function $\\delta(t)$ (Dirac delta): definition, sifting property, sampling/multiplication property, scaling property $\\delta(at) = \\frac{1}{|a|}\\delta(t)$, and area property",
+            "Unit step function $u(t)$: definition, shifted step, pulse construction from step functions, and derivative/integral relationship with $\\delta(t)$",
+            "Exponential function $x(t) = Ce^{at}$: real growing and decaying exponentials, imaginary exponentials (Euler's formula), complex exponentials $e^{(\\sigma + j\\omega_0)t}$, and damped sinusoids",
+            "Worked examples evaluating impulse integrals and expressing piecewise waveforms using $u(t)$"
+          ],
+          "excludes": [
+            "Discrete-time signal models $\\delta[n], u[n], a^n u[n]$ (see discrete-time-signals-and-models)",
+            "Even and odd symmetry decomposition (see even-and-odd-signals)"
+          ]
+        },
+        {
+          "slug": "even-and-odd-signals",
+          "title": "Even and Odd Signals",
+          "level": "major",
+          "covers": [
+            "Definitions and graphical symmetry of even ($x(-t) = x(t)$) and odd ($x(-t) = -x(t)$) signals",
+            "Decomposition of any signal into even and odd components: $x_e(t) = \\frac{1}{2}[x(t) + x(-t)]$ and $x_o(t) = \\frac{1}{2}[x(t) - x(-t)]$",
+            "Algebraic and integral properties of even and odd signals (products, sums, symmetric-limit integrals)",
+            "Worked examples decomposing $u(t)$, $e^{-at}u(t)$, and piecewise signals"
+          ],
+          "excludes": [
+            "Fourier series symmetry simplifications (see trigonometric-fourier-series)",
+            "Time reversal alone as a general transformation (see time-domain-operations-on-signals)"
+          ]
+        },
+        {
+          "slug": "linear-nonlinear-and-time-invariance",
+          "title": "Linear vs. Non-Linear and Time-Invariant vs. Time-Varying Systems",
+          "level": "major",
+          "covers": [
+            "System definition as an input-output operator $y(t) = T\\{x(t)\\}$ and overview of system classification criteria",
+            "Linear and non-linear systems: homogeneity (scaling) and additivity (superposition) conditions, zero-input zero-output check, and step-by-step tests",
+            "Constant-parameter (time-invariant) and time-varying-parameter systems: shift-commutation test $T\\{x(t - t_0)\\} = y(t - t_0)$",
+            "Worked classification examples covering linear/non-linear and constant/time-varying combinations (including LTI systems)"
+          ],
+          "excludes": [
+            "Static/dynamic and causal/non-causal classifications (see static-dynamic-and-causal-noncausal-systems)",
+            "Lumped/distributed, CT/DT, and analog/digital classifications (see lumped-distributed-ct-dt-and-analog-digital-systems)"
+          ]
+        },
+        {
+          "slug": "static-dynamic-and-causal-noncausal-systems",
+          "title": "Static vs. Dynamic and Causal vs. Non-Causal Systems",
+          "level": "major",
+          "covers": [
+            "Static (memoryless/instantaneous) systems vs. dynamic (with memory) systems with electrical and mathematical examples",
+            "Causal (non-anticipatory) systems vs. non-causal (anticipatory) systems and physical realizability in real time",
+            "Impulse response condition $h(t) = 0$ for $t < 0$ for LTI causality (stated conceptually)",
+            "Worked classification tests for equations like $y(t) = x(t-2)$, $y(t) = x(t+1)$, $y(t) = x(2t)$, and integrals/derivatives"
+          ],
+          "excludes": [
+            "Linearity and time-invariance tests (see linear-nonlinear-and-time-invariance)",
+            "Lumped/distributed, CT/DT, and analog/digital systems (see lumped-distributed-ct-dt-and-analog-digital-systems)"
+          ]
+        },
+        {
+          "slug": "lumped-distributed-ct-dt-and-analog-digital-systems",
+          "title": "Lumped vs. Distributed, CT vs. DT, and Analog vs. Digital Systems",
+          "level": "major",
+          "covers": [
+            "Lumped-parameter systems (modeled by ordinary differential equations, finite energy-storage elements) vs. distributed-parameter systems (modeled by partial differential equations, e.g., transmission lines)",
+            "Continuous-time systems (continuous independent variable $t$) vs. discrete-time systems (discrete index $n$)",
+            "Analog systems (continuous amplitude) vs. digital systems (quantized amplitude and discrete time), clarifying the difference between discrete-time and digital",
+            "Comprehensive comparison table summarizing all seven Unit 1 system classification pairs"
+          ],
+          "excludes": [
+            "Linearity and time-invariance tests (see linear-nonlinear-and-time-invariance)",
+            "Static/dynamic and causal/non-causal tests (see static-dynamic-and-causal-noncausal-systems)",
+            "Detailed discrete-time system examples like moving average and accumulator (see examples-of-discrete-time-systems)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-2",
+      "title": "Unit 2: Fourier Series",
+      "topics": [
+        {
+          "slug": "signals-vectors-and-correlation",
+          "title": "Signals as Vectors and Signal Comparison (Correlation)",
+          "level": "major",
+          "covers": [
+            "Analogy between ordinary vectors and signals: component representation, approximation error $e(t) = g(t) - cx(t)$",
+            "Minimizing error energy to derive the optimal projection constant $c = \\frac{\\int g(t)x(t)\\,dt}{\\int x^2(t)\\,dt}$",
+            "Signal energy, inner product, and geometric interpretation of orthogonality between signals",
+            "Signal comparison via correlation coefficient $c_n$, cross-correlation, and autocorrelation interpretation ($-1 \\le c_n \\le 1$), with a worked example"
+          ],
+          "excludes": [
+            "Orthogonal signal sets and generalized Fourier series (see orthogonal-signal-representation)"
+          ]
+        },
+        {
+          "slug": "orthogonal-signal-representation",
+          "title": "Signal Representation by Orthogonal Signal Set",
+          "level": "major",
+          "covers": [
+            "Definition of mutually orthogonal real and complex signal sets over an interval $[t_1, t_2]$",
+            "Generalized Fourier series approximation $f(t) \\approx \\sum c_n x_n(t)$ and derivation of coefficient formula $c_n$",
+            "Mean-square error (error energy) expression and completeness condition (Parseval's theorem for orthogonal sets)",
+            "Worked example approximating a square or pulse waveform using orthogonal functions"
+          ],
+          "excludes": [
+            "Single-signal vector analogy and correlation coefficient (see signals-vectors-and-correlation)",
+            "Trigonometric Fourier series expansion (see trigonometric-fourier-series)"
+          ]
+        },
+        {
+          "slug": "trigonometric-fourier-series",
+          "title": "Trigonometric Fourier Series",
+          "level": "major",
+          "covers": [
+            "Periodic signals, fundamental period $T_0$, fundamental frequency $\\omega_0$, and Dirichlet conditions for existence",
+            "Trigonometric Fourier series expansion and derivation of coefficients $a_0, a_n, b_n$",
+            "Compact trigonometric Fourier series ($C_n, \\theta_n$) and amplitude/phase spectra",
+            "Symmetry properties: even, odd, and half-wave symmetry simplifications",
+            "Worked example finding the trigonometric Fourier series of a periodic square wave or sawtooth wave"
+          ],
+          "excludes": [
+            "Complex exponential Fourier series (see exponential-fourier-series)",
+            "LTI system response to periodic inputs (see lti-response-to-periodic-inputs)"
+          ]
+        },
+        {
+          "slug": "exponential-fourier-series",
+          "title": "Exponential Fourier Series",
+          "level": "major",
+          "covers": [
+            "Complex exponential Fourier series representation $x(t) = \\sum_{n=-\\infty}^{\\infty} D_n e^{jn\\omega_0 t}$ and formula for $D_n$",
+            "Exact conversion relationships between $D_n$, $(a_n, b_n)$, and $(C_n, \\theta_n)$",
+            "Double-sided amplitude spectrum $|D_n|$ and phase spectrum $\\angle D_n$ (conjugate symmetry for real signals)",
+            "Parseval's theorem for periodic (power) signals: $P_x = \\sum |D_n|^2$",
+            "Worked example computing $D_n$ and plotting/tabulating the double-sided spectrum of a periodic pulse train"
+          ],
+          "excludes": [
+            "Trigonometric Fourier series derivation and half-wave symmetry (see trigonometric-fourier-series)",
+            "Fourier integral limit for aperiodic signals (see fourier-integral-and-transform)"
+          ]
+        },
+        {
+          "slug": "lti-response-to-periodic-inputs",
+          "title": "LTI System Response to Periodic Inputs",
+          "level": "major",
+          "covers": [
+            "Complex exponential $e^{j\\omega t}$ as an eigenfunction of a continuous-time LTI system and definition of frequency response $H(j\\omega)$",
+            "Steady-state output for exponential Fourier series input: $y(t) = \\sum D_n H(jn\\omega_0) e^{jn\\omega_0 t}$",
+            "Steady-state output for compact trigonometric Fourier series input: amplitude scaling by $|H(jn\\omega_0)|$ and phase shift by $\\angle H(jn\\omega_0)$",
+            "Worked example passing a periodic square/sawtooth wave through an RC low-pass filter"
+          ],
+          "excludes": [
+            "Aperiodic signal transmission and ideal/practical filter design (see lti-transmission-and-filters)",
+            "General Fourier series coefficient derivation (see exponential-fourier-series)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-3",
+      "title": "Unit 3: Continuous-Time Signal Analysis",
+      "topics": [
+        {
+          "slug": "fourier-integral-and-transform",
+          "title": "Aperiodic Signal Representation by Fourier Integral",
+          "level": "major",
+          "covers": [
+            "Limiting transition from exponential Fourier series to the Fourier integral as $T_0 \\to \\infty$ ($n\\omega_0 \\to \\omega$, $\\omega_0 \\to d\\omega$)",
+            "Continuous-time Fourier transform (analysis) and inverse Fourier transform (synthesis) equations",
+            "Dirichlet conditions for existence of the Fourier transform",
+            "Continuous magnitude spectrum $|X(\\omega)|$ and phase spectrum $\\angle X(\\omega)$, conjugate symmetry for real signals, and comparison with Fourier series spectra"
+          ],
+          "excludes": [
+            "Standard transform pairs table and derivations (see fourier-transform-of-useful-functions)",
+            "Fourier transform properties (see properties-of-fourier-transform)"
+          ]
+        },
+        {
+          "slug": "fourier-transform-of-useful-functions",
+          "title": "Fourier Transform of Useful Functions",
+          "level": "major",
+          "covers": [
+            "Derivations of Fourier transforms for: rectangular (gate) pulse $\\text{rect}(t/\\tau)$, unit impulse $\\delta(t)$, constant $1$, signum $\\text{sgn}(t)$, unit step $u(t)$",
+            "One-sided decaying exponential $e^{-at}u(t)$, two-sided exponential $e^{-a|t|}$, complex exponential $e^{j\\omega_0 t}$, $\\cos(\\omega_0 t)$, $\\sin(\\omega_0 t)$, and triangular pulse",
+            "Periodic impulse train $\\sum \\delta(t - nT_0)$ (briefly stated for intuition)",
+            "Consolidated reference table of standard Fourier transform pairs"
+          ],
+          "excludes": [
+            "Derivation of the Fourier integral from Fourier series (see fourier-integral-and-transform)",
+            "General proofs of transform properties (see properties-of-fourier-transform)"
+          ]
+        },
+        {
+          "slug": "properties-of-fourier-transform",
+          "title": "Properties of the Fourier Transform",
+          "level": "major",
+          "covers": [
+            "Linearity, duality (symmetry), time shifting, frequency shifting (modulation), time scaling, and time reversal",
+            "Time differentiation, time integration, frequency differentiation, time convolution, and frequency convolution (multiplication)",
+            "Summary table of all Fourier transform properties",
+            "Worked examples applying duality, shifting, and convolution properties to compute transforms without re-integrating"
+          ],
+          "excludes": [
+            "Parseval's theorem and signal energy (see signal-energy-and-parsevals-theorem)",
+            "Distortionless transmission and filter analysis (see lti-transmission-and-filters)"
+          ]
+        },
+        {
+          "slug": "lti-transmission-and-filters",
+          "title": "Signal Transmission Through LTI Systems and Filters",
+          "level": "major",
+          "covers": [
+            "Input-output relation in the frequency domain $Y(\\omega) = H(\\omega)X(\\omega)$ for aperiodic signals",
+            "Conditions for distortionless transmission: constant gain $|H(\\omega)| = K$ and linear phase $\\theta_h(\\omega) = -\\omega t_d$ (group delay)",
+            "Amplitude distortion and phase distortion concepts",
+            "Ideal filters (LPF, HPF, BPF, BSF): frequency responses, impulse response of ideal LPF (sinc), and why ideal filters are non-causal/physically unrealizable",
+            "Practical filters: RC low-pass filter response, 3-dB cutoff frequency, bandwidth, and comparison with ideal filters"
+          ],
+          "excludes": [
+            "Periodic steady-state response via Fourier series (see lti-response-to-periodic-inputs)",
+            "Energy spectral density and Parseval's energy theorem (see signal-energy-and-parsevals-theorem)"
+          ]
+        },
+        {
+          "slug": "signal-energy-and-parsevals-theorem",
+          "title": "Signal Energy and Parseval's Theorem",
+          "level": "minor",
+          "covers": [
+            "Energy spectral density (ESD) $\\Psi_x(\\omega) = |X(\\omega)|^2$ and physical interpretation of energy distribution over frequency",
+            "Parseval's energy theorem relating time-domain and frequency-domain energy: $E_x = \\int |x(t)|^2\\,dt = \\frac{1}{2\\pi}\\int |X(\\omega)|^2\\,d\\omega$",
+            "Worked example calculating signal energy using Parseval's theorem (e.g., $\\text{sinc}$ or $e^{-at}u(t)$)"
+          ],
+          "excludes": [
+            "Parseval's power theorem for periodic signals (see exponential-fourier-series)"
+          ]
+        },
+        {
+          "slug": "laplace-transform-and-roc",
+          "title": "Laplace Transform Definition and Region of Convergence",
+          "level": "major",
+          "covers": [
+            "Motivation for Laplace transform over Fourier transform (convergence factor $e^{-\\sigma t}$ for unstable/growing signals)",
+            "Bilateral and unilateral Laplace transform definitions ($s = \\sigma + j\\omega$) and relation to Fourier transform along $s = j\\omega$",
+            "Region of Convergence (ROC) definition and its properties (right-sided, left-sided, two-sided, finite-duration signals, no poles inside ROC)",
+            "Poles, zeros, and pole-zero plot interpretation",
+            "Standard Laplace transform pairs with explicit ROCs: $\\delta(t), u(t), e^{-at}u(t), -e^{-at}u(-t), t^n u(t), \\cos(\\omega_0 t)u(t), \\sin(\\omega_0 t)u(t)$"
+          ],
+          "excludes": [
+            "Laplace transform operational properties (see properties-of-laplace-transform)",
+            "Solving differential equations with initial conditions (see solving-differential-equations-using-laplace)",
+            "Mapping between s-plane and z-plane (see relation-between-laplace-and-z-transform)"
+          ]
+        },
+        {
+          "slug": "properties-of-laplace-transform",
+          "title": "Properties of the Laplace Transform",
+          "level": "major",
+          "covers": [
+            "Linearity, time shifting (unilateral and bilateral), frequency shifting ($s$-domain shift), and time scaling",
+            "Time differentiation (explicitly showing initial-condition terms for unilateral LT) and time integration",
+            "Frequency differentiation ($t x(t)$), time convolution, and initial value / final value theorems with exact validity conditions",
+            "Summary table of properties including effect on ROC, and worked examples"
+          ],
+          "excludes": [
+            "Solving full ODEs with partial fractions (see solving-differential-equations-using-laplace)",
+            "Basic definitions and ROC rules (see laplace-transform-and-roc)"
+          ]
+        },
+        {
+          "slug": "solving-differential-equations-using-laplace",
+          "title": "Solution of Differential Equations Using Laplace Transform",
+          "level": "major",
+          "covers": [
+            "Inverse Laplace transform using partial fraction expansion (distinct real, repeated real, and complex conjugate poles)",
+            "Step-by-step method for solving linear constant-coefficient differential equations with initial conditions using the unilateral Laplace transform",
+            "Separation into zero-input response (ZIR) and zero-state response (ZSR), and definition of transfer function $H(s) = Y(s)/X(s)$",
+            "Worked example solving a second-order ODE / RLC circuit with non-zero initial conditions"
+          ],
+          "excludes": [
+            "Solving discrete-time difference equations using Z-transform (see solving-difference-equations-using-z-transform)",
+            "General Laplace property derivations (see properties-of-laplace-transform)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-4",
+      "title": "Unit 4: Discrete-Time Signals and Systems",
+      "topics": [
+        {
+          "slug": "discrete-time-signals-and-models",
+          "title": "Discrete-Time Signals and Standard Signal Models",
+          "level": "major",
+          "covers": [
+            "Introduction to discrete-time signals $x[n]$ and representation methods (graphical stem plot, functional, tabular, sequence notation)",
+            "Standard discrete-time signal models: unit impulse $\\delta[n]$, unit step $u[n]$, unit ramp $r[n]$, and relationship between $\\delta[n]$ and $u[n]$",
+            "Discrete-time real exponentials $Ca^n$ (growth, decay, alternating sign) and complex exponentials $e^{j\\Omega n}$",
+            "Discrete-time sinusoids $A\\cos(\\Omega_0 n + \\theta)$ and exact periodicity condition ($\\Omega_0 / 2\\pi = m/N$ rational) with worked examples"
+          ],
+          "excludes": [
+            "Continuous-time signal models $\\delta(t), u(t), e^{at}$ (see standard-continuous-time-signal-models)",
+            "Sampling continuous-time sinusoids and aliasing (see sampling-sinusoids-and-aliasing)"
+          ]
+        },
+        {
+          "slug": "sampling-sinusoids-and-aliasing",
+          "title": "Sampling Continuous-Time Sinusoids and Aliasing",
+          "level": "major",
+          "covers": [
+            "Ideal uniform sampling of continuous-time signals $x[n] = x_a(nT_s)$ and relation between continuous and discrete frequencies ($\\Omega = \\omega T_s = 2\\pi f/f_s$)",
+            "Uniqueness range of discrete-time sinusoids ($-\\pi < \\Omega \\le \\pi$) and why frequencies differing by $2\\pi k$ produce identical sequences",
+            "Nyquist sampling rate and Nyquist theorem ($f_s \\ge 2f_{\\max}$)",
+            "Aliasing phenomenon, folding frequency, and worked numerical examples identifying aliased frequencies"
+          ],
+          "excludes": [
+            "Discrete-time signal models and intrinsic periodicity (see discrete-time-signals-and-models)"
+          ]
+        },
+        {
+          "slug": "discrete-time-signal-operations",
+          "title": "Useful Operations on Discrete-Time Signals",
+          "level": "minor",
+          "covers": [
+            "Time shifting $x[n - k]$, time reversal $x[-n]$, and combined shift-reversal operations",
+            "Time scaling: decimation (downsampling) $x[Mn]$ and interpolation (upsampling/zero-insertion) concept",
+            "Amplitude scaling, addition, and multiplication of sequences with a compact worked example"
+          ],
+          "excludes": [
+            "Continuous-time shifting, scaling, and inversion (see time-domain-operations-on-signals)"
+          ]
+        },
+        {
+          "slug": "examples-of-discrete-time-systems",
+          "title": "Examples and Classification of Discrete-Time Systems",
+          "level": "major",
+          "covers": [
+            "Discrete-time system representation using difference equations and basic block elements (adder, scalar multiplier, unit delay)",
+            "Standard discrete-time system examples: accumulator, moving average filter, first-difference system, ideal delay/advance, and multiplier/modulator",
+            "Testing linearity, time-invariance, causality, memory (static/dynamic), and BIBO stability on discrete-time examples",
+            "Worked examples checking all properties for at least two systems"
+          ],
+          "excludes": [
+            "Direct Form I/II, cascade, and parallel realizations from H(z) (see discrete-time-system-realization)",
+            "General continuous-time system definitions (see linear-nonlinear-and-time-invariance)"
+          ]
+        },
+        {
+          "slug": "discrete-time-fourier-series",
+          "title": "Periodic Signal Representation: Discrete-Time Fourier Series",
+          "level": "major",
+          "covers": [
+            "Overview of Fourier analysis for discrete-time signals (periodic vs. aperiodic)",
+            "Periodic discrete-time signal condition $x[n + N] = x[n]$ and why DTFS has only $N$ distinct harmonics",
+            "DTFS synthesis and analysis equations ($D_k = \\frac{1}{N}\\sum_{n=0}^{N-1} x[n]e^{-jk\\Omega_0 n}$), periodicity of $D_k$, and Parseval's relation for power",
+            "Worked example computing DTFS coefficients and magnitude/phase spectra for a finite periodic sequence"
+          ],
+          "excludes": [
+            "Aperiodic discrete-time Fourier integral / DTFT derivation (see discrete-time-aperiodic-fourier-representation)",
+            "DTFT properties and Z-transform relationship (see dtft-definition-and-properties)"
+          ]
+        },
+        {
+          "slug": "discrete-time-aperiodic-fourier-representation",
+          "title": "Aperiodic Discrete-Time Signal Representation by Fourier Integral",
+          "level": "major",
+          "covers": [
+            "Limiting derivation from DTFS to the aperiodic discrete-time Fourier transform (Fourier integral representation) as fundamental period $N \\to \\infty$",
+            "Why the spectrum $X(e^{j\\Omega})$ is continuous in $\\Omega$ and periodic with period $2\\pi$",
+            "Synthesis integral $x[n] = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} X(e^{j\\Omega})e^{j\\Omega n}\\,d\\Omega$ and convergence conditions (absolute summability)",
+            "Worked example computing the spectrum of $x[n] = a^n u[n]$ ($|a| < 1$) and contrasting periodic (DTFS) vs. aperiodic spectra"
+          ],
+          "excludes": [
+            "DTFT properties, symmetry, Parseval's theorem, and relation to Z-transform (see dtft-definition-and-properties)",
+            "Periodic DTFS coefficient calculations (see discrete-time-fourier-series)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unit-5",
+      "title": "Unit 5: Discrete-Time Signal Analysis",
+      "topics": [
+        {
+          "slug": "z-transform-and-roc",
+          "title": "Z-Transform and Region of Convergence",
+          "level": "major",
+          "covers": [
+            "Bilateral and unilateral Z-transform definitions $X(z) = \\sum x[n]z^{-n}$",
+            "Region of Convergence (ROC) geometry in the $z$-plane and rules (causal, anti-causal, two-sided, finite-duration, poles excluded, stability and the unit circle)",
+            "Poles, zeros, and pole-zero plot interpretation",
+            "Standard Z-transform pairs with explicit ROCs: $\\delta[n], u[n], a^n u[n], -a^n u[-n-1], n a^n u[n], \\cos(\\Omega_0 n)u[n], \\sin(\\Omega_0 n)u[n]$"
+          ],
+          "excludes": [
+            "Z-transform operational properties (see properties-of-z-transform)",
+            "Relation between s-plane and z-plane (see relation-between-laplace-and-z-transform)"
+          ]
+        },
+        {
+          "slug": "properties-of-z-transform",
+          "title": "Properties of the Z-Transform",
+          "level": "major",
+          "covers": [
+            "Linearity, time shifting (distinguishing bilateral vs. unilateral right-shift with initial conditions), and scaling in the $z$-domain ($a^n x[n]$)",
+            "Time reversal ($x[-n]$), differentiation in $z$-domain ($nx[n]$), and convolution in time",
+            "Initial value theorem and final value theorem with exact validity conditions",
+            "Summary table including ROC changes, and worked examples"
+          ],
+          "excludes": [
+            "Solving full difference equations with partial fractions (see solving-difference-equations-using-z-transform)",
+            "Basic definitions and ROC rules (see z-transform-and-roc)"
+          ]
+        },
+        {
+          "slug": "solving-difference-equations-using-z-transform",
+          "title": "Solution of Linear Difference Equations Using Z-Transform",
+          "level": "major",
+          "covers": [
+            "Inverse Z-transform via partial fraction expansion (standard $X(z)/z$ method for distinct, repeated, and complex conjugate poles) and brief comparison with long division",
+            "Solving linear constant-coefficient difference equations (LCCDE) with initial conditions using the unilateral Z-transform",
+            "Zero-input response (ZIR), zero-state response (ZSR), transfer function $H(z) = Y(z)/X(z)$, and impulse response $h[n]$",
+            "Worked second-order difference equation example with explicit initial conditions"
+          ],
+          "excludes": [
+            "Block diagram realizations (see discrete-time-system-realization)",
+            "Continuous-time differential equations via Laplace (see solving-differential-equations-using-laplace)"
+          ]
+        },
+        {
+          "slug": "discrete-time-system-realization",
+          "title": "Discrete-Time System Realization",
+          "level": "major",
+          "covers": [
+            "Basic hardware/block-diagram building blocks: adder, constant multiplier, and unit delay ($z^{-1}$)",
+            "Direct Form I realization (non-canonical) and Direct Form II realization (canonical, minimum delay elements)",
+            "Cascade realization (factoring $H(z)$ into first-/second-order sections) and Parallel realization (partial fraction expansion)",
+            "Worked realization example building Direct Form I, Direct Form II, Cascade, and Parallel structures for a given second-order $H(z)$"
+          ],
+          "excludes": [
+            "Solving difference equations for y[n] (see solving-difference-equations-using-z-transform)"
+          ]
+        },
+        {
+          "slug": "relation-between-laplace-and-z-transform",
+          "title": "Relation Between Laplace Transform and Z-Transform",
+          "level": "minor",
+          "covers": [
+            "Sampling a continuous-time signal to connect Laplace and Z-transforms via the conformal mapping $z = e^{sT_s}$",
+            "Geometric mapping of $s$-plane regions to the $z$-plane: imaginary axis to unit circle, left-half plane to inside unit circle, right-half plane to outside unit circle",
+            "Mapping of horizontal strips of width $2\\pi/T_s$ (many-to-one mapping and aliasing) and stability equivalence"
+          ],
+          "excludes": [
+            "Full comparison table of CT and DT signal analysis (see comparison-of-ct-and-dt-signal-analysis)"
+          ]
+        },
+        {
+          "slug": "dtft-definition-and-properties",
+          "title": "DTFT: Definition and Properties",
+          "level": "major",
+          "covers": [
+            "Formal DTFT analysis and synthesis equations and relationship to the Z-transform evaluated on the unit circle ($z = e^{j\\Omega}$, when ROC contains $|z| = 1$)",
+            "Core DTFT properties: linearity, time shifting, frequency shifting (modulation), time reversal, differentiation in frequency, time convolution, and multiplication (periodic convolution)",
+            "Symmetry properties for real sequences and Parseval's theorem for DTFT",
+            "Summary table and worked examples applying DTFT properties to find spectra and LTI outputs"
+          ],
+          "excludes": [
+            "Derivation of DTFT as the limit of DTFS (see discrete-time-aperiodic-fourier-representation)",
+            "Full CT vs. DT side-by-side comparison (see comparison-of-ct-and-dt-signal-analysis)"
+          ]
+        },
+        {
+          "slug": "comparison-of-ct-and-dt-signal-analysis",
+          "title": "Comparison of Continuous-Time and Discrete-Time Signal Analysis",
+          "level": "major",
+          "covers": [
+            "Side-by-side comparison of CT and DT signals (independent variable, periodicity, frequency range, fundamental models)",
+            "Fourier domain comparison: FS vs. DTFS (infinite vs. finite harmonics) and CTFT vs. DTFT (aperiodic vs. $2\\pi$-periodic spectra)",
+            "Transform domain comparison: Laplace vs. Z-transform (equations, differential vs. difference equations, $s$-plane vs. $z$-plane stability and ROC geometry)",
+            "Comprehensive master comparison table for exam revision"
+          ],
+          "excludes": [
+            "Detailed derivations of individual transforms (see respective Unit 2–5 topics)"
+          ]
+        }
+      ]
+    }
+  ]
+}

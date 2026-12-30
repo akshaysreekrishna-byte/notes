@@ -1,0 +1,50 @@
+---
+title: "Signal Energy and Parseval's Theorem"
+description: "Energy spectral density, Parseval's energy theorem for aperiodic signals, and a worked frequency-domain energy calculation."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+For an aperiodic signal $x(t)$ with [Fourier transform](../fourier-integral-and-transform/) $X(\omega)$, total signal energy can be evaluated in either time or frequency. **Parseval's energy theorem** shows that both domains contain the exact same energy.
+
+:::note[Definition]
+The **energy spectral density (ESD)** of an energy signal $x(t)$ is $\Psi_x(\omega) = |X(\omega)|^2$ (in $\text{J/Hz}$, or $\text{V}^2\cdot\text{s}^2$ for a normalized $1\,\Omega$ load).
+:::
+
+## Physical meaning and Parseval's theorem
+
+The quantity $\frac{1}{2\pi}\Psi_x(\omega)\,d\omega$ represents the signal energy in a narrow band $d\omega$ centered at $\omega$. For a real signal, $|X(\omega)|$ is even, so $\Psi_x(\omega)$ is symmetric about $\omega = 0$ and the energy in a positive band $[\omega_1, \omega_2]$ equals $\frac{1}{\pi}\int_{\omega_1}^{\omega_2} |X(\omega)|^2\,d\omega$.
+
+Substituting the inverse Fourier transform of $x^*(t)$ into $E_x = \int_{-\infty}^{\infty} x(t)x^*(t)\,dt$ gives Parseval's theorem:
+
+$$
+\begin{aligned}
+E_x &= \int_{-\infty}^{\infty} x(t) \left[\frac{1}{2\pi}\int_{-\infty}^{\infty} X^*(\omega)e^{-j\omega t}\,d\omega\right] dt && \text{(substitute } x^*(t)\text{)} \\
+&= \frac{1}{2\pi}\int_{-\infty}^{\infty} X^*(\omega) \left[\int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt\right] d\omega && \text{(swap integrals)} \\
+&= \frac{1}{2\pi}\int_{-\infty}^{\infty} |X(\omega)|^2\,d\omega = \frac{1}{2\pi}\int_{-\infty}^{\infty} \Psi_x(\omega)\,d\omega && \text{(apply } X(\omega)\text{)}
+\end{aligned}
+$$
+
+For periodic power signals, energy is infinite and Parseval's relation applies to average power instead; see [exponential Fourier series](../../unit-2/exponential-fourier-series/).
+
+## Computing energy from the spectrum
+
+A sinc pulse in time has a rectangular [Fourier transform](../fourier-transform-of-useful-functions/) in frequency, making its energy trivial to compute with Parseval's theorem.
+
+<WorkedExample title="Worked example: energy of a sinc pulse">
+  <p slot="problem">Find the total energy of $x(t) = \dfrac{\sin(4t)}{\pi t}$ using Parseval's theorem.</p>
+  **Step 1.** Because $x(t)$ is the inverse Fourier transform of a rectangle of height $1$ on $|\omega| < 4\text{ rad/s}$, we have $X(\omega) = 1$ for $|\omega| < 4$ and $0$ otherwise.
+
+  **Step 2.** Square the magnitude to get $\Psi_x(\omega) = |X(\omega)|^2 = 1$ for $|\omega| < 4$ and $0$ elsewhere.
+
+  **Step 3.** Integrate over frequency:
+
+  $$
+  E_x = \frac{1}{2\pi}\int_{-4}^{4} 1\,d\omega = \frac{8}{2\pi} = \frac{4}{\pi}\text{ J}
+  $$
+
+  **Answer:** $E_x = \dfrac{4}{\pi}\text{ J}$.
+</WorkedExample>
+
+:::caution[Common mistake]
+Omitting $\frac{1}{2\pi}$ when integrating over angular frequency $\omega$ (rad/s). That factor drops out only when using cyclic frequency $f$ (Hz), where $d\omega = 2\pi\,df$ gives $E_x = \int_{-\infty}^{\infty} |X(2\pi f)|^2\,df$.
+:::

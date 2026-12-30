@@ -1,0 +1,203 @@
+---
+title: "Aperiodic Discrete-Time Signal Representation by Fourier Integral"
+description: "Limiting derivation of the discrete-time Fourier transform from the DTFS, explaining why its spectrum is continuous and 2π-periodic, convergence conditions, and a worked causal exponential example."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A periodic sequence repeats every $N$ samples and decomposes into $N$ discrete harmonics using the [Discrete-Time Fourier Series](../discrete-time-fourier-series/). Most practical sequences, such as a finite pulse or decaying exponential, never repeat and cannot use finitely many harmonics. Just as letting $T_0 \to \infty$ converts the continuous-time Fourier series into the [Aperiodic Signal Representation by Fourier Integral](../../unit-3/fourier-integral-and-transform/), letting $N \to \infty$ converts the DTFS into the **discrete-time Fourier transform (DTFT)**.
+
+:::note[Definition]
+The **discrete-time Fourier transform (DTFT)** represents an aperiodic sequence $x[n]$ as a continuous, $2\pi$-periodic spectrum $X(e^{j\Omega})$ and recovers $x[n]$ through a Fourier integral over any single interval of length $2\pi$.
+:::
+
+## Limiting derivation from DTFS
+
+To represent an aperiodic sequence $x[n]$ using the DTFS, construct a periodic extension $x_N[n]$ by repeating a finite segment of $x[n]$ every $N = 2M + 1$ samples. Choosing odd $N$ keeps the fundamental interval centered at $-M \le n \le M$, so $x_N[n] = x[n]$ on that window and $x_N[n] \to x[n]$ for every finite $n$ as $N \to \infty$.
+
+<VariableLegend items={[
+  { symbol: 'N', meaning: 'Fundamental period of the extended sequence', unit: 'samples' },
+  { symbol: String.raw`\Omega_0`, meaning: 'Fundamental frequency 2π / N', unit: 'rad/sample' },
+  { symbol: 'D_k', meaning: 'DTFS coefficient at harmonic k', unit: '–' },
+  { symbol: String.raw`X(e^{j\Omega})`, meaning: 'Continuous DTFT spectrum of x[n]', unit: '–' },
+]} />
+
+Over one period of length $N = 2M + 1$, the DTFS synthesis and analysis equations are:
+
+$$
+\begin{aligned}
+x_N[n] &= \sum_{k=-M}^{M} D_k e^{jk\Omega_0 n} & &\text{(synthesis)} \\
+D_k &= \frac{1}{N} \sum_{n=-M}^{M} x_N[n] e^{-jk\Omega_0 n} & &\text{(analysis, } \Omega_0 = \tfrac{2\pi}{N}\text{)}
+\end{aligned}
+$$
+
+As $N \to \infty$, the factor $1/N$ drives every individual coefficient $D_k$ toward zero. To keep a finite spectral envelope, replace $x_N[n]$ with $x[n]$ on $-M \le n \le M$ and define $X_N(e^{j\Omega}) = N D_k$ evaluated at $k\Omega_0 = \Omega$:
+
+$$
+\begin{aligned}
+X_N(e^{j\Omega}) &= \sum_{n=-M}^{M} x[n] e^{-j\Omega n} & &\text{(multiply } D_k \text{ by } N\text{)} \\
+D_k &= \frac{1}{N} X_N(e^{jk\Omega_0}) = \frac{\Omega_0}{2\pi} X_N(e^{jk\Omega_0}) & &\text{(substitute } \tfrac{1}{N} = \tfrac{\Omega_0}{2\pi}\text{)} \\
+x_N[n] &= \frac{1}{2\pi} \sum_{k=-M}^{M} X_N(e^{jk\Omega_0}) e^{jk\Omega_0 n}\, \Omega_0 & &\text{(insert into synthesis sum)}
+\end{aligned}
+$$
+
+Now let $N \to \infty$ (so $M \to \infty$). The harmonic spacing $\Omega_0 = 2\pi/N$ shrinks to the differential $d\Omega$, the discrete harmonic $k\Omega_0$ becomes the continuous variable $\Omega$, and the endpoints $\pm \frac{2\pi M}{2M + 1}$ converge to $\pm\pi$:
+
+$$
+\begin{aligned}
+X(e^{j\Omega}) &= \lim_{N \to \infty} \sum_{n=-M}^{M} x[n] e^{-j\Omega n} = \sum_{n=-\infty}^{\infty} x[n] e^{-j\Omega n} & &\text{(DTFT analysis equation)} \\
+x[n] &= \frac{1}{2\pi} \int_{-\pi}^{\pi} X(e^{j\Omega}) e^{j\Omega n}\, d\Omega & &\text{(synthesis integral)}
+\end{aligned}
+$$
+
+```mermaid
+flowchart LR
+  A["Periodic x_N[n] with period N"] --> B["DTFS coefficients D_k spaced by 2pi/N"]
+  B --> C["Envelope X_N = N D_k"]
+  C --> D(["Let N -> infinity"])
+  D --> E["Continuous, 2pi-periodic X(e^{jOmega})"]
+  E --> F["Integral over -pi to pi recovers x[n]"]
+```
+
+## Continuity and $2\pi$-periodicity of the spectrum
+
+Two structural properties separate $X(e^{j\Omega})$ from both the continuous-time Fourier transform $X(\omega)$ and the discrete DTFS coefficients $D_k$.
+
+- **Continuity in $\Omega$:** In the DTFS, adjacent spectral lines sit $\Omega_0 = 2\pi/N$ apart. As $N \to \infty$, that gap vanishes and the discrete lines merge into a smooth, continuous function of $\Omega$ whenever the analysis sum converges uniformly.
+- **Periodicity with period $2\pi$:** Shifting $\Omega$ by $2\pi$ leaves the spectrum unchanged because $n$ is always an integer, giving $e^{-j2\pi n} = \cos(2\pi n) - j\sin(2\pi n) = 1$. This mirrors the uniqueness range of discrete frequencies from [Sampling Continuous-Time Sinusoids and Aliasing](../sampling-sinusoids-and-aliasing/):
+
+$$
+X(e^{j(\Omega + 2\pi)}) = \sum_{n=-\infty}^{\infty} x[n] e^{-j\Omega n} e^{-j2\pi n} = X(e^{j\Omega})
+$$
+
+Writing $X(e^{j\Omega})$ instead of $X(\Omega)$ explicitly highlights that the transform depends on $e^{j\Omega}$, which repeats every $2\pi$ radians per sample.
+
+## Synthesis integral and convergence conditions
+
+The synthesis integral reconstructs $x[n]$ as a continuous superposition of complex exponentials $e^{j\Omega n}$ weighted by $\frac{1}{2\pi}X(e^{j\Omega})\,d\Omega$. Because $X(e^{j\Omega})$ repeats every $2\pi$, the integral yields the exact same result over any interval of length $2\pi$, such as $[-\pi, \pi]$ or $[0, 2\pi]$.
+
+Not every sequence produces a convergent sum. Three regimes govern existence of $X(e^{j\Omega})$:
+
+- **Absolute summability (uniform convergence):** If $\sum_{n=-\infty}^{\infty} |x[n]| < \infty$, the Weierstrass test guarantees uniform convergence and a continuous, bounded spectrum because $|x[n]e^{-j\Omega n}| = |x[n]|$.
+- **Square summability (mean-square convergence):** Finite-energy sequences with $\sum_{n=-\infty}^{\infty} |x[n]|^2 < \infty$ that are not absolutely summable, such as $\sin(\Omega_c n)/(\pi n)$, still have a DTFT in the mean-square sense, though jump discontinuities can appear.
+- **Impulse-based extensions:** Sequences satisfying neither condition, such as $u[n]$ or a constant, require Dirac impulses $\delta(\Omega)$ in the spectrum.
+
+## Worked example: spectrum of a causal exponential
+
+A causal decaying exponential illustrates both the convergence check and the $2\pi$-periodic shape of a continuous discrete-time spectrum.
+
+<WorkedExample title="Worked example: DTFT of x[n] = a^n u[n] (|a| < 1)">
+  <p slot="problem">Find the DTFT spectrum X(e<sup>jΩ</sup>), its magnitude, and its phase for x[n] = a<sup>n</sup>u[n] with |a| &lt; 1. Evaluate at Ω = 0, ±π/2, ±π, and 2π for a = 0.5.</p>
+
+  **Step 1.** Check absolute summability first:
+
+  $$
+  \sum_{n=-\infty}^{\infty} |a^n u[n]| = \sum_{n=0}^{\infty} |a|^n = \frac{1}{1 - |a|} < \infty \quad \text{for } |a| < 1
+  $$
+
+  For $|a| \ge 1$, this geometric series diverges.
+
+  **Step 2.** Apply the DTFT analysis equation and sum the geometric series (since $|ae^{-j\Omega}| = |a| < 1$):
+
+  $$
+  \begin{aligned}
+  X(e^{j\Omega}) &= \sum_{n=0}^{\infty} a^n e^{-j\Omega n} = \sum_{n=0}^{\infty} \bigl(ae^{-j\Omega}\bigr)^n & &\text{(definition of } u[n]\text{)} \\
+  &= \frac{1}{1 - ae^{-j\Omega}} & &\text{(geometric series } \tfrac{1}{1-r}\text{)}
+  \end{aligned}
+  $$
+
+  **Step 3.** For real $a$ with $|a| < 1$, expand $1 - ae^{-j\Omega} = (1 - a\cos\Omega) + j a\sin\Omega$ to obtain magnitude and phase:
+
+  $$
+  \begin{aligned}
+  |X(e^{j\Omega})| &= \frac{1}{\sqrt{(1 - a\cos\Omega)^2 + (a\sin\Omega)^2}} = \frac{1}{\sqrt{1 - 2a\cos\Omega + a^2}} \\
+  \angle X(e^{j\Omega}) &= -\arctan\!\left(\frac{a\sin\Omega}{1 - a\cos\Omega}\right)
+  \end{aligned}
+  $$
+
+  Because $1 - a\cos\Omega \ge 1 - |a| > 0$, the denominator stays in the right half-plane and the principal $\arctan$ needs no quadrant adjustment.
+
+  **Step 4.** Substitute $a = 0.5$:
+  - **At $\Omega = 0$ and $\Omega = 2\pi$:** $|X| = \frac{1}{1 - 0.5} = 2$ and $\angle X = 0\text{ rad}$, confirming $2\pi$-periodicity.
+  - **At $\Omega = \pm\pi/2$:** $|X| = \frac{1}{\sqrt{1.25}} \approx 0.894$ and $\angle X = \mp\arctan(0.5) \approx \mp 0.464\text{ rad}$.
+  - **At $\Omega = \pm\pi$:** $|X| = \frac{1}{1 + 0.5} = \frac{2}{3} \approx 0.667$ and $\angle X = 0\text{ rad}$.
+
+  **Answer:** $X(e^{j\Omega}) = \frac{1}{1 - ae^{-j\Omega}}$ ($|a| < 1$), which acts as a low-pass spectrum for $0 < a < 1$ and shifts its peak to $\Omega = \pm\pi$ for $-1 < a < 0$.
+</WorkedExample>
+
+The plot below overlays the continuous, $2\pi$-periodic magnitude spectrum $|X(e^{j\Omega})|$ for $a = 0.5$ against the discrete envelope samples $N|D_k|$ of an $N = 8$ periodic truncation.
+
+<svg viewBox="0 0 600 220" role="img" aria-label="Continuous 2pi-periodic DTFT magnitude spectrum of 0.5^n u[n] overlaid with N=8 DTFS envelope stems" style={{ width: '100%', maxWidth: '600px', height: 'auto', display: 'block', margin: '1rem auto' }}>
+  <rect x="185" y="25" width="260" height="160" fill="currentColor" fillOpacity="0.06" />
+  <line x1="55" y1="185" x2="582" y2="185" stroke="currentColor" strokeWidth="1.2" />
+  <line x1="315" y1="18" x2="315" y2="190" stroke="currentColor" strokeWidth="1.2" />
+  <line x1="185" y1="25" x2="185" y2="185" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 3" opacity="0.5" />
+  <line x1="445" y1="25" x2="445" y2="185" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 3" opacity="0.5" />
+  <line x1="55" y1="39.5" x2="575" y2="39.5" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 3" opacity="0.35" />
+  <line x1="55" y1="112.3" x2="575" y2="112.3" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 3" opacity="0.35" />
+  <line x1="55" y1="136.5" x2="575" y2="136.5" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 3" opacity="0.35" />
+  <path d="M 55.0,39.5 L 58.3,40.4 L 61.5,43.0 L 64.7,47.0 L 68.0,52.0 L 71.3,57.6 L 74.5,63.6 L 77.7,69.6 L 81.0,75.5 L 84.3,81.1 L 87.5,86.3 L 90.7,91.2 L 94.0,95.6 L 97.3,99.7 L 100.5,103.5 L 103.7,106.9 L 107.0,110.0 L 110.3,112.9 L 113.5,115.5 L 116.7,117.8 L 120.0,120.0 L 123.3,121.9 L 126.5,123.7 L 129.8,125.3 L 133.0,126.8 L 136.2,128.1 L 139.5,129.3 L 142.7,130.4 L 146.0,131.4 L 149.2,132.2 L 152.5,133.0 L 155.8,133.7 L 159.0,134.3 L 162.2,134.8 L 165.5,135.3 L 168.8,135.7 L 172.0,136.0 L 175.2,136.2 L 178.5,136.4 L 181.8,136.5 L 185.0,136.5 L 188.2,136.5 L 191.5,136.4 L 194.8,136.2 L 198.0,136.0 L 201.2,135.7 L 204.5,135.3 L 207.8,134.8 L 211.0,134.3 L 214.2,133.7 L 217.5,133.0 L 220.8,132.2 L 224.0,131.4 L 227.3,130.4 L 230.5,129.3 L 233.8,128.1 L 237.0,126.8 L 240.2,125.3 L 243.5,123.7 L 246.7,121.9 L 250.0,120.0 L 253.3,117.8 L 256.5,115.5 L 259.8,112.9 L 263.0,110.0 L 266.2,106.9 L 269.5,103.5 L 272.8,99.7 L 276.0,95.6 L 279.2,91.2 L 282.5,86.3 L 285.8,81.1 L 289.0,75.5 L 292.2,69.6 L 295.5,63.6 L 298.8,57.6 L 302.0,52.0 L 305.2,47.0 L 308.5,43.0 L 311.8,40.4 L 315.0,39.5 L 318.2,40.4 L 321.5,43.0 L 324.8,47.0 L 328.0,52.0 L 331.2,57.6 L 334.5,63.6 L 337.8,69.6 L 341.0,75.5 L 344.2,81.1 L 347.5,86.3 L 350.8,91.2 L 354.0,95.6 L 357.2,99.7 L 360.5,103.5 L 363.8,106.9 L 367.0,110.0 L 370.2,112.9 L 373.5,115.5 L 376.8,117.8 L 380.0,120.0 L 383.3,121.9 L 386.5,123.7 L 389.7,125.3 L 393.0,126.8 L 396.2,128.1 L 399.5,129.3 L 402.8,130.4 L 406.0,131.4 L 409.2,132.2 L 412.5,133.0 L 415.8,133.7 L 419.0,134.3 L 422.2,134.8 L 425.5,135.3 L 428.8,135.7 L 432.0,136.0 L 435.3,136.2 L 438.5,136.4 L 441.7,136.5 L 445.0,136.5 L 448.3,136.5 L 451.5,136.4 L 454.7,136.2 L 458.0,136.0 L 461.2,135.7 L 464.5,135.3 L 467.8,134.8 L 471.0,134.3 L 474.2,133.7 L 477.5,133.0 L 480.8,132.2 L 484.0,131.4 L 487.2,130.4 L 490.5,129.3 L 493.8,128.1 L 497.0,126.8 L 500.3,125.3 L 503.5,123.7 L 506.7,121.9 L 510.0,120.0 L 513.2,117.8 L 516.5,115.5 L 519.8,112.9 L 523.0,110.0 L 526.2,106.9 L 529.5,103.5 L 532.8,99.7 L 536.0,95.6 L 539.2,91.2 L 542.5,86.3 L 545.8,81.1 L 549.0,75.5 L 552.2,69.6 L 555.5,63.6 L 558.8,57.6 L 562.0,52.0 L 565.2,47.0 L 568.5,43.0 L 571.8,40.4 L 575.0,39.5" fill="none" stroke="currentColor" strokeWidth="2" />
+  <g stroke="currentColor" strokeWidth="1" opacity="0.65">
+    <line x1="55.0" y1="185" x2="55.0" y2="40.1" /><line x1="87.5" y1="185" x2="87.5" y2="86.7" />
+    <line x1="120.0" y1="185" x2="120.0" y2="120.2" /><line x1="152.5" y1="185" x2="152.5" y2="133.2" />
+    <line x1="185.0" y1="185" x2="185.0" y2="136.7" /><line x1="217.5" y1="185" x2="217.5" y2="133.2" />
+    <line x1="250.0" y1="185" x2="250.0" y2="120.2" /><line x1="282.5" y1="185" x2="282.5" y2="86.7" />
+    <line x1="315.0" y1="185" x2="315.0" y2="40.1" /><line x1="347.5" y1="185" x2="347.5" y2="86.7" />
+    <line x1="380.0" y1="185" x2="380.0" y2="120.2" /><line x1="412.5" y1="185" x2="412.5" y2="133.2" />
+    <line x1="445.0" y1="185" x2="445.0" y2="136.7" /><line x1="477.5" y1="185" x2="477.5" y2="133.2" />
+    <line x1="510.0" y1="185" x2="510.0" y2="120.2" /><line x1="542.5" y1="185" x2="542.5" y2="86.7" />
+    <line x1="575.0" y1="185" x2="575.0" y2="40.1" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="55.0" cy="40.1" r="2.5" /><circle cx="87.5" cy="86.7" r="2.5" />
+    <circle cx="120.0" cy="120.2" r="2.5" /><circle cx="152.5" cy="133.2" r="2.5" />
+    <circle cx="185.0" cy="136.7" r="2.5" /><circle cx="217.5" cy="133.2" r="2.5" />
+    <circle cx="250.0" cy="120.2" r="2.5" /><circle cx="282.5" cy="86.7" r="2.5" />
+    <circle cx="315.0" cy="40.1" r="2.5" /><circle cx="347.5" cy="86.7" r="2.5" />
+    <circle cx="380.0" cy="120.2" r="2.5" /><circle cx="412.5" cy="133.2" r="2.5" />
+    <circle cx="445.0" cy="136.7" r="2.5" /><circle cx="477.5" cy="133.2" r="2.5" />
+    <circle cx="510.0" cy="120.2" r="2.5" /><circle cx="542.5" cy="86.7" r="2.5" />
+    <circle cx="575.0" cy="40.1" r="2.5" />
+  </g>
+  <g fill="currentColor" fontSize="11">
+    <text x="55" y="201" textAnchor="middle">-2π</text>
+    <text x="185" y="201" textAnchor="middle">-π</text>
+    <text x="315" y="201" textAnchor="middle">0</text>
+    <text x="445" y="201" textAnchor="middle">π</text>
+    <text x="575" y="201" textAnchor="middle">2π</text>
+    <text x="315" y="216" textAnchor="middle">Ω (rad/sample)</text>
+    <text x="48" y="43" textAnchor="end">2</text>
+    <text x="48" y="116" textAnchor="end">1</text>
+    <text x="48" y="140" textAnchor="end">2/3</text>
+    <text x="48" y="188" textAnchor="end">0</text>
+    <text x="315" y="13" textAnchor="middle">|X(e^jΩ)| vs. N|D_k| (N = 8, a = 0.5)</text>
+    <text x="315" y="176" textAnchor="middle" opacity="0.7">One period [-π, π]</text>
+  </g>
+</svg>
+
+## Periodic vs. aperiodic discrete-time spectra
+
+The table contrasts the periodic DTFS and aperiodic DTFT representations side by side. Notice that **both** spectra are periodic with period $2\pi$ (or $N$ harmonics) because time is discrete.
+
+| Attribute | Periodic (DTFS) | Aperiodic (DTFT) |
+|---|---|---|
+| Time signal $x[n]$ | Periodic with period $N$ | Aperiodic ($N \to \infty$) |
+| Frequency variable | Discrete $k\Omega_0 = 2\pi k/N$ | Continuous $\Omega$ (rad/sample) |
+| Spectrum form | Line spectrum $D_k$ | Continuous curve $X(e^{j\Omega})$ |
+| Spectrum period | $N$ harmonics ($2\pi$ rad/sample) | $2\pi$ rad/sample |
+| Analysis formula | $\frac{1}{N}\sum_{n=0}^{N-1} x[n]e^{-jk\Omega_0 n}$ | $\sum_{n=-\infty}^{\infty} x[n]e^{-j\Omega n}$ |
+| Synthesis formula | $\sum_{k=0}^{N-1} D_k e^{jk\Omega_0 n}$ | $\frac{1}{2\pi}\int_{-\pi}^{\pi} X(e^{j\Omega})e^{j\Omega n}\,d\Omega$ |
+
+:::caution[Common mistake]
+Integrating from $-\infty$ to $\infty$ in the DTFT synthesis integral, or omitting the $1/(2\pi)$ factor. Because $X(e^{j\Omega})$ is $2\pi$-periodic, integrating over $(-\infty, \infty)$ diverges for nonzero signals; always integrate over one $2\pi$-wide interval such as $[-\pi, \pi]$.
+:::
+
+For DTFT properties, real-signal symmetry, Parseval's theorem, and the link to the Z-transform on the unit circle, continue to [DTFT: Definition and Properties](../../unit-5/dtft-definition-and-properties/).
+
+<QuickCheck items={[
+  { q: 'Why does the DTFT synthesis integral run from -pi to pi instead of -infinity to infinity?', a: 'Because X(e^jOmega) is periodic with period 2pi, so one interval of length 2pi already contains every distinct discrete frequency.' },
+  { q: 'Why did we multiply D_k by N before taking the limit N to infinity?', a: 'Because individual DTFS coefficients D_k shrink to zero like 1/N as N grows, while the scaled envelope N*D_k converges to the finite spectrum X(e^jOmega).' },
+  { q: 'When is a discrete-time signal guaranteed to have a continuous, bounded DTFT?', a: 'When it is absolutely summable, meaning the sum of |x[n]| over all integers n is finite.' },
+]} />

@@ -1,0 +1,97 @@
+---
+title: "Static vs. Dynamic and Causal vs. Non-Causal Systems"
+description: "How to classify continuous-time systems by memory (static vs. dynamic) and time dependence (causal vs. non-causal), including the LTI impulse-response condition and worked tests."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+When analyzing a continuous-time system $y(t) = T\{x(t)\}$, two structural questions determine how the system behaves in time: whether it needs memory to remember other instants of the input, and whether it reacts before an input arrives. These two checks complement the tests in [Linear vs. Non-Linear and Time-Invariant vs. Time-Varying Systems](../linear-nonlinear-and-time-invariance/) and the physical categories in [Lumped vs. Distributed, CT vs. DT, and Analog vs. Digital Systems](../lumped-distributed-ct-dt-and-analog-digital-systems/).
+
+## Static vs. Dynamic Systems
+
+A system is classified by memory based on which values of the input $x(\tau)$ are needed to compute the output $y(t_0)$ at an arbitrary present instant $t_0$.
+
+:::note[Definition]
+A system is **static** (also called **memoryless** or **instantaneous**) if its output $y(t_0)$ at every instant $t_0$ depends only on the input $x(t_0)$ at that same instant. A system is **dynamic** (or **with memory**) if $y(t_0)$ depends on past values ($\tau < t_0$), future values ($\tau > t_0$), or both.
+:::
+
+- **Electrical examples:** An ideal resistor described by $v(t) = R\,i(t)$ is static because the present voltage depends solely on the present current. An ideal capacitor described by $v(t) = \frac{1}{C}\int_{-\infty}^{t} i(\tau)\,d\tau$ is dynamic because its voltage accumulates past current, and an inductor $v(t) = L\frac{di(t)}{dt}$ is dynamic because differentiation measures the rate of change across neighboring instants.
+- **Mathematical examples:** Relations such as $y(t) = 3x(t)$, $y(t) = x^2(t)$, and $y(t) = t\,x(t)$ are static because the argument of $x$ is identically $t$. Any shift $y(t) = x(t - t_0)$ with $t_0 \neq 0$, any scaling $y(t) = x(at)$ with $a \neq 1$, and any integral or derivative operator makes the system dynamic.
+
+Memory is independent of linearity and time-invariance. For example, $y(t) = x^2(t)$ is static yet non-linear, and $y(t) = t\,x(t)$ is static yet time-varying.
+
+## Causal vs. Non-Causal Systems
+
+While memory asks whether other instants are used, causality asks *which side* of the present instant $t_0$ those instants lie on.
+
+:::note[Definition]
+A system is **causal** (or **non-anticipatory**) if its output $y(t_0)$ at every instant $t_0$ depends only on present ($\tau = t_0$) and past ($\tau < t_0$) values of the input. A system is **non-causal** (or **anticipatory**) if $y(t_0)$ depends on at least one future input value ($\tau > t_0$) for some $t_0$.
+:::
+
+Real-time physical systems must be causal because hardware cannot respond to an input that has not occurred yet. Non-causal systems are still practical in **off-line processing**, where an entire waveform is already recorded in memory—such as stored audio restoration or seismic analysis—and in spatial image processing where the independent variable is position rather than time.
+
+Every static system is automatically causal, since it uses only $\tau = t_0$. The converse does not hold: a dynamic system can be causal (for example, a pure delay) or non-causal (for example, a time advance).
+
+```mermaid
+flowchart TD
+  A["Evaluate y(t) at arbitrary t₀"] --> B(["Depends only on x(t₀)?"])
+  B -->|"Yes"| C["Static and Causal"]
+  B -->|"No"| D["Dynamic (with memory)"]
+  D --> E(["Needs x(τ) with τ > t₀ for any t₀?"])
+  E -->|"No"| F["Dynamic and Causal"]
+  E -->|"Yes"| G["Dynamic and Non-Causal"]
+```
+
+## Impulse Response Condition for LTI Causality
+
+For a continuous-time linear time-invariant (LTI) system, its complete behavior is summarized by its unit impulse response $h(t)$, which is the output produced when a unit impulse $\delta(t)$ is applied at $t = 0$.
+
+Because the input $\delta(t)$ does not act before $t = 0$, a causal LTI system cannot produce any output for negative time:
+
+$$h(t) = 0 \quad \text{for } t < 0$$
+
+If $h(t)$ is non-zero at some negative instant $t_1 < 0$, the output begins reacting before the impulse arrives, proving that the system anticipates the future. This condition is strictly for LTI systems; nonlinear or time-varying equations must be checked directly using the definition at test values of $t_0$.
+
+## Step-by-Step Classification Tests
+
+To classify an input-output equation reliably, substitute $t = t_0$ and compare every input time argument $\tau$ against $t_0$. Always test **negative, zero, and positive** values of $t_0$, because time scaling and reversal behave differently on opposite sides of the origin.
+
+| System Equation | Argument $\tau$ | Static / Dynamic | Causal / Non-Causal |
+|---|---|---|---|
+| $y(t) = 5x(t) + x^2(t)$ | $t$ | Static | Causal |
+| $y(t) = x(t - 2)$ | $t - 2 < t$ | Dynamic | Causal |
+| $y(t) = x(t + 1)$ | $t + 1 > t$ | Dynamic | Non-causal |
+| $y(t) = x(2t)$ | $2t$ | Dynamic | Non-causal |
+| $y(t) = x(t/2)$ | $t/2$ | Dynamic | Non-causal |
+| $y(t) = x(-t)$ | $-t$ | Dynamic | Non-causal |
+| $y(t) = \dfrac{dx(t)}{dt}$ | $t$ and $t - \Delta t$ | Dynamic | Causal |
+| $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\,d\tau$ | $\tau \le t$ | Dynamic | Causal |
+| $y(t) = \displaystyle\int_{-\infty}^{t+2} x(\tau)\,d\tau$ | $\tau \le t + 2$ | Dynamic | Non-causal |
+
+<WorkedExample title="Worked example: classifying four continuous-time equations">
+  <p slot="problem">Classify each system as static or dynamic, and causal or non-causal: (a) $y(t) = x(t - 2)$, (b) $y(t) = x(t + 1)$, (c) $y(t) = x(2t)$, and (d) $y(t) = \int_{-\infty}^{2t} x(\tau)\,d\tau$.</p>
+
+  **(a) $y(t) = x(t - 2)$:** For every $t_0$, the input argument is $\tau = t_0 - 2$, which is strictly less than $t_0$ (a 2-second delay). Because it requires a past value, the system is **dynamic** and **causal**.
+
+  **(b) $y(t) = x(t + 1)$:** For every $t_0$, the input argument is $\tau = t_0 + 1$, which is strictly greater than $t_0$ (a 1-second advance). Because it depends on a future value, the system is **dynamic** and **non-causal**.
+
+  **(c) $y(t) = x(2t)$:** Test sample instants:
+  - At $t_0 = -1$: $y(-1) = x(-2)$ (past input).
+  - At $t_0 = 0$: $y(0) = x(0)$ (present input).
+  - At $t_0 = 1$: $y(1) = x(2)$ (future input, since $2 > 1$).
+  Because causality fails for at least one instant ($t_0 > 0$), the system is **dynamic** and **non-causal**.
+
+  **(d) $y(t) = \int_{-\infty}^{2t} x(\tau)\,d\tau$:** At $t_0 = 1$, the upper limit of integration is $2(1) = 2$, so the integral sums input values from $-\infty$ up to $t = 2$, which includes future values in $(1, 2]$. Therefore the system is **dynamic** and **non-causal**.
+
+  **Note on derivatives:** For $y(t) = \frac{dx(t)}{dt}$, writing the backward-difference limit $\lim_{\Delta t \to 0^+} \frac{x(t) - x(t - \Delta t)}{\Delta t}$ uses only present and immediately past values, so it is classified as **dynamic** and **causal** under B. P. Lathi's convention.
+</WorkedExample>
+
+:::caution[Common mistake]
+Testing only $t_0 \ge 0$ when checking causality of time-scaled or reversed systems. For $y(t) = x(t/2)$, checking $t_0 = 2$ gives $y(2) = x(1)$ (past), which tempts students to call it causal. Checking $t_0 = -2$ reveals $y(-2) = x(-1)$, where $-1 > -2$ is a **future** value, proving the system is non-causal.
+:::
+
+<QuickCheck items={[
+  { q: 'Can a system be static and non-causal at the same time?', a: 'No. A static system uses only the present input value at each instant, so it never depends on future inputs and is always causal.' },
+  { q: 'Why is an ideal time-scaling system y(t) = x(2t) non-causal?', a: 'At any positive instant such as t = 1, the output requires x(2), which is a future input value since 2 is greater than 1.' },
+  { q: 'What condition on the impulse response h(t) guarantees that a continuous-time LTI system is causal?', a: 'The impulse response must satisfy h(t) = 0 for all t less than 0, meaning no output occurs before the unit impulse is applied at t = 0.' },
+]} />

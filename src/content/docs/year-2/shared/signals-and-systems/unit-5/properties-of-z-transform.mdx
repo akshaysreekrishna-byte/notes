@@ -1,0 +1,107 @@
+---
+title: "Properties of the Z-Transform"
+description: "Core operational properties of the Z-transform, their effect on the ROC, the initial and final value theorems, and worked examples."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Computing Z-transforms directly from the defining infinite sum becomes tedious as soon as signals are shifted, scaled, reversed, or convolved. Operational properties reduce these problems to simple algebra in the $z$-domain, as long as you track how each operation changes the Region of Convergence (ROC) introduced in [Z-Transform and Region of Convergence](../z-transform-and-roc/).
+
+Throughout this page, let $x[n] \leftrightarrow X(z)$ with ROC $R_x$, $x_1[n] \leftrightarrow X_1(z)$ with ROC $R_1$, and $x_2[n] \leftrightarrow X_2(z)$ with ROC $R_2$. For the unilateral Z-transform, write $\mathcal{Z}_+\{x[n]\} = X^+(z) = \sum_{n=0}^{\infty} x[n]z^{-n}$.
+
+## Linearity and time shifting
+
+Linearity lets you transform complex signals term by term, while time shifting handles delays and advances in discrete-time systems. Because shifting behaves differently when a sum starts at $n = 0$ rather than $-\infty$, keep the bilateral and unilateral formulas distinct.
+
+- **Linearity:** for constants $a_1$ and $a_2$, $a_1 x_1[n] + a_2 x_2[n] \leftrightarrow a_1 X_1(z) + a_2 X_2(z)$. The ROC is at least $R_1 \cap R_2$, and it can expand if pole-zero cancellation removes a boundary pole.
+- **Bilateral time shifting:** for any integer $k$, $x[n - k] \leftrightarrow z^{-k} X(z)$. The ROC stays $R_x$, except that $z = 0$ may be removed when $k > 0$ (new poles at the origin) or $z = \infty$ when $k < 0$.
+- **Unilateral right-shift (delay):** for a positive integer $k$, re-indexing the sum starting at $n = 0$ pulls out the stored initial samples $x[-1]$ through $x[-k]$.
+
+$$\mathcal{Z}_+\{x[n - k]\} = z^{-k} X^+(z) + \sum_{m=1}^{k} x[-m] z^{-(k - m)}$$
+
+For the two most common delays, this becomes $\mathcal{Z}_+\{x[n - 1]\} = z^{-1} X^+(z) + x[-1]$ and $\mathcal{Z}_+\{x[n - 2]\} = z^{-2} X^+(z) + x[-1]z^{-1} + x[-2]$, with ROC equal to $R_x$ (possibly excluding $z = 0$). Those initial-condition terms are what make the unilateral transform central to [Solution of Linear Difference Equations Using Z-Transform](../solving-difference-equations-using-z-transform/).
+
+## Scaling, reversal, differentiation, and convolution
+
+These four properties mirror the corresponding rules in [Properties of the Laplace Transform](../../unit-3/properties-of-laplace-transform/) and control how poles, zeros, and ROC boundaries move in the $z$-plane.
+
+- **Scaling in the $z$-domain:** multiplying by an exponential $a^n$ ($a \neq 0$) gives $a^n x[n] \leftrightarrow X(z/a)$. Substituting $(z/a)^{-n} = a^n z^{-n}$ scales every pole and zero by $a$, so an ROC $r_1 < |z| < r_2$ becomes $|a|r_1 < |z| < |a|r_2$ (written $|a|R_x$).
+- **Time reversal:** reflecting the sequence gives $x[-n] \leftrightarrow X(z^{-1})$. Replacing $n$ with $-m$ maps the annulus $r_1 < |z| < r_2$ to $1/r_2 < |z| < 1/r_1$ (written $1/R_x$).
+- **Differentiation in the $z$-domain:** differentiating $X(z) = \sum x[n]z^{-n}$ term by term yields $\frac{dX(z)}{dz} = -z^{-1}\sum n x[n]z^{-n}$, so multiplying by $-z$ gives $n x[n] \leftrightarrow -z\frac{dX(z)}{dz}$. The ROC stays identical to $R_x$.
+- **Convolution in time:** convolving two sequences turns into multiplication, $x_1[n] * x_2[n] \leftrightarrow X_1(z)X_2(z)$. The ROC is at least $R_1 \cap R_2$, and it enlarges only when a zero of one transform cancels a pole of the other.
+
+## Initial and final value theorems
+
+When you only need the starting sample $x[0]$ or the steady-state value as $n \to \infty$, these two theorems extract them directly from $X(z)$ without inverting the transform.
+
+:::note[Definition]
+For a **causal** sequence ($x[n] = 0$ for $n < 0$), the **initial value theorem** states $x[0] = \lim_{z \to \infty} X(z)$. The **final value theorem** states $\lim_{n \to \infty} x[n] = \lim_{z \to 1} (1 - z^{-1})X(z)$, provided all poles of $(1 - z^{-1})X(z)$ lie strictly inside the unit circle ($|z| < 1$).
+:::
+
+For the initial value theorem, writing $X(z) = x[0] + x[1]z^{-1} + x[2]z^{-2} + \cdots$ shows why causality is required: negative powers of $z$ vanish as $z \to \infty$, leaving $x[0]$, whereas positive powers from $n < 0$ would blow up.
+
+For the final value theorem, the pole restriction ensures $x[n]$ actually converges. Equivalently, every pole of $X(z)$ except at most one simple pole at $z = 1$ must satisfy $|z| < 1$; repeated poles at $z = 1$, poles elsewhere on $|z| = 1$, or poles with $|z| > 1$ violate convergence.
+
+:::caution[Common mistake]
+Applying the final value theorem blindly to $X(z) = \frac{z}{z + 1}$ ($|z| > 1$) yields $\lim_{z \to 1}\frac{z - 1}{z + 1} = 0$, which is wrong. The pole at $z = -1$ lies on the unit circle, so the sequence $x[n] = (-1)^n u[n]$ oscillates indefinitely and has no limit.
+:::
+
+## Summary of Z-transform properties
+
+The table below collects each operational property with its transform expression and resulting ROC for quick exam revision.
+
+| Property | Time domain | Z-transform | ROC |
+|---|---|---|---|
+| Linearity | $a_1 x_1[n] + a_2 x_2[n]$ | $a_1 X_1(z) + a_2 X_2(z)$ | At least $R_1 \cap R_2$ |
+| Shift (bilateral) | $x[n - k]$ | $z^{-k} X(z)$ | $R_x$ (check $z = 0, \infty$) |
+| Shift (unilateral) | $x[n - k]$, $k > 0$ | $z^{-k} X^+(z) + \sum_{m=1}^{k} x[-m]z^{-(k-m)}$ | $R_x$ (except possibly $z = 0$) |
+| $z$-domain scaling | $a^n x[n]$ | $X(z/a)$ | $\lvert a \rvert R_x$ |
+| Time reversal | $x[-n]$ | $X(z^{-1})$ | $1/R_x$ |
+| $z$-differentiation | $n x[n]$ | $-z\frac{dX(z)}{dz}$ | $R_x$ |
+| Time convolution | $x_1[n] * x_2[n]$ | $X_1(z) X_2(z)$ | At least $R_1 \cap R_2$ |
+| Initial value | $x[0]$ (causal) | $\lim_{z \to \infty} X(z)$ | Causal ($\lvert z \rvert > r_0$) |
+| Final value | $\lim_{n \to \infty} x[n]$ | $\lim_{z \to 1}(1 - z^{-1})X(z)$ | Poles of $(1 - z^{-1})X(z)$ inside $\lvert z \rvert < 1$ |
+
+## Worked examples
+
+The first example combines linearity, time reversal, scaling, differentiation, and ROC intersection. The second checks the initial and final value theorems.
+
+<WorkedExample title="Worked example: combined properties and ROC">
+  <p slot="problem">Find the bilateral Z-transform and ROC of $x[n] = 2^n u[-n] + n\left(\frac{1}{3}\right)^n u[n]$.</p>
+
+  **Step 1 (first term).** Start with $u[n] \leftrightarrow \frac{1}{1 - z^{-1}}$ for $|z| > 1$. Apply time reversal to get $u[-n] \leftrightarrow \frac{1}{1 - z}$ for $|z| < 1$. Next apply $z$-domain scaling with $a = 2$:
+
+  $$2^n u[-n] \leftrightarrow \frac{1}{1 - z/2}, \quad |z| < 2$$
+
+  **Step 2 (second term).** Start with $\left(\frac{1}{3}\right)^n u[n] \leftrightarrow \frac{1}{1 - \frac{1}{3}z^{-1}}$ for $|z| > \frac{1}{3}$. Apply differentiation in the $z$-domain, keeping the same ROC:
+
+  $$n\left(\frac{1}{3}\right)^n u[n] \leftrightarrow -z \frac{d}{dz}\left(\frac{1}{1 - \frac{1}{3}z^{-1}}\right) = \frac{\frac{1}{3}z^{-1}}{\left(1 - \frac{1}{3}z^{-1}\right)^2}, \quad |z| > \frac{1}{3}$$
+
+  **Step 3 (linearity and ROC).** Add the transforms and intersect the ROCs:
+
+  $$X(z) = \frac{1}{1 - z/2} + \frac{\frac{1}{3}z^{-1}}{\left(1 - \frac{1}{3}z^{-1}\right)^2}, \quad \frac{1}{3} < |z| < 2$$
+</WorkedExample>
+
+<WorkedExample title="Worked example: initial and final values">
+  <p slot="problem">A causal sequence has $X(z) = \frac{z(z - 0.5)}{(z - 1)(z - 0.2)}$ for $|z| > 1$. Find $x[0]$ and $\lim_{n \to \infty} x[n]$.</p>
+
+  **Step 1 (initial value).** Because $x[n]$ is causal, divide numerator and denominator by $z^2$ and let $z \to \infty$:
+
+  $$x[0] = \lim_{z \to \infty} \frac{1 - 0.5z^{-1}}{(1 - z^{-1})(1 - 0.2z^{-1})} = 1$$
+
+  **Step 2 (verify FVT condition).** Form $(1 - z^{-1})X(z) = \frac{z - 1}{z} \cdot \frac{z(z - 0.5)}{(z - 1)(z - 0.2)} = \frac{z - 0.5}{z - 0.2}$. Its only pole is at $z = 0.2$, which satisfies $|0.2| < 1$, so the final value theorem applies.
+
+  **Step 3 (final value).** Substitute $z = 1$:
+
+  $$\lim_{n \to \infty} x[n] = \lim_{z \to 1} \frac{z - 0.5}{z - 0.2} = \frac{0.5}{0.8} = 0.625$$
+</WorkedExample>
+
+## Quick check
+
+Use these short questions to test whether you remember each property's condition and ROC rule without looking back at the table.
+
+<QuickCheck items={[
+  { q: 'Why does the unilateral right-shift property include x[-1], x[-2], ... while the bilateral version does not?', a: 'The unilateral sum begins at n = 0, so delaying the sequence shifts previously stored negative-index samples into the summation range.' },
+  { q: 'If x[n] has ROC 0.5 < |z| < 3, what is the ROC of x[-n]?', a: 'Time reversal inverts the ROC bounds, giving 1/3 < |z| < 2.' },
+  { q: 'When is it invalid to use the final value theorem even if the sequence is causal?', a: 'Whenever (1 - z^-1)X(z) has any pole on or outside the unit circle, such as a repeated pole at z = 1, a pole at z = -1, or a pole with |z| > 1.' },
+]} />

@@ -1,0 +1,197 @@
+---
+title: "Aperiodic Signal Representation by Fourier Integral"
+description: "How the exponential Fourier series becomes the continuous-time Fourier integral, its convergence conditions, and its continuous magnitude and phase spectra."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+The [Exponential Fourier Series](../../unit-2/exponential-fourier-series/) decomposes any periodic signal into discrete harmonics spaced by $\omega_0 = 2\pi / T_0$. Real-world transients, pulses, and isolated messages are **aperiodic**—they never repeat, so they have no finite period $T_0$. Viewing an aperiodic signal as a periodic signal with $T_0 \to \infty$ turns the discrete sum of harmonics into the continuous **Fourier integral**.
+
+## From Fourier Series to the Fourier Integral
+
+Start with an aperiodic signal $x(t)$ and construct a periodic extension $x_{T_0}(t)$ that equals $x(t)$ over $[-T_0/2, T_0/2]$ and repeats every $T_0$ seconds. As $T_0$ grows without bound, the neighboring copies move infinitely far away, so $x_{T_0}(t) \to x(t)$ for all finite $t$.
+
+For any finite $T_0$, express $x_{T_0}(t)$ using the exponential Fourier series with $\omega_0 = 2\pi/T_0$:
+
+$$
+x_{T_0}(t) = \sum_{n=-\infty}^{\infty} D_n e^{jn\omega_0 t}, \qquad D_n = \frac{1}{T_0} \int_{-T_0/2}^{T_0/2} x(t) e^{-jn\omega_0 t}\,dt
+$$
+
+As $T_0 \to \infty$, the factor $1/T_0$ pushes every individual coefficient $D_n$ toward zero, while the spacing $\omega_0 = 2\pi/T_0$ shrinks so the spectral lines pack densely together. Multiplying $D_n$ by $T_0$ keeps the spectral amplitude finite and lets us rewrite the series as a Riemann sum:
+
+$$
+\begin{aligned}
+T_0 D_n &= \int_{-T_0/2}^{T_0/2} x(t) e^{-jn\omega_0 t}\,dt && \text{(finite scaled coefficient)} \\
+x_{T_0}(t) &= \sum_{n=-\infty}^{\infty} \frac{T_0 D_n}{T_0} e^{jn\omega_0 t} && \text{(multiply and divide by } T_0 \text{)} \\
+&= \frac{1}{2\pi} \sum_{n=-\infty}^{\infty} \left[T_0 D_n\right] e^{jn\omega_0 t}\,\omega_0 && \text{(substitute } \tfrac{1}{T_0} = \tfrac{\omega_0}{2\pi} \text{)}
+\end{aligned}
+$$
+
+Now take the limit $T_0 \to \infty$: the discrete spacing $\omega_0$ becomes the differential $d\omega$, the discrete frequency $n\omega_0$ becomes the continuous variable $\omega$, the limit of $T_0 D_n$ becomes $X(\omega)$, and the summation becomes an integral over $(-\infty, \infty)$.
+
+<svg viewBox="0 0 640 365" width="640" height="365" role="img" aria-label="Evolution of a discrete line spectrum into a continuous spectrum as period increases" style={{ width: "100%", maxWidth: "640px", height: "auto", display: "block", margin: "1rem auto", color: "currentColor" }}>
+  <text x="68" y="22" fontSize="12" fontWeight="600" fill="currentColor">T₀ = 2τ  (spacing ω₀ = π/τ)</text>
+  <line x1="60" y1="98" x2="588" y2="98" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="320" y1="104" x2="320" y2="22" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="594" y="102" fontSize="11" fontStyle="italic" fill="currentColor">ω</text>
+  <text x="314" y="30" textAnchor="end" fontSize="10" fill="currentColor" opacity="0.8">T₀|Dₙ|</text>
+  <path d="M60.0,98.0 L62.2,97.5 L64.3,97.0 L66.5,96.4 L68.7,95.9 L70.8,95.3 L73.0,94.8 L75.2,94.2 L77.3,93.7 L79.5,93.2 L81.7,92.6 L83.8,92.1 L86.0,91.6 L88.2,91.0 L90.3,90.5 L92.5,90.0 L94.7,89.5 L96.8,89.1 L99.0,88.6 L101.2,88.2 L103.3,87.7 L105.5,87.3 L107.7,87.0 L109.8,86.6 L112.0,86.3 L114.2,86.0 L116.3,85.7 L118.5,85.4 L120.7,85.2 L122.8,85.0 L125.0,84.8 L127.2,84.7 L129.3,84.6 L131.5,84.6 L133.7,84.5 L135.8,84.5 L138.0,84.6 L140.2,84.7 L142.3,84.8 L144.5,85.0 L146.7,85.2 L148.8,85.4 L151.0,85.7 L153.2,86.0 L155.3,86.4 L157.5,86.8 L159.7,87.3 L161.8,87.8 L164.0,88.3 L166.2,88.9 L168.3,89.5 L170.5,90.2 L172.7,90.9 L174.8,91.7 L177.0,92.5 L179.2,93.3 L181.3,94.2 L183.5,95.1 L185.7,96.0 L187.8,97.0 L190.0,98.0 L192.2,96.9 L194.3,95.9 L196.5,94.8 L198.7,93.6 L200.8,92.4 L203.0,91.2 L205.2,90.0 L207.3,88.7 L209.5,87.5 L211.7,86.2 L213.8,84.8 L216.0,83.5 L218.2,82.1 L220.3,80.8 L222.5,79.4 L224.7,78.0 L226.8,76.6 L229.0,75.2 L231.2,73.8 L233.3,72.4 L235.5,70.9 L237.7,69.5 L239.8,68.1 L242.0,66.7 L244.2,65.3 L246.3,63.9 L248.5,62.6 L250.7,61.2 L252.8,59.9 L255.0,58.5 L257.2,57.2 L259.3,55.9 L261.5,54.7 L263.7,53.5 L265.8,52.2 L268.0,51.1 L270.2,49.9 L272.3,48.8 L274.5,47.8 L276.7,46.7 L278.8,45.7 L281.0,44.8 L283.2,43.9 L285.3,43.0 L287.5,42.2 L289.7,41.4 L291.8,40.7 L294.0,40.0 L296.2,39.4 L298.3,38.8 L300.5,38.3 L302.7,37.8 L304.8,37.4 L307.0,37.0 L309.2,36.7 L311.3,36.5 L313.5,36.3 L315.7,36.1 L317.8,36.0 L320.0,36.0 L322.2,36.0 L324.3,36.1 L326.5,36.3 L328.7,36.5 L330.8,36.7 L333.0,37.0 L335.2,37.4 L337.3,37.8 L339.5,38.3 L341.7,38.8 L343.8,39.4 L346.0,40.0 L348.2,40.7 L350.3,41.4 L352.5,42.2 L354.7,43.0 L356.8,43.9 L359.0,44.8 L361.2,45.7 L363.3,46.7 L365.5,47.8 L367.7,48.8 L369.8,49.9 L372.0,51.1 L374.2,52.2 L376.3,53.5 L378.5,54.7 L380.7,55.9 L382.8,57.2 L385.0,58.5 L387.2,59.9 L389.3,61.2 L391.5,62.6 L393.7,63.9 L395.8,65.3 L398.0,66.7 L400.2,68.1 L402.3,69.5 L404.5,70.9 L406.7,72.4 L408.8,73.8 L411.0,75.2 L413.2,76.6 L415.3,78.0 L417.5,79.4 L419.7,80.8 L421.8,82.1 L424.0,83.5 L426.2,84.8 L428.3,86.2 L430.5,87.5 L432.7,88.7 L434.8,90.0 L437.0,91.2 L439.2,92.4 L441.3,93.6 L443.5,94.8 L445.7,95.9 L447.8,96.9 L450.0,98.0 L452.2,97.0 L454.3,96.0 L456.5,95.1 L458.7,94.2 L460.8,93.3 L463.0,92.5 L465.2,91.7 L467.3,90.9 L469.5,90.2 L471.7,89.5 L473.8,88.9 L476.0,88.3 L478.2,87.8 L480.3,87.3 L482.5,86.8 L484.7,86.4 L486.8,86.0 L489.0,85.7 L491.2,85.4 L493.3,85.2 L495.5,85.0 L497.7,84.8 L499.8,84.7 L502.0,84.6 L504.2,84.5 L506.3,84.5 L508.5,84.6 L510.7,84.6 L512.8,84.7 L515.0,84.8 L517.2,85.0 L519.3,85.2 L521.5,85.4 L523.7,85.7 L525.8,86.0 L528.0,86.3 L530.2,86.6 L532.3,87.0 L534.5,87.3 L536.7,87.7 L538.8,88.2 L541.0,88.6 L543.2,89.1 L545.3,89.5 L547.5,90.0 L549.7,90.5 L551.8,91.0 L554.0,91.6 L556.2,92.1 L558.3,92.6 L560.5,93.2 L562.7,93.7 L564.8,94.2 L567.0,94.8 L569.2,95.3 L571.3,95.9 L573.5,96.4 L575.7,97.0 L577.8,97.5 L580.0,98.0" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4,3" opacity="0.55" />
+  <line x1="60.0" y1="98" x2="60.0" y2="98.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="60.0" cy="98.0" r="2.2" fill="currentColor" />
+  <line x1="125.0" y1="98" x2="125.0" y2="84.8" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="125.0" cy="84.8" r="2.2" fill="currentColor" />
+  <line x1="190.0" y1="98" x2="190.0" y2="98.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="190.0" cy="98.0" r="2.2" fill="currentColor" />
+  <line x1="255.0" y1="98" x2="255.0" y2="58.5" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="255.0" cy="58.5" r="2.2" fill="currentColor" />
+  <line x1="320.0" y1="98" x2="320.0" y2="36.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="320.0" cy="36.0" r="2.2" fill="currentColor" />
+  <line x1="385.0" y1="98" x2="385.0" y2="58.5" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="385.0" cy="58.5" r="2.2" fill="currentColor" />
+  <line x1="450.0" y1="98" x2="450.0" y2="98.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="450.0" cy="98.0" r="2.2" fill="currentColor" />
+  <line x1="515.0" y1="98" x2="515.0" y2="84.8" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="515.0" cy="84.8" r="2.2" fill="currentColor" />
+  <line x1="580.0" y1="98" x2="580.0" y2="98.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="580.0" cy="98.0" r="2.2" fill="currentColor" />
+  <text x="68" y="142" fontSize="12" fontWeight="600" fill="currentColor">T₀ = 4τ  (spacing ω₀ = π/2τ)</text>
+  <line x1="60" y1="218" x2="588" y2="218" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="320" y1="224" x2="320" y2="142" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="594" y="222" fontSize="11" fontStyle="italic" fill="currentColor">ω</text>
+  <text x="314" y="150" textAnchor="end" fontSize="10" fill="currentColor" opacity="0.8">T₀|Dₙ|</text>
+  <path d="M60.0,218.0 L62.2,217.5 L64.3,217.0 L66.5,216.4 L68.7,215.9 L70.8,215.3 L73.0,214.8 L75.2,214.2 L77.3,213.7 L79.5,213.2 L81.7,212.6 L83.8,212.1 L86.0,211.6 L88.2,211.0 L90.3,210.5 L92.5,210.0 L94.7,209.5 L96.8,209.1 L99.0,208.6 L101.2,208.2 L103.3,207.7 L105.5,207.3 L107.7,207.0 L109.8,206.6 L112.0,206.3 L114.2,206.0 L116.3,205.7 L118.5,205.4 L120.7,205.2 L122.8,205.0 L125.0,204.8 L127.2,204.7 L129.3,204.6 L131.5,204.6 L133.7,204.5 L135.8,204.5 L138.0,204.6 L140.2,204.7 L142.3,204.8 L144.5,205.0 L146.7,205.2 L148.8,205.4 L151.0,205.7 L153.2,206.0 L155.3,206.4 L157.5,206.8 L159.7,207.3 L161.8,207.8 L164.0,208.3 L166.2,208.9 L168.3,209.5 L170.5,210.2 L172.7,210.9 L174.8,211.7 L177.0,212.5 L179.2,213.3 L181.3,214.2 L183.5,215.1 L185.7,216.0 L187.8,217.0 L190.0,218.0 L192.2,216.9 L194.3,215.9 L196.5,214.8 L198.7,213.6 L200.8,212.4 L203.0,211.2 L205.2,210.0 L207.3,208.7 L209.5,207.5 L211.7,206.2 L213.8,204.8 L216.0,203.5 L218.2,202.1 L220.3,200.8 L222.5,199.4 L224.7,198.0 L226.8,196.6 L229.0,195.2 L231.2,193.8 L233.3,192.4 L235.5,190.9 L237.7,189.5 L239.8,188.1 L242.0,186.7 L244.2,185.3 L246.3,183.9 L248.5,182.6 L250.7,181.2 L252.8,179.9 L255.0,178.5 L257.2,177.2 L259.3,175.9 L261.5,174.7 L263.7,173.5 L265.8,172.2 L268.0,171.1 L270.2,169.9 L272.3,168.8 L274.5,167.8 L276.7,166.7 L278.8,165.7 L281.0,164.8 L283.2,163.9 L285.3,163.0 L287.5,162.2 L289.7,161.4 L291.8,160.7 L294.0,160.0 L296.2,159.4 L298.3,158.8 L300.5,158.3 L302.7,157.8 L304.8,157.4 L307.0,157.0 L309.2,156.7 L311.3,156.5 L313.5,156.3 L315.7,156.1 L317.8,156.0 L320.0,156.0 L322.2,156.0 L324.3,156.1 L326.5,156.3 L328.7,156.5 L330.8,156.7 L333.0,157.0 L335.2,157.4 L337.3,157.8 L339.5,158.3 L341.7,158.8 L343.8,159.4 L346.0,160.0 L348.2,160.7 L350.3,161.4 L352.5,162.2 L354.7,163.0 L356.8,163.9 L359.0,164.8 L361.2,165.7 L363.3,166.7 L365.5,167.8 L367.7,168.8 L369.8,169.9 L372.0,171.1 L374.2,172.2 L376.3,173.5 L378.5,174.7 L380.7,175.9 L382.8,177.2 L385.0,178.5 L387.2,179.9 L389.3,181.2 L391.5,182.6 L393.7,183.9 L395.8,185.3 L398.0,186.7 L400.2,188.1 L402.3,189.5 L404.5,190.9 L406.7,192.4 L408.8,193.8 L411.0,195.2 L413.2,196.6 L415.3,198.0 L417.5,199.4 L419.7,200.8 L421.8,202.1 L424.0,203.5 L426.2,204.8 L428.3,206.2 L430.5,207.5 L432.7,208.7 L434.8,210.0 L437.0,211.2 L439.2,212.4 L441.3,213.6 L443.5,214.8 L445.7,215.9 L447.8,216.9 L450.0,218.0 L452.2,217.0 L454.3,216.0 L456.5,215.1 L458.7,214.2 L460.8,213.3 L463.0,212.5 L465.2,211.7 L467.3,210.9 L469.5,210.2 L471.7,209.5 L473.8,208.9 L476.0,208.3 L478.2,207.8 L480.3,207.3 L482.5,206.8 L484.7,206.4 L486.8,206.0 L489.0,205.7 L491.2,205.4 L493.3,205.2 L495.5,205.0 L497.7,204.8 L499.8,204.7 L502.0,204.6 L504.2,204.5 L506.3,204.5 L508.5,204.6 L510.7,204.6 L512.8,204.7 L515.0,204.8 L517.2,205.0 L519.3,205.2 L521.5,205.4 L523.7,205.7 L525.8,206.0 L528.0,206.3 L530.2,206.6 L532.3,207.0 L534.5,207.3 L536.7,207.7 L538.8,208.2 L541.0,208.6 L543.2,209.1 L545.3,209.5 L547.5,210.0 L549.7,210.5 L551.8,211.0 L554.0,211.6 L556.2,212.1 L558.3,212.6 L560.5,213.2 L562.7,213.7 L564.8,214.2 L567.0,214.8 L569.2,215.3 L571.3,215.9 L573.5,216.4 L575.7,217.0 L577.8,217.5 L580.0,218.0" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4,3" opacity="0.55" />
+  <line x1="60.0" y1="218" x2="60.0" y2="218.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="60.0" cy="218.0" r="2.2" fill="currentColor" />
+  <line x1="92.5" y1="218" x2="92.5" y2="210.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="92.5" cy="210.0" r="2.2" fill="currentColor" />
+  <line x1="125.0" y1="218" x2="125.0" y2="204.8" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="125.0" cy="204.8" r="2.2" fill="currentColor" />
+  <line x1="157.5" y1="218" x2="157.5" y2="206.8" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="157.5" cy="206.8" r="2.2" fill="currentColor" />
+  <line x1="190.0" y1="218" x2="190.0" y2="218.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="190.0" cy="218.0" r="2.2" fill="currentColor" />
+  <line x1="222.5" y1="218" x2="222.5" y2="199.4" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="222.5" cy="199.4" r="2.2" fill="currentColor" />
+  <line x1="255.0" y1="218" x2="255.0" y2="178.5" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="255.0" cy="178.5" r="2.2" fill="currentColor" />
+  <line x1="287.5" y1="218" x2="287.5" y2="162.2" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="287.5" cy="162.2" r="2.2" fill="currentColor" />
+  <line x1="320.0" y1="218" x2="320.0" y2="156.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="320.0" cy="156.0" r="2.2" fill="currentColor" />
+  <line x1="352.5" y1="218" x2="352.5" y2="162.2" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="352.5" cy="162.2" r="2.2" fill="currentColor" />
+  <line x1="385.0" y1="218" x2="385.0" y2="178.5" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="385.0" cy="178.5" r="2.2" fill="currentColor" />
+  <line x1="417.5" y1="218" x2="417.5" y2="199.4" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="417.5" cy="199.4" r="2.2" fill="currentColor" />
+  <line x1="450.0" y1="218" x2="450.0" y2="218.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="450.0" cy="218.0" r="2.2" fill="currentColor" />
+  <line x1="482.5" y1="218" x2="482.5" y2="206.8" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="482.5" cy="206.8" r="2.2" fill="currentColor" />
+  <line x1="515.0" y1="218" x2="515.0" y2="204.8" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="515.0" cy="204.8" r="2.2" fill="currentColor" />
+  <line x1="547.5" y1="218" x2="547.5" y2="210.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="547.5" cy="210.0" r="2.2" fill="currentColor" />
+  <line x1="580.0" y1="218" x2="580.0" y2="218.0" stroke="currentColor" strokeWidth="2.1" />
+  <circle cx="580.0" cy="218.0" r="2.2" fill="currentColor" />
+  <text x="68" y="262" fontSize="12" fontWeight="600" fill="currentColor">T₀ → ∞  (continuous spectrum |X(ω)|)</text>
+  <line x1="60" y1="338" x2="588" y2="338" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="320" y1="344" x2="320" y2="262" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <text x="594" y="342" fontSize="11" fontStyle="italic" fill="currentColor">ω</text>
+  <text x="314" y="270" textAnchor="end" fontSize="10" fill="currentColor" opacity="0.8">|X(ω)|</text>
+  <path d="M60.0,338.0 L62.2,337.5 L64.3,337.0 L66.5,336.4 L68.7,335.9 L70.8,335.3 L73.0,334.8 L75.2,334.2 L77.3,333.7 L79.5,333.2 L81.7,332.6 L83.8,332.1 L86.0,331.6 L88.2,331.0 L90.3,330.5 L92.5,330.0 L94.7,329.5 L96.8,329.1 L99.0,328.6 L101.2,328.2 L103.3,327.7 L105.5,327.3 L107.7,327.0 L109.8,326.6 L112.0,326.3 L114.2,326.0 L116.3,325.7 L118.5,325.4 L120.7,325.2 L122.8,325.0 L125.0,324.8 L127.2,324.7 L129.3,324.6 L131.5,324.6 L133.7,324.5 L135.8,324.5 L138.0,324.6 L140.2,324.7 L142.3,324.8 L144.5,325.0 L146.7,325.2 L148.8,325.4 L151.0,325.7 L153.2,326.0 L155.3,326.4 L157.5,326.8 L159.7,327.3 L161.8,327.8 L164.0,328.3 L166.2,328.9 L168.3,329.5 L170.5,330.2 L172.7,330.9 L174.8,331.7 L177.0,332.5 L179.2,333.3 L181.3,334.2 L183.5,335.1 L185.7,336.0 L187.8,337.0 L190.0,338.0 L192.2,336.9 L194.3,335.9 L196.5,334.8 L198.7,333.6 L200.8,332.4 L203.0,331.2 L205.2,330.0 L207.3,328.7 L209.5,327.5 L211.7,326.2 L213.8,324.8 L216.0,323.5 L218.2,322.1 L220.3,320.8 L222.5,319.4 L224.7,318.0 L226.8,316.6 L229.0,315.2 L231.2,313.8 L233.3,312.4 L235.5,310.9 L237.7,309.5 L239.8,308.1 L242.0,306.7 L244.2,305.3 L246.3,303.9 L248.5,302.6 L250.7,301.2 L252.8,299.9 L255.0,298.5 L257.2,297.2 L259.3,295.9 L261.5,294.7 L263.7,293.5 L265.8,292.2 L268.0,291.1 L270.2,289.9 L272.3,288.8 L274.5,287.8 L276.7,286.7 L278.8,285.7 L281.0,284.8 L283.2,283.9 L285.3,283.0 L287.5,282.2 L289.7,281.4 L291.8,280.7 L294.0,280.0 L296.2,279.4 L298.3,278.8 L300.5,278.3 L302.7,277.8 L304.8,277.4 L307.0,277.0 L309.2,276.7 L311.3,276.5 L313.5,276.3 L315.7,276.1 L317.8,276.0 L320.0,276.0 L322.2,276.0 L324.3,276.1 L326.5,276.3 L328.7,276.5 L330.8,276.7 L333.0,277.0 L335.2,277.4 L337.3,277.8 L339.5,278.3 L341.7,278.8 L343.8,279.4 L346.0,280.0 L348.2,280.7 L350.3,281.4 L352.5,282.2 L354.7,283.0 L356.8,283.9 L359.0,284.8 L361.2,285.7 L363.3,286.7 L365.5,287.8 L367.7,288.8 L369.8,289.9 L372.0,291.1 L374.2,292.2 L376.3,293.5 L378.5,294.7 L380.7,295.9 L382.8,297.2 L385.0,298.5 L387.2,299.9 L389.3,301.2 L391.5,302.6 L393.7,303.9 L395.8,305.3 L398.0,306.7 L400.2,308.1 L402.3,309.5 L404.5,310.9 L406.7,312.4 L408.8,313.8 L411.0,315.2 L413.2,316.6 L415.3,318.0 L417.5,319.4 L419.7,320.8 L421.8,322.1 L424.0,323.5 L426.2,324.8 L428.3,326.2 L430.5,327.5 L432.7,328.7 L434.8,330.0 L437.0,331.2 L439.2,332.4 L441.3,333.6 L443.5,334.8 L445.7,335.9 L447.8,336.9 L450.0,338.0 L452.2,337.0 L454.3,336.0 L456.5,335.1 L458.7,334.2 L460.8,333.3 L463.0,332.5 L465.2,331.7 L467.3,330.9 L469.5,330.2 L471.7,329.5 L473.8,328.9 L476.0,328.3 L478.2,327.8 L480.3,327.3 L482.5,326.8 L484.7,326.4 L486.8,326.0 L489.0,325.7 L491.2,325.4 L493.3,325.2 L495.5,325.0 L497.7,324.8 L499.8,324.7 L502.0,324.6 L504.2,324.5 L506.3,324.5 L508.5,324.6 L510.7,324.6 L512.8,324.7 L515.0,324.8 L517.2,325.0 L519.3,325.2 L521.5,325.4 L523.7,325.7 L525.8,326.0 L528.0,326.3 L530.2,326.6 L532.3,327.0 L534.5,327.3 L536.7,327.7 L538.8,328.2 L541.0,328.6 L543.2,329.1 L545.3,329.5 L547.5,330.0 L549.7,330.5 L551.8,331.0 L554.0,331.6 L556.2,332.1 L558.3,332.6 L560.5,333.2 L562.7,333.7 L564.8,334.2 L567.0,334.8 L569.2,335.3 L571.3,335.9 L573.5,336.4 L575.7,337.0 L577.8,337.5 L580.0,338.0" fill="none" stroke="currentColor" strokeWidth="2.3" />
+</svg>
+
+## Fourier Transform Pair
+
+The limiting procedure yields two dual integrals that convert a signal between the time and frequency domains. Standard transform pairs derived from these integrals are collected in [Fourier Transform of Useful Functions](../fourier-transform-of-useful-functions/), and operational shortcuts appear in [Properties of the Fourier Transform](../properties-of-fourier-transform/).
+
+:::note[Definition]
+The **Fourier transform** (analysis equation) and **inverse Fourier transform** (synthesis equation) of a continuous-time signal $x(t)$ are:
+$$
+X(\omega) = \mathcal{F}\{x(t)\} = \int_{-\infty}^{\infty} x(t) e^{-j\omega t}\,dt
+$$
+$$
+x(t) = \mathcal{F}^{-1}\{X(\omega)\} = \frac{1}{2\pi} \int_{-\infty}^{\infty} X(\omega) e^{j\omega t}\,d\omega
+$$
+This pair is written compactly as $x(t) \longleftrightarrow X(\omega)$.
+:::
+
+<VariableLegend items={[
+  { symbol: 'x(t)', meaning: 'Continuous-time aperiodic signal', unit: 'amplitude' },
+  { symbol: String.raw`X(\omega)`, meaning: 'Fourier transform (spectral density)', unit: 'amplitude·s' },
+  { symbol: String.raw`\omega`, meaning: 'Continuous angular frequency', unit: 'rad/s' },
+  { symbol: 'f', meaning: 'Ordinary frequency, equal to omega / (2 pi)', unit: 'Hz' },
+  { symbol: 'T_0', meaning: 'Fundamental period of periodic extension', unit: 's' },
+]} />
+
+Using ordinary frequency $f = \omega/(2\pi)$ gives $d\omega = 2\pi\,df$, which removes the $1/(2\pi)$ prefactor: $X(f) = \int_{-\infty}^{\infty} x(t)e^{-j2\pi f t}\,dt$ and $x(t) = \int_{-\infty}^{\infty} X(f)e^{j2\pi f t}\,df$.
+
+## Dirichlet Conditions for Existence
+
+Not every signal possesses a convergent Fourier integral. The three **Dirichlet conditions** guarantee that $X(\omega)$ exists and that the inverse integral reconstructs $x(t)$:
+
+1. **Absolute integrability:** The signal must satisfy $\int_{-\infty}^{\infty} |x(t)|\,dt < \infty$, which ensures $|X(\omega)|$ stays finite for every $\omega$.
+2. **Finite extrema:** Within any finite time interval, $x(t)$ has only a finite number of maxima and minima.
+3. **Finite discontinuities:** Within any finite time interval, $x(t)$ has at most a finite number of finite jump discontinuities; at each jump, the inverse integral converges to the midpoint $\tfrac{1}{2}[x(t^+) + x(t^-)]$.
+
+These conditions are **sufficient but not necessary**. Signals such as $u(t)$ and $\cos(\omega_0 t)$ fail absolute integrability yet have generalized transforms using impulses (see [Fourier Transform of Useful Functions](../fourier-transform-of-useful-functions/)), whereas exponentially growing signals require the [Laplace Transform](../laplace-transform-and-roc/).
+
+## Continuous Spectrum and Symmetry
+
+In general, $X(\omega)$ is complex and is expressed in polar form as $X(\omega) = |X(\omega)| e^{j\angle X(\omega)}$. Here $|X(\omega)|$ is the continuous **magnitude spectrum** and $\angle X(\omega)$ is the continuous **phase spectrum**; the energy carried in each frequency band is discussed in [Signal Energy and Parseval's Theorem](../signal-energy-and-parsevals-theorem/).
+
+For any **real-valued** signal $x(t)$, replacing $\omega$ by $-\omega$ conjugates the integral:
+
+$$
+X(-\omega) = \int_{-\infty}^{\infty} x(t) e^{j\omega t}\,dt = \left[\int_{-\infty}^{\infty} x(t) e^{-j\omega t}\,dt\right]^* = X^*(\omega)
+$$
+
+This **conjugate symmetry** implies that $|X(-\omega)| = |X(\omega)|$ is an even function of $\omega$ and $\angle X(-\omega) = -\angle X(\omega)$ is an odd function of $\omega$. Using the symmetry decomposition from [Even and Odd Signals](../../unit-1/even-and-odd-signals/), two special cases follow:
+
+- **Real and even $x(t)$:** The sine component cancels by odd symmetry, so $X(\omega) = 2\int_0^{\infty} x(t)\cos(\omega t)\,dt$ is purely real and even.
+- **Real and odd $x(t)$:** The cosine component cancels by odd symmetry, so $X(\omega) = -j2\int_0^{\infty} x(t)\sin(\omega t)\,dt$ is purely imaginary and odd.
+
+| Feature | Exponential Fourier Series | Fourier Transform |
+|---|---|---|
+| Signal type | Periodic ($T_0$ finite) | Aperiodic ($T_0 \to \infty$) |
+| Frequency spacing | Discrete ($\omega_0 = 2\pi/T_0$) | Continuous ($d\omega \to 0$) |
+| Spectrum shape | Line spectrum | Continuous envelope |
+| Spectral quantity | Harmonic amplitude $D_n$ | Spectral density $X(\omega)$ |
+| Synthesis form | Infinite sum over $n$ | Integral over $\omega$ |
+
+## Worked Example: Line Spacing vs. Spectral Density
+
+A common numerical check shows why individual $D_n$ coefficients vanish while the scaled density $T_0 D_n$ stays fixed on the continuous envelope.
+
+<WorkedExample title="Worked example: tracking DC density as T0 increases">
+  <p slot="problem">A rectangular pulse of height $A = 1\text{ V}$ and width $\tau = 2\text{ s}$ centered at $t = 0$ is repeated with period $T_0$. Compute $\omega_0$, $D_0$, and $T_0 D_0$ for $T_0 = 4\text{ s}$, $8\text{ s}$, and $20\text{ s}$. Separately, if a real aperiodic signal has $X(2) = 0.4 - j0.3\text{ V}\cdot\text{s}$, find $X(-2)$, $|X(-2)|$, and $\angle X(-2)$.</p>
+
+  **Step 1.** For one period of the pulse train, $D_0 = \frac{1}{T_0}\int_{-1}^{1} 1\,dt = \frac{2}{T_0}$, so $T_0 D_0 = 2\text{ V}\cdot\text{s}$ regardless of $T_0$.
+
+  **Step 2.** Tabulate $\omega_0 = 2\pi/T_0$, $D_0$, and $T_0 D_0$:
+
+  - $T_0 = 4\text{ s}$: $\omega_0 = \pi/2\text{ rad/s}$, $D_0 = 0.50\text{ V}$, $T_0 D_0 = 2\text{ V}\cdot\text{s}$.
+  - $T_0 = 8\text{ s}$: $\omega_0 = \pi/4\text{ rad/s}$, $D_0 = 0.25\text{ V}$, $T_0 D_0 = 2\text{ V}\cdot\text{s}$.
+  - $T_0 = 20\text{ s}$: $\omega_0 = \pi/10\text{ rad/s}$, $D_0 = 0.10\text{ V}$, $T_0 D_0 = 2\text{ V}\cdot\text{s}$.
+
+  As $T_0 \to \infty$, both $\omega_0$ and $D_0$ approach $0$, while $T_0 D_0$ remains fixed at $X(0) = 2\text{ V}\cdot\text{s}$.
+
+  **Step 3.** Apply conjugate symmetry $X(-\omega) = X^*(\omega)$ to $X(2) = 0.4 - j0.3\text{ V}\cdot\text{s}$:
+
+  - $X(-2) = 0.4 + j0.3\text{ V}\cdot\text{s}$.
+  - $|X(-2)| = \sqrt{0.4^2 + 0.3^2} = 0.5\text{ V}\cdot\text{s}$ (even symmetry).
+  - $\angle X(-2) = \tan^{-1}(0.3/0.4) = +36.87^\circ = -\angle X(2)$ (odd symmetry).
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not write $X(\omega) = \lim_{T_0 \to \infty} D_n$ or drop the $1/(2\pi)$ factor in the inverse integral. Every individual $D_n$ goes to zero as $T_0 \to \infty$, so you must multiply by $T_0$ to obtain the spectral density $X(\omega) = \lim_{T_0 \to \infty} T_0 D_n$, and keep $1/(2\pi)$ whenever integrating over $\omega$ (it disappears only when integrating over $f$).
+:::
+
+<QuickCheck items={[
+  { q: 'Why do we take the limit of T0 times Dn instead of Dn alone?', a: 'Because each individual harmonic coefficient Dn shrinks to zero as 1/T0 when T0 goes to infinity, whereas T0 times Dn remains finite and defines the continuous spectral density X(omega).' },
+  { q: 'What value does the inverse Fourier integral converge to at a finite jump discontinuity?', a: 'It converges to the midpoint of the left-hand and right-hand limits, [x(t+) + x(t-)] / 2.' },
+  { q: 'For a real-valued signal, what symmetry do |X(omega)| and angle X(omega) have?', a: 'Because X(-omega) equals the complex conjugate of X(omega), the magnitude spectrum |X(omega)| is even and the phase spectrum angle X(omega) is odd.' },
+]} />

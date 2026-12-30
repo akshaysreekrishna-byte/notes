@@ -1,0 +1,175 @@
+---
+title: "Signal Transmission Through LTI Systems and Filters"
+description: "Frequency-domain LTI input-output relations, distortionless transmission, distortion types, and ideal versus practical RC filters."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Passing an aperiodic signal through a continuous-time linear time-invariant (LTI) system requires convolution in the time domain, which is tedious for complex waveforms. Using the [continuous-time Fourier transform](../fourier-integral-and-transform/), convolution becomes simple multiplication, letting us see immediately how a system reshapes each frequency component. For periodic inputs, see [LTI System Response to Periodic Inputs](../../unit-2/lti-response-to-periodic-inputs/), and for energy distribution over frequency, see [Signal Energy and Parseval's Theorem](../signal-energy-and-parsevals-theorem/).
+
+## Frequency-domain input-output relation
+
+A continuous-time LTI system with impulse response $h(t)$ produces the output $y(t) = x(t) * h(t)$ for an aperiodic input $x(t)$. Applying the time-convolution property from [Properties of the Fourier Transform](../properties-of-fourier-transform/) turns this integral into an algebraic product in angular frequency $\omega$ (rad/s):
+
+$$
+Y(\omega) = H(\omega)X(\omega)
+$$
+
+Writing the frequency response in polar form, $H(\omega) = |H(\omega)|e^{j\theta_h(\omega)}$, separates the action on magnitude and phase:
+
+$$
+|Y(\omega)| = |H(\omega)|\,|X(\omega)|
+$$
+
+$$
+\theta_y(\omega) = \theta_h(\omega) + \theta_x(\omega)
+$$
+
+The system multiplies the input magnitude spectrum by $|H(\omega)|$ and adds its phase response $\theta_h(\omega)$ to the input phase spectrum.
+
+:::note[Definition]
+The **frequency response** (transfer function) $H(\omega)$ of an LTI system is the Fourier transform of its impulse response $h(t)$, equal to the ratio $Y(\omega)/X(\omega)$ when the input is aperiodic.
+:::
+
+```mermaid
+flowchart LR
+  X["Input $$x(t)$$"] --> F1["FT"]
+  F1 --> XW["$$X(\omega)$$"]
+  XW --> M["Multiply by $$H(\omega)$$"]
+  M --> YW["$$Y(\omega)$$"]
+  YW --> IFT["Inverse FT"]
+  IFT --> Y["Output $$y(t)$$"]
+```
+
+## Conditions for distortionless transmission
+
+Transmission is **distortionless** when the output is an exact replica of the input, scaled by a constant gain $K > 0$ and delayed by a constant time $t_d$:
+
+$$
+y(t) = Kx(t - t_d)
+$$
+
+Taking the Fourier transform with the time-shifting property gives:
+
+$$
+Y(\omega) = KX(\omega)e^{-j\omega t_d}
+$$
+
+$$
+H(\omega) = \frac{Y(\omega)}{X(\omega)} = Ke^{-j\omega t_d}
+$$
+
+Therefore, a system achieves distortionless transmission across the signal's frequency band if and only if two conditions hold simultaneously:
+
+- **Constant magnitude:** $|H(\omega)| = K$, so all frequency components are amplified or attenuated equally.
+- **Linear phase:** $\theta_h(\omega) = -\omega t_d$, a straight line through the origin with slope $-t_d$ (modulo $2\pi$).
+
+The **group delay** measures the time delay experienced by a narrow band of frequencies around $\omega$:
+
+$$
+t_g(\omega) = -\frac{d\theta_h(\omega)}{d\omega}
+$$
+
+Linear phase guarantees a constant group delay $t_g(\omega) = t_d$, keeping every component aligned in time.
+
+## Amplitude and phase distortion
+
+When either distortionless condition fails inside the signal's bandwidth, the output waveform changes shape relative to the input.
+
+- **Amplitude distortion:** occurs when $|H(\omega)|$ varies with frequency across the signal band, altering relative component amplitudes—for example, attenuating high frequencies rounds off sharp pulse edges.
+- **Phase distortion:** occurs when $\theta_h(\omega)$ is not linear in $\omega$, giving different frequency components unequal delays so they arrive misaligned and disperse the pulse even when $|H(\omega)|$ is flat.
+
+Human hearing is fairly insensitive to small phase shifts in steady speech, so audio equipment prioritizes flat magnitude. Pulse and digital communication systems require both flat magnitude and linear phase to prevent symbol overlap.
+
+## Ideal frequency-selective filters
+
+Filters separate wanted frequency bands from noise or interference. An **ideal filter** provides distortionless transmission inside its passband and complete rejection ($|H(\omega)| = 0$) in its stopband, with infinitely sharp transitions at cutoff frequency $\omega_c$ (or band edges $\omega_1, \omega_2$).
+
+| Filter | Passband | Stopband | Gain in passband |
+|---|---|---|---|
+| Ideal LPF | $\lvert\omega\rvert < \omega_c$ | $\lvert\omega\rvert > \omega_c$ | $1$ |
+| Ideal HPF | $\lvert\omega\rvert > \omega_c$ | $\lvert\omega\rvert < \omega_c$ | $1$ |
+| Ideal BPF | $\omega_1 < \lvert\omega\rvert < \omega_2$ | Otherwise | $1$ |
+| Ideal BSF | Otherwise | $\omega_1 < \lvert\omega\rvert < \omega_2$ | $1$ |
+
+Consider an ideal low-pass filter (LPF) with unit gain, cutoff frequency $\omega_c = 2\pi B$, and delay $t_d$: $H(\omega) = \text{rect}\!\left(\frac{\omega}{2\omega_c}\right)e^{-j\omega t_d}$. Its impulse response follows from the inverse Fourier transform:
+
+$$
+h(t) = \frac{1}{2\pi}\int_{-\omega_c}^{\omega_c} e^{j\omega(t - t_d)}\,d\omega
+$$
+
+$$
+= \frac{1}{2\pi}\left[\frac{e^{j\omega(t - t_d)}}{j(t - t_d)}\right]_{-\omega_c}^{\omega_c}
+$$
+
+$$
+= \frac{\sin[\omega_c(t - t_d)]}{\pi(t - t_d)} = \frac{\omega_c}{\pi}\,\text{sinc}[\omega_c(t - t_d)]
+$$
+
+Here $\text{sinc}(x) = (\sin x)/x$ (Lathi's convention). Because this sinc pulse extends infinitely in both directions, $h(t) \neq 0$ for $t < 0$ for every finite delay $t_d$. That violates the causality condition $h(t) = 0$ for $t < 0$ from [Static vs. Dynamic and Causal vs. Non-Causal Systems](../../unit-1/static-dynamic-and-causal-noncausal-systems/), making ideal filters non-causal and physically unrealizable.
+
+<svg viewBox="0 0 640 212" width="640" height="212" role="img" aria-label="Magnitude responses of ideal and RC low-pass filters alongside the ideal sinc impulse response" style={{ width: "100%", maxWidth: "640px", height: "auto", display: "block", margin: "1rem auto", color: "currentColor" }}>
+  <text x="155" y="22" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">Magnitude response |H(ω)|</text>
+  <line x1="25" y1="165" x2="285" y2="165" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="155" y1="175" x2="155" y2="36" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <path d="M35,165 L103,165 L103,52 L207,52 L207,165 L275,165" fill="none" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5,3" opacity="0.75" />
+  <path d="M35.0,120.1 L36.5,119.6 L38.0,119.1 L39.5,118.6 L41.0,118.1 L42.5,117.6 L44.0,117.1 L45.5,116.5 L47.0,116.0 L48.5,115.4 L50.0,114.9 L51.5,114.3 L53.0,113.7 L54.5,113.1 L56.0,112.5 L57.5,111.8 L59.0,111.2 L60.5,110.5 L62.0,109.9 L63.5,109.2 L65.0,108.5 L66.5,107.8 L68.0,107.0 L69.5,106.3 L71.0,105.5 L72.5,104.7 L74.0,104.0 L75.5,103.1 L77.0,102.3 L78.5,101.5 L80.0,100.6 L81.5,99.7 L83.0,98.8 L84.5,97.9 L86.0,97.0 L87.5,96.0 L89.0,95.1 L90.5,94.1 L92.0,93.1 L93.5,92.0 L95.0,91.0 L96.5,89.9 L98.0,88.8 L99.5,87.7 L101.0,86.6 L102.5,85.5 L104.0,84.3 L105.5,83.2 L107.0,82.0 L108.5,80.8 L110.0,79.6 L111.5,78.3 L113.0,77.1 L114.5,75.8 L116.0,74.6 L117.5,73.3 L119.0,72.1 L120.5,70.8 L122.0,69.6 L123.5,68.4 L125.0,67.1 L126.5,65.9 L128.0,64.7 L129.5,63.5 L131.0,62.4 L132.5,61.3 L134.0,60.2 L135.5,59.2 L137.0,58.2 L138.5,57.3 L140.0,56.4 L141.5,55.6 L143.0,54.9 L144.5,54.2 L146.0,53.7 L147.5,53.2 L149.0,52.7 L150.5,52.4 L152.0,52.2 L153.5,52.0 L155.0,52.0 L156.5,52.0 L158.0,52.2 L159.5,52.4 L161.0,52.7 L162.5,53.2 L164.0,53.7 L165.5,54.2 L167.0,54.9 L168.5,55.6 L170.0,56.4 L171.5,57.3 L173.0,58.2 L174.5,59.2 L176.0,60.2 L177.5,61.3 L179.0,62.4 L180.5,63.5 L182.0,64.7 L183.5,65.9 L185.0,67.1 L186.5,68.4 L188.0,69.6 L189.5,70.8 L191.0,72.1 L192.5,73.3 L194.0,74.6 L195.5,75.8 L197.0,77.1 L198.5,78.3 L200.0,79.6 L201.5,80.8 L203.0,82.0 L204.5,83.2 L206.0,84.3 L207.5,85.5 L209.0,86.6 L210.5,87.7 L212.0,88.8 L213.5,89.9 L215.0,91.0 L216.5,92.0 L218.0,93.1 L219.5,94.1 L221.0,95.1 L222.5,96.0 L224.0,97.0 L225.5,97.9 L227.0,98.8 L228.5,99.7 L230.0,100.6 L231.5,101.5 L233.0,102.3 L234.5,103.1 L236.0,104.0 L237.5,104.7 L239.0,105.5 L240.5,106.3 L242.0,107.0 L243.5,107.8 L245.0,108.5 L246.5,109.2 L248.0,109.9 L249.5,110.5 L251.0,111.2 L252.5,111.8 L254.0,112.5 L255.5,113.1 L257.0,113.7 L258.5,114.3 L260.0,114.9 L261.5,115.4 L263.0,116.0 L264.5,116.5 L266.0,117.1 L267.5,117.6 L269.0,118.1 L270.5,118.6 L272.0,119.1 L273.5,119.6 L275.0,120.1" fill="none" stroke="currentColor" strokeWidth="2.3" />
+  <circle cx="207" cy="85.1" r="3.2" fill="currentColor" />
+  <circle cx="103" cy="85.1" r="3.2" fill="currentColor" />
+  <text x="215" y="83.1" fontSize="9.5" fill="currentColor">0.707 (−3 dB)</text>
+  <text x="103" y="180" textAnchor="middle" fontSize="10" fill="currentColor">−ωc</text>
+  <text x="207" y="180" textAnchor="middle" fontSize="10" fill="currentColor">ωc</text>
+  <text x="149" y="48" textAnchor="end" fontSize="10" fill="currentColor">1</text>
+  <text x="290" y="169" fontSize="11" fontStyle="italic" fill="currentColor">ω</text>
+  <text x="155" y="198" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity="0.8">Dashed: ideal LPF · Solid: RC LPF</text>
+  <text x="475" y="22" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">Ideal LPF impulse response h(t)</text>
+  <rect x="340" y="42" width="60" height="140" fill="currentColor" opacity="0.08" />
+  <text x="370.0" y="60" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity="0.75">t &lt; 0</text>
+  <text x="370.0" y="72" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7">(non-causal)</text>
+  <line x1="340" y1="145" x2="616" y2="145" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="400" y1="182" x2="400" y2="42" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <path d="M340.0,140.2 L341.2,139.8 L342.5,139.5 L343.7,139.2 L344.9,139.0 L346.1,138.9 L347.4,138.8 L348.6,138.9 L349.8,139.0 L351.0,139.2 L352.3,139.5 L353.5,139.9 L354.7,140.4 L356.0,140.9 L357.2,141.5 L358.4,142.1 L359.6,142.8 L360.9,143.6 L362.1,144.4 L363.3,145.2 L364.5,146.0 L365.8,146.8 L367.0,147.6 L368.2,148.4 L369.5,149.2 L370.7,149.9 L371.9,150.5 L373.1,151.1 L374.4,151.7 L375.6,152.1 L376.8,152.5 L378.0,152.7 L379.3,152.9 L380.5,152.9 L381.7,152.9 L383.0,152.7 L384.2,152.5 L385.4,152.1 L386.6,151.6 L387.9,151.0 L389.1,150.3 L390.3,149.5 L391.5,148.7 L392.8,147.7 L394.0,146.7 L395.2,145.7 L396.5,144.6 L397.7,143.5 L398.9,142.4 L400.1,141.3 L401.4,140.3 L402.6,139.2 L403.8,138.2 L405.0,137.3 L406.3,136.5 L407.5,135.7 L408.7,135.1 L410.0,134.6 L411.2,134.2 L412.4,133.9 L413.6,133.8 L414.9,133.9 L416.1,134.1 L417.3,134.4 L418.5,135.0 L419.8,135.6 L421.0,136.5 L422.2,137.4 L423.5,138.5 L424.7,139.8 L425.9,141.1 L427.1,142.6 L428.4,144.1 L429.6,145.8 L430.8,147.4 L432.0,149.1 L433.3,150.8 L434.5,152.5 L435.7,154.2 L437.0,155.8 L438.2,157.3 L439.4,158.7 L440.6,160.0 L441.9,161.2 L443.1,162.1 L444.3,162.9 L445.5,163.5 L446.8,163.8 L448.0,163.9 L449.2,163.7 L450.5,163.3 L451.7,162.6 L452.9,161.5 L454.1,160.2 L455.4,158.6 L456.6,156.7 L457.8,154.6 L459.0,152.1 L460.3,149.3 L461.5,146.3 L462.7,143.1 L464.0,139.6 L465.2,135.9 L466.4,132.0 L467.6,128.0 L468.9,123.8 L470.1,119.5 L471.3,115.1 L472.5,110.7 L473.8,106.3 L475.0,101.8 L476.2,97.5 L477.5,93.2 L478.7,89.0 L479.9,85.0 L481.1,81.2 L482.4,77.5 L483.6,74.1 L484.8,71.0 L486.0,68.2 L487.3,65.6 L488.5,63.5 L489.7,61.6 L491.0,60.1 L492.2,59.0 L493.4,58.3 L494.6,58.0 L495.9,58.1 L497.1,58.6 L498.3,59.4 L499.5,60.7 L500.8,62.3 L502.0,64.3 L503.2,66.6 L504.5,69.3 L505.7,72.2 L506.9,75.5 L508.1,79.0 L509.4,82.7 L510.6,86.6 L511.8,90.7 L513.0,94.9 L514.3,99.3 L515.5,103.6 L516.7,108.1 L518.0,112.5 L519.2,116.9 L520.4,121.2 L521.6,125.5 L522.9,129.6 L524.1,133.6 L525.3,137.4 L526.5,141.0 L527.8,144.4 L529.0,147.6 L530.2,150.5 L531.5,153.1 L532.7,155.5 L533.9,157.6 L535.1,159.3 L536.4,160.8 L537.6,162.0 L538.8,162.9 L540.0,163.5 L541.3,163.8 L542.5,163.9 L543.7,163.7 L545.0,163.3 L546.2,162.6 L547.4,161.8 L548.6,160.7 L549.9,159.5 L551.1,158.2 L552.3,156.7 L553.5,155.1 L554.8,153.5 L556.0,151.8 L557.2,150.1 L558.5,148.4 L559.7,146.7 L560.9,145.1 L562.1,143.5 L563.4,142.0 L564.6,140.6 L565.8,139.3 L567.0,138.1 L568.3,137.0 L569.5,136.1 L570.7,135.3 L572.0,134.7 L573.2,134.3 L574.4,134.0 L575.6,133.8 L576.9,133.9 L578.1,134.0 L579.3,134.3 L580.5,134.8 L581.8,135.3 L583.0,136.0 L584.2,136.8 L585.5,137.7 L586.7,138.6 L587.9,139.6 L589.1,140.7 L590.4,141.8 L591.6,142.9 L592.8,144.0 L594.0,145.1 L595.3,146.1 L596.5,147.2 L597.7,148.1 L599.0,149.0 L600.2,149.9 L601.4,150.6 L602.6,151.2 L603.9,151.8 L605.1,152.2 L606.3,152.6 L607.5,152.8 L608.8,152.9 L610.0,152.9" fill="none" stroke="currentColor" strokeWidth="2.1" />
+  <text x="495" y="160" textAnchor="middle" fontSize="10" fill="currentColor">t_d</text>
+  <text x="503" y="60" fontSize="9.5" fill="currentColor">ωc/π</text>
+  <text x="620" y="149" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+</svg>
+
+## Practical RC low-pass filter
+
+A first-order RC low-pass filter approximates an ideal LPF using a causal, physically realizable circuit. Voltage division across resistor $R$ and capacitor $C$ gives its frequency response:
+
+$$
+H(\omega) = \frac{1/(j\omega C)}{R + 1/(j\omega C)} = \frac{1}{1 + j\omega RC}
+$$
+
+Its magnitude and phase responses are $|H(\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2}}$ and $\theta_h(\omega) = -\tan^{-1}(\omega/\omega_c)$, where $\omega_c = \frac{1}{RC}$ is the **3-dB cutoff frequency**. At $\omega = \omega_c$, the gain falls to $|H(\omega_c)| = 1/\sqrt{2} \approx 0.707$ ($20\log_{10}(1/\sqrt{2}) \approx -3\text{ dB}$), halving the output power. The **3-dB bandwidth** is $B = f_c = \frac{1}{2\pi RC}$ Hz.
+
+| Property | Ideal LPF | RC LPF |
+|---|---|---|
+| Passband gain | Constant ($1$) | Droops from $1$ to $0.707$ |
+| Transition band | Zero width (brick wall) | Gradual ($-20$ dB/decade) |
+| Phase response | Perfectly linear ($-\omega t_d$) | Nonlinear ($-\tan^{-1}(\omega/\omega_c)$) |
+| Causality | Non-causal, unrealizable | Causal, realizable |
+
+<WorkedExample title="Worked example: first-order RC low-pass filter">
+  <p slot="problem">An RC low-pass filter has $R = 1\text{ k}\Omega$ and $C = 1\,\mu\text{F}$. Find its 3-dB cutoff frequency (rad/s and Hz), the gain in dB and phase shift at $\omega = 1000\text{ rad/s}$ and $\omega = 10{,}000\text{ rad/s}$, and the group delay at $\omega = 0$ and $\omega = \omega_c$.</p>
+
+  **Step 1.** Time constant and cutoff frequency: $RC = (10^3)(10^{-6}) = 10^{-3}\text{ s}$, so $\omega_c = 1/RC = 1000\text{ rad/s}$ and $f_c = 1000/(2\pi) \approx 159.15\text{ Hz}$.
+
+  **Step 2.** At $\omega = 1000\text{ rad/s}$ ($\omega/\omega_c = 1$): $|H(1000)| = 1/\sqrt{2} \approx 0.7071$ ($-3.01\text{ dB}$) and $\theta_h(1000) = -\tan^{-1}(1) = -45^\circ$.
+
+  **Step 3.** At $\omega = 10{,}000\text{ rad/s}$ ($\omega/\omega_c = 10$): $|H(10{,}000)| = 1/\sqrt{101} \approx 0.0995$ ($-20.04\text{ dB}$) and $\theta_h(10{,}000) = -\tan^{-1}(10) \approx -84.29^\circ$.
+
+  **Step 4.** Group delay: $t_g(\omega) = -\frac{d}{d\omega}\!\left[-\tan^{-1}(\omega RC)\right] = \frac{RC}{1 + (\omega RC)^2}$. Thus $t_g(0) = 1\text{ ms}$ and $t_g(\omega_c) = 0.5\text{ ms}$, confirming phase distortion because delay varies with $\omega$.
+</WorkedExample>
+
+:::caution[Common mistake]
+Writing the linear-phase condition as $\theta_h(\omega) = +\omega t_d$ or omitting the origin intercept. A positive slope $+\omega t_d$ represents a non-causal time advance $x(t + t_d)$, whereas a causal delay $x(t - t_d)$ requires the negative slope $-\omega t_d$ passing through zero at $\omega = 0$.
+:::
+
+<QuickCheck items={[
+  { q: 'What are the two frequency-domain conditions for distortionless transmission?', a: 'Constant magnitude response |H(w)| = K and linear phase response theta_h(w) = -w*t_d across the signal bandwidth.' },
+  { q: 'Why is an ideal low-pass filter physically unrealizable?', a: 'Its impulse response is a sinc function that is nonzero for all t < 0 regardless of any finite delay t_d, violating causality.' },
+  { q: 'How does the gain behave at the 3-dB cutoff frequency of an RC low-pass filter?', a: 'Magnitude drops to 1/sqrt(2) (about 0.707, or -3 dB) of the DC gain, reducing output power by half.' },
+]} />

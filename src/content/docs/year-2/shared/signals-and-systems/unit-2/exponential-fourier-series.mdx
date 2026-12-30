@@ -1,0 +1,188 @@
+---
+title: "Exponential Fourier Series"
+description: "Complex exponential Fourier series, coefficient conversions, double-sided spectra, Parseval's power theorem, and a worked pulse-train example."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+The [trigonometric Fourier series](../trigonometric-fourier-series/) represents a periodic signal with separate sine and cosine sums. Replacing both terms with complex exponentials merges the expansion into a single compact sum over positive and negative harmonics. That unified form simplifies calculus, directly underpins [LTI system response to periodic inputs](../lti-response-to-periodic-inputs/), and transitions naturally into the [Fourier integral](../../unit-3/fourier-integral-and-transform/) as the period grows without bound.
+
+:::note[Definition]
+A periodic signal $x(t)$ with fundamental period $T_0$ and fundamental frequency $\omega_0 = 2\pi / T_0$ (satisfying the Dirichlet conditions) has the **exponential Fourier series**
+
+$$
+x(t) = \sum_{n=-\infty}^{\infty} D_n e^{jn\omega_0 t}, \qquad D_n = \frac{1}{T_0} \int_{T_0} x(t) e^{-jn\omega_0 t}\,dt
+$$
+
+where $\int_{T_0}$ denotes integration over any single period of duration $T_0$.
+:::
+
+<VariableLegend items={[
+  { symbol: 'x(t)', meaning: 'Periodic continuous-time signal', unit: '—' },
+  { symbol: 'T_0', meaning: 'Fundamental period', unit: 's' },
+  { symbol: String.raw`\omega_0`, meaning: 'Fundamental angular frequency (2π/T₀)', unit: 'rad/s' },
+  { symbol: 'D_n', meaning: 'Complex exponential Fourier coefficient for harmonic n', unit: 'same as x(t)' },
+  { symbol: 'P_x', meaning: 'Average power of the periodic signal', unit: 'W (normalized)' },
+]} />
+
+## Deriving the exponential coefficient
+
+The complex exponentials $\{e^{jn\omega_0 t}\}$ form an [orthogonal signal set](../orthogonal-signal-representation/) over any interval of length $T_0$. Their inner product vanishes for distinct indices and equals $T_0$ when the indices match, which isolates any single coefficient $D_m$ directly.
+
+$$
+\begin{aligned}
+\int_{T_0} x(t) e^{-jm\omega_0 t}\,dt &= \sum_{n=-\infty}^{\infty} D_n \int_{T_0} e^{j(n-m)\omega_0 t}\,dt && \text{(multiply and integrate over } T_0\text{)} \\
+\int_{T_0} e^{j(n-m)\omega_0 t}\,dt &= \begin{cases} T_0, & n = m \\ 0, & n \neq m \end{cases} && \text{(orthogonality over one period)} \\
+\int_{T_0} x(t) e^{-jm\omega_0 t}\,dt &= D_m T_0 && \text{(only the } n = m \text{ term survives)} \\
+D_n &= \frac{1}{T_0} \int_{T_0} x(t) e^{-jn\omega_0 t}\,dt && \text{(divide by } T_0\text{, rename } m \to n\text{)}
+\end{aligned}
+$$
+
+## Converting between series forms
+
+Using Euler's identity $\cos\phi = (e^{j\phi} + e^{-j\phi})/2$ and $\sin\phi = (e^{j\phi} - e^{-j\phi})/(2j)$ converts the trigonometric ($a_0, a_n, b_n$) and compact trigonometric ($C_0, C_n, \theta_n$) forms directly into $D_n$. The full trigonometric derivation and symmetry rules are covered in [trigonometric Fourier series](../trigonometric-fourier-series/).
+
+$$
+\begin{aligned}
+a_n \cos(n\omega_0 t) + b_n \sin(n\omega_0 t) &= \frac{a_n - jb_n}{2} e^{jn\omega_0 t} + \frac{a_n + jb_n}{2} e^{-jn\omega_0 t} && \text{(apply Euler, } 1/j = -j\text{)} \\
+C_n \cos(n\omega_0 t + \theta_n) &= \frac{C_n}{2} e^{j\theta_n} e^{jn\omega_0 t} + \frac{C_n}{2} e^{-j\theta_n} e^{-jn\omega_0 t} && \text{(compact form with } \theta_n\text{)}
+\end{aligned}
+$$
+
+Matching coefficients of $e^{jn\omega_0 t}$ and $e^{-jn\omega_0 t}$ gives the exact conversions for any real periodic signal $x(t)$.
+
+| Harmonic index | From trigonometric $(a_n, b_n)$ | From compact $(C_n, \theta_n)$ | Inverse to real form |
+|---|---|---|---|
+| $n = 0$ (DC) | $D_0 = a_0$ | $D_0 = C_0$ | $a_0 = C_0 = D_0$ |
+| $n > 0$ | $D_n = \frac{1}{2}(a_n - jb_n)$ | $D_n = \frac{C_n}{2}e^{j\theta_n}$ | $a_n = D_n + D_{-n}$, $b_n = j(D_n - D_{-n})$ |
+| $n < 0$ | $D_{-n} = \frac{1}{2}(a_n + jb_n)$ | $D_{-n} = \frac{C_n}{2}e^{-j\theta_n}$ | $C_n = 2\lvert D_n \rvert$, $\theta_n = \angle D_n$ |
+
+Note that $a_n = 2\,\mathrm{Re}(D_n)$ and $b_n = -2\,\mathrm{Im}(D_n)$ for $n \ge 1$ when $x(t)$ is real.
+
+## Double-sided spectra and conjugate symmetry
+
+Because the index $n$ runs from $-\infty$ to $+\infty$, plotting $|D_n|$ and $\angle D_n$ against $n\omega_0$ produces **double-sided line spectra**. Negative frequencies are not physically separate waves; each negative-frequency rotating phasor pairs with its positive counterpart so their imaginary parts cancel for a real signal.
+
+- **Conjugate symmetry:** for any real periodic signal $x(t)$, $D_{-n} = D_n^*$, which ties negative and positive harmonics together identically.
+- **Amplitude spectrum $|D_n|$:** the magnitude satisfies $|D_{-n}| = |D_n|$, so the double-sided amplitude plot has even symmetry around $\omega = 0$ and half the height of the single-sided compact plot $C_n$ (except at DC, where $|D_0| = |C_0|$).
+- **Phase spectrum $\angle D_n$:** the phase satisfies $\angle D_{-n} = -\angle D_n$, so the double-sided phase plot has odd symmetry around $\omega = 0$ whenever $D_n \neq 0$.
+- **Real signal symmetries:** an even real signal has purely real $D_n$, whereas an odd real signal has purely imaginary $D_n$ and $D_0 = 0$.
+
+:::caution[Common mistake]
+Two errors cost marks repeatedly. First, writing $|D_n| = C_n$ instead of $C_n / 2$ for $n \neq 0$ doubles the harmonic amplitudes. Second, assigning phase $0$ to a real negative coefficient $D_n < 0$ misses the required phase angle of $\pi$ (or $-\pi$ for the matching negative index).
+:::
+
+## Parseval's theorem for periodic signals
+
+A non-zero periodic signal repeats forever, so it has infinite energy and finite average **power** $P_x$. Parseval's theorem states that this power equals the sum of the squared magnitudes of its exponential Fourier coefficients.
+
+$$
+\begin{aligned}
+P_x &= \frac{1}{T_0} \int_{T_0} x(t) x^*(t)\,dt && \text{(definition of average power)} \\
+&= \frac{1}{T_0} \int_{T_0} x(t) \left( \sum_{n=-\infty}^{\infty} D_n^* e^{-jn\omega_0 t} \right) dt && \text{(substitute } x^*(t) \text{ series)} \\
+&= \sum_{n=-\infty}^{\infty} D_n^* \underbrace{\left( \frac{1}{T_0} \int_{T_0} x(t) e^{-jn\omega_0 t}\,dt \right)}_{D_n} && \text{(interchange sum and integral)} \\
+P_x &= \sum_{n=-\infty}^{\infty} |D_n|^2 && \text{(since } D_n^* D_n = |D_n|^2\text{)}
+\end{aligned}
+$$
+
+For real signals where $|D_{-n}| = |D_n|$, this simplifies to $P_x = |D_0|^2 + 2\sum_{n=1}^{\infty} |D_n|^2$, linking directly to the power spectral distribution across harmonics.
+
+## Worked example: periodic rectangular pulse train
+
+The example below computes $D_n$, tabulates the double-sided spectrum, and checks power conservation for a centered periodic rectangular pulse train. Here $\mathrm{sinc}(u) = (\sin u)/u$ follows B. P. Lathi's convention.
+
+<WorkedExample title="Worked example: pulse train spectrum and power">
+  <p slot="problem">Find the exponential Fourier series coefficients $D_n$ for a periodic rectangular pulse train with amplitude $A = 2$, pulse width $\tau = 1\text{ s}$ centered at $t = 0$, and period $T_0 = 4\text{ s}$. Tabulate and sketch the double-sided spectra for $|n| \le 5$, then verify the power captured by those harmonics.</p>
+
+  **Step 1.** Compute the fundamental frequency and integrate over $[-T_0/2, T_0/2] = [-2, 2]$. Inside that window, $x(t) = 2$ on $[-0.5, 0.5]$ and $0$ elsewhere, and $\omega_0 = 2\pi / 4 = \pi/2\text{ rad/s}$.
+
+  **Step 2.** Find the DC term ($n = 0$):
+  $$
+  D_0 = \frac{1}{4}\int_{-0.5}^{0.5} 2\,dt = \frac{2 \times 1}{4} = 0.5
+  $$
+
+  **Step 3.** Find $D_n$ for $n \neq 0$:
+  $$
+  \begin{aligned}
+  D_n &= \frac{1}{4}\int_{-0.5}^{0.5} 2 e^{-jn(\pi/2) t}\,dt = \frac{1}{2}\left[\frac{e^{-jn(\pi/2) t}}{-jn\pi/2}\right]_{-0.5}^{0.5} \\
+  &= \frac{1}{jn\pi}\left(e^{jn\pi/4} - e^{-jn\pi/4}\right) = \frac{2}{n\pi}\sin\!\left(\frac{n\pi}{4}\right) = 0.5\,\mathrm{sinc}\!\left(\frac{n\pi}{4}\right)
+  \end{aligned}
+  $$
+
+  **Step 4.** Evaluate $|D_n|$ and $\angle D_n$ for $|n| \le 5$. Because $D_n$ is real and even, positive values carry phase $0$, $D_{\pm 4} = 0$ has undefined phase, and the negative value $D_{\pm 5} = -\sqrt{2}/(5\pi) \approx -0.090$ carries phase $+\pi$ at $n = 5$ and $-\pi$ at $n = -5$.
+
+  | $n$ | $\omega = n\omega_0$ (rad/s) | $D_n$ | $\lvert D_n \rvert$ | $\angle D_n$ (rad) |
+  |---|---|---|---|---|
+  | $0$ | $0$ | $0.500$ | $0.500$ | $0$ |
+  | $\pm 1$ | $\pm\pi/2$ | $0.450$ | $0.450$ | $0$ |
+  | $\pm 2$ | $\pm\pi$ | $0.318$ | $0.318$ | $0$ |
+  | $\pm 3$ | $\pm 3\pi/2$ | $0.150$ | $0.150$ | $0$ |
+  | $\pm 4$ | $\pm 2\pi$ | $0$ | $0$ | undefined |
+  | $\pm 5$ | $\pm 5\pi/2$ | $-0.090$ | $0.090$ | $\pm\pi$ |
+
+  <svg viewBox="0 0 600 220" width="100%" role="img" aria-label="Double-sided amplitude spectrum |Dn| and phase spectrum angle(Dn) for n from -5 to 5">
+    {/* Amplitude spectrum */}
+    <text x="300" y="16" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Amplitude spectrum |Dₙ| (even symmetry)</text>
+    <line x1="50" y1="100" x2="560" y2="100" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="300" y1="26" x2="300" y2="106" stroke="currentColor" stroke-width="1.2"/>
+    <g stroke="currentColor" stroke-width="2" fill="currentColor">
+      <line x1="80" y1="100" x2="80" y2="89"/><circle cx="80" cy="89" r="3"/>
+      <circle cx="124" cy="100" r="3"/>
+      <line x1="168" y1="100" x2="168" y2="82"/><circle cx="168" cy="82" r="3"/>
+      <line x1="212" y1="100" x2="212" y2="62"/><circle cx="212" cy="62" r="3"/>
+      <line x1="256" y1="100" x2="256" y2="46"/><circle cx="256" cy="46" r="3"/>
+      <line x1="300" y1="100" x2="300" y2="40"/><circle cx="300" cy="40" r="3"/>
+      <line x1="344" y1="100" x2="344" y2="46"/><circle cx="344" cy="46" r="3"/>
+      <line x1="388" y1="100" x2="388" y2="62"/><circle cx="388" cy="62" r="3"/>
+      <line x1="432" y1="100" x2="432" y2="82"/><circle cx="432" cy="82" r="3"/>
+      <circle cx="476" cy="100" r="3"/>
+      <line x1="520" y1="100" x2="520" y2="89"/><circle cx="520" cy="89" r="3"/>
+    </g>
+    <g fill="currentColor" font-size="10" text-anchor="middle">
+      <text x="80" y="114">-5</text><text x="124" y="114">-4</text><text x="168" y="114">-3</text>
+      <text x="212" y="114">-2</text><text x="256" y="114">-1</text><text x="300" y="114">0</text>
+      <text x="344" y="114">1</text><text x="388" y="114">2</text><text x="432" y="114">3</text>
+      <text x="476" y="114">4</text><text x="520" y="114">5</text>
+      <text x="556" y="114">n</text>
+      <text x="292" y="42" text-anchor="end">0.5</text>
+    </g>
+    {/* Phase spectrum */}
+    <text x="300" y="134" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Phase spectrum ∠Dₙ (odd symmetry, rad)</text>
+    <line x1="50" y1="172" x2="560" y2="172" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="300" y1="142" x2="300" y2="202" stroke="currentColor" stroke-width="1.2"/>
+    <g stroke="currentColor" stroke-width="2" fill="currentColor">
+      <line x1="80" y1="172" x2="80" y2="196"/><circle cx="80" cy="196" r="3"/>
+      <circle cx="168" cy="172" r="2.5"/><circle cx="212" cy="172" r="2.5"/><circle cx="256" cy="172" r="2.5"/>
+      <circle cx="300" cy="172" r="2.5"/>
+      <circle cx="344" cy="172" r="2.5"/><circle cx="388" cy="172" r="2.5"/><circle cx="432" cy="172" r="2.5"/>
+      <line x1="520" y1="172" x2="520" y2="148"/><circle cx="520" cy="148" r="3"/>
+    </g>
+    <g fill="currentColor" font-size="10" text-anchor="middle">
+      <text x="80" y="212">-5</text><text x="124" y="212">-4</text><text x="168" y="212">-3</text>
+      <text x="212" y="212">-2</text><text x="256" y="212">-1</text><text x="300" y="212">0</text>
+      <text x="344" y="212">1</text><text x="388" y="212">2</text><text x="432" y="212">3</text>
+      <text x="476" y="212">4</text><text x="520" y="212">5</text>
+      <text x="556" y="186">n</text>
+      <text x="292" y="152" text-anchor="end">+π</text>
+      <text x="292" y="199" text-anchor="end">−π</text>
+    </g>
+  </svg>
+
+  **Step 5.** Check Parseval's theorem. Exact signal power is $P_x = \frac{1}{4}\int_{-0.5}^{0.5} 2^2\,dt = 1\text{ W}$. Summing exact $|D_n|^2$ values for $|n| \le 5$:
+  $$
+  P_{|n|\le 5} = 0.5^2 + \frac{4}{\pi^2} + \frac{2}{\pi^2} + \frac{4}{9\pi^2} + 0 + \frac{4}{25\pi^2} \approx 0.919\text{ W}
+  $$
+  **Answer:** $D_0 = 0.5$ and $D_n = 0.5\,\mathrm{sinc}(n\pi/4)$ for $n \neq 0$; harmonics $|n| \le 5$ already carry 91.9% of the total 1 W power.
+</WorkedExample>
+
+## Quick check
+
+Use these prompts to test recall of the key conversions and spectrum properties before moving on.
+
+<QuickCheck items={[
+  { q: 'How does the double-sided amplitude |Dn| relate to the compact trigonometric amplitude Cn for n > 0?', a: '|Dn| equals half of Cn (Cn / 2) because each cosine splits equally between +n and -n exponentials. At n = 0, D0 equals C0.' },
+  { q: 'Why does a real periodic signal satisfy D(-n) = Dn*?', a: 'Complex conjugate pairing cancels the imaginary sine components when +n and -n terms are added, leaving a purely real signal x(t).' },
+  { q: 'What happens to the double-sided phase spectrum when a real coefficient Dn is negative?', a: 'The magnitude is |Dn| = -Dn, and the phase jumps to pi (or -pi at the matching negative index) rather than remaining zero.' },
+]} />

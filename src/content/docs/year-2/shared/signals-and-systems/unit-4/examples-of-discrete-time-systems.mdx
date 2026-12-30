@@ -1,0 +1,101 @@
+---
+title: "Examples and Classification of Discrete-Time Systems"
+description: "Difference-equation and block-diagram representations, standard discrete-time systems, and step-by-step tests for linearity, time invariance, causality, memory, and BIBO stability."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+A discrete-time system maps an input sequence $x[n]$ to an output sequence $y[n] = T\{x[n]\}$. Studying standard examples reveals how memory, feedback, and time-varying gains shape real filters and smoothers. For the input models themselves, see [Discrete-Time Signals and Standard Signal Models](../discrete-time-signals-and-models/).
+
+:::note[Definition]
+A discrete-time system is an operator $T$ assigning a unique output $y[n]$ to each input $x[n]$. It is **BIBO stable** if every bounded input ($|x[n]| \le B_x < \infty$) yields a bounded output ($|y[n]| \le B_y < \infty$) for all $n$.
+:::
+
+## Representation and basic block elements
+
+Linear constant-coefficient difference equations express $y[n]$ using present and shifted values of $x[n]$ and $y[n]$. Every equation builds from three elementary blocks:
+
+- **Adder:** sums sequences sample by sample, producing $x_1[n] + x_2[n]$.
+- **Scalar multiplier:** scales samples by a constant $a$, producing $a\,x[n]$.
+- **Unit delay:** shifts a sequence right by one sample, mapping $w[n]$ to $w[n - 1]$ (see [Useful Operations on Discrete-Time Signals](../discrete-time-signal-operations/)).
+
+```mermaid
+flowchart LR
+    X["$$x[n]$$"] --> ADD["Adder (+)"]
+    ADD --> Y["$$y[n]$$"]
+    Y --> D["Unit delay (D)"]
+    D --> M["Multiplier (a)"]
+    M --> ADD
+```
+
+This diagram implements $y[n] = x[n] + a\,y[n-1]$; setting $a = 1$ gives the accumulator. Direct Form I/II, cascade, and parallel realizations from $H(z)$ are covered in [Discrete-Time System Realization](../../unit-5/discrete-time-system-realization/).
+
+## Standard discrete-time systems
+
+Six basic systems recur throughout discrete-time analysis and exams.
+
+| System | Input-output equation | Linear | Time-inv. | Causal | Memory | BIBO stable |
+|---|---|---|---|---|---|---|
+| Ideal delay | $y[n] = x[n - n_0]$, $n_0 > 0$ | Yes | Yes | Yes | Dynamic | Yes |
+| Ideal advance | $y[n] = x[n + n_0]$, $n_0 > 0$ | Yes | Yes | No | Dynamic | Yes |
+| Accumulator | $y[n] = \sum_{k=-\infty}^{n} x[k]$ | Yes | Yes | Yes | Dynamic | No |
+| First difference | $y[n] = x[n] - x[n - 1]$ | Yes | Yes | Yes | Dynamic | Yes |
+| Moving average | $y[n] = \frac{1}{M}\sum_{k=0}^{M-1} x[n - k]$ | Yes | Yes | Yes | Dynamic | Yes |
+| Modulator | $y[n] = \cos(\Omega_0 n)\,x[n]$ | Yes | No | Yes | Static | Yes |
+
+The **first difference** approximates differentiation, while the **accumulator** ($y[n] = y[n-1] + x[n]$) approximates integration. The **moving average** ($M \ge 2$) smooths noise over $M$ samples, and the **modulator** scales $x[n]$ by a bounded carrier (an unbounded gain like $n\,x[n]$ is unstable).
+
+## Property tests for discrete-time systems
+
+For general continuous-time definitions, see [Linear vs. Non-Linear and Time-Invariant vs. Time-Varying Systems](../../unit-1/linear-nonlinear-and-time-invariance/) and [Static vs. Dynamic and Causal vs. Non-Causal Systems](../../unit-1/static-dynamic-and-causal-noncausal-systems/). Test each discrete-time property directly on index $n$:
+
+- **Linearity:** verify superposition, $T\{a_1 x_1[n] + a_2 x_2[n]\} = a_1 y_1[n] + a_2 y_2[n]$, for all constants $a_1, a_2$.
+- **Time invariance:** confirm that delaying the input gives the delayed output, $T\{x[n - n_0]\} = y[n - n_0]$, for every integer $n_0$.
+- **Causality:** check that $y[n]$ uses only present and past inputs ($k \le n$), never future samples.
+- **Memory:** classify as **static** if $y[n]$ depends only on $x[n]$ at index $n$, otherwise **dynamic**.
+- **BIBO stability:** prove $|y[n]| \le B_y < \infty$ when $|x[n]| \le B_x$, or give one bounded input producing an unbounded output.
+
+## Worked property checks
+
+These two examples show how to prove or disprove all five properties in an exam answer.
+
+<WorkedExample title="Worked example 1: Accumulator">
+  <p slot="problem">Classify the accumulator y[n] = Σ x[k] (summed from k = -∞ to n) for linearity, time invariance, causality, memory, and BIBO stability.</p>
+
+  **Linearity:** For $x[n] = a_1 x_1[n] + a_2 x_2[n]$,
+  $$y[n] = \sum_{k=-\infty}^{n} \bigl(a_1 x_1[k] + a_2 x_2[k]\bigr) = a_1 y_1[n] + a_2 y_2[n].$$
+  The system is **linear**.
+
+  **Time invariance:** For $x_1[n] = x[n - n_0]$, let $r = k - n_0$:
+  $$y_1[n] = \sum_{k=-\infty}^{n} x[k - n_0] = \sum_{r=-\infty}^{n - n_0} x[r] = y[n - n_0].$$
+  The system is **time-invariant**.
+
+  **Causality and memory:** Summing over $k \le n$ uses past inputs, so it is **causal** and **dynamic**.
+
+  **BIBO stability:** Bounded input $x[n] = u[n]$ ($|x[n]| \le 1$) gives $y[n] = (n + 1)u[n] \to \infty$ as $n \to \infty$. Thus it is **not BIBO stable**.
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: Cosine modulator">
+  <p slot="problem">Classify y[n] = cos(Ω₀ n) x[n] (where Ω₀ is not an integer multiple of 2π) for all five properties.</p>
+
+  **Linearity:**
+  $$T\{a_1 x_1[n] + a_2 x_2[n]\} = \cos(\Omega_0 n)\bigl(a_1 x_1[n] + a_2 x_2[n]\bigr) = a_1 y_1[n] + a_2 y_2[n].$$
+  The system is **linear**.
+
+  **Time invariance:** Input shift yields $y_1[n] = \cos(\Omega_0 n)\,x[n - n_0]$, while output shift yields $y[n - n_0] = \cos\bigl(\Omega_0(n - n_0)\bigr)\,x[n - n_0]$. Because these differ in general, it is **time-varying**.
+
+  **Causality and memory:** Only $x[n]$ at index $n$ appears, so it is **causal** and **static**.
+
+  **BIBO stability:** For $|x[n]| \le B_x$, $|y[n]| = |\cos(\Omega_0 n)|\,|x[n]| \le B_x < \infty$. Thus it is **BIBO stable**.
+</WorkedExample>
+
+:::caution[Common mistake]
+Calling $y[n] = \cos(\Omega_0 n)\,x[n]$ nonlinear or time-invariant. Multiplying by a function of $n$ preserves linearity (it does not depend on $x[n]$) but breaks time invariance because the gain varies with $n$.
+:::
+
+<QuickCheck items={[
+  { q: 'Which bounded input proves the accumulator is unstable?', a: 'The unit step u[n]: |u[n]| <= 1, yet y[n] = (n + 1)u[n] grows without bound.' },
+  { q: 'Why is y[n] = x[n + 2] non-causal?', a: 'Output at index n requires the future sample x[n + 2].' },
+  { q: 'Is the M-point causal moving average BIBO stable?', a: 'Yes: if |x[n]| <= B, then |y[n]| <= (1/M) * M * B = B.' },
+]} />

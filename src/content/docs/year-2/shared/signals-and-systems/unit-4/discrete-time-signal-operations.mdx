@@ -1,0 +1,43 @@
+---
+title: "Useful Operations on Discrete-Time Signals"
+description: "Index and amplitude operations on discrete-time sequences, including shifting, reversal, decimation, interpolation, scaling, addition, and multiplication."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+Discrete-time systems manipulate sequences $x[n]$ by shifting, folding, resampling, or combining samples. These operations build digital filters and difference equations. For continuous-time versions, see [Time-Domain Operations on Signals](../../unit-1/time-domain-operations-on-signals/).
+
+## Index and amplitude operations
+
+An arrow $\uparrow$ marks the origin $n = 0$ in a sequence. Each operation maps input $x[n]$ to output $y[n]$.
+
+| Operation | Formula | Effect |
+|---|---|---|
+| Time shift | $x[n - k]$ | Right delay ($k > 0$) or left advance ($k < 0$) |
+| Time reversal | $x[-n]$ | Reflects about $n = 0$ |
+| Shift and reverse | $x[k - n]$ | Advance by $k$ then reverse, or reverse then delay by $k$ |
+| Decimation | $x[Mn]$ | Keeps every $M$-th sample; drops $M - 1$ |
+| Interpolation | $x[n/L]$ | Inserts $L - 1$ zeros, then low-pass filters |
+| Amplitude scaling | $c\,x[n]$ | Multiplies every sample by $c$ |
+| Addition | $x_1[n] + x_2[n]$ | Sums samples at matching $n$ |
+| Multiplication | $x_1[n]\,x_2[n]$ | Multiplies samples at matching $n$ |
+
+Because $n$ stays an integer, **decimation** (downsampling) drops samples and risks aliasing unless bandlimited, while **interpolation** (upsampling) first inserts zeros at non-multiples of $L$ before filtering.
+
+:::caution[Common mistake]
+To form $x[k - n]$ by reversing first, replace $n$ with $n - k$ (delay), not $n + k$.
+:::
+
+## Worked example
+
+The example below applies shifting, reversal, resampling, and arithmetic to two finite four-sample sequences (zero outside $0 \le n \le 3$).
+
+<WorkedExample title="Worked example: sequence operations">
+  <p slot="problem">For n = 0, 1, 2, 3, let x₁[n] = (1, 2, 3, 4) and x₂[n] = (2, -1, 0, 1), zero elsewhere. Find x₁[2 - n], x₁[2n], zero-inserted x₁[n/2], 2x₁[n] + x₂[n], and x₁[n]x₂[n].</p>
+
+  - **Shift and reverse:** Advance $x_1[n]$ by $2$ to get $\{1, 2, \underset{\uparrow}{3}, 4\}$; fold to obtain $\{4, \underset{\uparrow}{3}, 2, 1\}$.
+  - **Decimation ($M = 2$):** Keep $x_1[0]$ and $x_1[2]$ to get $\{\underset{\uparrow}{1}, 3\}$.
+  - **Upsampling ($L = 2$):** Insert one zero between samples: $\{\underset{\uparrow}{1}, 0, 2, 0, 3, 0, 4\}$.
+  - **Scale and add:** $\{\underset{\uparrow}{2}, 4, 6, 8\} + \{\underset{\uparrow}{2}, -1, 0, 1\} = \{\underset{\uparrow}{4}, 3, 6, 9\}$.
+  - **Multiplication:** Multiply pointwise: $\{\underset{\uparrow}{2}, -2, 0, 4\}$.
+</WorkedExample>

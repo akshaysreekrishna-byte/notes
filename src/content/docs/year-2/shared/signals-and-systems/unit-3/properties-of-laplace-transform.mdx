@@ -1,0 +1,248 @@
+---
+title: "Properties of the Laplace Transform"
+description: "Operational properties of the bilateral and unilateral Laplace transforms, their effects on the ROC, and the initial and final value theorems."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Operational properties let you compute transforms of shifted, scaled, differentiated, or convolved signals directly from known pairs instead of evaluating integrals from scratch. Each property transforms the algebraic expression $X(s)$ and may also shift, scale, or expand the Region of Convergence (ROC), denoted $R_x$ for $x(t) \longleftrightarrow X(s)$.
+
+For the bilateral and unilateral definitions, standard transform pairs, and basic ROC geometry, see [Laplace Transform Definition and Region of Convergence](../laplace-transform-and-roc/). Where a property behaves differently for the unilateral transform (lower limit $0^-$), both forms are stated explicitly.
+
+## Linearity, shifting, and scaling
+
+These four properties manipulate the independent variable $t$ or the complex frequency $s = \sigma + j\omega$ without introducing calculus operations.
+
+### Linearity
+
+For any two signals $x_1(t) \longleftrightarrow X_1(s)$ (ROC $R_{x_1}$) and $x_2(t) \longleftrightarrow X_2(s)$ (ROC $R_{x_2}$) and complex constants $a_1, a_2$, the Laplace transform of a linear combination is the same combination of transforms:
+
+$$
+a_1 x_1(t) + a_2 x_2(t) \longleftrightarrow a_1 X_1(s) + a_2 X_2(s), \qquad \text{ROC} \supseteq R_{x_1} \cap R_{x_2}
+$$
+
+The combined ROC always contains the intersection $R_{x_1} \cap R_{x_2}$. It can be strictly larger when the linear combination cancels a pole on the boundary of that intersection.
+
+### Time shifting
+
+In the **bilateral** transform, shifting a signal by any real $t_0$ multiplies its transform by a complex exponential and leaves the ROC unchanged. Substituting $\tau = t - t_0$ gives:
+
+$$
+\begin{aligned}
+\mathcal{L}_b\{x(t - t_0)\} &= \int_{-\infty}^{\infty} x(t - t_0) e^{-st}\,dt \\
+&= \int_{-\infty}^{\infty} x(\tau) e^{-s(\tau + t_0)}\,d\tau = e^{-st_0} X(s), \qquad \text{ROC} = R_x
+\end{aligned}
+$$
+
+In the **unilateral** transform, a right shift (delay $t_0 \ge 0$) preserves the clean exponential factor only if the shifted signal is zero for $t < 0$:
+
+$$
+x(t - t_0) u(t - t_0) \longleftrightarrow e^{-st_0} X(s) \qquad (t_0 \ge 0)
+$$
+
+If $x(t)$ is nonzero on $[-t_0, 0^-)$, shifting it without $u(t - t_0)$ pulls that pre-$t=0$ segment into the integration range $[0^-, \infty)$, adding an extra term $e^{-st_0} \int_{-t_0^-}^{0^-} x(\tau) e^{-s\tau}\,d\tau$.
+
+### Frequency shifting ($s$-domain shift)
+
+Multiplying a signal by $e^{s_0 t}$ (where $s_0$ may be real or complex) shifts the transform in the $s$-plane by $s_0$ and translates the ROC by $\operatorname{Re}(s_0)$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{e^{s_0 t} x(t)\} &= \int x(t) e^{-(s - s_0)t}\,dt \\
+&= X(s - s_0), \qquad \text{ROC} = R_x + \operatorname{Re}(s_0)
+\end{aligned}
+$$
+
+This relation holds identically for both bilateral and unilateral transforms. In particular, multiplying by a decaying real exponential $e^{-at}$ ($a > 0$) replaces $s$ with $s + a$ and shifts every pole and the ROC left by $a$.
+
+### Time scaling
+
+Scaling time by a nonzero real constant $a$ inversely scales frequency and scales the ROC by $a$. Substituting $\tau = at$ ($dt = d\tau/a$, reversing the limits when $a < 0$) yields:
+
+$$
+x(at) \longleftrightarrow \frac{1}{|a|} X\left(\frac{s}{a}\right), \qquad \text{ROC} = a R_x
+$$
+
+If $R_x$ is the strip $\sigma_1 < \operatorname{Re}(s) < \sigma_2$, then for $a > 0$ the new ROC is $a\sigma_1 < \operatorname{Re}(s) < a\sigma_2$. For $a < 0$ (bilateral only, since reversal turns a causal signal anti-causal), the inequalities flip to $a\sigma_2 < \operatorname{Re}(s) < a\sigma_1$.
+
+## Differentiation, integration, and convolution
+
+Calculus operations in the time domain become algebraic operations in $s$, which is why the Laplace transform turns differential equations into polynomial equations.
+
+### Time differentiation
+
+For the **unilateral** transform with lower limit $0^-$, integrating $\int_{0^-}^{\infty} x'(t)e^{-st}\,dt$ by parts with $u = e^{-st}$ and $dv = x'(t)\,dt$ gives (assuming $x(t)e^{-st} \to 0$ as $t \to \infty$ inside $R_x$):
+
+$$
+\begin{aligned}
+\mathcal{L}\left\{\frac{dx(t)}{dt}\right\} &= \Big[x(t)e^{-st}\Big]_{0^-}^{\infty} + s \int_{0^-}^{\infty} x(t)e^{-st}\,dt \\
+&= s X(s) - x(0^-), \qquad \text{ROC} \supseteq R_x
+\end{aligned}
+$$
+
+Using $0^-$ rather than $0^+$ ensures that impulses occurring at $t = 0$ are included. For instance, with $x(t) = u(t)$, we have $X(s) = 1/s$ and $u(0^-) = 0$, giving $\mathcal{L}\{\delta(t)\} = s(1/s) - 0 = 1$.
+
+Applying this rule repeatedly introduces one initial condition per order:
+
+$$
+\mathcal{L}\left\{\frac{d^2 x(t)}{dt^2}\right\} = s^2 X(s) - s x(0^-) - x'(0^-)
+$$
+
+$$
+\mathcal{L}\left\{\frac{d^n x(t)}{dt^n}\right\} = s^n X(s) - \sum_{k=0}^{n-1} s^{n-1-k} x^{(k)}(0^-)
+$$
+
+In the **bilateral** transform, all boundary terms at $\pm\infty$ vanish inside the ROC, leaving $\frac{d^n x(t)}{dt^n} \longleftrightarrow s^n X(s)$ with $\text{ROC} \supseteq R_x$. In both cases, the ROC may enlarge if $s$ cancels a pole at the origin. For applying these initial-condition formulas to full differential equations, see [Solution of Differential Equations Using Laplace Transform](../solving-differential-equations-using-laplace/).
+
+### Time integration
+
+Define the running integral $g(t) = \int_{-\infty}^{t} x(\tau)\,d\tau$, so $g'(t) = x(t)$. Applying the bilateral differentiation property gives $sG(s) = X(s)$:
+
+$$
+\int_{-\infty}^{t} x(\tau)\,d\tau \longleftrightarrow \frac{X(s)}{s}, \qquad \text{ROC} \supseteq R_x \cap \{\operatorname{Re}(s) > 0\}
+$$
+
+For the **unilateral** transform, integrating from $0^-$ gives $\int_{0^-}^{t} x(\tau)\,d\tau \longleftrightarrow \frac{X(s)}{s}$. Splitting $\int_{-\infty}^{t} x(\tau)\,d\tau$ at $0^-$ adds the constant initial integral:
+
+$$
+\int_{-\infty}^{t} x(\tau)\,d\tau \longleftrightarrow \frac{X(s)}{s} + \frac{1}{s} \int_{-\infty}^{0^-} x(\tau)\,d\tau, \qquad \text{ROC} \supseteq R_x \cap \{\operatorname{Re}(s) > 0\}
+$$
+
+The intersection with $\{\operatorname{Re}(s) > 0\}$ accounts for the new pole at $s = 0$ introduced by $1/s$. The ROC may be larger if $X(s)$ has a zero at $s = 0$ that cancels this pole.
+
+### Frequency differentiation
+
+Differentiating the Laplace integral with respect to $s$ brings down a factor of $-t$:
+
+$$
+\frac{dX(s)}{ds} = \int (-t) x(t) e^{-st}\,dt \implies t x(t) \longleftrightarrow -\frac{dX(s)}{ds}, \qquad \text{ROC} = R_x
+$$
+
+Repeating this step $n$ times gives $t^n x(t) \longleftrightarrow (-1)^n \frac{d^n X(s)}{ds^n}$ with the same ROC. This property holds for both bilateral and unilateral transforms.
+
+### Time convolution
+
+If $x_1(t) \longleftrightarrow X_1(s)$ and $x_2(t) \longleftrightarrow X_2(s)$, their convolution transforms into a product of transforms. Interchanging the order of integration in the bilateral transform gives:
+
+$$
+\begin{aligned}
+\mathcal{L}_b\{(x_1 * x_2)(t)\} &= \int_{-\infty}^{\infty} x_1(\tau) \left[\int_{-\infty}^{\infty} x_2(t - \tau) e^{-st}\,dt\right] d\tau \\
+&= \int_{-\infty}^{\infty} x_1(\tau) e^{-s\tau} X_2(s)\,d\tau = X_1(s) X_2(s)
+\end{aligned}
+$$
+
+The ROC satisfies $\text{ROC} \supseteq R_{x_1} \cap R_{x_2}$ and enlarges only if a zero of one transform cancels a pole of the other. In the unilateral transform, the same product rule holds for causal signals ($x_1(t) = x_2(t) = 0$ for $t < 0$).
+
+## Initial and final value theorems
+
+The initial value theorem (IVT) and final value theorem (FVT) extract the endpoints $x(0^+)$ and $\lim_{t\to\infty} x(t)$ of a **causal** signal directly from its unilateral transform $X(s)$, avoiding inversion.
+
+:::note[Definition]
+For a causal signal $x(t)$ with unilateral transform $X(s)$:
+- **Initial Value Theorem:** If $x(t)$ contains no impulses or higher-order singularities at $t = 0$ (equivalently, $X(s)$ is strictly proper), then $x(0^+) = \lim_{s \to \infty} s X(s)$.
+- **Final Value Theorem:** If all poles of $s X(s)$ lie strictly in the open left-half $s$-plane ($\operatorname{Re}(s) < 0$), then $\lim_{t \to \infty} x(t) = \lim_{s \to 0} s X(s)$.
+:::
+
+Both theorems follow from splitting the unilateral differentiation integral at $0^+$:
+
+$$
+s X(s) - x(0^-) = \int_{0^-}^{0^+} x'(t) e^{-st}\,dt + \int_{0^+}^{\infty} x'(t) e^{-st}\,dt = \big[x(0^+) - x(0^-)\big] + \int_{0^+}^{\infty} x'(t) e^{-st}\,dt
+$$
+
+Cancelling $-x(0^-)$ leaves $s X(s) = x(0^+) + \int_{0^+}^{\infty} x'(t) e^{-st}\,dt$. Taking $s \to \infty$ kills the integral (provided $x'(t)$ has no impulse at $0$), yielding the IVT. Taking $s \to 0$ on $sX(s) - x(0^-) = \int_{0^-}^{\infty} x'(t)\,dt$ yields $\lim_{t\to\infty} x(t) - x(0^-)$, which gives the FVT when the limit exists.
+
+:::caution[Common mistake]
+Applying the final value theorem without checking pole locations. For $x(t) = \cos(\omega_0 t)u(t)$, $sX(s) = \frac{s^2}{s^2 + \omega_0^2}$ has poles on the $j\omega$-axis ($\pm j\omega_0$); the theorem wrongly suggests a limit of $0$ even though $\cos(\omega_0 t)$ oscillates forever. Likewise, for $x(t) = e^{2t}u(t)$, $sX(s) = \frac{s}{s-2}$ has a right-half-plane pole at $s = 2$, so the limit diverges instead of equalling $0$.
+:::
+
+## Summary of properties
+
+The table below collects all operational properties using $x(t) \longleftrightarrow X(s)$ with ROC $R_x$.
+
+| Property | Time domain | $s$-domain | ROC |
+|---|---|---|---|
+| Linearity | $a_1 x_1(t) + a_2 x_2(t)$ | $a_1 X_1(s) + a_2 X_2(s)$ | $\supseteq R_{x_1} \cap R_{x_2}$ |
+| Time shift (BLT) | $x(t - t_0)$ | $e^{-st_0} X(s)$ | $R_x$ |
+| Time shift (ULT) | $x(t - t_0)u(t - t_0)$, $t_0 \ge 0$ | $e^{-st_0} X(s)$ | $R_x$ |
+| Frequency shift | $e^{s_0 t} x(t)$ | $X(s - s_0)$ | $R_x + \operatorname{Re}(s_0)$ |
+| Time scaling | $x(at)$ ($a \ne 0$; $a > 0$ ULT) | $\frac{1}{\lvert a\rvert} X(s/a)$ | $a R_x$ |
+| Differentiation (BLT) | $\frac{dx(t)}{dt}$ | $s X(s)$ | $\supseteq R_x$ |
+| Differentiation (ULT) | $\frac{dx(t)}{dt}$ | $s X(s) - x(0^-)$ | $\supseteq R_x$ |
+| Integration (BLT) | $\int_{-\infty}^{t} x(\tau)\,d\tau$ | $\frac{X(s)}{s}$ | $\supseteq R_x \cap \{\operatorname{Re}(s) > 0\}$ |
+| Integration (ULT) | $\int_{0^-}^{t} x(\tau)\,d\tau$ | $\frac{X(s)}{s}$ | $\supseteq R_x \cap \{\operatorname{Re}(s) > 0\}$ |
+| $s$-differentiation | $t^n x(t)$ | $(-1)^n \frac{d^n X(s)}{ds^n}$ | $R_x$ |
+| Time convolution | $x_1(t) * x_2(t)$ | $X_1(s) X_2(s)$ | $\supseteq R_{x_1} \cap R_{x_2}$ |
+
+In exam derivations, always state whether you are using the bilateral (BLT) or unilateral (ULT) form, because losing the initial-condition terms in time differentiation or omitting the $u(t - t_0)$ factor in unilateral shifting costs easy marks.
+
+## Worked examples
+
+The following examples apply property chaining and endpoint validity checks without evaluating raw Laplace integrals.
+
+<WorkedExample title="Worked example: combining shifting and s-differentiation">
+  <p slot="problem">Find the unilateral Laplace transform and ROC of $y(t) = t e^{-2(t - 3)} u(t - 3)$.</p>
+
+  **Step 1.** Rewrite $t = (t - 3) + 3$ so the signal has the delayed form $g(t - 3)u(t - 3)$:
+
+  $$
+  y(t) = \big[(t - 3) + 3\big] e^{-2(t - 3)} u(t - 3)
+  $$
+
+  Hence $g(t) = t e^{-2t} u(t) + 3 e^{-2t} u(t)$.
+
+  **Step 2.** Start from $u(t) \longleftrightarrow \frac{1}{s}$ with ROC $\operatorname{Re}(s) > 0$. Apply $s$-differentiation to find $t u(t)$:
+
+  $$
+  t u(t) \longleftrightarrow -\frac{d}{ds}\left(\frac{1}{s}\right) = \frac{1}{s^2}, \qquad \operatorname{Re}(s) > 0
+  $$
+
+  **Step 3.** Apply frequency shifting with $s_0 = -2$ to both terms of $g(t)$:
+
+  $$
+  t e^{-2t} u(t) \longleftrightarrow \frac{1}{(s + 2)^2}, \qquad 3 e^{-2t} u(t) \longleftrightarrow \frac{3}{s + 2}
+  $$
+
+  Both share the shifted ROC $\operatorname{Re}(s) > -2$. By linearity:
+
+  $$
+  G(s) = \frac{1}{(s + 2)^2} + \frac{3}{s + 2} = \frac{3s + 7}{(s + 2)^2}, \qquad \operatorname{Re}(s) > -2
+  $$
+
+  **Step 4.** Apply the unilateral time-shift property with $t_0 = 3 \ge 0$.
+
+  **Answer:** $Y(s) = e^{-3s}\dfrac{3s + 7}{(s + 2)^2}$, with ROC $\operatorname{Re}(s) > -2$.
+</WorkedExample>
+
+<WorkedExample title="Worked example: initial and final value theorems">
+  <p slot="problem">For each causal signal transform below, find $x(0^+)$ and $\lim_{t \to \infty} x(t)$ if the theorems apply: (a) $X_1(s) = \frac{4s + 10}{s(s + 2)(s + 5)}$ ($\operatorname{Re}(s) > 0$); (b) $X_2(s) = \frac{2}{s - 3}$ ($\operatorname{Re}(s) > 3$).</p>
+
+  **Part (a):**
+  - **Initial value:** $X_1(s)$ is strictly proper (numerator degree $1 <$ denominator degree $3$), so IVT applies:
+
+    $$
+    x_1(0^+) = \lim_{s \to \infty} s X_1(s) = \lim_{s \to \infty} \frac{4s + 10}{(s + 2)(s + 5)} = 0
+    $$
+
+  - **Final value:** $s X_1(s) = \frac{4s + 10}{(s + 2)(s + 5)}$ has poles at $s = -2$ and $s = -5$, both strictly in the left-half plane ($\operatorname{Re}(s) < 0$), so FVT applies:
+
+    $$
+    \lim_{t \to \infty} x_1(t) = \lim_{s \to 0} s X_1(s) = \frac{10}{(2)(5)} = 1
+    $$
+
+  **Part (b):**
+  - **Initial value:** $X_2(s)$ is strictly proper (degree $0 < 1$), so IVT applies:
+
+    $$
+    x_2(0^+) = \lim_{s \to \infty} \frac{2s}{s - 3} = 2
+    $$
+
+  - **Final value:** $s X_2(s) = \frac{2s}{s - 3}$ has a pole at $s = 3$ in the right-half plane. Therefore **FVT is invalid** and the limit does not converge (indeed $x_2(t) = 2e^{3t}u(t) \to \infty$).
+</WorkedExample>
+
+<QuickCheck items={[
+  { q: 'Why does the unilateral Laplace transform use 0- instead of 0+ as its lower limit?', a: 'Using 0- includes any impulse or singularity occurring at t = 0 and matches the pre-initial conditions x(0-), x\'(0-) used in the differentiation property.' },
+  { q: 'How does the time-shifting factor e^(-st0) affect the ROC of a bilateral Laplace transform?', a: 'It leaves the ROC unchanged, because e^(-st0) is finite and nonzero for all finite s.' },
+  { q: 'When is a simple pole at s = 0 allowed in the final value theorem?', a: 'Always, provided all other poles lie strictly in the open left-half plane, because multiplying X(s) by s cancels the simple pole at the origin.' },
+  { q: 'Can the ROC of a convolution X1(s)X2(s) be larger than the intersection of R_x1 and R_x2?', a: 'Yes, if a zero of one transform cancels a pole of the other on the boundary of the intersection.' },
+]} />

@@ -1,0 +1,71 @@
+---
+title: "Relation Between Laplace Transform and Z-Transform"
+description: "How uniform sampling links the Laplace and Z-transforms through z = e^(sT_s), preserving regions and stability."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+The [Laplace transform](../../unit-3/laplace-transform-and-roc/) analyzes continuous-time systems in the $s$-plane, while the [Z-transform](../z-transform-and-roc/) handles discrete-time sequences in the $z$-plane. Connecting them predicts how sampling transforms poles, frequencies, and stability.
+
+## Deriving the mapping
+
+Uniformly sampling $x(t)$ every $T_s$ seconds produces the impulse train $x_s(t)$ weighted by $x[n] = x(nT_s)$. Applying the bilateral Laplace transform (with its ROC) yields the bilateral Z-transform directly:
+
+$$
+\begin{aligned}
+x_s(t) &= \sum_{n=-\infty}^{\infty} x(nT_s)\,\delta(t - nT_s) \\
+X_s(s) &= \sum_{n=-\infty}^{\infty} x[n]\,e^{-snT_s} \quad \text{(time-shift property)} \\
+X(z) &= \left. X_s(s) \right|_{e^{sT_s} = z} = \sum_{n=-\infty}^{\infty} x[n]\,z^{-n}
+\end{aligned}
+$$
+
+With $s = \sigma + j\omega$, this conformal mapping is $z = e^{sT_s} = e^{\sigma T_s} e^{j\omega T_s}$, giving magnitude $|z| = e^{\sigma T_s}$ and angle $\Omega = \omega T_s$.
+
+## Geometric mapping and stability
+
+Because $|z| = e^{\sigma T_s}$ depends only on $\sigma$, vertical lines in the $s$-plane wrap into circles centered at the $z$-plane origin.
+
+- **Imaginary axis ($\sigma = 0$):** maps onto the unit circle $|z| = 1$.
+- **Left-half plane ($\sigma < 0$):** maps inside the unit circle ($|z| < 1$).
+- **Right-half plane ($\sigma > 0$):** maps outside the unit circle ($|z| > 1$).
+
+<svg viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Mapping of s-plane strips and half-planes to the z-plane under z = e^(sT_s)" style={{ width: "100%", maxWidth: "640px", height: "auto", display: "block", margin: "1rem auto", color: "currentColor" }}>
+  <text x="145" y="22" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="currentColor">s-plane (σ + jω)</text>
+  <rect x="45" y="95" width="130" height="70" fill="currentColor" opacity="0.14" />
+  <rect x="45" y="42" width="130" height="53" fill="currentColor" opacity="0.05" />
+  <rect x="45" y="165" width="130" height="53" fill="currentColor" opacity="0.05" />
+  <line x1="45" y1="95" x2="245" y2="95" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4,3" opacity="0.7" />
+  <line x1="45" y1="165" x2="245" y2="165" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4,3" opacity="0.7" />
+  <line x1="38" y1="130" x2="250" y2="130" stroke="currentColor" strokeWidth="1.3" />
+  <line x1="175" y1="224" x2="175" y2="38" stroke="currentColor" strokeWidth="1.3" />
+  <text x="255" y="134" fontSize="11" fontStyle="italic" fill="currentColor">σ</text>
+  <text x="181" y="44" fontSize="11" fontStyle="italic" fill="currentColor">jω</text>
+  <text x="181" y="91" fontSize="9.5" fill="currentColor">+π/Tₛ</text>
+  <text x="181" y="177" fontSize="9.5" fill="currentColor">−π/Tₛ</text>
+  <text x="110" y="126" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="currentColor">Primary strip</text>
+  <text x="110" y="139" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.8">(LHP shaded)</text>
+  <text x="110" y="72" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7">Strip +1 (aliases)</text>
+  <text x="110" y="196" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7">Strip −1 (aliases)</text>
+  <path d="M268,125 Q325,85 382,122" fill="none" stroke="currentColor" strokeWidth="2" />
+  <polygon points="388,126 376,126 382,115" fill="currentColor" />
+  <text x="328" y="96" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="currentColor">z = e^(sTₛ)</text>
+  <text x="495" y="22" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="currentColor">z-plane</text>
+  <circle cx="495" cy="130" r="68" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="2" />
+  <line x1="395" y1="130" x2="595" y2="130" stroke="currentColor" strokeWidth="1.3" />
+  <line x1="495" y1="224" x2="495" y2="38" stroke="currentColor" strokeWidth="1.3" />
+  <text x="598" y="134" fontSize="10.5" fill="currentColor">Re(z)</text>
+  <text x="501" y="44" fontSize="10.5" fill="currentColor">Im(z)</text>
+  <text x="495" y="136" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="currentColor">|z| &lt; 1</text>
+  <text x="569" y="124" fontSize="9.5" fill="currentColor">1</text>
+  <text x="543" y="74" fontSize="9.5" fill="currentColor">|z| = 1</text>
+</svg>
+
+Because $e^{j\omega T_s}$ repeats every $2\pi/T_s$ in $\omega$, every horizontal strip $(2k-1)\pi/T_s < \omega \le (2k+1)\pi/T_s$ maps onto the entire $z$-plane. This many-to-one mapping causes [aliasing](../../unit-4/sampling-sinusoids-and-aliasing/) when $x(t)$ exceeds the primary strip.
+
+A causal LTI system is stable when its ROC includes the $j\omega$-axis (poles in $\sigma < 0$). Under $z = e^{sT_s}$, those poles map inside $|z| < 1$ and the ROC contains $|z| = 1$, preserving stability. See [Comparison of Continuous-Time and Discrete-Time Signal Analysis](../comparison-of-ct-and-dt-signal-analysis/) for the full comparison table.
+
+<WorkedExample title="Worked example: sampling a decaying exponential">
+  <p slot="problem">Sample $x(t) = e^{-2t}u(t)$ at $T_s = 0.5\text{ s}$. Map the pole and check stability.</p>
+  **Step 1.** $X(s) = \frac{1}{s + 2}$, ROC $\text{Re}(s) > -2$, pole at $s = -2$.
+  **Step 2.** $x[n] = e^{-n}u[n]$, so $X(z) = \frac{z}{z - e^{-1}}$, ROC $|z| > e^{-1}$.
+  **Answer:** The pole maps to $z = e^{-2(0.5)} = e^{-1} \approx 0.368 < 1$, and $|z| = 1$ stays inside the ROC, confirming stability.
+</WorkedExample>

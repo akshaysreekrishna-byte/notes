@@ -1,0 +1,281 @@
+---
+title: "Fourier Transform of Useful Functions"
+description: "Step-by-step derivations and a consolidated reference table of standard continuous-time Fourier transform pairs in B. P. Lathi notation."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Computing a Fourier transform from the defining integral every time a standard waveform appears is slow and error-prone. Building a verified set of core transform pairs lets you read off spectra directly and focus on circuit or system behavior. For the limiting derivation from Fourier series and the Dirichlet existence conditions, see [Aperiodic Signal Representation by Fourier Integral](../fourier-integral-and-transform/). For general operational theorems such as duality, shifting, and convolution, see [Properties of the Fourier Transform](../properties-of-fourier-transform/).
+
+This page uses B. P. Lathi's continuous-time Fourier transform convention with angular frequency $\omega$ (rad/s) and $j = \sqrt{-1}$:
+
+$$
+X(\omega) = \int_{-\infty}^{\infty} x(t) e^{-j\omega t}\,dt, \qquad x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega) e^{j\omega t}\,d\omega
+$$
+
+:::note[Convention]
+Following B. P. Lathi, the **unnormalized sinc function** is $\text{sinc}(x) = \frac{\sin x}{x}$, with $\text{sinc}(0) = 1$. Some textbooks define $\text{sinc}(x) = \frac{\sin(\pi x)}{\pi x}$, which shifts the argument by a factor of $\pi$; always check which definition an exam question assumes.
+:::
+
+## Finite-duration pulses
+
+Finite-duration pulses are bounded and vanish outside a compact interval, so they are always absolutely integrable and their Fourier integrals converge directly. They appear throughout time-domain windowing, radar signaling, and pulse-shaping filters.
+
+### Rectangular (gate) pulse
+
+The unit gate pulse $\text{rect}(t/\tau)$ equals $1$ for $|t| < \tau/2$ and $0$ for $|t| > \tau/2$, giving total duration $\tau > 0$ centered at $t = 0$. Substitute the active limits directly into the analysis integral:
+
+$$
+\begin{aligned}
+X(\omega) &= \int_{-\tau/2}^{\tau/2} e^{-j\omega t}\,dt = \left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-\tau/2}^{\tau/2} \\
+&= \frac{e^{j\omega\tau/2} - e^{-j\omega\tau/2}}{j\omega} && \text{(swap limits to cancel the minus sign)} \\
+&= \frac{2\sin(\omega\tau/2)}{\omega} && \text{(Euler identity: } e^{j\theta} - e^{-j\theta} = 2j\sin\theta\text{)} \\
+&= \tau\,\frac{\sin(\omega\tau/2)}{\omega\tau/2} = \tau\,\text{sinc}\!\left(\frac{\omega\tau}{2}\right)
+\end{aligned}
+$$
+
+At $\omega = 0$, the integral reduces to $\int_{-\tau/2}^{\tau/2} 1\,dt = \tau$, matching the removable limit $\tau\,\text{sinc}(0) = \tau$. The spectrum is purely real and even, crosses zero at $\omega = \pm 2n\pi/\tau$ ($n = 1, 2, \dots$), and decays slowly as $1/|\omega|$. Narrowing the pulse in time (smaller $\tau$) widens the main-lobe half-width $2\pi/\tau$ (total width $4\pi/\tau$) in frequency, illustrating the time–bandwidth tradeoff.
+
+### Triangular pulse
+
+Following B. P. Lathi, the unit triangular pulse $\Delta(t/\tau)$ has peak height $1$ at $t = 0$ and total base width $\tau > 0$: it equals $1 - \frac{2|t|}{\tau}$ for $|t| < \tau/2$ and $0$ for $|t| > \tau/2$. Because $\Delta(t/\tau)$ is even, the sine part of $e^{-j\omega t} = \cos(\omega t) - j\sin(\omega t)$ integrates to zero and the integral simplifies to twice the half-range cosine integral:
+
+$$
+\begin{aligned}
+X(\omega) &= 2\int_{0}^{\tau/2}\left(1 - \frac{2t}{\tau}\right)\cos(\omega t)\,dt \\
+&= 2\left[\left(1 - \frac{2t}{\tau}\right)\frac{\sin(\omega t)}{\omega}\right]_{0}^{\tau/2} + \frac{4}{\omega\tau}\int_{0}^{\tau/2}\sin(\omega t)\,dt && \text{(integration by parts)} \\
+&= 0 + \frac{4}{\omega\tau}\left[-\frac{\cos(\omega t)}{\omega}\right]_{0}^{\tau/2} && \text{(boundary vanishes at } t = 0, \tau/2\text{)} \\
+&= \frac{4}{\omega^2\tau}\left[1 - \cos\!\left(\frac{\omega\tau}{2}\right)\right] = \frac{8\sin^2(\omega\tau/4)}{\omega^2\tau} && \text{(half-angle: } 1 - \cos\theta = 2\sin^2\frac{\theta}{2}\text{)} \\
+&= \frac{\tau}{2}\left(\frac{\sin(\omega\tau/4)}{\omega\tau/4}\right)^2 = \frac{\tau}{2}\,\text{sinc}^2\!\left(\frac{\omega\tau}{4}\right)
+\end{aligned}
+$$
+
+At $\omega = 0$, the transform equals $\tau/2$, matching the geometric area $\frac{1}{2} \times \tau \times 1$ of the triangle. Because the factor is squared, the spectrum is non-negative everywhere, crosses zero at $\omega = \pm 4n\pi/\tau$, and decays as $1/\omega^2$—much faster than the rectangular pulse's $1/|\omega|$ sidelobes.
+
+<svg viewBox="0 0 640 305" width="640" height="305" role="img" aria-label="Rectangular and triangular pulses alongside their sinc and sinc-squared spectra" style={{ width: "100%", maxWidth: "640px", height: "auto", display: "block", margin: "1rem auto", color: "currentColor" }}>
+  <text x="140" y="22" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">rect(t/τ)</text>
+  <line x1="30" y1="118" x2="255" y2="118" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="140" y1="128" x2="140" y2="35" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <path d="M55,118 L95,118 L95,45 L185,45 L185,118 L225,118" fill="none" stroke="currentColor" strokeWidth="2.3" />
+  <text x="95" y="133" textAnchor="middle" fontSize="10" fill="currentColor">−τ/2</text>
+  <text x="185" y="133" textAnchor="middle" fontSize="10" fill="currentColor">τ/2</text>
+  <text x="134" y="42" textAnchor="end" fontSize="10" fill="currentColor">1</text>
+  <text x="260" y="122" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+  <text x="465" y="22" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">τ sinc(ωτ/2)</text>
+  <line x1="300" y1="108" x2="624" y2="108" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="465" y1="132" x2="465" y2="32" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <path d="M310.0,100.1 L311.3,99.9 L312.6,99.7 L313.9,99.5 L315.2,99.4 L316.5,99.3 L317.8,99.3 L319.0,99.3 L320.3,99.3 L321.6,99.4 L322.9,99.5 L324.2,99.7 L325.5,99.9 L326.8,100.1 L328.1,100.4 L329.4,100.8 L330.7,101.1 L332.0,101.5 L333.2,102.0 L334.5,102.5 L335.8,103.0 L337.1,103.6 L338.4,104.1 L339.7,104.8 L341.0,105.4 L342.3,106.1 L343.6,106.8 L344.9,107.5 L346.2,108.2 L347.5,109.0 L348.8,109.7 L350.0,110.5 L351.3,111.3 L352.6,112.1 L353.9,112.8 L355.2,113.6 L356.5,114.4 L357.8,115.1 L359.1,115.9 L360.4,116.6 L361.7,117.3 L363.0,118.0 L364.2,118.6 L365.5,119.2 L366.8,119.8 L368.1,120.3 L369.4,120.8 L370.7,121.2 L372.0,121.6 L373.3,122.0 L374.6,122.3 L375.9,122.5 L377.2,122.6 L378.5,122.7 L379.8,122.8 L381.0,122.7 L382.3,122.6 L383.6,122.5 L384.9,122.2 L386.2,121.9 L387.5,121.5 L388.8,121.0 L390.1,120.4 L391.4,119.8 L392.7,119.1 L394.0,118.3 L395.2,117.4 L396.5,116.5 L397.8,115.4 L399.1,114.3 L400.4,113.2 L401.7,111.9 L403.0,110.6 L404.3,109.2 L405.6,107.8 L406.9,106.3 L408.2,104.7 L409.5,103.1 L410.8,101.4 L412.0,99.6 L413.3,97.8 L414.6,96.0 L415.9,94.1 L417.2,92.2 L418.5,90.3 L419.8,88.4 L421.1,86.4 L422.4,84.4 L423.7,82.4 L425.0,80.3 L426.2,78.3 L427.5,76.3 L428.8,74.3 L430.1,72.3 L431.4,70.3 L432.7,68.4 L434.0,66.5 L435.3,64.6 L436.6,62.7 L437.9,60.9 L439.2,59.1 L440.5,57.4 L441.8,55.8 L443.0,54.2 L444.3,52.7 L445.6,51.2 L446.9,49.8 L448.2,48.5 L449.5,47.3 L450.8,46.2 L452.1,45.1 L453.4,44.2 L454.7,43.3 L456.0,42.5 L457.2,41.9 L458.5,41.3 L459.8,40.8 L461.1,40.5 L462.4,40.2 L463.7,40.1 L465.0,40.0 L466.3,40.1 L467.6,40.2 L468.9,40.5 L470.2,40.8 L471.5,41.3 L472.8,41.9 L474.0,42.5 L475.3,43.3 L476.6,44.2 L477.9,45.1 L479.2,46.2 L480.5,47.3 L481.8,48.5 L483.1,49.8 L484.4,51.2 L485.7,52.7 L487.0,54.2 L488.2,55.8 L489.5,57.4 L490.8,59.1 L492.1,60.9 L493.4,62.7 L494.7,64.6 L496.0,66.5 L497.3,68.4 L498.6,70.3 L499.9,72.3 L501.2,74.3 L502.5,76.3 L503.8,78.3 L505.0,80.3 L506.3,82.4 L507.6,84.4 L508.9,86.4 L510.2,88.4 L511.5,90.3 L512.8,92.2 L514.1,94.1 L515.4,96.0 L516.7,97.8 L518.0,99.6 L519.2,101.4 L520.5,103.1 L521.8,104.7 L523.1,106.3 L524.4,107.8 L525.7,109.2 L527.0,110.6 L528.3,111.9 L529.6,113.2 L530.9,114.3 L532.2,115.4 L533.5,116.5 L534.8,117.4 L536.0,118.3 L537.3,119.1 L538.6,119.8 L539.9,120.4 L541.2,121.0 L542.5,121.5 L543.8,121.9 L545.1,122.2 L546.4,122.5 L547.7,122.6 L549.0,122.7 L550.2,122.8 L551.5,122.7 L552.8,122.6 L554.1,122.5 L555.4,122.3 L556.7,122.0 L558.0,121.6 L559.3,121.2 L560.6,120.8 L561.9,120.3 L563.2,119.8 L564.5,119.2 L565.8,118.6 L567.0,118.0 L568.3,117.3 L569.6,116.6 L570.9,115.9 L572.2,115.1 L573.5,114.4 L574.8,113.6 L576.1,112.8 L577.4,112.1 L578.7,111.3 L580.0,110.5 L581.2,109.7 L582.5,109.0 L583.8,108.2 L585.1,107.5 L586.4,106.8 L587.7,106.1 L589.0,105.4 L590.3,104.8 L591.6,104.1 L592.9,103.6 L594.2,103.0 L595.5,102.5 L596.8,102.0 L598.0,101.5 L599.3,101.1 L600.6,100.8 L601.9,100.4 L603.2,100.1 L604.5,99.9 L605.8,99.7 L607.1,99.5 L608.4,99.4 L609.7,99.3 L611.0,99.3 L612.2,99.3 L613.5,99.3 L614.8,99.4 L616.1,99.5 L617.4,99.7 L618.7,99.9 L620.0,100.1" fill="none" stroke="currentColor" strokeWidth="2.2" />
+  <text x="471" y="44" fontSize="10" fill="currentColor">τ</text>
+  <text x="345.8" y="123" textAnchor="middle" fontSize="9.5" fill="currentColor">−4π/τ</text>
+  <text x="405.4" y="123" textAnchor="middle" fontSize="9.5" fill="currentColor">−2π/τ</text>
+  <text x="524.6" y="123" textAnchor="middle" fontSize="9.5" fill="currentColor">2π/τ</text>
+  <text x="584.2" y="123" textAnchor="middle" fontSize="9.5" fill="currentColor">4π/τ</text>
+  <text x="628" y="112" fontSize="11" fontStyle="italic" fill="currentColor">ω</text>
+  <text x="140" y="180" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">Δ(t/τ)</text>
+  <line x1="30" y1="275" x2="255" y2="275" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="140" y1="285" x2="140" y2="190" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <path d="M55,275 L95,275 L140,200 L185,275 L225,275" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+  <text x="95" y="290" textAnchor="middle" fontSize="10" fill="currentColor">−τ/2</text>
+  <text x="185" y="290" textAnchor="middle" fontSize="10" fill="currentColor">τ/2</text>
+  <text x="134" y="197" textAnchor="end" fontSize="10" fill="currentColor">1</text>
+  <text x="260" y="279" fontSize="11" fontStyle="italic" fill="currentColor">t</text>
+  <text x="465" y="180" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">(τ/2) sinc²(ωτ/4)</text>
+  <line x1="300" y1="275" x2="624" y2="275" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <line x1="465" y1="285" x2="465" y2="192" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+  <path d="M310.0,273.8 L311.3,273.8 L312.6,273.8 L313.9,273.8 L315.2,273.9 L316.5,273.9 L317.8,274.0 L319.0,274.0 L320.3,274.1 L321.6,274.2 L322.9,274.3 L324.2,274.4 L325.5,274.4 L326.8,274.5 L328.1,274.6 L329.4,274.7 L330.7,274.8 L332.0,274.8 L333.2,274.9 L334.5,274.9 L335.8,275.0 L337.1,275.0 L338.4,275.0 L339.7,275.0 L341.0,275.0 L342.3,274.9 L343.6,274.9 L344.9,274.8 L346.2,274.7 L347.5,274.6 L348.8,274.5 L350.0,274.3 L351.3,274.2 L352.6,274.0 L353.9,273.8 L355.2,273.6 L356.5,273.4 L357.8,273.2 L359.1,273.0 L360.4,272.8 L361.7,272.6 L363.0,272.4 L364.2,272.2 L365.5,272.1 L366.8,271.9 L368.1,271.8 L369.4,271.7 L370.7,271.6 L372.0,271.5 L373.3,271.5 L374.6,271.5 L375.9,271.5 L377.2,271.5 L378.5,271.6 L379.8,271.7 L381.0,271.8 L382.3,272.0 L383.6,272.2 L384.9,272.4 L386.2,272.6 L387.5,272.9 L388.8,273.1 L390.1,273.4 L391.4,273.6 L392.7,273.9 L394.0,274.1 L395.2,274.4 L396.5,274.6 L397.8,274.8 L399.1,274.9 L400.4,275.0 L401.7,275.0 L403.0,275.0 L404.3,274.9 L405.6,274.7 L406.9,274.4 L408.2,274.1 L409.5,273.6 L410.8,273.1 L412.0,272.4 L413.3,271.6 L414.6,270.7 L415.9,269.7 L417.2,268.6 L418.5,267.3 L419.8,265.9 L421.1,264.4 L422.4,262.8 L423.7,261.0 L425.0,259.1 L426.2,257.2 L427.5,255.1 L428.8,252.9 L430.1,250.6 L431.4,248.3 L432.7,245.9 L434.0,243.4 L435.3,240.9 L436.6,238.3 L437.9,235.7 L439.2,233.1 L440.5,230.5 L441.8,227.9 L443.0,225.4 L444.3,222.9 L445.6,220.5 L446.9,218.1 L448.2,215.8 L449.5,213.7 L450.8,211.6 L452.1,209.7 L453.4,208.0 L454.7,206.4 L456.0,204.9 L457.2,203.6 L458.5,202.5 L459.8,201.6 L461.1,200.9 L462.4,200.4 L463.7,200.1 L465.0,200.0 L466.3,200.1 L467.6,200.4 L468.9,200.9 L470.2,201.6 L471.5,202.5 L472.8,203.6 L474.0,204.9 L475.3,206.4 L476.6,208.0 L477.9,209.7 L479.2,211.6 L480.5,213.7 L481.8,215.8 L483.1,218.1 L484.4,220.5 L485.7,222.9 L487.0,225.4 L488.2,227.9 L489.5,230.5 L490.8,233.1 L492.1,235.7 L493.4,238.3 L494.7,240.9 L496.0,243.4 L497.3,245.9 L498.6,248.3 L499.9,250.6 L501.2,252.9 L502.5,255.1 L503.8,257.2 L505.0,259.1 L506.3,261.0 L507.6,262.8 L508.9,264.4 L510.2,265.9 L511.5,267.3 L512.8,268.6 L514.1,269.7 L515.4,270.7 L516.7,271.6 L518.0,272.4 L519.2,273.1 L520.5,273.6 L521.8,274.1 L523.1,274.4 L524.4,274.7 L525.7,274.9 L527.0,275.0 L528.3,275.0 L529.6,275.0 L530.9,274.9 L532.2,274.8 L533.5,274.6 L534.8,274.4 L536.0,274.1 L537.3,273.9 L538.6,273.6 L539.9,273.4 L541.2,273.1 L542.5,272.9 L543.8,272.6 L545.1,272.4 L546.4,272.2 L547.7,272.0 L549.0,271.8 L550.2,271.7 L551.5,271.6 L552.8,271.5 L554.1,271.5 L555.4,271.5 L556.7,271.5 L558.0,271.5 L559.3,271.6 L560.6,271.7 L561.9,271.8 L563.2,271.9 L564.5,272.1 L565.8,272.2 L567.0,272.4 L568.3,272.6 L569.6,272.8 L570.9,273.0 L572.2,273.2 L573.5,273.4 L574.8,273.6 L576.1,273.8 L577.4,274.0 L578.7,274.2 L580.0,274.3 L581.2,274.5 L582.5,274.6 L583.8,274.7 L585.1,274.8 L586.4,274.9 L587.7,274.9 L589.0,275.0 L590.3,275.0 L591.6,275.0 L592.9,275.0 L594.2,275.0 L595.5,274.9 L596.8,274.9 L598.0,274.8 L599.3,274.8 L600.6,274.7 L601.9,274.6 L603.2,274.5 L604.5,274.4 L605.8,274.4 L607.1,274.3 L608.4,274.2 L609.7,274.1 L611.0,274.0 L612.2,274.0 L613.5,273.9 L614.8,273.9 L616.1,273.8 L617.4,273.8 L618.7,273.8 L620.0,273.8" fill="none" stroke="currentColor" strokeWidth="2.2" />
+  <text x="471" y="204" fontSize="10" fill="currentColor">τ/2</text>
+  <text x="338.5" y="290" textAnchor="middle" fontSize="9.5" fill="currentColor">−8π/τ</text>
+  <text x="401.7" y="290" textAnchor="middle" fontSize="9.5" fill="currentColor">−4π/τ</text>
+  <text x="528.3" y="290" textAnchor="middle" fontSize="9.5" fill="currentColor">4π/τ</text>
+  <text x="591.5" y="290" textAnchor="middle" fontSize="9.5" fill="currentColor">8π/τ</text>
+  <text x="628" y="279" fontSize="11" fontStyle="italic" fill="currentColor">ω</text>
+</svg>
+
+## Decaying exponential signals
+
+Decaying exponentials model the natural responses of stable RC and RL circuits. Unlike pulses, they last for infinite time, so convergence requires a strictly positive decay rate $a > 0$.
+
+### One-sided decaying exponential
+
+For $x(t) = e^{-at}u(t)$ with $a > 0$, the unit step $u(t)$ restricts integration to $t \ge 0$:
+
+$$
+\begin{aligned}
+X(\omega) &= \int_{0}^{\infty} e^{-at} e^{-j\omega t}\,dt = \int_{0}^{\infty} e^{-(a + j\omega)t}\,dt \\
+&= \left[\frac{e^{-(a + j\omega)t}}{-(a + j\omega)}\right]_{0}^{\infty} = \frac{1}{a + j\omega} && \text{(since } |e^{-(a+j\omega)t}| = e^{-at} \to 0 \text{ as } t \to \infty\text{)}
+\end{aligned}
+$$
+
+Its magnitude spectrum is $|X(\omega)| = \frac{1}{\sqrt{a^2 + \omega^2}}$ and its phase spectrum is $\angle X(\omega) = -\tan^{-1}(\omega/a)$. If $a \le 0$, the integral fails to converge and the ordinary Fourier transform does not exist.
+
+### Two-sided decaying exponential
+
+For the symmetric signal $x(t) = e^{-a|t|}$ with $a > 0$, split the integral at $t = 0$ where $|t|$ changes sign:
+
+$$
+\begin{aligned}
+X(\omega) &= \int_{-\infty}^{0} e^{at} e^{-j\omega t}\,dt + \int_{0}^{\infty} e^{-at} e^{-j\omega t}\,dt \\
+&= \left[\frac{e^{(a - j\omega)t}}{a - j\omega}\right]_{-\infty}^{0} + \left[\frac{e^{-(a + j\omega)t}}{-(a + j\omega)}\right]_{0}^{\infty} \\
+&= \frac{1}{a - j\omega} + \frac{1}{a + j\omega} && \text{(both infinite limits vanish for } a > 0\text{)} \\
+&= \frac{(a + j\omega) + (a - j\omega)}{a^2 + \omega^2} = \frac{2a}{a^2 + \omega^2}
+\end{aligned}
+$$
+
+Because $e^{-a\lvert t\rvert}$ is real and even, its transform is purely real, even, and positive at all frequencies, peaking at $2/a$ when $\omega = 0$.
+
+## Impulse, constant, signum, and unit step
+
+These four waveforms are central to systems analysis, yet all except $\delta(t)$ fail absolute integrability. Their transforms are found either by applying the sifting property from [Impulse, Unit Step, and Exponential Signal Models](../../unit-1/standard-continuous-time-signal-models/) to the inverse integral, or by taking a limit with a vanishing decay factor $a \to 0^+$.
+
+### Unit impulse and constant
+
+Applying the sifting property directly gives the transform of the unit impulse $\delta(t)$:
+
+$$
+\mathcal{F}\{\delta(t)\} = \int_{-\infty}^{\infty} \delta(t) e^{-j\omega t}\,dt = e^{-j\omega(0)} = 1
+$$
+
+A unit impulse has zero width in time and therefore spreads flat, equal spectral density across every frequency. For the constant signal $x(t) = 1$, direct integration diverges; instead, test $X(\omega) = 2\pi\delta(\omega)$ in the inverse transform integral:
+
+$$
+\mathcal{F}^{-1}\{2\pi\delta(\omega)\} = \frac{1}{2\pi}\int_{-\infty}^{\infty} 2\pi\delta(\omega) e^{j\omega t}\,d\omega = e^{j(0)t} = 1
+$$
+
+All energy of a constant DC signal concentrates at $\omega = 0$, giving $1 \longleftrightarrow 2\pi\delta(\omega)$. The $2\pi$ factor cancels the $\frac{1}{2\pi}$ in the inverse Fourier transform.
+
+### Signum function
+
+The signum function $\text{sgn}(t)$ equals $+1$ for $t > 0$, $-1$ for $t < 0$, and $0$ at $t = 0$. Represent it as the limit of an odd two-sided decaying exponential with $a > 0$:
+
+$$
+\text{sgn}(t) = \lim_{a \to 0^+} \left[e^{-at}u(t) - e^{at}u(-t)\right]
+$$
+
+Evaluate the transform for $a > 0$ using the two half-line integrals already computed for $e^{-a\lvert t\rvert}$, then take the limit:
+
+$$
+\begin{aligned}
+\mathcal{F}\{\text{sgn}(t)\} &= \lim_{a \to 0^+} \left(\frac{1}{a + j\omega} - \frac{1}{a - j\omega}\right) \\
+&= \lim_{a \to 0^+} \frac{-2j\omega}{a^2 + \omega^2} = \frac{-2j}{\omega} = \frac{2}{j\omega}
+\end{aligned}
+$$
+
+Because $\text{sgn}(t)$ is real and odd, its transform is purely imaginary and odd, with zero impulse at $\omega = 0$ reflecting its zero average value.
+
+### Unit step function
+
+Rewrite the unit step $u(t)$ as the sum of a DC level and half a signum function, which equals $1$ for $t > 0$ and $0$ for $t < 0$:
+
+$$
+u(t) = \frac{1}{2} + \frac{1}{2}\text{sgn}(t)
+$$
+
+Transform both terms using the pairs for $1$ and $\text{sgn}(t)$:
+
+$$
+\mathcal{F}\{u(t)\} = \frac{1}{2}\big[2\pi\delta(\omega)\big] + \frac{1}{2}\left(\frac{2}{j\omega}\right) = \pi\delta(\omega) + \frac{1}{j\omega}
+$$
+
+:::caution[Common mistake]
+Do not compute $\mathcal{F}\{u(t)\}$ by naively setting $a = 0$ in $\mathcal{F}\{e^{-at}u(t)\} = \frac{1}{a + j\omega}$ to get $\frac{1}{j\omega}$. Setting $a = 0$ drops the real part $\lim_{a \to 0^+} \frac{a}{a^2 + \omega^2} = \pi\delta(\omega)$, which represents the non-zero average (DC) value $\frac{1}{2}$ of $u(t)$.
+:::
+
+## Complex exponentials and sinusoids
+
+Perpetual sinusoids are power signals rather than energy signals, so their Fourier transforms consist purely of weighted Dirac impulses located at their oscillation frequencies.
+
+### Complex exponential
+
+Verify the transform pair for $e^{j\omega_0 t}$ by substituting $X(\omega) = 2\pi\delta(\omega - \omega_0)$ into the inverse Fourier transform integral and applying the sifting property:
+
+$$
+\mathcal{F}^{-1}\{2\pi\delta(\omega - \omega_0)\} = \frac{1}{2\pi}\int_{-\infty}^{\infty} 2\pi\delta(\omega - \omega_0) e^{j\omega t}\,d\omega = e^{j\omega_0 t}
+$$
+
+Thus $e^{j\omega_0 t} \longleftrightarrow 2\pi\delta(\omega - \omega_0)$. Replacing $\omega_0$ by $-\omega_0$ gives $e^{-j\omega_0 t} \longleftrightarrow 2\pi\delta(\omega + \omega_0)$.
+
+### Cosine and sine
+
+Expand $\cos(\omega_0 t)$ and $\sin(\omega_0 t)$ using Euler's formulas and transform term by term:
+
+$$
+\begin{aligned}
+\mathcal{F}\{\cos(\omega_0 t)\} &= \mathcal{F}\left\{\frac{e^{j\omega_0 t} + e^{-j\omega_0 t}}{2}\right\} = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big] \\
+\mathcal{F}\{\sin(\omega_0 t)\} &= \mathcal{F}\left\{\frac{e^{j\omega_0 t} - e^{-j\omega_0 t}}{2j}\right\} = \frac{\pi}{j}\big[\delta(\omega - \omega_0) - \delta(\omega + \omega_0)\big] \\
+&= j\pi\big[\delta(\omega + \omega_0) - \delta(\omega - \omega_0)\big] && \text{(since } 1/j = -j\text{)}
+\end{aligned}
+$$
+
+Both spectra contain impulses of strength $\pi$ at $\omega = \pm \omega_0$. Because cosine is even, its impulse weights are real and equal; because sine is odd, its weights are purely imaginary and opposite in sign.
+
+## Periodic impulse train
+
+A uniform periodic impulse train $\delta_{T_0}(t) = \sum_{n=-\infty}^{\infty} \delta(t - nT_0)$ with period $T_0$ and fundamental frequency $\omega_0 = 2\pi/T_0$ underpins ideal sampling. As shown in [Exponential Fourier Series](../../unit-2/exponential-fourier-series/), its complex exponential Fourier series coefficients are all identical:
+
+$$
+D_n = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} \delta(t) e^{-jn\omega_0 t}\,dt = \frac{1}{T_0}
+$$
+
+Substituting $D_n = 1/T_0$ into the series $\delta_{T_0}(t) = \frac{1}{T_0}\sum_{n=-\infty}^{\infty} e^{jn\omega_0 t}$ and transforming each exponential yields:
+
+$$
+\mathcal{F}\left\{\sum_{n=-\infty}^{\infty} \delta(t - nT_0)\right\} = \frac{2\pi}{T_0}\sum_{n=-\infty}^{\infty} \delta(\omega - n\omega_0) = \omega_0\sum_{n=-\infty}^{\infty} \delta(\omega - n\omega_0)
+$$
+
+Intuitively, a periodic train of impulses in time transforms into a periodic train of impulses in frequency. Packing the time impulses closer together (smaller $T_0$) spreads the frequency impulses farther apart (larger $\omega_0 = 2\pi/T_0$).
+
+## Worked example: comparing pulse spectra
+
+Use the derived pulse pairs to compare the peak spectral magnitude and first positive null of a rectangular pulse and a triangular pulse having the same duration.
+
+<WorkedExample title="Worked example: rectangular vs. triangular pulse">
+  <p slot="problem">Find the Fourier transform, DC value $X(0)$, and first positive zero crossing $\omega_1$ for (a) $x_1(t) = 4\,\text{rect}(t/2)$ and (b) $x_2(t) = 4\,\Delta(t/2)$, where time is in seconds.</p>
+
+  **Step 1.** For $x_1(t) = 4\,\text{rect}(t/2)$, $\tau = 2\text{ s}$. Using $\text{rect}(t/\tau) \longleftrightarrow \tau\,\text{sinc}(\omega\tau/2)$:
+
+  $$
+  X_1(\omega) = 4 \cdot 2\,\text{sinc}\!\left(\frac{2\omega}{2}\right) = 8\,\text{sinc}(\omega)
+  $$
+
+  Its DC value is $X_1(0) = 8$ (matching area $4 \times 2$), and $\sin(\omega) = 0$ first at $\omega_1 = \pi\text{ rad/s}$.
+
+  **Step 2.** For $x_2(t) = 4\,\Delta(t/2)$, $\tau = 2\text{ s}$. Using $\Delta(t/\tau) \longleftrightarrow \frac{\tau}{2}\,\text{sinc}^2(\omega\tau/4)$:
+
+  $$
+  X_2(\omega) = 4 \cdot \frac{2}{2}\,\text{sinc}^2\!\left(\frac{2\omega}{4}\right) = 4\,\text{sinc}^2\!\left(\frac{\omega}{2}\right)
+  $$
+
+  Its DC value is $X_2(0) = 4$ (matching area $\frac{1}{2} \times 2 \times 4$), and $\sin(\omega/2) = 0$ first at $\omega_1 = 2\pi\text{ rad/s}$.
+
+  **Answer:** $X_1(\omega) = 8\,\text{sinc}(\omega)$ has a narrower main lobe (first null at $\pi\text{ rad/s}$, total width $2\pi\text{ rad/s}$) but slower $1/|\omega|$ sidelobe decay; $X_2(\omega) = 4\,\text{sinc}^2(\omega/2)$ has twice the main-lobe width (first null at $2\pi\text{ rad/s}$, total width $4\pi\text{ rad/s}$) but faster $1/\omega^2$ decay.
+</WorkedExample>
+
+## Standard Fourier transform pairs
+
+The table below consolidates every pair derived in this topic using B. P. Lathi's conventions: $\text{sinc}(x) = \frac{\sin x}{x}$, $\text{rect}(t/\tau)$ of width $\tau$, and $\Delta(t/\tau)$ of base width $\tau$ and peak height $1$.
+
+| Signal $x(t)$ | Transform $X(\omega)$ | Condition or note |
+|---|---|---|
+| $\delta(t)$ | $1$ | Flat spectrum across all $\omega$ |
+| $1$ | $2\pi\delta(\omega)$ | DC impulse only |
+| $\text{rect}(t/\tau)$ | $\tau\,\text{sinc}(\omega\tau/2)$ | Width $\tau$, height $1$, real and even |
+| $\Delta(t/\tau)$ | $\frac{\tau}{2}\,\text{sinc}^2(\omega\tau/4)$ | Base $\tau$, height $1$, non-negative |
+| $e^{-at}u(t)$ | $\frac{1}{a + j\omega}$ | Requires $a > 0$ |
+| $e^{-a\lvert t\rvert}$ | $\frac{2a}{a^2 + \omega^2}$ | Requires $a > 0$, real and even |
+| $\text{sgn}(t)$ | $\frac{2}{j\omega}$ | Purely imaginary and odd |
+| $u(t)$ | $\pi\delta(\omega) + \frac{1}{j\omega}$ | Includes DC impulse $\pi\delta(\omega)$ |
+| $e^{j\omega_0 t}$ | $2\pi\delta(\omega - \omega_0)$ | Single impulse at $\omega = \omega_0$ |
+| $\cos(\omega_0 t)$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ | Real, even impulse pair |
+| $\sin(\omega_0 t)$ | $j\pi[\delta(\omega + \omega_0) - \delta(\omega - \omega_0)]$ | Imaginary, odd impulse pair |
+| $\sum_{n=-\infty}^{\infty}\delta(t - nT_0)$ | $\omega_0\sum_{n=-\infty}^{\infty}\delta(\omega - n\omega_0)$ | Periodic comb, $\omega_0 = 2\pi/T_0$ |
+
+## Quick check
+
+Use these short questions to verify the key derivations and common exam traps before moving on to transform properties.
+
+<QuickCheck items={[
+  { q: 'Why does the Fourier transform of the unit step u(t) contain pi * delta(omega)?', a: 'Because u(t) = 1/2 + (1/2)sgn(t). The constant 1/2 has a non-zero average (DC) value whose Fourier transform is (1/2)(2*pi*delta(omega)) = pi*delta(omega). Setting a = 0 in 1/(a + j*omega) misses this term.' },
+  { q: 'For the two-sided exponential e^(-a|t|) with a > 0, why is its Fourier transform purely real and positive?', a: 'Because e^(-a|t|) is a real and even function of t, and its transform 2a / (a^2 + omega^2) has no imaginary part and positive numerator and denominator for all omega.' },
+  { q: 'How does the Fourier transform of sin(omega_0 * t) differ from that of cos(omega_0 * t)?', a: 'Both have impulses of magnitude pi at omega = +omega_0 and -omega_0, but cos(omega_0 * t) gives real equal impulses while sin(omega_0 * t) gives purely imaginary impulses of opposite sign: j*pi[delta(omega + omega_0) - delta(omega - omega_0)].' },
+  { q: 'If the period T_0 of a periodic impulse train is doubled, what happens to the spacing and weight of its frequency impulses?', a: 'Since omega_0 = 2*pi / T_0, both the spacing between adjacent frequency impulses and their weight omega_0 are cut in half.' },
+]} />

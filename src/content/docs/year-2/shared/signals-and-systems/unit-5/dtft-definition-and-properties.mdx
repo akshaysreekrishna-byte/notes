@@ -1,0 +1,98 @@
+---
+title: "DTFT: Definition and Properties"
+description: "Formal DTFT equations, its unit-circle relation to the Z-transform, core properties, symmetry, Parseval's theorem, and worked examples."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+The discrete-time Fourier transform (DTFT) represents an aperiodic sequence $x[n]$ as a continuous sum of complex exponentials over normalized frequency $\Omega$. For its derivation from the DTFS, see [aperiodic discrete-time Fourier representation](../../unit-4/discrete-time-aperiodic-fourier-representation/). This page states the formal equations, connects them to the [Z-transform](../z-transform-and-roc/), and applies the core properties to spectra and LTI outputs.
+
+## Definition and Relation to the Z-Transform
+
+A sequence $x[n]$ maps to a continuous, $2\pi$-periodic spectrum $X(e^{j\Omega})$ (also written $X(\Omega)$ in B. P. Lathi) through the analysis sum and synthesis integral.
+
+:::note[Definition]
+The **DTFT pair** for $x[n]$ is
+$$X(e^{j\Omega}) = \sum_{n=-\infty}^{\infty} x[n]e^{-j\Omega n}$$
+$$x[n] = \frac{1}{2\pi}\int_{-\pi}^{\pi} X(e^{j\Omega})e^{j\Omega n}\,d\Omega$$
+Absolute summability ($\sum_{n=-\infty}^{\infty} |x[n]| < \infty$) guarantees uniform convergence.
+:::
+
+Because $e^{-j(\Omega+2\pi)n} = e^{-j\Omega n}$ for integer $n$, $X(e^{j(\Omega+2\pi)}) = X(e^{j\Omega})$. Setting $z = e^{j\Omega}$ in the bilateral Z-transform $X(z) = \sum_{n=-\infty}^{\infty} x[n]z^{-n}$ gives:
+
+$$X(e^{j\Omega}) = \left.X(z)\right|_{z=e^{j\Omega}} \quad \text{if ROC contains } |z| = 1$$
+
+For $x[n] = (0.5)^n u[n]$, $X(z) = \frac{1}{1 - 0.5z^{-1}}$ (ROC $|z| > 0.5$) includes $|z| = 1$, so $X(e^{j\Omega}) = \frac{1}{1 - 0.5e^{-j\Omega}}$. For $2^n u[n]$ (ROC $|z| > 2$), $|z| = 1$ is excluded and the DTFT diverges, whereas $-2^n u[-n-1]$ (ROC $|z| < 2$) does have a DTFT.
+
+```mermaid
+flowchart LR
+  X["$$x[n]$$"] --> Z["$$X(z)$$ with ROC"]
+  Z --> U(["ROC has $$|z|=1$$?"])
+  U -->|Yes| D["$$X(e^{j\Omega})$$"]
+  U -->|No| N["DTFT diverges"]
+  D --> Y["$$Y = H X$$"]
+```
+
+<VariableLegend items={[
+  { symbol: String.raw`\Omega`, meaning: 'Normalized angular frequency', unit: 'rad/sample' },
+  { symbol: String.raw`X(e^{j\Omega})`, meaning: '2π-periodic DTFT spectrum', unit: '—' },
+  { symbol: 'X(z)', meaning: 'Bilateral Z-transform', unit: '—' },
+]} />
+
+:::caution[Common mistake]
+Evaluating $X(z)$ at $z = e^{j\Omega}$ without checking the ROC misses divergence or impulses. For $u[n]$, the ROC $|z| > 1$ excludes the pole at $z = 1$, so direct substitution misses $\pi\sum_{k=-\infty}^{\infty}\delta(\Omega - 2\pi k)$.
+:::
+
+## Core DTFT Properties
+
+Let $x[n] \leftrightarrow X(e^{j\Omega})$, $x_1[n] \leftrightarrow X_1(e^{j\Omega})$, and $x_2[n] \leftrightarrow X_2(e^{j\Omega})$. Each rule mirrors the [properties of the Z-transform](../properties-of-z-transform/) on $|z| = 1$, with frequency multiplication becoming periodic convolution.
+
+| Property | Time domain | Frequency domain |
+|---|---|---|
+| Linearity | $ax_1[n] + bx_2[n]$ | $aX_1(e^{j\Omega}) + bX_2(e^{j\Omega})$ |
+| Time shifting | $x[n-n_0]$ | $e^{-j\Omega n_0}X(e^{j\Omega})$ |
+| Modulation | $e^{j\Omega_0 n}x[n]$ | $X(e^{j(\Omega-\Omega_0)})$ |
+| Time reversal | $x[-n]$ | $X(e^{-j\Omega})$ |
+| Freq. diff. | $nx[n]$ | $j\frac{dX(e^{j\Omega})}{d\Omega}$ |
+| Convolution | $x_1[n] * x_2[n]$ | $X_1(e^{j\Omega})X_2(e^{j\Omega})$ |
+| Multiplication | $x_1[n]x_2[n]$ | $\frac{1}{2\pi}\int_{-\pi}^{\pi}X_1(e^{j\theta})X_2(e^{j(\Omega-\theta)})\,d\theta$ |
+
+The multiplication integral is **periodic convolution** over one $2\pi$ period. Integer delay $n_0$ leaves $|X(e^{j\Omega})|$ unchanged and adds linear phase $-\Omega n_0$; multiplying by $\cos(\Omega_0 n)$ gives $\frac{1}{2}[X(e^{j(\Omega-\Omega_0)}) + X(e^{j(\Omega+\Omega_0)})]$.
+
+## Symmetry and Parseval's Theorem
+
+For real $x[n]$, conjugating the analysis sum yields $X^*(e^{j\Omega}) = X(e^{-j\Omega})$, fixing the spectrum's symmetry and energy.
+
+- **Conjugate symmetry:** $\operatorname{Re}\{X(e^{j\Omega})\}$ and $|X(e^{j\Omega})|$ are even; $\operatorname{Im}\{X(e^{j\Omega})\}$ and $\angle X(e^{j\Omega})$ are odd.
+- **Even and odd signals:** real even $x[n]$ gives a real even spectrum; real odd $x[n]$ gives a purely imaginary odd spectrum.
+- **Parseval's theorem:** total energy equals the normalized integral of $|X(e^{j\Omega})|^2$ over $[-\pi,\pi]$:
+
+$$E_x = \sum_{n=-\infty}^{\infty} |x[n]|^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi} |X(e^{j\Omega})|^2\,d\Omega$$
+
+For a cross-transform table, see the [comparison of CT and DT signal analysis](../comparison-of-ct-and-dt-signal-analysis/).
+
+## Worked Examples
+
+These examples apply frequency differentiation, modulation, and convolution to compute a spectrum and an LTI output.
+
+<WorkedExample title="Worked example 1: differentiation and modulation">
+  <p slot="problem">Find the DTFT of $w[n] = (-1)^n n(0.5)^n u[n]$.</p>
+  **Step 1.** From $x[n]=(0.5)^n u[n]$ (ROC $|z|>0.5$), $X(e^{j\Omega})=\frac{1}{1-0.5e^{-j\Omega}}$.
+  **Step 2.** Frequency differentiation gives $v[n]=n(0.5)^n u[n]$:
+  $$V(e^{j\Omega}) = j\frac{d}{d\Omega}(1-0.5e^{-j\Omega})^{-1} = j(-1)(1-0.5e^{-j\Omega})^{-2}(0.5je^{-j\Omega}) = \frac{0.5e^{-j\Omega}}{(1-0.5e^{-j\Omega})^2}$$
+  **Step 3.** Since $(-1)^n = e^{j\pi n}$, shift by $\Omega_0=\pi$ ($e^{-j(\Omega-\pi)}=-e^{-j\Omega}$):
+  $$W(e^{j\Omega}) = V(e^{j(\Omega-\pi)}) = \frac{-0.5e^{-j\Omega}}{(1+0.5e^{-j\Omega})^2}$$
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: LTI output">
+  <p slot="problem">Find $y[n]$ for $h[n]=(0.5)^n u[n]$ and $x[n]=(0.25)^n u[n]$.</p>
+  **Step 1.** Transform both (ROCs contain $|z|=1$) and multiply:
+  $$Y(e^{j\Omega}) = \frac{1}{(1-0.5e^{-j\Omega})(1-0.25e^{-j\Omega})} = \frac{2}{1-0.5e^{-j\Omega}} - \frac{1}{1-0.25e^{-j\Omega}}$$
+  **Step 2.** Invert term by term: $y[n] = [2(0.5)^n - (0.25)^n]u[n]$.
+</WorkedExample>
+
+<QuickCheck items={[
+  { q: 'When does X(z) evaluated at z = e^(jΩ) equal the DTFT?', a: 'When the ROC of X(z) contains the unit circle |z| = 1.' },
+  { q: 'What symmetry does |X(e^(jΩ))| have for a real sequence?', a: 'Even symmetry: |X(e^(-jΩ))| equals |X(e^(jΩ))|.' },
+]} />

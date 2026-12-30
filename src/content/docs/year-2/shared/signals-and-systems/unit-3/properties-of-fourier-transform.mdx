@@ -1,0 +1,114 @@
+---
+title: "Properties of the Fourier Transform"
+description: "Core operational properties of the continuous-time Fourier transform with concise proofs, a summary table, and worked examples."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Computing the [Fourier integral and transform](../fourier-integral-and-transform/) from scratch for every new waveform is slow and error-prone. Fourier transform properties connect simple time-domain manipulations—shifting, scaling, differentiating, and convolving—to algebraic changes in frequency. Using them alongside standard pairs from [Fourier transform of useful functions](../fourier-transform-of-useful-functions/) turns difficult integrals into short algebraic steps.
+
+We write $x(t) \leftrightarrow X(\omega)$ for the transform pair, using $X(\omega) = \int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt$ and $x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)e^{j\omega t}\,d\omega$. For how these properties apply to signal energy and linear filters, see [Signal Energy and Parseval's Theorem](../signal-energy-and-parsevals-theorem/) and [Signal Transmission Through LTI Systems and Filters](../lti-transmission-and-filters/).
+
+## Linearity and duality
+
+Linearity allows complex signals to be split into simpler pieces whose transforms are already known, while duality swaps the roles of time and frequency to double the number of usable transform pairs.
+
+- **Linearity:** For constants $a_1$ and $a_2$, $a_1 x_1(t) + a_2 x_2(t) \leftrightarrow a_1 X_1(\omega) + a_2 X_2(\omega)$, which follows directly because integration is a linear operator.
+- **Duality (symmetry):** If $x(t) \leftrightarrow X(\omega)$, then $X(t) \leftrightarrow 2\pi x(-\omega)$. Replacing $t$ with $-t$ in the inverse transform and multiplying by $2\pi$ yields $2\pi x(-t) = \int_{-\infty}^{\infty} X(\omega)e^{-j\omega t}\,d\omega$; swapping the symbols $t$ and $\omega$ gives the forward transform of $X(t)$.
+
+## Shifting, scaling, and reversal
+
+These four properties describe how moving, modulating, stretching, or flipping a signal reshapes its magnitude and phase spectra.
+
+- **Time shifting:** Delaying a signal by $t_0$ gives $x(t - t_0) \leftrightarrow X(\omega)e^{-j\omega t_0}$. Substituting $\tau = t - t_0$ factors out $e^{-j\omega t_0}$, leaving $|X(\omega)|$ unchanged and subtracting $\omega t_0$ from the phase.
+- **Frequency shifting (modulation):** Multiplying by a complex carrier gives $x(t)e^{j\omega_0 t} \leftrightarrow X(\omega - \omega_0)$. Combining the exponents produces $e^{-j(\omega - \omega_0)t}$. By Euler's formula, cosine modulation splits the spectrum into two half-amplitude copies:
+
+$$
+x(t)\cos(\omega_0 t) \leftrightarrow \frac{1}{2}\bigl[X(\omega - \omega_0) + X(\omega + \omega_0)\bigr]
+$$
+
+- **Time scaling:** For any real $a \neq 0$, $x(at) \leftrightarrow \frac{1}{|a|}X(\omega/a)$. Substituting $\tau = at$ scales $dt$ by $1/a$, and when $a < 0$ restoring the swapped integration limits introduces a minus sign, turning $1/a$ into $1/|a|$. Compressing a signal in time ($|a| > 1$) widens its spectrum.
+- **Time reversal:** Setting $a = -1$ in time scaling yields $x(-t) \leftrightarrow X(-\omega)$, which mirrors both the time waveform and its frequency spectrum across the vertical axis.
+
+## Calculus and convolution properties
+
+Calculus operations turn into polynomial multiplications in frequency, and time convolution simplifies to ordinary multiplication.
+
+- **Time differentiation:** Differentiating the synthesis integral $n$ times with respect to $t$ multiplies the integrand by $(j\omega)^n$, giving $\frac{d^n x(t)}{dt^n} \leftrightarrow (j\omega)^n X(\omega)$.
+- **Time integration:** Writing $\int_{-\infty}^{t} x(\tau)\,d\tau$ as the convolution $x(t) * u(t)$ and using $u(t) \leftrightarrow \frac{1}{j\omega} + \pi\delta(\omega)$ gives $\frac{X(\omega)}{j\omega} + \pi X(0)\delta(\omega)$, where the impulse term accounts for any nonzero DC area $X(0) = \int_{-\infty}^{\infty} x(t)\,dt$.
+- **Frequency differentiation:** Differentiating $X(\omega)$ with respect to $\omega$ brings down $-jt$, so $(-jt)^n x(t) \leftrightarrow \frac{d^n X(\omega)}{d\omega^n}$. For $n = 1$, multiplying both sides by $j$ gives $t x(t) \leftrightarrow j\frac{dX(\omega)}{d\omega}$.
+- **Time convolution:** Substituting $x_1(t) * x_2(t) = \int_{-\infty}^{\infty} x_1(\tau)x_2(t - \tau)\,d\tau$ into the Fourier transform, swapping integration order, and applying time shifting yields $X_1(\omega)X_2(\omega)$.
+- **Frequency convolution (multiplication):** Replacing $x_1(t)$ by its inverse transform inside $\mathcal{F}\{x_1(t)x_2(t)\}$ and applying frequency shifting gives $\frac{1}{2\pi}[X_1(\omega) * X_2(\omega)]$.
+
+## Summary of properties
+
+The table below collects all eleven properties for quick exam reference.
+
+| Property | Time domain | Frequency domain |
+|---|---|---|
+| Linearity | $a_1 x_1(t) + a_2 x_2(t)$ | $a_1 X_1(\omega) + a_2 X_2(\omega)$ |
+| Duality | $X(t)$ | $2\pi x(-\omega)$ |
+| Time shifting | $x(t - t_0)$ | $X(\omega)e^{-j\omega t_0}$ |
+| Frequency shifting | $x(t)e^{j\omega_0 t}$ | $X(\omega - \omega_0)$ |
+| Time scaling | $x(at)$ | $\frac{1}{\lvert a\rvert}X(\omega/a)$ |
+| Time reversal | $x(-t)$ | $X(-\omega)$ |
+| Time diff. | $\frac{d^n x(t)}{dt^n}$ | $(j\omega)^n X(\omega)$ |
+| Time integration | $\int_{-\infty}^{t} x(\tau)\,d\tau$ | $\frac{X(\omega)}{j\omega} + \pi X(0)\delta(\omega)$ |
+| Frequency diff. | $(-jt)^n x(t)$ | $\frac{d^n X(\omega)}{d\omega^n}$ |
+| Time convolution | $x_1(t) * x_2(t)$ | $X_1(\omega)X_2(\omega)$ |
+| Freq. convolution | $x_1(t)x_2(t)$ | $\frac{1}{2\pi}[X_1(\omega) * X_2(\omega)]$ |
+
+## Worked examples
+
+These three problems compute transforms and convolutions directly from standard pairs without evaluating a Fourier integral. Here $\text{sinc}(u) = \sin(u)/u$.
+
+<WorkedExample title="Worked example 1: duality">
+  <p slot="problem">Find the Fourier transform of $x(t) = \frac{1}{a + jt}$ for $a > 0$ using duality.</p>
+  **Step 1.** Recall the standard pair $g(t) = e^{-at}u(t) \leftrightarrow G(\omega) = \frac{1}{a + j\omega}$.
+
+  **Step 2.** Apply duality, $G(t) \leftrightarrow 2\pi g(-\omega)$:
+
+  $$
+  \frac{1}{a + jt} \leftrightarrow 2\pi e^{-a(-\omega)}u(-\omega) = 2\pi e^{a\omega}u(-\omega)
+  $$
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: shifting and modulation">
+  <p slot="problem">Find the Fourier transform of $x(t) = \text{rect}\!\left(\frac{t - 2}{4}\right)\cos(10t)$.</p>
+  **Step 1.** Start from the rectangular pulse pair with width $\tau = 4$: $\text{rect}(t/4) \leftrightarrow 4\,\text{sinc}(2\omega)$.
+
+  **Step 2.** Delay by $t_0 = 2$ using time shifting:
+
+  $$
+  g(t) = \text{rect}\!\left(\frac{t - 2}{4}\right) \leftrightarrow G(\omega) = 4\,\text{sinc}(2\omega)e^{-j2\omega}
+  $$
+
+  **Step 3.** Multiply by $\cos(10t)$ using modulation, which replaces every $\omega$ in $G(\omega)$ by $\omega \mp 10$:
+
+  $$
+  X(\omega) = 2\Bigl[\text{sinc}\bigl(2(\omega - 10)\bigr)e^{-j2(\omega - 10)} + \text{sinc}\bigl(2(\omega + 10)\bigr)e^{-j2(\omega + 10)}\Bigr]
+  $$
+</WorkedExample>
+
+<WorkedExample title="Worked example 3: time convolution">
+  <p slot="problem">Evaluate $y(t) = e^{-2t}u(t) * e^{-3t}u(t)$ using the convolution property.</p>
+  **Step 1.** Transform both signals: $X_1(\omega) = \frac{1}{2 + j\omega}$ and $X_2(\omega) = \frac{1}{3 + j\omega}$.
+
+  **Step 2.** Multiply in frequency and split by partial fractions:
+
+  $$
+  Y(\omega) = \frac{1}{(2 + j\omega)(3 + j\omega)} = \frac{1}{2 + j\omega} - \frac{1}{3 + j\omega}
+  $$
+
+  **Step 3.** Invert term by term: $y(t) = (e^{-2t} - e^{-3t})u(t)$.
+</WorkedExample>
+
+:::caution[Common mistake]
+When applying modulation to a time-shifted signal $g(t - t_0)\cos(\omega_0 t)$, shifting $\omega$ inside $G(\omega)$ must also shift $\omega$ inside the phase factor $e^{-j\omega t_0}$ to $e^{-j(\omega \mp \omega_0)t_0}$. Forgetting this gives the wrong phase, and dropping the factor of $\frac{1}{2\pi}$ in frequency convolution or the $\pi X(0)\delta(\omega)$ term in integration are equally frequent exam errors.
+:::
+
+<QuickCheck items={[
+  { q: 'Why does the time-integration property include a delta term at zero frequency?', a: 'Because a signal with nonzero total area has a nonzero DC component X(0), and integrating it produces a step-like offset whose spectrum contains an impulse of weight pi times X(0) at omega equals 0.' },
+  { q: 'What happens to the spectrum magnitude and width when a signal is compressed to x(3t)?', a: 'The spectrum expands in frequency by a factor of 3 and its amplitude is scaled by 1/3.' },
+  { q: 'In duality, why is there a factor of 2 pi and a minus sign on omega?', a: 'The factor of 2 pi comes from moving the 1/(2 pi) of the inverse Fourier transform to the left side, and the minus sign flips the exponent from +j omega t to -j omega t to match the forward transform kernel.' },
+]} />

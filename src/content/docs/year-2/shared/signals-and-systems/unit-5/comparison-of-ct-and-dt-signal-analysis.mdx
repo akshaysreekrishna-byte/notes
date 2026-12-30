@@ -1,0 +1,105 @@
+---
+title: "Comparison of Continuous-Time and Discrete-Time Signal Analysis"
+description: "Side-by-side comparison of continuous-time and discrete-time signals, Fourier representations, Laplace and Z-transforms, ROC geometry, and stability."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Continuous-time (CT) and discrete-time (DT) signal analysis follow parallel pipelines linked through uniform sampling, yet finite periodicity and frequency wrapping create sharp exam-tested differences. Individual derivations live in Units 2–5.
+
+## Parallel analysis framework
+
+Both domains progress from time-domain models to sinusoidal spectra and finally to complex transforms that convert calculus or recursion into algebra.
+
+```mermaid
+flowchart LR
+  CT["CT signal x(t)"] --> CTF["CTFS / CTFT"]
+  CTF --> LT["Laplace X(s)"]
+  LT --> ODE["Differential eq."]
+  DT["DT signal x[n]"] --> DTF["DTFS / DTFT"]
+  DTF --> ZT["Z-transform X(z)"]
+  ZT --> DIFF["Difference eq."]
+```
+
+## Time-domain signal differences
+
+A CT signal uses a continuous variable $t \in \mathbb{R}$, whereas a DT signal uses integer indices $n \in \mathbb{Z}$. Compare [CT signal models](../../unit-1/standard-continuous-time-signal-models/) and [DT signal models](../../unit-4/discrete-time-signals-and-models/) below.
+
+- **Fundamental models:** CT uses Dirac impulse $\delta(t)$ (unit area), step $u(t)$, and ramp $r(t)$; DT uses Kronecker delta $\delta[n]$ (unit height), step $u[n]$, and ramp $r[n]$.
+- **Sinusoidal periodicity:** Every CT sinusoid $A\cos(\omega_0 t + \theta)$ is periodic with $T_0 = 2\pi/\omega_0$; $A\cos(\Omega_0 n + \theta)$ is periodic only when $\Omega_0/(2\pi) = m/N$ is rational.
+- **Frequency range:** CT $\omega$ spans $(-\infty, \infty)$ rad/s uniquely, whereas DT $\Omega = \omega T_s$ is unique only on $(-\pi, \pi]$ rad/sample due to [sampling and aliasing](../../unit-4/sampling-sinusoids-and-aliasing/).
+
+## Fourier-domain comparison
+
+Comparing [trigonometric](../../unit-2/trigonometric-fourier-series/) and [exponential FS](../../unit-2/exponential-fourier-series/) with [DTFS](../../unit-4/discrete-time-fourier-series/), and [CTFT](../../unit-3/fourier-integral-and-transform/) with [DTFT](../../unit-4/discrete-time-aperiodic-fourier-representation/) ([properties](../dtft-definition-and-properties/)), shows how sampling shapes spectra.
+
+$$
+\text{CTFS: } D_n = \frac{1}{T_0}\int_{T_0} x(t)e^{-jn\omega_0 t}\,dt \qquad \text{DTFS: } D_k = \frac{1}{N}\sum_{n=0}^{N-1} x[n]e^{-jk\Omega_0 n}
+$$
+
+- **Harmonic count:** CTFS has infinitely many distinct harmonics ($D_n$ aperiodic), while DTFS has exactly $N$ distinct harmonics because $D_{k+N} = D_k$.
+- **Aperiodic spectra:** CTFT yields an aperiodic $X(\omega)$ over $(-\infty, \infty)$; DTFT yields a continuous, $2\pi$-periodic $X(e^{j\Omega})$ synthesized over $(-\pi, \pi]$.
+
+## Transform-domain comparison
+
+The [Laplace](../../unit-3/laplace-transform-and-roc/) and [Z-transforms](../z-transform-and-roc/) generalize Fourier analysis via $s = \sigma + j\omega$ and $z = e^{sT_s}$ ([s-to-z mapping](../relation-between-laplace-and-z-transform/)), turning linear [differential](../../unit-3/solving-differential-equations-using-laplace/) and [difference equations](../solving-difference-equations-using-z-transform/) into algebra.
+
+$$
+X(s) = \int_{-\infty}^{\infty} x(t)e^{-st}\,dt \qquad X(z) = \sum_{n=-\infty}^{\infty} x[n]z^{-n}
+$$
+
+Always specify the Region of Convergence (ROC), because distinct signals share the same formula. Causal ROCs are $\operatorname{Re}(s) > \sigma_{\max}$ (Laplace) and $|z| > r_{\max}$ (Z-transform). BIBO stability requires the $j\omega$-axis in the Laplace ROC, or $|z| = 1$ in the Z-transform ROC.
+
+:::caution[Common mistake]
+Do not apply CT stability rules to the $z$-plane. A causal DT system is stable when all poles satisfy $|p_k| < 1$, not $\operatorname{Re}(p_k) < 0$.
+:::
+
+## Master comparison table
+
+This table summarizes formulas, ROC rules, and frequency properties alongside [system classifications](../../unit-1/lumped-distributed-ct-dt-and-analog-digital-systems/).
+
+| Aspect | Continuous-time (CT) | Discrete-time (DT) |
+|---|---|---|
+| Independent variable | Continuous $t \in \mathbb{R}$ | Integer $n \in \mathbb{Z}$ |
+| Standard models | $\delta(t), u(t), r(t), e^{at}$ | $\delta[n], u[n], r[n], a^n$ |
+| Frequency variable | $\omega$ (rad/s), $f$ (Hz) | $\Omega = \omega T_s$ (rad/sample) |
+| Sinusoid periodicity | Always periodic ($T_0 = 2\pi/\omega_0$) | Only if $\Omega_0/(2\pi) = m/N$ |
+| Unique frequencies | $-\infty < \omega < \infty$ | $-\pi < \Omega \le \pi$ |
+| Periodic Fourier | CTFS ($\omega_0 = 2\pi/T_0$) | DTFS ($\Omega_0 = 2\pi/N$) |
+| Harmonic count | Infinite, $D_n$ aperiodic | Finite ($N$), $D_{k+N} = D_k$ |
+| Aperiodic Fourier | CTFT $X(\omega)$, integral | DTFT $X(e^{j\Omega})$, sum |
+| Spectrum periodicity | Aperiodic in $\omega$ | Periodic with period $2\pi$ |
+| Complex transform | Laplace $X(s)$ with ROC | Z-transform $X(z)$ with ROC |
+| System equation | Linear ODE | Linear difference equation |
+| Stability boundary | $j\omega$-axis ($\operatorname{Re}(s)=0$) | Unit circle ($\lvert z\rvert=1$) |
+| Causal ROC shape | $\operatorname{Re}(s) > \sigma_{\max}$ | $\lvert z\rvert > r_{\max}$ |
+| BIBO stability ROC | Includes $j\omega$-axis | Includes $\lvert z\rvert = 1$ |
+| Impulse transform | $\delta(t) \leftrightarrow 1$, all $s$ | $\delta[n] \leftrightarrow 1$, all $z$ |
+| Unit step transform | $u(t) \leftrightarrow \frac{1}{s}$, $\operatorname{Re}(s)>0$ | $u[n] \leftrightarrow \frac{1}{1-z^{-1}}$, $\lvert z\rvert>1$ |
+
+## Worked comparison example
+
+Applying both periodicity and pole-mapping tests together prevents sign and boundary errors during exams.
+
+<WorkedExample title="Worked example: periodicity and pole stability">
+  <p slot="problem">Compare periodicity of $x_1(t) = \cos(2t)$, $x_2[n] = \cos(2n)$, and $x_3[n] = \cos(2\pi n/5)$. Then map a causal CT pole $s_0 = -2 + j5$ using $T_s = 0.2\text{ s}$ and verify ROC and stability in both planes.</p>
+
+  **Step 1 (Periodicity).** For $x_1(t)$, $T_0 = 2\pi/2 = \pi\text{ s}$ (periodic). For $x_2[n]$, $\Omega_0/(2\pi) = 1/\pi$ is irrational, so $x_2[n]$ is aperiodic. For $x_3[n]$, $\Omega_0/(2\pi) = 1/5$ is rational, so $x_3[n]$ is periodic with $N = 5$ samples.
+
+  **Step 2 (CT ROC and stability).** The causal CT pole $s_0 = -2 + j5$ has ROC $\operatorname{Re}(s) > -2$. Because this includes $\operatorname{Re}(s) = 0$, the CT system is BIBO stable.
+
+  **Step 3 (DT mapping and stability).** Using $z_0 = e^{s_0 T_s}$ with $T_s = 0.2\text{ s}$:
+
+$$
+z_0 = e^{(-2 + j5)(0.2)} = e^{-0.4} e^{j1}
+$$
+
+  Here $|z_0| = e^{-0.4} \approx 0.6703 < 1$ and $\Omega_0 = 1 \in (-\pi, \pi]$. The causal ROC $|z| > 0.6703$ includes $|z| = 1$, confirming BIBO stability.
+</WorkedExample>
+
+<QuickCheck items={[
+  { q: 'Why does the DTFT repeat every 2 pi while the CTFT does not?', a: 'Because discrete-time complex exponentials with frequencies differing by integer multiples of 2 pi produce the exact same sequence at integer indices n.' },
+  { q: 'How many distinct coefficients exist in an N-point DTFS?', a: 'Exactly N distinct coefficients, because the coefficients repeat periodically with period N.' },
+  { q: 'Which boundary replaces the imaginary axis of the s-plane in the z-plane?', a: 'The unit circle |z| = 1, mapped from s = j omega via z = exp(s Ts).' },
+]} />

@@ -1,0 +1,97 @@
+---
+title: "Lumped vs. Distributed, CT vs. DT, and Analog vs. Digital Systems"
+description: "Classifies systems by physical structure (lumped vs. distributed), time domain (CT vs. DT), and amplitude representation (analog vs. digital), with a summary of all seven Unit 1 classification pairs."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Behavioral tests in [Linear vs. Non-Linear and Time-Invariant vs. Time-Varying Systems](../linear-nonlinear-and-time-invariance/) and [Static vs. Dynamic and Causal vs. Non-Causal Systems](../static-dynamic-and-causal-noncausal-systems/) inspect input–output behavior. The remaining three Unit 1 pairs classify a system by physical structure, time domain, and amplitude representation.
+
+## Lumped-parameter vs. distributed-parameter systems
+
+Every physical device occupies space, so whether it is lumped or distributed depends on its largest dimension $l$ relative to the shortest signal wavelength $\lambda$.
+
+When $l \ll \lambda$, signals propagate across the device almost instantaneously compared to one period. Parameters concentrate at discrete points, yielding an ordinary differential equation (ODE) in time alone, such as a series RLC loop:
+
+$$
+L\frac{d^2 q(t)}{dt^2} + R\frac{dq(t)}{dt} + \frac{1}{C}q(t) = x(t)
+$$
+
+When $l$ is comparable to or larger than $\lambda$, voltage and current vary with position $z$ and time $t$. A lossless transmission line with inductance $L'$ and capacitance $C'$ per unit length requires a partial differential equation (PDE):
+
+$$
+\frac{\partial^2 v(z,t)}{\partial z^2} = L' C' \frac{\partial^2 v(z,t)}{\partial t^2}
+$$
+
+- **Lumped-parameter:** $l \ll \lambda$, finitely many energy-storage elements, modeled by an ODE in $t$.
+- **Distributed-parameter:** $l \gtrsim \lambda$, parameters spread continuously in space, modeled by a PDE in $(z,t)$.
+
+:::note[Definition]
+A **lumped-parameter system** uses an ODE in time alone (point elements). A **distributed-parameter system** uses a PDE because parameters vary with position and time.
+:::
+
+## Continuous-time vs. discrete-time systems
+
+This pair examines only the independent variable (time), never the amplitude axis.
+
+- **Continuous-time (CT):** accepts $x(t)$ and outputs $y(t)$ for all real $t$, typically governed by differential equations or continuous operators.
+- **Discrete-time (DT):** accepts $x[n]$ and outputs $y[n]$ only at integers $n$, typically governed by difference equations using adders, multipliers, and unit delays.
+
+Uniform sampling links the two via $x[n] = x(nT_s)$; see [Sampling Continuous-Time Sinusoids and Aliasing](../../unit-4/sampling-sinusoids-and-aliasing/). Standard DT examples are covered in [Examples and Classification of Discrete-Time Systems](../../unit-4/examples-of-discrete-time-systems/).
+
+## Analog vs. digital systems
+
+Time discretization separates CT from DT, while **amplitude quantization** separates analog from digital.
+
+```mermaid
+flowchart LR
+  A["Analog CT $$x(t)$$"] --> B["Sampler $$T_s$$"]
+  B --> C["DT analog $$x[n]$$"]
+  C --> D["Quantizer"]
+  D --> E["Digital $$x_d[n]$$"]
+```
+
+- **Analog:** both time and amplitude take continuous values (op-amp amplifier, mercury thermometer).
+- **Discrete-time analog:** time is discrete ($n$), while sample amplitudes remain unquantized and continuous (switched-capacitor filter, CCD).
+- **Digital:** time is discrete and amplitudes belong to a finite quantized alphabet (microprocessors, DSP chips).
+
+:::caution[Common mistake]
+Do not treat discrete-time and digital as synonyms. Every digital signal is discrete-time, but a discrete-time signal stays analog until a quantizer rounds amplitudes to finitely many levels.
+:::
+
+## Worked classification scenario
+
+Evaluate physical size, time domain, and amplitude precision independently when classifying a real system.
+
+<WorkedExample title="Worked example: classifying four real systems">
+  <p slot="problem">Classify as lumped or distributed, CT or DT, and analog or digital: (a) a 5 cm audio RC filter at 1 kHz, (b) a 10 m coax cable at 300 MHz ($v = 2 \times 10^8$ m/s), (c) a switched-capacitor filter clocked at 100 kHz, and (d) a microcontroller FIR filter with 16-bit ADC samples.</p>
+  **(a) RC filter:** With $v \approx 2 \times 10^8$ m/s, $\lambda = v/f = 200$ km $\gg 0.05$ m. Both axes are continuous: **lumped, CT, analog**.
+  **(b) Coax cable:** $\lambda = (2 \times 10^8)/(3 \times 10^8) \approx 0.67$ m, so $l = 10\text{ m} \approx 15\lambda$. Both axes are continuous: **distributed, CT, analog**.
+  **(c) Switched-capacitor:** Tiny capacitors ($l \ll \lambda$), clocked instants ($n$), unquantized voltage charge: **lumped, DT, analog**.
+  **(d) Microcontroller FIR:** Lumped logic gates, sampled index $n$, $2^{16}$ quantized levels: **lumped, DT, digital**.
+</WorkedExample>
+
+## All seven Unit 1 classification pairs
+
+Unit 1 combines four behavioral pairs with these three structural and domain pairs into one complete classification profile.
+
+| Classification pair | Key distinction | Mathematical test / form | Example |
+|---|---|---|---|
+| Linear vs. non-linear | Homogeneity and additivity | $T\{a_1 x_1 + a_2 x_2\} = a_1 T\{x_1\} + a_2 T\{x_2\}$ | Resistor vs. diode |
+| Time invariance | Constant parameters | $T\{x(t - t_0)\} = y(t - t_0)$ | Fixed RLC vs. $t\,x(t)$ |
+| Static vs. dynamic | Present input only | Algebraic vs. integral/derivative | $3x(t)$ vs. capacitor |
+| Causal vs. non-causal | No future input | No $x(t + t_0)$ for $t_0 > 0$ | Real-time filter vs. $x(t+1)$ |
+| Lumped vs. distributed | Point vs. spatial spread | ODE in $t$ vs. PDE in $(z,t)$ | RLC vs. transmission line |
+| CT vs. DT | Real $t$ vs. integer $n$ | $y(t) = T\{x(t)\}$ vs. $y[n] = T\{x[n]\}$ | Op-amp vs. sampler |
+| Analog vs. digital | Continuous vs. quantized | Real vs. finite-level amplitude | Audio amp vs. DSP chip |
+
+## Self-check
+
+Use these recall questions to verify each boundary before moving to Unit 2.
+
+<QuickCheck items={[
+  { q: 'What decides whether a circuit is lumped or distributed?', a: 'Compare largest physical dimension l with shortest signal wavelength lambda: l much less than lambda gives a lumped ODE model, while l comparable to or larger than lambda requires a distributed PDE model.' },
+  { q: 'How does a discrete-time signal differ from a digital signal?', a: 'A discrete-time signal uses integer index n but keeps continuous amplitudes; a digital signal is both discrete in time and quantized to finitely many levels.' },
+  { q: 'Give one lumped, discrete-time, analog system.', a: 'A switched-capacitor filter uses tiny lumped capacitors clocked at discrete instants while holding unquantized continuous voltages.' },
+]} />

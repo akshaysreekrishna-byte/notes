@@ -1,0 +1,165 @@
+---
+title: "Z-Transform and Region of Convergence"
+description: "Bilateral and unilateral Z-transform definitions, Region of Convergence rules in the z-plane, pole-zero plots, and standard transform pairs with explicit ROCs."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+The Z-transform is the discrete-time counterpart of the [Laplace transform](../../unit-3/laplace-transform-and-roc/). Many important sequences—such as the unit step $u[n]$ and growing exponentials $a^n u[n]$ with $|a| > 1$—are not absolutely summable, so their [DTFT](../dtft-definition-and-properties/) fails to converge. Multiplying $x[n]$ by a radial damping factor $r^{-n}$ inside the complex variable $z = re^{j\Omega}$ forces convergence and turns difference equations into algebra.
+
+:::note[Definition]
+The **bilateral (two-sided) Z-transform** of a discrete-time sequence $x[n]$ maps it to a function of the complex variable $z$ over the **Region of Convergence (ROC)** where the sum converges absolutely:
+
+$$
+X(z) = \mathcal{Z}\{x[n]\} = \sum_{n=-\infty}^{\infty} x[n]\,z^{-n}, \qquad z \in \text{ROC}
+$$
+:::
+
+## Bilateral and unilateral definitions
+
+Two versions of the Z-transform are used in signals and systems. The bilateral form handles general sequences extending from $n = -\infty$ to $+\infty$ and preserves uniqueness through its ROC. The **unilateral (one-sided) Z-transform** restricts the sum to $n \ge 0$ and is used for causal systems with non-zero initial conditions in [Solution of Linear Difference Equations Using Z-Transform](../solving-difference-equations-using-z-transform/).
+
+$$
+X_+(z) = \sum_{n=0}^{\infty} x[n]\,z^{-n}
+$$
+
+When $x[n] = 0$ for all $n < 0$, the bilateral and unilateral transforms coincide. Evaluating the bilateral transform on the unit circle $z = e^{j\Omega}$ (where $r = 1$) reduces it directly to the DTFT $X(e^{j\Omega})$, provided the unit circle lies inside the ROC. The exact conformal mapping $z = e^{sT_s}$ linking the $s$-plane and $z$-plane is covered in [Relation Between Laplace Transform and Z-Transform](../relation-between-laplace-and-z-transform/).
+
+<VariableLegend items={[
+  { symbol: 'z', meaning: 'Complex frequency variable r·exp(jΩ)', unit: '—' },
+  { symbol: 'r', meaning: 'Magnitude |z| acting as convergence factor', unit: '—' },
+  { symbol: String.raw`\Omega`, meaning: 'Normalized angular frequency', unit: 'rad/sample' },
+  { symbol: 'X(z)', meaning: 'Z-transform of discrete-time sequence x[n]', unit: '—' },
+]} />
+
+## Region of Convergence and its rules
+
+The ROC is the set of all complex values $z$ for which $\sum_{n=-\infty}^{\infty} |x[n]\,z^{-n}| < \infty$. Because the convergence condition depends only on $|z| = r$, every ROC is formed from concentric circles centered at the origin of the $z$-plane.
+
+<div style={{ display: 'flex', justifyContent: 'center', margin: '1rem 0' }}>
+  <svg viewBox="0 0 640 205" role="img" aria-label="Three z-plane ROC geometries: right-sided exterior to a circle, left-sided interior to a circle, and two-sided annular ring" style={{ maxWidth: '640px', width: '100%', height: 'auto' }}>
+    <defs>
+      <mask id="zroc-hole-1">
+        <rect x="0" y="0" width="200" height="200" fill="white" />
+        <circle cx="100" cy="95" r="34" fill="black" />
+      </mask>
+      <mask id="zroc-ring">
+        <circle cx="540" cy="95" r="64" fill="white" />
+        <circle cx="540" cy="95" r="28" fill="black" />
+      </mask>
+    </defs>
+
+    {/* Panel 1: Right-sided |z| > |a| */}
+    <g>
+      <rect x="18" y="13" width="164" height="164" rx="4" fill="currentColor" fillOpacity="0.14" mask="url(#zroc-hole-1)" />
+      <circle cx="100" cy="95" r="34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
+      <circle cx="100" cy="95" r="50" fill="none" stroke="currentColor" strokeWidth="1" strokeOpacity="0.55" />
+      <line x1="16" y1="95" x2="184" y2="95" stroke="currentColor" strokeWidth="1" />
+      <line x1="100" y1="11" x2="100" y2="179" stroke="currentColor" strokeWidth="1" />
+      <text x="172" y="90" fontSize="11" fill="currentColor">Re</text>
+      <text x="104" y="22" fontSize="11" fill="currentColor">Im</text>
+      <text x="134" y="95" fontSize="13" fontWeight="bold" textAnchor="middle" dominantBaseline="central" fill="currentColor">×</text>
+      <text x="137" y="109" fontSize="11" fill="currentColor">a</text>
+      <text x="100" y="196" fontSize="12" textAnchor="middle" fill="currentColor">Right-sided: |z| &gt; |a|</text>
+    </g>
+
+    {/* Panel 2: Left-sided |z| < |a| */}
+    <g>
+      <circle cx="320" cy="95" r="46" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
+      <circle cx="320" cy="95" r="58" fill="none" stroke="currentColor" strokeWidth="1" strokeOpacity="0.55" />
+      <line x1="236" y1="95" x2="404" y2="95" stroke="currentColor" strokeWidth="1" />
+      <line x1="320" y1="11" x2="320" y2="179" stroke="currentColor" strokeWidth="1" />
+      <text x="392" y="90" fontSize="11" fill="currentColor">Re</text>
+      <text x="324" y="22" fontSize="11" fill="currentColor">Im</text>
+      <text x="366" y="95" fontSize="13" fontWeight="bold" textAnchor="middle" dominantBaseline="central" fill="currentColor">×</text>
+      <text x="369" y="109" fontSize="11" fill="currentColor">a</text>
+      <text x="320" y="196" fontSize="12" textAnchor="middle" fill="currentColor">Left-sided: |z| &lt; |a|</text>
+    </g>
+
+    {/* Panel 3: Two-sided |a1| < |z| < |a2| */}
+    <g>
+      <rect x="458" y="13" width="164" height="164" fill="currentColor" fillOpacity="0.14" mask="url(#zroc-ring)" />
+      <circle cx="540" cy="95" r="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
+      <circle cx="540" cy="95" r="64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
+      <circle cx="540" cy="95" r="46" fill="none" stroke="currentColor" strokeWidth="1" strokeOpacity="0.55" />
+      <line x1="456" y1="95" x2="624" y2="95" stroke="currentColor" strokeWidth="1" />
+      <line x1="540" y1="11" x2="540" y2="179" stroke="currentColor" strokeWidth="1" />
+      <text x="612" y="90" fontSize="11" fill="currentColor">Re</text>
+      <text x="544" y="22" fontSize="11" fill="currentColor">Im</text>
+      <text x="568" y="95" fontSize="13" fontWeight="bold" textAnchor="middle" dominantBaseline="central" fill="currentColor">×</text>
+      <text x="604" y="95" fontSize="13" fontWeight="bold" textAnchor="middle" dominantBaseline="central" fill="currentColor">×</text>
+      <text x="572" y="109" fontSize="11" fill="currentColor">a₁</text>
+      <text x="607" y="109" fontSize="11" fill="currentColor">a₂</text>
+      <text x="540" y="196" fontSize="12" textAnchor="middle" fill="currentColor">Two-sided: |a₁| &lt; |z| &lt; |a₂|</text>
+    </g>
+  </svg>
+</div>
+
+The solid thin ring denotes the unit circle $|z| = 1$, while dashed circles mark pole radii excluded from the shaded ROC. Every rational Z-transform satisfies these rules:
+
+- **No poles inside ROC:** By definition $X(z)$ blows up at a pole, so the ROC never contains any pole and is bounded by circles passing through poles.
+- **Finite-duration sequences:** If $x[n]$ is non-zero only for $n_1 \le n \le n_2$, the ROC is the entire $z$-plane, except possibly $z = 0$ (when any non-zero sample has $n > 0$) and $z = \infty$ (when any non-zero sample has $n < 0$).
+- **Right-sided (causal) sequences:** If $x[n] = 0$ for $n < n_1$, the ROC extends **outward** from the outermost finite pole: $|z| > R_{\max}$ (including $\infty$ if $n_1 \ge 0$).
+- **Left-sided (anti-causal) sequences:** If $x[n] = 0$ for $n > n_2$, the ROC extends **inward** from the innermost non-zero pole: $|z| < R_{\min}$ (including $0$ if $n_2 \le 0$).
+- **Two-sided sequences:** The ROC is a concentric **annulus** $R_1 < |z| < R_2$ formed by intersecting the right-sided and left-sided ROCs; if $R_1 \ge R_2$, the Z-transform does not exist.
+- **Stability and the unit circle:** An LTI system with transfer function $H(z)$ is BIBO stable if and only if its ROC includes the unit circle $|z| = 1$. Combining causality and stability requires all poles to lie strictly inside the unit circle ($|p_k| < 1$).
+
+## Poles, zeros, and pole-zero plots
+
+For linear constant-coefficient systems, $X(z)$ is a rational function written either in positive powers of $z$ or negative powers of $z^{-1}$:
+
+$$
+X(z) = K\,\frac{(z - z_1)(z - z_2)\cdots(z - z_M)}{(z - p_1)(z - p_2)\cdots(z - p_N)}
+$$
+
+The **zeros** $z_k$ make $X(z) = 0$ and are marked `○` on the $z$-plane; the **poles** $p_k$ make $X(z) \to \infty$ and are marked `×`. Always express $X(z)$ in positive powers of $z$ before reading poles and zeros so trivial factors at $z = 0$ are not missed. Including multiplicity at $z = 0$ and $z = \infty$, every rational $X(z)$ has an equal total number of poles and zeros.
+
+## Standard Z-transform pairs
+
+Operational rules such as time shifting, $z$-domain scaling, differentiation, and convolution are covered in [Properties of the Z-Transform](../properties-of-z-transform/). Memorize the following pairs together with their explicit ROCs:
+
+| Sequence $x[n]$ | Z-transform $X(z)$ | ROC |
+|---|---|---|
+| $\delta[n]$ | $1$ | All $z$ |
+| $u[n]$ | $\dfrac{z}{z-1} = \dfrac{1}{1-z^{-1}}$ | $\|z\| > 1$ |
+| $a^n u[n]$ | $\dfrac{z}{z-a} = \dfrac{1}{1-az^{-1}}$ | $\|z\| > \|a\|$ |
+| $-a^n u[-n-1]$ | $\dfrac{z}{z-a} = \dfrac{1}{1-az^{-1}}$ | $\|z\| < \|a\|$ |
+| $na^n u[n]$ | $\dfrac{az}{(z-a)^2} = \dfrac{az^{-1}}{(1-az^{-1})^2}$ | $\|z\| > \|a\|$ |
+| $\cos(\Omega_0 n)u[n]$ | $\dfrac{z(z - \cos\Omega_0)}{z^2 - 2z\cos\Omega_0 + 1}$ | $\|z\| > 1$ |
+| $\sin(\Omega_0 n)u[n]$ | $\dfrac{z\sin\Omega_0}{z^2 - 2z\cos\Omega_0 + 1}$ | $\|z\| > 1$ |
+
+For $na^n u[n]$, apply the geometric series identity $\sum_{n=0}^{\infty} n r^n = \frac{r}{(1-r)^2}$ ($|r| < 1$) with $r = az^{-1}$ to obtain $|z| > |a|$. For $\cos(\Omega_0 n)u[n]$ and $\sin(\Omega_0 n)u[n]$, expand using Euler's identity into $\frac{1}{2}(e^{j\Omega_0 n} \pm e^{-j\Omega_0 n})u[n]$ (dividing by $j$ for sine), sum the two $a^n u[n]$ terms, and combine over the common denominator.
+
+<WorkedExample title="Worked example: same X(z), different ROCs">
+  <p slot="problem">Compute the bilateral Z-transform and ROC of (a) $x_1[n] = (0.5)^n u[n]$ and (b) $x_2[n] = -(0.5)^n u[-n-1]$. Compare their pole-zero plots.</p>
+
+  **Step 1 (right-sided sequence).** Apply the bilateral sum and the geometric series formula:
+
+  $$
+  X_1(z) = \sum_{n=0}^{\infty} (0.5)^n z^{-n} = \sum_{n=0}^{\infty} (0.5\,z^{-1})^n = \frac{1}{1 - 0.5\,z^{-1}} = \frac{z}{z - 0.5}
+  $$
+
+  Convergence requires $|0.5\,z^{-1}| < 1$, giving $\text{ROC}_1: |z| > 0.5$. Because the unit circle $|z| = 1$ lies inside $|z| > 0.5$, the DTFT exists.
+
+  **Step 2 (left-sided sequence).** Substitute $m = -n$ so the sum runs over positive $m$:
+
+  $$
+  X_2(z) = -\sum_{n=-\infty}^{-1} (0.5)^n z^{-n} = -\sum_{m=1}^{\infty} (2z)^m = -\frac{2z}{1 - 2z} = \frac{z}{z - 0.5}
+  $$
+
+  Convergence requires $|2z| < 1$, giving $\text{ROC}_2: |z| < 0.5$. Here $|z| = 1$ lies outside the ROC, so the DTFT does not exist.
+
+  **Answer:** Both sequences share the identical algebraic expression $X(z) = \dfrac{z}{z - 0.5}$ (zero at $z = 0$, pole at $z = 0.5$), yet represent completely different signals distinguished solely by their ROCs.
+</WorkedExample>
+
+:::caution[Common mistake]
+Writing $X(z) = \frac{z}{z - a}$ without stating the ROC. Without the ROC, $a^n u[n]$ and $-a^n u[-n-1]$ are indistinguishable, and examiners deduct marks. A second frequent error is ignoring the factor $z$ in the numerator when reading zeros—$\frac{1}{1-az^{-1}}$ has a zero at $z = 0$, not zero zeros.
+:::
+
+<QuickCheck items={[
+  { q: 'What is the ROC of a causal sequence that has poles at z = 0.4 and z = -1.2?', a: 'Outside the outermost pole: |z| > 1.2. It is causal but not BIBO stable because the unit circle |z| = 1 is excluded.' },
+  { q: 'When does a bilateral Z-transform reduce to the DTFT?', a: 'When evaluated on the unit circle z = exp(jΩ), which is valid only if the unit circle |z| = 1 lies inside the ROC.' },
+  { q: 'Why does the finite sequence x[n] = {1, 2, 3} starting at n = 0 exclude only z = 0 from its ROC?', a: 'Its transform is 1 + 2z⁻¹ + 3z⁻², which is finite for every complex z except z = 0.' },
+]} />

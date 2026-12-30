@@ -1,0 +1,138 @@
+---
+title: "Signals as Vectors and Signal Comparison (Correlation)"
+description: "How signals mirror vectors, how minimizing error energy yields the optimal projection constant, and how correlation measures signal similarity."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Engineers often compare two waveforms or approximate a complicated signal with a simpler one. Treating signals as vectors in an inner-product space turns that calculus problem into elementary geometry: projecting one vector onto another minimizes the length of the residual error vector.
+
+:::note[Definition]
+For real energy signals $g(t)$ and $x(t)$ over $[t_1, t_2]$, the **inner product** is $\langle g, x \rangle = \int_{t_1}^{t_2} g(t)x(t)\,dt$ and the **energy** of $x(t)$ is $E_x = \int_{t_1}^{t_2} x^2(t)\,dt$. For complex signals, replace $x(t)$ with its conjugate $x^*(t)$ and $x^2(t)$ with $|x(t)|^2$.
+:::
+
+## Vector analogy and optimal approximation
+
+In ordinary space, approximating a vector $\mathbf{g}$ by a scaled copy $c\mathbf{x}$ leaves an error vector $\mathbf{e} = \mathbf{g} - c\mathbf{x}$. The error length $|\mathbf{e}|$ is smallest when $\mathbf{e}$ stands perpendicular to $\mathbf{x}$, so $\mathbf{e} \cdot \mathbf{x} = 0$, which fixes the projection constant at $c = (\mathbf{g} \cdot \mathbf{x}) / |\mathbf{x}|^2$.
+
+<svg viewBox="0 0 380 185" width="380" role="img" aria-label="Vector projection of g onto x with perpendicular error vector e" style={{ display: 'block', margin: '1rem auto', maxWidth: '100%', color: 'currentColor' }}>
+  <defs>
+    <marker id="vec-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+    </marker>
+  </defs>
+  <line x1="40" y1="150" x2="345" y2="150" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#vec-arrow)" />
+  <line x1="40" y1="150" x2="245" y2="150" stroke="currentColor" strokeWidth="2.8" markerEnd="url(#vec-arrow)" />
+  <line x1="40" y1="150" x2="245" y2="38" stroke="currentColor" strokeWidth="2.2" markerEnd="url(#vec-arrow)" />
+  <line x1="245" y1="150" x2="245" y2="38" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5,4" markerEnd="url(#vec-arrow)" />
+  <polyline points="231,150 231,136 245,136" fill="none" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 88 150 A 48 48 0 0 0 82 127" fill="none" stroke="currentColor" strokeWidth="1.3" />
+  <text x="95" y="138" fill="currentColor" fontSize="14" fontStyle="italic">θ</text>
+  <text x="128" y="82" fill="currentColor" fontSize="15" fontWeight="bold">g</text>
+  <text x="135" y="172" fill="currentColor" fontSize="14" fontWeight="bold">cx</text>
+  <text x="334" y="172" fill="currentColor" fontSize="14">x</text>
+  <text x="256" y="96" fill="currentColor" fontSize="14" fontWeight="bold">e = g − cx</text>
+  <text x="22" y="155" fill="currentColor" fontSize="13">O</text>
+</svg>
+
+For real signals $g(t)$ and $x(t)$ over $[t_1, t_2]$, the approximation error is $e(t) = g(t) - c x(t)$. Choosing $c$ to minimize the error energy $E_e$ produces the exact counterpart of vector projection:
+
+$$
+\begin{aligned}
+E_e &= \int_{t_1}^{t_2} [g(t) - c x(t)]^2\,dt && \text{(definition of error energy)} \\
+\frac{dE_e}{dc} &= \int_{t_1}^{t_2} -2x(t)[g(t) - c x(t)]\,dt = 0 && \text{(set first derivative to zero)} \\
+\int_{t_1}^{t_2} g(t)x(t)\,dt &= c \int_{t_1}^{t_2} x^2(t)\,dt && \text{(separate the two integrals)} \\
+c &= \frac{\int_{t_1}^{t_2} g(t)x(t)\,dt}{\int_{t_1}^{t_2} x^2(t)\,dt} = \frac{1}{E_x}\int_{t_1}^{t_2} g(t)x(t)\,dt && \text{(solve for optimal } c\text{)}
+\end{aligned}
+$$
+
+Because $\frac{d^2 E_e}{dc^2} = 2\int_{t_1}^{t_2} x^2(t)\,dt = 2E_x > 0$ for any nonzero-energy signal, this value gives a strict minimum. Extending this single-term projection to a full family of basis waveforms leads directly to [Signal Representation by Orthogonal Signal Set](../orthogonal-signal-representation/).
+
+## Energy, inner product, and orthogonality
+
+Every geometric operation on vectors maps cleanly onto continuous-time energy signals over $[t_1, t_2]$.
+
+| Concept | Vector space ($\mathbf{g}, \mathbf{x}$) | Signal space ($g(t), x(t)$) |
+| --- | --- | --- |
+| Inner product | $\mathbf{g} \cdot \mathbf{x}$ | $\int_{t_1}^{t_2} g(t)x^*(t)\,dt$ |
+| Squared norm | $\lvert\mathbf{x}\rvert^2 = \mathbf{x} \cdot \mathbf{x}$ | $E_x = \int_{t_1}^{t_2} \lvert x(t)\rvert^2\,dt$ |
+| Projection constant | $c = (\mathbf{g} \cdot \mathbf{x})/\lvert\mathbf{x}\rvert^2$ | $c = \langle g, x \rangle / E_x$ |
+| Orthogonality | $\mathbf{g} \cdot \mathbf{x} = 0$ | $\int_{t_1}^{t_2} g(t)x^*(t)\,dt = 0$ |
+| Residual energy | $\lvert\mathbf{e}\rvert^2 = \lvert\mathbf{g}\rvert^2 - \lvert c\rvert^2\lvert\mathbf{x}\rvert^2$ | $E_e = E_g - \lvert c\rvert^2 E_x$ |
+
+Two signals are **orthogonal** over $[t_1, t_2]$ when their inner product vanishes, giving $c = 0$. Geometrically, neither signal contains any component of the other, so approximating one with the other leaves the error energy equal to the full energy $E_g$ — for instance, $\sin t$ and $\cos t$ are orthogonal over $[0, 2\pi]$.
+
+<VariableLegend items={[
+  { symbol: String.raw`\langle g, x \rangle`, meaning: 'Inner product measuring overlap between g(t) and x(t)', unit: 'V²·s' },
+  { symbol: 'E_x', meaning: 'Total energy of signal x(t) over the observation interval', unit: 'V²·s' },
+  { symbol: 'c', meaning: 'Optimal projection constant minimizing error energy E_e', unit: 'dimensionless' },
+  { symbol: 'c_n', meaning: 'Normalized correlation coefficient bounded in [-1, 1]', unit: 'dimensionless' },
+]} />
+
+## Signal comparison and correlation
+
+The projection constant $c$ depends on amplitude scaling, so it cannot compare waveform shapes directly. Dividing the inner product by the geometric mean of both signal energies yields the **correlation coefficient** $c_n$, which plays the role of $\cos\theta$ between two vectors:
+
+$$
+c_n = \frac{\int_{-\infty}^{\infty} g(t)x(t)\,dt}{\sqrt{E_g E_x}}
+$$
+
+By the Cauchy–Schwarz inequality, $\left|\int_{-\infty}^{\infty} g(t)x(t)\,dt\right| \le \sqrt{E_g E_x}$, so $-1 \le c_n \le 1$ always holds:
+
+- **$c_n = +1$:** $g(t) = k x(t)$ for some $k > 0$, meaning identical shape and polarity.
+- **$c_n = -1$:** $g(t) = k x(t)$ for some $k < 0$, meaning identical shape with inverted polarity.
+- **$c_n = 0$:** The signals are orthogonal and share no linear component.
+- **$0 < |c_n| < 1$:** Partial similarity; values closer to $1$ indicate stronger shape alignment.
+
+When one signal may be time-shifted relative to the other, **cross-correlation** slides $x(t)$ by lag $\tau$ to measure similarity as a function of delay: $\psi_{gx}(\tau) = \int_{-\infty}^{\infty} g(t)x(t - \tau)\,dt$. Setting $g(t) = x(t)$ gives the **autocorrelation** function $\psi_x(\tau) = \int_{-\infty}^{\infty} x(t)x(t - \tau)\,dt$, which is even for real signals and reaches its global maximum $\psi_x(0) = E_x$ at zero shift.
+
+<WorkedExample title="Worked example: approximating a square wave with a sine wave">
+  <p slot="problem">Over $[0, 2\pi]$, approximate the square wave $g(t) = +1$ for $0 < t < \pi$ and $g(t) = -1$ for $\pi < t < 2\pi$ by $c\sin t$. Find $c$, the minimum error energy $E_e$, and the correlation coefficient $c_n$.</p>
+
+  **Step 1.** Compute the signal energies over $[0, 2\pi]$:
+
+  $$
+  E_g = \int_0^{2\pi} (1)^2\,dt = 2\pi, \qquad E_x = \int_0^{2\pi} \sin^2 t\,dt = \pi
+  $$
+
+  **Step 2.** Compute the inner product $\langle g, x \rangle$:
+
+  $$
+  \begin{aligned}
+  \langle g, x \rangle &= \int_0^{\pi} \sin t\,dt + \int_{\pi}^{2\pi} (-\sin t)\,dt && \text{(split by sign of } g(t)\text{)} \\
+  &= [-\cos t]_0^{\pi} + [\cos t]_{\pi}^{2\pi} = 2 + 2 = 4 && \text{(evaluate each half-period)}
+  \end{aligned}
+  $$
+
+  **Step 3.** Find the optimal projection constant $c$:
+
+  $$
+  c = \frac{4}{\pi} \approx 1.273
+  $$
+
+  **Step 4.** Compute the minimum error energy $E_e = E_g - c^2 E_x$:
+
+  $$
+  E_e = 2\pi - \left(\frac{4}{\pi}\right)^2 \pi = 2\pi - \frac{16}{\pi} \approx 1.190
+  $$
+
+  **Step 5.** Find the correlation coefficient $c_n$:
+
+  $$
+  c_n = \frac{4}{\sqrt{2\pi \cdot \pi}} = \frac{2\sqrt{2}}{\pi} \approx 0.900
+  $$
+
+  **Answer:** $c \approx 1.273$, $E_e \approx 1.190$, and $c_n \approx 0.900$, confirming strong positive similarity between the square wave and its fundamental sine component.
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not confuse $c$ with $c_n$. The projection constant $c = \langle g, x \rangle / E_x$ scales with the amplitude ratio and can exceed $1$ (here $c \approx 1.273$), whereas only the normalized correlation coefficient $c_n = \langle g, x \rangle / \sqrt{E_g E_x}$ is strictly bounded by $[-1, 1]$.
+:::
+
+<QuickCheck items={[
+  { q: 'What geometric condition guarantees that e(t) = g(t) - c x(t) has minimum error energy?', a: 'The error signal e(t) must be orthogonal to x(t), meaning their inner product over the interval is zero.' },
+  { q: 'Why does the optimal projection constant c fail as a shape-similarity metric?', a: 'Scaling g(t) or x(t) changes c proportionally even when the waveform shape is unchanged; normalizing by the square root of the product of energies removes this amplitude dependence.' },
+  { q: 'Where does the autocorrelation function of a real energy signal reach its maximum value?', a: 'At zero shift (tau = 0), where the autocorrelation equals the total signal energy Ex.' },
+]} />

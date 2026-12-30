@@ -1,0 +1,119 @@
+---
+title: "Solution of Differential Equations Using Laplace Transform"
+description: "How to invert Laplace transforms with partial fractions and solve linear constant-coefficient differential equations with initial conditions."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+
+Solving a linear constant-coefficient differential equation (LCCDE) directly in the time domain requires finding homogeneous and particular solutions and then fitting arbitrary constants to initial conditions. Using the unilateral [Laplace transform](../laplace-transform-and-roc/) and its [differentiation properties](../properties-of-laplace-transform/) converts differentiation into multiplication by $s$, embedding the initial conditions automatically in a single algebraic step.
+
+```mermaid
+flowchart LR
+  A["ODE + ICs at 0-"] --> B["Unilateral LT"]
+  B --> C["Solve for Y(s)"]
+  C --> D["Split Y_zi + Y_zs"]
+  D --> E(["Proper?"])
+  E -- "No" --> F["Long division"]
+  F --> G["Partial fractions"]
+  E -- "Yes" --> G
+  G --> H["Inverse LT for y(t)"]
+```
+
+## Partial fraction expansion
+
+To invert a rational Laplace transform $Y(s) = N(s)/D(s)$, first verify that it is strictly proper ($\deg N < \deg D$). If $\deg N \ge \deg D$, perform polynomial long division so that $Y(s)$ splits into a polynomial (whose inverse gives $\delta(t)$ and its derivatives) plus a strictly proper fraction. Under the unilateral Laplace transform, every causal term carries $u(t)$ and its Region of Convergence (ROC) lies to the right of the rightmost pole, $\operatorname{Re}(s) > \sigma_{\max}$.
+
+Factor $D(s)$ into linear terms (assuming a monic denominator) and match each pole type using the table below.
+
+| Pole type | Fraction term | Residue / coefficient | Causal inverse LT |
+|---|---|---|---|
+| Distinct real $p_i$ | $\dfrac{k_i}{s - p_i}$ | $k_i = (s - p_i)Y(s)\Big\rvert_{s=p_i}$ | $k_i e^{p_i t}u(t)$ |
+| Repeated real (order $r$) | $\displaystyle\sum_{m=1}^{r}\dfrac{c_m}{(s - p)^m}$ | $c_{r-k} = \dfrac{1}{k!}\dfrac{d^k}{ds^k}\!\left[(s-p)^r Y(s)\right]\Big\rvert_{s=p}$ | $\displaystyle\sum_{m=1}^{r}\dfrac{c_m}{(m-1)!}t^{m-1}e^{pt}u(t)$ |
+| Complex conjugate $-\alpha \pm j\omega_d$ | $\dfrac{K_1}{s+\alpha-j\omega_d} + \dfrac{K_1^*}{s+\alpha+j\omega_d}$ | $K_1 = (s+\alpha-j\omega_d)Y(s)\Big\rvert_{s=-\alpha+j\omega_d}$ | $2\lvert K_1\rvert e^{-\alpha t}\cos(\omega_d t + \theta)u(t)$ |
+
+In the repeated-pole row, $k$ runs from $0$ to $r - 1$, giving $c_r$ directly and lower-order coefficients by differentiation. In the complex-conjugate row, write the complex residue in polar form as $K_1 = |K_1|e^{j\theta}$; combining the conjugate pair guarantees a real damped sinusoid.
+
+## Step-by-step ODE solution
+
+Consider an $N$th-order LCCDE describing a continuous-time LTI system with input $x(t)$ and output $y(t)$:
+
+$$
+\sum_{k=0}^{N} a_k \frac{d^k y(t)}{dt^k} = \sum_{m=0}^{M} b_m \frac{d^m x(t)}{dt^m}
+$$
+
+To solve this equation for $t \ge 0$ with initial conditions specified at $t = 0^-$, follow five steps.
+
+1. **Apply the unilateral Laplace transform to both sides.** Replace derivatives using $\mathcal{L}\{\dot{y}(t)\} = sY(s) - y(0^-)$ and $\mathcal{L}\{\ddot{y}(t)\} = s^2Y(s) - sy(0^-) - \dot{y}(0^-)$, with corresponding terms for higher orders.
+2. **Collect all $Y(s)$ terms on the left.** Move every initial-condition term to the right side alongside the transformed input term $P(s)X(s)$.
+3. **Solve algebraically for $Y(s)$.** Divide both sides by the characteristic polynomial $Q(s) = \sum_{k=0}^{N} a_k s^k$ and record the ROC as $\operatorname{Re}(s) > \sigma_{\max}$.
+4. **Expand in partial fractions.** Separate $Y(s)$ into its zero-input and zero-state parts (or invert them together) using the table above, performing long division first if improper.
+5. **Take the inverse Laplace transform.** Map each partial fraction to its causal time-domain term and include $u(t)$ to indicate validity for $t \ge 0$.
+
+## Zero-input, zero-state, and transfer function
+
+Grouping terms after dividing by the characteristic polynomial $Q(s)$ separates the total transformed response cleanly into two physically distinct contributions:
+
+$$
+Y(s) = \underbrace{\frac{I(s)}{Q(s)}}_{Y_{\text{zi}}(s)} + \underbrace{\frac{P(s)}{Q(s)}X(s)}_{Y_{\text{zs}}(s)}
+$$
+
+Here $I(s)$ collects all initial-condition terms, while $P(s) = \sum_{m=0}^{M} b_m s^m$.
+
+- **Zero-input response (ZIR):** $y_{\text{zi}}(t) = \mathcal{L}^{-1}\{Y_{\text{zi}}(s)\}$ is the response caused solely by initial energy stored in the system when $x(t) = 0$.
+- **Zero-state response (ZSR):** $y_{\text{zs}}(t) = \mathcal{L}^{-1}\{Y_{\text{zs}}(s)\}$ is the response caused solely by the external input $x(t)$ when all initial conditions at $0^-$ are zero.
+
+:::note[Definition]
+The **transfer function** $H(s)$ of a linear time-invariant system is the ratio of the Laplace transform of the output to the Laplace transform of the input under zero initial conditions:
+$$
+H(s) = \left.\frac{Y(s)}{X(s)}\right|_{\text{zero ICs}} = \frac{Y_{\text{zs}}(s)}{X(s)} = \frac{P(s)}{Q(s)}
+$$
+For a causal system, its ROC lies to the right of the rightmost pole of $H(s)$.
+:::
+
+The discrete-time counterpart of this method uses the unilateral Z-transform; see [solution of linear difference equations using Z-transform](../../unit-5/solving-difference-equations-using-z-transform/).
+
+<WorkedExample title="Worked example: series RLC circuit with non-zero initial conditions">
+  <p slot="problem">A series RLC circuit has $R = 3\ \Omega$, $L = 1\text{ H}$, and $C = 0.5\text{ F}$. With input voltage $x(t) = 5u(t)\text{ V}$, initial capacitor voltage $v_C(0^-) = 1\text{ V}$, and initial inductor current $i_L(0^-) = 1\text{ A}$, find the capacitor voltage $y(t) = v_C(t)$ for $t \ge 0$, separating ZIR and ZSR, and state the transfer function $H(s)$.</p>
+
+  **Step 1. Write the ODE and initial conditions.** From KVL with $i(t) = C\dot{y}(t)$, we obtain $LC\ddot{y} + RC\dot{y} + y = x(t)$. Substituting $R, L, C$ and multiplying by $2$ gives:
+  $$
+  \ddot{y}(t) + 3\dot{y}(t) + 2y(t) = 10u(t)
+  $$
+  The initial conditions are $y(0^-) = 1\text{ V}$ and $\dot{y}(0^-) = i_L(0^-)/C = 1/0.5 = 2\text{ V/s}$.
+
+  **Step 2. Take the unilateral Laplace transform** (ROC $\operatorname{Re}(s) > 0$):
+  $$
+  [s^2Y(s) - s(1) - 2] + 3[sY(s) - 1] + 2Y(s) = \frac{10}{s}
+  $$
+  $$
+  (s^2 + 3s + 2)Y(s) = (s + 5) + \frac{10}{s}
+  $$
+
+  **Step 3. Separate ZIR, ZSR, and transfer function.** Factoring $s^2 + 3s + 2 = (s+1)(s+2)$:
+  $$
+  Y(s) = \underbrace{\frac{s + 5}{(s+1)(s+2)}}_{Y_{\text{zi}}(s)} + \underbrace{\frac{10}{s(s+1)(s+2)}}_{Y_{\text{zs}}(s)}, \quad \operatorname{Re}(s) > 0
+  $$
+  Since $X(s) = 5/s$, the transfer function is $H(s) = \dfrac{Y_{\text{zs}}(s)}{X(s)} = \dfrac{2}{(s+1)(s+2)}$ with ROC $\operatorname{Re}(s) > -1$.
+
+  **Step 4. Expand $Y_{\text{zi}}(s)$ and $Y_{\text{zs}}(s)$ in partial fractions.**
+  $$
+  Y_{\text{zi}}(s) = \frac{4}{s+1} - \frac{3}{s+2} \quad \implies \quad y_{\text{zi}}(t) = \left(4e^{-t} - 3e^{-2t}\right)u(t)\text{ V}
+  $$
+  For $Y_{\text{zs}}(s) = \dfrac{B_0}{s} + \dfrac{B_1}{s+1} + \dfrac{B_2}{s+2}$, cover-up yields $B_0 = \frac{10}{2} = 5$, $B_1 = \frac{10}{-1} = -10$, and $B_2 = \frac{10}{2} = 5$:
+  $$
+  Y_{\text{zs}}(s) = \frac{5}{s} - \frac{10}{s+1} + \frac{5}{s+2} \quad \implies \quad y_{\text{zs}}(t) = \left(5 - 10e^{-t} + 5e^{-2t}\right)u(t)\text{ V}
+  $$
+
+  **Answer:** $y(t) = y_{\text{zi}}(t) + y_{\text{zs}}(t) = \left(5 - 6e^{-t} + 2e^{-2t}\right)u(t)\text{ V}$. Check: $y(0^+) = 1\text{ V}$, $\dot{y}(0^+) = 2\text{ V/s}$, and $y(\infty) = 5\text{ V}$.
+</WorkedExample>
+
+:::caution[Common mistake]
+Do not confuse $0^-$ with $0^+$ initial conditions. If the input contains a step or impulse at $t = 0$, the unilateral Laplace transform requires pre-switching values at $0^-$ so that impulses at $t = 0$ are properly integrated. Also remember to multiply every causal term by $u(t)$ and state the ROC.
+:::
+
+<QuickCheck items={[
+  { q: 'What must you do before partial fraction expansion if deg N(s) >= deg D(s)?', a: 'Perform polynomial long division first to separate the polynomial part (which inverts to impulses and their derivatives) from a strictly proper rational fraction.' },
+  { q: 'How do you find the transfer function H(s) from a total response equation?', a: 'Set all initial conditions at t = 0- to zero so that only the zero-state response remains, then divide Y_zs(s) by X(s) and specify the ROC.' },
+  { q: 'For a repeated real pole of order r at s = p, which coefficient is found without differentiating?', a: 'The highest-power coefficient c_r multiplying 1/(s - p)^r, found by setting s = p in (s - p)^r Y(s).' },
+]} />

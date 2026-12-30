@@ -1,0 +1,127 @@
+---
+title: "Trigonometric Fourier Series"
+description: "Periodic signals, Dirichlet conditions, coefficient derivations, compact amplitude-phase spectra, symmetry shortcuts, and a worked square-wave expansion."
+---
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+A periodic signal repeats identically after a fixed time, so its entire waveform can be reconstructed from sinusoids at integer multiples of one base frequency. Extending the idea from [Signal Representation by Orthogonal Signal Set](../orthogonal-signal-representation/), the trigonometric Fourier series expresses a periodic signal as a constant average plus weighted cosines and sines. For the complex exponential form, see [Exponential Fourier Series](../exponential-fourier-series/); for passing periodic inputs through linear systems, see [LTI System Response to Periodic Inputs](../lti-response-to-periodic-inputs/).
+
+<VariableLegend items={[
+  { symbol: 'T_0', meaning: 'Fundamental period (smallest positive repeat interval)', unit: 's' },
+  { symbol: String.raw`\omega_0`, meaning: 'Fundamental angular frequency, 2π / T₀', unit: 'rad/s' },
+  { symbol: 'a_0, a_n, b_n', meaning: 'DC, cosine, and sine Fourier coefficients', unit: 'same as x(t)' },
+  { symbol: 'C_n, \\theta_n', meaning: 'Compact magnitude and phase of the nth harmonic', unit: 'same as x(t), rad' },
+]} />
+
+## Periodic signals and Dirichlet conditions
+
+A continuous-time signal $x(t)$ is periodic when a positive constant $T$ satisfies $x(t + T) = x(t)$ for all $t$. The smallest such constant is the **fundamental period** $T_0$, which defines the **fundamental frequency** $\omega_0 = 2\pi / T_0$ (rad/s) or $f_0 = 1/T_0$ (Hz). Each multiple $n\omega_0$ is the $n$th harmonic.
+
+:::note[Definition]
+A periodic signal $x(t)$ has a convergent Fourier series if it satisfies the **Dirichlet conditions** over any single period $T_0$:
+1. **Absolute integrability:** $\int_{T_0} |x(t)|\,dt < \infty$.
+2. **Finite extrema:** $x(t)$ has only a finite number of maxima and minima within one period.
+3. **Finite discontinuities:** $x(t)$ has only a finite number of finite jump discontinuities within one period.
+:::
+
+These conditions are sufficient, not necessary. At every continuity point the series converges to $x(t)$; at a jump discontinuity it converges to the midpoint $\frac{1}{2}[x(t^+) + x(t^-)]$.
+
+## Trigonometric expansion and coefficient derivation
+
+In B. P. Lathi notation, the trigonometric Fourier series over any period $T_0$ is:
+
+$$
+x(t) = a_0 + \sum_{n=1}^{\infty} \left(a_n \cos n\omega_0 t + b_n \sin n\omega_0 t\right)
+$$
+
+The set $\{1, \cos n\omega_0 t, \sin n\omega_0 t\}$ is mutually orthogonal over any interval of length $T_0$ because, for positive integers $m$ and $n$:
+
+$$
+\int_{T_0} \cos n\omega_0 t\,dt = \int_{T_0} \sin n\omega_0 t\,dt = \int_{T_0} \cos m\omega_0 t \sin n\omega_0 t\,dt = 0
+$$
+
+$$
+\int_{T_0} \cos m\omega_0 t \cos n\omega_0 t\,dt = \int_{T_0} \sin m\omega_0 t \sin n\omega_0 t\,dt = \begin{cases} 0, & m \neq n \\ T_0/2, & m = n \end{cases}
+$$
+
+Using this orthogonality isolates each coefficient directly:
+
+1. **DC term $a_0$:** Integrate $x(t)$ over $T_0$. Every cosine and sine term integrates to zero, leaving $\int_{T_0} x(t)\,dt = a_0 T_0$, so $a_0 = \frac{1}{T_0}\int_{T_0} x(t)\,dt$.
+2. **Cosine term $a_n$:** Multiply $x(t)$ by $\cos m\omega_0 t$ and integrate over $T_0$. Only $n = m$ survives, giving $\int_{T_0} x(t)\cos m\omega_0 t\,dt = a_m(T_0/2)$, so $a_n = \frac{2}{T_0}\int_{T_0} x(t)\cos n\omega_0 t\,dt$.
+3. **Sine term $b_n$:** Multiply $x(t)$ by $\sin m\omega_0 t$ and integrate over $T_0$. Only $n = m$ survives, giving $b_n = \frac{2}{T_0}\int_{T_0} x(t)\sin n\omega_0 t\,dt$.
+
+:::caution[Common mistake]
+Some textbooks write the DC term as $a_0/2$, which uses $2/T_0$ in the $a_0$ integral. Lathi uses plain $a_0$ with $1/T_0$—mixing the two halves or doubles the DC offset.
+:::
+
+## Compact form and spectra
+
+Combining each same-frequency cosine and sine pair yields a single phase-shifted cosine, which displays harmonic strength and delay directly:
+
+$$
+x(t) = C_0 + \sum_{n=1}^{\infty} C_n \cos(n\omega_0 t + \theta_n)
+$$
+
+Expanding $C_n \cos(n\omega_0 t + \theta_n) = C_n\cos\theta_n\cos n\omega_0 t - C_n\sin\theta_n\sin n\omega_0 t$ and matching terms gives $a_n = C_n\cos\theta_n$ and $b_n = -C_n\sin\theta_n$. Therefore:
+
+$$
+C_0 = a_0, \qquad C_n = \sqrt{a_n^2 + b_n^2}, \qquad \theta_n = \tan^{-1}\!\left(\frac{-b_n}{a_n}\right)
+$$
+
+Always place $\theta_n$ in the quadrant determined by the signs of $(a_n, -b_n)$. Plotting $C_n$ versus $n\omega_0$ gives the single-sided **amplitude spectrum**; plotting $\theta_n$ versus $n\omega_0$ gives the single-sided **phase spectrum**. Both are line spectra containing energy only at integer multiples of $\omega_0$.
+
+## Symmetry simplifications
+
+Checking symmetry before integrating often eliminates half or more of the coefficients, building on [Even and Odd Signals](../../unit-1/even-and-odd-signals/). For half-wave symmetry, splitting $[-T_0/2, T_0/2]$ at $0$ and substituting $t = \tau - T_0/2$ in the lower half multiplies the integral by $1 - (-1)^n$, which vanishes for even $n$ and equals $2$ for odd $n$.
+
+| Symmetry type | Test condition | Vanishing terms | Half-period formulas |
+|---|---|---|---|
+| **Even** | $x(-t) = x(t)$ | $b_n = 0$ | $a_0 = \frac{2}{T_0}\int_0^{T_0/2} x(t)\,dt$; $a_n = \frac{4}{T_0}\int_0^{T_0/2} x(t)\cos n\omega_0 t\,dt$ |
+| **Odd** | $x(-t) = -x(t)$ | $a_0 = 0,\; a_n = 0$ | $b_n = \frac{4}{T_0}\int_0^{T_0/2} x(t)\sin n\omega_0 t\,dt$ |
+| **Half-wave** | $x(t \pm T_0/2) = -x(t)$ | $a_0 = 0$; even $a_n, b_n = 0$ | $a_n, b_n$ integrate over $[0, T_0/2]$ with factor $4/T_0$ (odd $n$) |
+
+:::caution[Common mistake]
+Dropping the negative sign in $\theta_n = \tan^{-1}(-b_n/a_n)$ or using the calculator's principal value when $a_n < 0$. If $a_n = -1$ and $b_n = 0$, the phase is $\pm\pi$, not $0$.
+:::
+
+## Worked example
+
+Symmetry turns a full-period square-wave integral into a single cosine evaluation over half a period.
+
+<WorkedExample title="Worked example: odd periodic square wave">
+  <p slot="problem">Find the trigonometric and compact Fourier series for the periodic square wave with period $T_0 = 2\text{ s}$ defined by $x(t) = +1$ for $0 < t < 1$ and $x(t) = -1$ for $-1 < t < 0$.</p>
+
+  **Step 1.** Find the fundamental frequency: $\omega_0 = \frac{2\pi}{T_0} = \frac{2\pi}{2} = \pi\text{ rad/s}$.
+
+  **Step 2.** Apply symmetry. Because $x(-t) = -x(t)$, the wave is odd, so $a_0 = 0$ and $a_n = 0$ for all $n$.
+
+  **Step 3.** Evaluate $b_n$ over half a period:
+
+  $$
+  b_n = \frac{4}{2}\int_0^1 (1)\sin(n\pi t)\,dt = 2\left[-\frac{\cos(n\pi t)}{n\pi}\right]_0^1 = \frac{2}{n\pi}\left[1 - (-1)^n\right]
+  $$
+
+  For even $n$, $b_n = 0$ (matching half-wave symmetry $x(t - 1) = -x(t)$). For odd $n$, $b_n = \frac{4}{n\pi}$.
+
+  **Step 4.** Write the trigonometric series:
+
+  $$
+  x(t) = \frac{4}{\pi}\left(\sin\pi t + \frac{1}{3}\sin 3\pi t + \frac{1}{5}\sin 5\pi t + \dots\right)
+  $$
+
+  **Step 5.** Convert to compact form. For odd $n$, $a_n = 0$ and $b_n = \frac{4}{n\pi} > 0$, so $(a_n, -b_n)$ lies on the negative imaginary axis: $C_n = \frac{4}{n\pi}$ and $\theta_n = -\frac{\pi}{2}\text{ rad}$.
+
+  $$
+  x(t) = \sum_{\substack{n=1\\n\text{ odd}}}^{\infty} \frac{4}{n\pi}\cos\!\left(n\pi t - \frac{\pi}{2}\right)
+  $$
+
+  **First three harmonics:** $(C_1, \theta_1) = (1.273, -\pi/2)$ at $\pi$ rad/s; $(C_3, \theta_3) = (0.424, -\pi/2)$ at $3\pi$ rad/s; $(C_5, \theta_5) = (0.255, -\pi/2)$ at $5\pi$ rad/s.
+</WorkedExample>
+
+<QuickCheck items={[
+  { q: 'Which Fourier coefficients vanish for a purely odd periodic signal?', a: 'Both the DC term a0 and all cosine coefficients an vanish, leaving only sine terms bn.' },
+  { q: 'Why does the compact phase formula have a minus sign on bn?', a: 'Because expanding Cn cos(n w0 t + theta_n) produces -Cn sin(theta_n) sin(n w0 t), so bn = -Cn sin(theta_n).' },
+  { q: 'Which harmonics survive in a signal with half-wave symmetry?', a: 'Only odd harmonics survive; a0 and all even-order an and bn coefficients equal zero.' },
+]} />

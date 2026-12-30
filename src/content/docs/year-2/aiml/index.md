@@ -20,6 +20,7 @@ Subjects for **AIML** (2nd Year).
 <div class="nav-grid">
   <a class="nav-card" href="../shared/computer-organization-and-microprocessors/"><strong>Computer Organization and Microprocessors</strong><span>5 unit(s)</span></a>
   <a class="nav-card" href="sem-4/engineering-mathematics-iv/"><strong>Engineering Mathematics – IV (Numerical Methods)</strong><span>2 unit(s)</span></a>
+  <a class="nav-card" href="../shared/signals-and-systems/"><strong>Signals and Systems</strong><span>5 unit(s)</span></a>
 </div>
 
 [Back to 2nd Year](../)

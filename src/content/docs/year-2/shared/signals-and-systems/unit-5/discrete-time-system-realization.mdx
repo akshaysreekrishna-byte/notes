@@ -1,0 +1,200 @@
+---
+title: "Discrete-Time System Realization"
+description: "How to build Direct Form I, Direct Form II, cascade, and parallel block-diagram realizations from a discrete-time transfer function."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+A transfer function $H(z)$ describes what a discrete-time LTI system does, but hardware and software still need a concrete wiring plan to compute each output sample $y[n]$. Turning $H(z)$ or a difference equation into an interconnected network of elementary operations is called **system realization**. Different structures produce the exact same input-output response yet require different numbers of memory elements and react differently to finite-precision rounding.
+
+Before realizing a system, obtain $H(z)$ from the [Z-transform](../z-transform-and-roc/) of its impulse response or difference equation. Basic system properties appear in [examples of discrete-time systems](../../unit-4/examples-of-discrete-time-systems/), while computing explicit output sequences $y[n]$ is covered in [solving difference equations using the Z-transform](../solving-difference-equations-using-z-transform/).
+
+:::note[Definition]
+A **realization** of a discrete-time system is a block diagram or signal-flow graph constructed from adders, constant multipliers, and unit delays that implements $H(z)$. A realization is **canonical** if it uses the minimum possible number of unit-delay elements, which equals the order $\max(N, M)$ of the system.
+:::
+
+## Basic building blocks
+
+Every linear constant-coefficient difference equation (LCCDE) is built from three elementary operations introduced under [properties of the Z-transform](../properties-of-z-transform/). Each block corresponds directly to a single arithmetic instruction or memory register in a digital signal processor.
+
+- **Adder:** sums two or more incoming sequences sample by sample, producing $y[n] = x_1[n] + x_2[n]$.
+- **Constant multiplier:** scales an incoming sequence by a fixed coefficient $a$, producing $y[n] = a\,x[n]$.
+- **Unit delay ($z^{-1}$):** stores the previous sample for one sampling interval, shifting $x[n]$ to $x[n - 1]$ (because $\mathcal{Z}\{x[n-1]\} = z^{-1}X(z)$).
+
+<VariableLegend items={[
+  { symbol: 'H(z)', meaning: 'System transfer function Y(z)/X(z)', unit: '—' },
+  { symbol: String.raw`z^{-1}`, meaning: 'Unit-delay operator shifting a sequence right by one sample', unit: 'sample' },
+  { symbol: 'a_k', meaning: 'Denominator (feedback) coefficients for delayed outputs', unit: '—' },
+  { symbol: 'b_k', meaning: 'Numerator (feedforward) coefficients for delayed inputs', unit: '—' },
+  { symbol: 'w[n]', meaning: 'Shared intermediate state sequence in Direct Form II', unit: '—' },
+]} />
+
+Following B. P. Lathi's notation, a general causal LCCDE with zero initial conditions transforms into a rational transfer function:
+
+$$
+y[n] + \sum_{k=1}^{N} a_k y[n-k] = \sum_{k=0}^{M} b_k x[n-k]
+$$
+
+$$
+H(z) = \frac{Y(z)}{X(z)} = \frac{b_0 + b_1 z^{-1} + \dots + b_M z^{-M}}{1 + a_1 z^{-1} + \dots + a_N z^{-N}}
+$$
+
+## Direct Form I and Direct Form II
+
+Direct realizations read the coefficients $b_k$ and $a_k$ straight from $H(z)$ into multiplier branches without factoring polynomials. They differ in the order of their feedforward and feedback stages, which directly controls how many delay elements they need.
+
+### Direct Form I (non-canonical)
+
+Solving the difference equation for the current output $y[n]$ places the input delays and output delays on separate branches:
+
+$$
+y[n] = \sum_{k=0}^{M} b_k x[n-k] - \sum_{k=1}^{N} a_k y[n-k]
+$$
+
+This places the feedforward (all-zero) section $B(z)$ ahead of the feedback (all-pole) section $1/A(z)$. Because $x[n]$ uses $M$ separate delays and $y[n]$ uses $N$ separate delays, Direct Form I needs **$N + M$ delay elements** and is therefore **non-canonical**.
+
+### Direct Form II (canonical)
+
+Because LTI blocks commute in cascade, swap the feedback section $1/A(z)$ ahead of the feedforward section $B(z)$ and define an intermediate sequence $W(z)$:
+
+$$
+\frac{Y(z)}{X(z)} = \underbrace{\frac{1}{1 + a_1 z^{-1} + \dots + a_N z^{-N}}}_{W(z)/X(z)} \cdot \underbrace{\left(b_0 + b_1 z^{-1} + \dots + b_M z^{-M}\right)}_{Y(z)/W(z)}
+$$
+
+$$
+w[n] = x[n] - \sum_{k=1}^{N} a_k w[n-k] \qquad \text{(feedback stage)}
+$$
+
+$$
+y[n] = \sum_{k=0}^{M} b_k w[n-k] \qquad \text{(feedforward stage)}
+$$
+
+Both stages delay the exact same sequence $w[n]$, so their delay lines merge into a single chain of **$\max(N, M)$ unit delays**. That minimum count makes Direct Form II **canonical**.
+
+## Cascade and parallel realizations
+
+High-order direct forms become numerically fragile in finite-word-length hardware because a tiny rounding error in one coefficient shifts every pole simultaneously. Factoring $H(z)$ into low-order real sections isolates each pole group and simplifies testing.
+
+- **Cascade realization:** factor $H(z) = H_1(z)H_2(z)\cdots H_K(z)$ into first-order sections (for real poles) and second-order biquad sections (for complex-conjugate pole pairs, avoiding complex multipliers), then connect them in series. Different pole-zero pairings and orderings yield the same ideal $H(z)$ but affect internal scaling and noise.
+- **Parallel realization:** expand $H(z)$ by partial fractions into $H(z) = C + \sum_{k=1}^{K} H_k(z)$, where every section connects to the same input $x[n]$ and all outputs sum at a final adder. When $M \ge N$ in $z^{-1}$, divide first to extract the constant direct-feedthrough term $C = b_N/a_N$ (for $M = N$) or a polynomial before expanding the remainder.
+
+## Comparison of realization structures
+
+Each realization trades memory count against modularity and sensitivity to coefficient rounding.
+
+| Structure | Delay count | Connection | Practical trade-off |
+|---|---|---|---|
+| Direct Form I | $N + M$ (non-canonical) | $B(z)$ then $1/A(z)$ | Easiest from difference equation; extra memory |
+| Direct Form II | $\max(N, M)$ (canonical) | $1/A(z)$ then $B(z)$ | Minimum delays; high pole sensitivity at large $N$ |
+| Cascade | $\max(N, M)$ if canonical | Sections in series | Modular, lower rounding sensitivity, standard in DSP |
+| Parallel | $\max(N, M)$ if canonical | Sections summed | Fast parallel execution; poles isolated per branch |
+
+## Worked example: second-order system
+
+Consider a causal LTI system with transfer function $H(z) = \dfrac{1 + z^{-1}}{1 - 0.75 z^{-1} + 0.125 z^{-2}}$ (ROC: $|z| > 0.5$, so the poles at $z = 0.5$ and $z = 0.25$ lie inside the unit circle and the system is BIBO stable). Notice $M = 1$ and $N = 2$.
+
+<WorkedExample title="Worked example: all four realizations of H(z)">
+  <p slot="problem">Obtain the difference equation and build the Direct Form I, Direct Form II, Cascade, and Parallel realizations for $H(z) = \dfrac{1 + z^{-1}}{1 - 0.75 z^{-1} + 0.125 z^{-2}}$.</p>
+
+  **Step 1 (Direct Form I):** Cross-multiply $Y(z)(1 - 0.75 z^{-1} + 0.125 z^{-2}) = X(z)(1 + z^{-1})$ and take the inverse Z-transform:
+
+  $$
+  y[n] = x[n] + x[n-1] + 0.75 y[n-1] - 0.125 y[n-2]
+  $$
+
+  This uses $M = 1$ delay for $x[n]$ and $N = 2$ delays for $y[n]$, giving $N + M = 3$ unit delays.
+
+  **Step 2 (Direct Form II):** Introduce $w[n]$ so the feedback and feedforward equations share the same two delays ($\max(2, 1) = 2$ unit delays):
+
+  $$
+  w[n] = x[n] + 0.75 w[n-1] - 0.125 w[n-2]
+  $$
+
+  $$
+  y[n] = w[n] + w[n-1]
+  $$
+
+  **Step 3 (Cascade):** Factor the denominator as $(1 - 0.5 z^{-1})(1 - 0.25 z^{-1})$ to obtain two real first-order sections:
+
+  $$
+  H(z) = \underbrace{\left(\frac{1 + z^{-1}}{1 - 0.5 z^{-1}}\right)}_{H_1(z)} \cdot \underbrace{\left(\frac{1}{1 - 0.25 z^{-1}}\right)}_{H_2(z)}
+  $$
+
+  **Step 4 (Parallel):** Since $M = 1 < N = 2$, no direct constant term $C$ is needed. Expand into partial fractions in $z^{-1}$:
+
+  $$
+  H(z) = \frac{1 + z^{-1}}{(1 - 0.5 z^{-1})(1 - 0.25 z^{-1})} = \frac{A_1}{1 - 0.5 z^{-1}} + \frac{A_2}{1 - 0.25 z^{-1}}
+  $$
+
+  Evaluate at $z^{-1} = 2$: $A_1 = \dfrac{1 + 2}{1 - 0.25(2)} = \dfrac{3}{0.5} = 6$.
+
+  Evaluate at $z^{-1} = 4$: $A_2 = \dfrac{1 + 4}{1 - 0.5(4)} = \dfrac{5}{-1} = -5$.
+
+  Check: $\dfrac{6(1 - 0.25 z^{-1}) - 5(1 - 0.5 z^{-1})}{(1 - 0.5 z^{-1})(1 - 0.25 z^{-1})} = \dfrac{1 + z^{-1}}{1 - 0.75 z^{-1} + 0.125 z^{-2}}$. Exact match.
+</WorkedExample>
+
+The four block diagrams below show how the exact same coefficients wire together for this second-order example.
+
+### Direct Form I (3 delays)
+
+Separate delay chains hold past inputs on the left and past outputs on the right.
+
+```mermaid
+flowchart LR
+    X["x[n]"] -->|"1"| S(("+"))
+    X --> DX["z⁻¹"]
+    DX -->|"1"| S
+    S --> Y["y[n]"]
+    Y --> DY1["z⁻¹"]
+    DY1 -->|"+0.75"| S
+    DY1 --> DY2["z⁻¹"]
+    DY2 -->|"-0.125"| S
+```
+
+### Direct Form II (2 delays)
+
+Both feedback and feedforward paths tap the same two-stage delay chain carrying $w[n]$.
+
+```mermaid
+flowchart LR
+    X["x[n]"] --> S1(("+"))
+    S1 -->|"1"| S2(("+"))
+    S1 --> D1["z⁻¹"]
+    D1 -->|"+0.75"| S1
+    D1 -->|"1"| S2
+    D1 --> D2["z⁻¹"]
+    D2 -->|"-0.125"| S1
+    S2 --> Y["y[n]"]
+```
+
+### Cascade and Parallel structures
+
+In cascade form, $H_1(z)$ feeds directly into $H_2(z)$; in parallel form, both first-order sections receive $x[n]$ and sum at the output.
+
+```mermaid
+flowchart LR
+    X["x[n]"] --> H1["H₁(z): (1 + z⁻¹) / (1 − 0.5z⁻¹)"]
+    H1 --> H2["H₂(z): 1 / (1 − 0.25z⁻¹)"]
+    H2 --> Y["y[n]"]
+```
+
+```mermaid
+flowchart LR
+    X["x[n]"] --> P1["6 / (1 − 0.5z⁻¹)"]
+    X --> P2["−5 / (1 − 0.25z⁻¹)"]
+    P1 --> S(("+"))
+    P2 --> S
+    S --> Y["y[n]"]
+```
+
+:::caution[Common mistake]
+Forgetting to negate denominator coefficients $a_k$ when drawing feedback branches. Because $y[n] + a_1 y[n-1] = x[n]$ rearranges to $y[n] = x[n] - a_1 y[n-1]$, a denominator term $-0.75 z^{-1}$ becomes a feedback multiplier of $+0.75$, and $+0.125 z^{-2}$ becomes $-0.125$. A second common error in parallel realization is skipping long division when $M = N$, which drops the direct-feedthrough constant $C$.
+:::
+
+<QuickCheck items={[
+  { q: 'Why is Direct Form II canonical while Direct Form I is not?', a: 'Direct Form II shares one delay line for the intermediate signal w[n], using max(N, M) delays. Direct Form I maintains separate delay lines for x[n] and y[n], using N + M delays.' },
+  { q: 'What feedback multiplier corresponds to +0.5 z^-1 in the denominator of H(z)?', a: 'Minus 0.5, because moving +0.5 y[n-1] to the right-hand side of the difference equation flips its sign.' },
+  { q: 'When does a parallel realization require a standalone constant branch C?', a: 'Whenever the numerator degree M in z^-1 is greater than or equal to the denominator degree N; for M = N, divide first to extract C = b_N / a_N.' },
+]} />

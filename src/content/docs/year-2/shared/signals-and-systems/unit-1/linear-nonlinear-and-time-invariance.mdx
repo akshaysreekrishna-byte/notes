@@ -1,0 +1,124 @@
+---
+title: "Linear vs. Non-Linear and Time-Invariant vs. Time-Varying Systems"
+description: "System operator definition, overview of system classification criteria, and step-by-step tests for linearity and time invariance with worked examples."
+---
+
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+
+A **system** maps an input signal $x(t)$ to an output signal $y(t)$ through an operator $T$, written as $y(t) = T\{x(t)\}$. Systems are classified using seven paired criteria:
+
+1. **Linear vs. non-linear:** Whether superposition holds (covered here).
+2. **Time-invariant vs. time-varying:** Whether parameters stay constant over time (covered here).
+3. **Static vs. dynamic and causal vs. non-causal:** Memory and anticipation; see [Static vs. Dynamic and Causal vs. Non-Causal Systems](../static-dynamic-and-causal-noncausal-systems/).
+4. **Lumped vs. distributed, CT vs. DT, and analog vs. digital:** Element distribution and signal representation; see [Lumped vs. Distributed, CT vs. DT, and Analog vs. Digital Systems](../lumped-distributed-ct-dt-and-analog-digital-systems/).
+
+<VariableLegend items={[
+  { symbol: 'x(t), y(t)', meaning: 'Input and output signals', unit: 'varies' },
+  { symbol: 'T', meaning: 'System operator', unit: 'dimensionless' },
+  { symbol: 'a_1, a_2', meaning: 'Real or complex scalars', unit: 'dimensionless' },
+  { symbol: 't_0', meaning: 'Arbitrary time shift', unit: 's' },
+]} />
+
+## Linear and non-linear systems
+
+A relaxed system (zero initial energy) is **linear** when it satisfies both **homogeneity** (scaling) and **additivity**. Together, these two requirements form the **superposition** principle.
+
+:::note[Definition]
+A system $y(t) = T\{x(t)\}$ is **linear** if, for all inputs $x_1(t), x_2(t)$ and all real or complex constants $a_1, a_2$, both $T\{a x(t)\} = a T\{x(t)\}$ and $T\{x_1(t) + x_2(t)\} = T\{x_1(t)\} + T\{x_2(t)\}$ hold as:
+
+$$
+T\{a_1 x_1(t) + a_2 x_2(t)\} = a_1 T\{x_1(t)\} + a_2 T\{x_2(t)\}
+$$
+:::
+
+### Zero-input zero-output check
+
+Setting $a_1 = a_2 = 0$ forces $T\{0\} = 0$. Therefore, any system giving $T\{0\} \neq 0$, such as $y(t) = 2x(t) + 5$, is **non-linear**. However, $T\{0\} = 0$ is necessary, not sufficient: $y(t) = x^2(t)$ gives zero for zero input yet fails homogeneity since $a^2 x^2(t) \neq a x^2(t)$.
+
+### Step-by-step linearity test
+
+Apply these four steps in sequence to verify linearity without missing a condition:
+
+1. **Zero-input screen:** Compute $T\{0\}$; if non-zero, declare the system non-linear.
+2. **Combined response:** Evaluate $y_a(t) = T\{a_1 x_1(t) + a_2 x_2(t)\}$.
+3. **Weighted sum:** Evaluate $y_b(t) = a_1 T\{x_1(t)\} + a_2 T\{x_2(t)\}$.
+4. **Compare:** Equal for all $t$, inputs, and scalars means linear; otherwise non-linear.
+
+## Time-invariant and time-varying systems
+
+A system is **time-invariant** (constant-parameter in B. P. Lathi) if delaying the input delays the output by the exact same amount without changing its shape. Otherwise, it is **time-varying** (variable-parameter).
+
+:::note[Definition]
+A system is **time-invariant** if the shift operator commutes with $T$ for every input $x(t)$ and every constant shift $t_0$:
+
+$$
+T\{x(t - t_0)\} = y(t - t_0)
+$$
+:::
+
+```mermaid
+flowchart LR
+  X1["x(t)"] --> D1["Delay by t0"] --> S1["System T"] --> Y1["y1(t)"]
+  X2["x(t)"] --> S2["System T"] --> D2["Delay by t0"] --> Y2["y2(t)"]
+  Y1 --> C(["y1(t) = y2(t)?"])
+  Y2 --> C
+```
+
+Follow three steps to test shift commutation:
+
+1. **Delayed input:** Set $w(t) = x(t - t_0)$ and compute $y_1(t) = T\{w(t)\}$, keeping explicit factors of $t$ unchanged.
+2. **Delayed output:** Replace every $t$ in $y(t)$ with $t - t_0$ to form $y_2(t) = y(t - t_0)$.
+3. **Compare:** If $y_1(t) = y_2(t)$ for all $t$ and $t_0$, the system is time-invariant; otherwise it is time-varying.
+
+Systems that are both linear and time-invariant are called **LTI systems**.
+
+| Class | Superposition | Shift test | Example |
+|---|---|---|---|
+| LTI | Holds | Holds | $y(t) = 3x(t - 2)$ |
+| Linear, TV | Holds | Fails | $y(t) = t\,x(t)$ |
+| Non-linear, TI | Fails | Holds | $y(t) = x^2(t)$ |
+| Non-linear, TV | Fails | Fails | $y(t) = x(2t) + 5$ |
+
+## Worked classification examples
+
+These examples test all four combinations, including time scaling and an offset term.
+
+<WorkedExample title="Worked example 1: LTI and linear time-varying systems">
+  <p slot="problem">Classify (a) $y(t) = 3x(t - 2)$ and (b) $y(t) = t\,x(t)$.</p>
+
+  **(a) $y(t) = 3x(t - 2)$:** Clearly $T\{0\} = 0$.
+
+  $$
+  y_a(t) = 3[a_1 x_1(t - 2) + a_2 x_2(t - 2)] = a_1[3x_1(t - 2)] + a_2[3x_2(t - 2)] = y_b(t)
+  $$
+
+  Superposition holds, so it is **linear**. For time invariance, $w(t) = x(t - t_0)$ gives $y_1(t) = 3w(t - 2) = 3x(t - t_0 - 2)$, matching $y_2(t) = 3x((t - t_0) - 2)$. Hence it is **time-invariant (LTI)**.
+
+  **(b) $y(t) = t\,x(t)$:** Here $T\{0\} = 0$ and $y_a(t) = t[a_1 x_1(t) + a_2 x_2(t)] = a_1 t x_1(t) + a_2 t x_2(t)$, so it is **linear**. However, $y_1(t) = t\,x(t - t_0)$ while $y_2(t) = (t - t_0)x(t - t_0)$. Because $y_1(t) \neq y_2(t)$, it is **time-varying**.
+</WorkedExample>
+
+<WorkedExample title="Worked example 2: non-linear TI and TV systems">
+  <p slot="problem">Classify (a) $y(t) = x^2(t)$ and (b) $y(t) = x(2t) + 5$.</p>
+
+  **(a) $y(t) = x^2(t)$:** $T\{0\} = 0$ passes, yet superposition fails because of the cross term $2a_1 a_2 x_1(t)x_2(t)$:
+
+  $$
+  y_a(t) = [a_1 x_1(t) + a_2 x_2(t)]^2 \neq a_1 x_1^2(t) + a_2 x_2^2(t)
+  $$
+
+  Thus it is **non-linear**. Shifting input or output both yield $x^2(t - t_0)$, so it is **time-invariant**.
+
+  **(b) $y(t) = x(2t) + 5$:** $T\{0\} = 5 \neq 0$, so it is **non-linear**. With $w(t) = x(t - t_0)$, $y_1(t) = w(2t) + 5 = x(2t - t_0) + 5$, whereas $y_2(t) = x(2(t - t_0)) + 5 = x(2t - 2t_0) + 5$. Since $y_1 \neq y_2$, it is **time-varying**.
+</WorkedExample>
+
+:::caution[Common mistake]
+For $y(t) = x(2t)$, students often substitute $t - t_0$ directly and write $y_1(t) = x(2(t - t_0))$, wrongly calling a time-varying compressor time-invariant. Always form $w(t) = x(t - t_0)$ first, then evaluate $w(2t) = x(2t - t_0)$. Also never treat $T\{0\} = 0$ alone as proof of linearity.
+:::
+
+<QuickCheck items={[
+  { q: 'Does T{0} = 0 guarantee linearity?', a: 'No. It is necessary, not sufficient; y(t) = x^2(t) passes T{0} = 0 yet violates superposition.' },
+  { q: 'Is y(t) = t x(t) linear?', a: 'Yes, it satisfies superposition, though the explicit factor of t makes it time-varying.' },
+  { q: 'Why is y(t) = x(2t) time-varying?', a: 'The delayed-input response x(2t - t0) does not equal the delayed output x(2t - 2t0).' },
+]} />

@@ -1,0 +1,131 @@
+---
+title: "LTI System Response to Periodic Inputs"
+description: "How continuous-time LTI systems respond to periodic inputs using eigenfunctions, frequency response H(jω), and Fourier series."
+---
+
+import WorkedExample from '../../../../../../components/WorkedExample.astro';
+import QuickCheck from '../../../../../../components/QuickCheck.astro';
+import VariableLegend from '../../../../../../components/VariableLegend.astro';
+
+Finding the output of a continuous-time LTI system for a periodic square or sawtooth input by direct convolution is tedious. Fourier series breaks the input into complex exponentials or sinusoids that pass through the system independently.
+
+For aperiodic inputs and filter design, see [Signal Transmission Through LTI Systems and Filters](../../unit-3/lti-transmission-and-filters/).
+
+## Complex exponentials as eigenfunctions
+
+Apply $x(t) = e^{j\omega t}$ ($-\infty < t < \infty$) to a stable continuous-time LTI system with impulse response $h(t)$. Evaluate the convolution integral:
+
+$$
+\begin{aligned}
+y(t) &= \int_{-\infty}^{\infty} h(\tau)\,x(t-\tau)\,d\tau && \text{(convolution)} \\
+&= \int_{-\infty}^{\infty} h(\tau)\,e^{j\omega(t-\tau)}\,d\tau && \text{(substitute } x\text{)} \\
+&= e^{j\omega t}\int_{-\infty}^{\infty} h(\tau)\,e^{-j\omega\tau}\,d\tau && \text{(factor } e^{j\omega t}\text{)} \\
+&= H(j\omega)\,e^{j\omega t} && \text{(define } H(j\omega)\text{)}
+\end{aligned}
+$$
+
+The output is the same exponential scaled by the frequency-dependent complex constant $H(j\omega)$.
+
+:::note[Definition]
+A signal whose LTI output is a scalar multiple of itself is an **eigenfunction**. The multiplier $H(j\omega) = \int_{-\infty}^{\infty} h(\tau)e^{-j\omega\tau}\,d\tau$ is the **frequency response**, written in polar form as $|H(j\omega)|e^{j\angle H(j\omega)}$.
+:::
+
+<VariableLegend items={[
+  { symbol: 'H(j\\omega)', meaning: 'Frequency response at ω', unit: 'varies' },
+  { symbol: '|H(j\\omega)|', meaning: 'Magnitude response', unit: 'varies' },
+  { symbol: '\\angle H(j\\omega)', meaning: 'Phase shift', unit: 'rad or deg' },
+  { symbol: 'D_n', meaning: 'Exponential FS coefficient', unit: 'signal unit' },
+  { symbol: 'C_n, \\theta_n', meaning: 'Compact trig amplitude, phase', unit: 'signal unit, rad' },
+]} />
+
+## Response to an exponential Fourier series
+
+From [Exponential Fourier Series](../exponential-fourier-series/), a periodic input $x(t)$ with period $T_0$ and $\omega_0 = 2\pi / T_0$ sums harmonics $D_n e^{jn\omega_0 t}$. By linearity, each harmonic is multiplied by $H(jn\omega_0)$:
+
+$$
+y(t) = \sum_{n=-\infty}^{\infty} D_n H(jn\omega_0)\, e^{jn\omega_0 t}
+$$
+
+```mermaid
+flowchart LR
+  X["Harmonics $$D_n e^{jn\omega_0 t}$$"] --> H["System $$H(jn\omega_0)$$"]
+  H --> S["Sum over $$n$$"]
+  S --> Y["Output $$y(t)$$"]
+```
+
+No new frequencies appear; the output coefficients are simply $D_{y,n} = D_n H(jn\omega_0)$.
+
+## Response to a compact trigonometric Fourier series
+
+From [Trigonometric Fourier Series](../trigonometric-fourier-series/), real periodic inputs use compact cosine form:
+
+$$
+x(t) = C_0 + \sum_{n=1}^{\infty} C_n \cos(n\omega_0 t + \theta_n)
+$$
+
+Split each cosine with Euler's formula. For real $h(t)$, conjugate symmetry gives $H(-jn\omega_0) = H^*(jn\omega_0)$, so $|H(-jn\omega_0)| = |H(jn\omega_0)|$ and $\angle H(-jn\omega_0) = -\angle H(jn\omega_0)$. Recombining yields:
+
+$$
+y(t) = C_0 H(0) + \sum_{n=1}^{\infty} C_n |H(jn\omega_0)| \cos\!\bigl(n\omega_0 t + \theta_n + \angle H(jn\omega_0)\bigr)
+$$
+
+Each harmonic scales by $|H(jn\omega_0)|$ and shifts in phase by $\angle H(jn\omega_0)$; the DC term scales by $H(0)$.
+
+| Feature | Exponential form | Compact trigonometric form |
+|---|---|---|
+| Input term | $D_n e^{jn\omega_0 t}$ | $C_n \cos(n\omega_0 t + \theta_n)$ |
+| Output factor | Multiply by $H(jn\omega_0)$ | Scale by $\|H(jn\omega_0)\|$, add $\angle H(jn\omega_0)$ |
+| DC output | $D_0 H(0)$ | $C_0 H(0)$ |
+| Index range | $n = -\infty$ to $\infty$ | $n = 1$ to $\infty$ (plus $C_0$) |
+
+## RC low-pass filter worked example
+
+A first-order RC low-pass filter has $H(j\omega) = \frac{1}{1 + j\omega RC}$, magnitude $|H(j\omega)| = \frac{1}{\sqrt{1 + (\omega RC)^2}}$, and phase $\angle H(j\omega) = -\tan^{-1}(\omega RC)$.
+
+<WorkedExample title="Worked example: square wave through an RC filter">
+  <p slot="problem">An odd square wave ($\pm 1\text{ V}$, $\omega_0 = 1000\text{ rad/s}$) drives an RC low-pass filter ($R = 1\text{ k}\Omega$, $C = 1\ \mu\text{F}$). Find the first three non-zero steady-state output harmonics.</p>
+
+  **Step 1. Input series.** With odd sine coefficients $b_n = \frac{4}{n\pi}$ and $\sin\alpha = \cos(\alpha - 90^\circ)$:
+
+  $$
+  x(t) = \sum_{\substack{n=1 \\ n\text{ odd}}}^{\infty} \frac{4}{n\pi} \cos(1000nt - 90^\circ)
+  $$
+
+  **Step 2. Filter response.** Since $RC = 10^{-3}\text{ s}$, we have $n\omega_0 RC = n$:
+
+  $$
+  H(jn\omega_0) = \frac{1}{1 + jn}, \quad |H(jn\omega_0)| = \frac{1}{\sqrt{1 + n^2}}, \quad \angle H(jn\omega_0) = -\tan^{-1}(n)
+  $$
+
+  **Step 3. Evaluate $n = 1, 3, 5$.** Multiply $C_n$ by $|H(jn\omega_0)|$ and add $\angle H(jn\omega_0)$ to $-90^\circ$:
+
+  | $n$ | $C_n$ (V) | $\|H(jn\omega_0)\|$ | $\angle H(jn\omega_0)$ | $C_{y,n}$ (V) | $\theta_{y,n}$ |
+  |---|---|---|---|---|---|
+  | $1$ | $1.273$ | $0.7071$ | $-45.00^\circ$ | $0.900$ | $-135.00^\circ$ |
+  | $3$ | $0.424$ | $0.3162$ | $-71.57^\circ$ | $0.134$ | $-161.57^\circ$ |
+  | $5$ | $0.255$ | $0.1961$ | $-78.69^\circ$ | $0.050$ | $-168.69^\circ$ |
+
+  **Answer:**
+  $$
+  y(t) \approx 0.900\cos(1000t - 135.00^\circ) + 0.134\cos(3000t - 161.57^\circ) + 0.050\cos(5000t - 168.69^\circ)\text{ V}
+  $$
+  Higher harmonics attenuate sharply, smoothing the square wave toward a sinusoid.
+</WorkedExample>
+
+## Where students lose marks
+
+Examiners often penalize small slips in harmonic indexing, DC sign, and angle units.
+
+:::caution[Common mistake]
+Evaluating $H(j\omega)$ only at $\omega_0$ instead of $n\omega_0$, or subtracting $\angle H(jn\omega_0)$ instead of adding it to $\theta_n$.
+:::
+
+- **Ignoring steady-state limits:** Fourier series yields only the forced steady-state output, omitting decaying initial transients.
+- **Using $|H(0)|$ for DC:** a negative $H(0)$ flips the DC offset polarity; dropping the sign loses marks.
+- **Mixing radians and degrees:** keep $n\omega_0 t$ and phase angles in consistent units when evaluating $y(t)$.
+
+<QuickCheck items={[
+  { q: 'Why does an LTI system never create new harmonic frequencies?', a: 'Each complex exponential is an eigenfunction, so the system only multiplies it by H(jnω₀) without changing its frequency.' },
+  { q: 'How does a real LTI system alter the nth cosine harmonic?', a: 'It multiplies the amplitude by |H(jnω₀)| and adds the angle of H(jnω₀) to the input phase.' },
+  { q: 'Why did the 5th harmonic attenuate more than the 1st in the RC example?', a: 'Because |H(jnω₀)| = 1/sqrt(1 + n²) drops with n, from 0.707 at n = 1 to 0.196 at n = 5.' },
+]} />
